@@ -1,5 +1,4 @@
-# Raw and derived listing data (Chợ Tốt / Alonhadat): used for grading only, never published.
-data/
+
 # Browser session and runtime files
 *.pid
 *.log

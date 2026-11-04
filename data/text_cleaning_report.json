@@ -1,0 +1,63 @@
+{
+ "price_stated_before": 0.7110100557227951,
+ "price_left_in_text_model": 6.404918977774931e-05,
+ "symbols_left": 0.0,
+ "rules": {
+  "floors": {
+   "n_both": 8189,
+   "agreement": 0.811,
+   "can_fill": 2463,
+   "used": true
+  },
+  "width_m": {
+   "n_both": 6660,
+   "agreement": 0.942,
+   "can_fill": 2198,
+   "used": true
+  },
+  "length_m": {
+   "n_both": 5522,
+   "agreement": 0.938,
+   "can_fill": 1897,
+   "used": true
+  },
+  "street_width_m": {
+   "n_both": 190,
+   "agreement": 0.763,
+   "can_fill": 2945,
+   "used": false
+  }
+ },
+ "legal_code_vs_text": {
+  "1.0": {
+   "giấy tay / vi bằng": 12,
+   "không nhắc": 4736,
+   "sổ chung": 5,
+   "sổ hồng / sổ đỏ": 4794
+  },
+  "2.0": {
+   "giấy tay / vi bằng": 3,
+   "không nhắc": 101,
+   "sổ chung": 1,
+   "sổ hồng / sổ đỏ": 16
+  },
+  "4.0": {
+   "giấy tay / vi bằng": 13,
+   "không nhắc": 10,
+   "sổ chung": 0,
+   "sổ hồng / sổ đỏ": 8
+  },
+  "5.0": {
+   "giấy tay / vi bằng": 140,
+   "không nhắc": 247,
+   "sổ chung": 49,
+   "sổ hồng / sổ đỏ": 22
+  },
+  "6.0": {
+   "giấy tay / vi bằng": 16,
+   "không nhắc": 30,
+   "sổ chung": 1,
+   "sổ hồng / sổ đỏ": 2
+  }
+ }
+}
