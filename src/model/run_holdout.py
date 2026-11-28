@@ -136,6 +136,15 @@ def main():
     score = np.maximum(cal[0.1] - y[dev], y[dev] - cal[0.9])
     k = int(np.ceil((len(dev) + 1) * 0.8))
     qhat = float(np.sort(score)[min(k, len(dev)) - 1])
+    # binned CQR: calibrate separately by predicted-price bin (coverage is worst at both tails)
+    mid_dev = (cal[0.1] + cal[0.9]) / 2
+    edges = np.quantile(mid_dev, [0.1, 0.3, 0.7, 0.9])
+    bin_dev = np.digitize(mid_dev, edges)
+    qhat_bin = {}
+    for b in range(5):
+        sb = np.sort(score[bin_dev == b])
+        kb = int(np.ceil((len(sb) + 1) * 0.8))
+        qhat_bin[b] = float(sb[min(kb, len(sb)) - 1])
 
     # ---- results ---------------------------------------------------------------------------------
     rows = []
@@ -150,8 +159,17 @@ def main():
     lo = np.mean([preds[("q0.1", tuned_model, s)] for s in a.seeds], 0)
     hi = np.mean([preds[("q0.9", tuned_model, s)] for s in a.seeds], 0)
     cv_raw, cv_cqr = coverage(yte, lo, hi), coverage(yte, lo - qhat, hi + qhat)
+    bin_te = np.digitize((lo + hi) / 2, edges)
+    qb = np.array([qhat_bin[b] for b in bin_te])
+    cv_bin = coverage(yte, lo - qb, hi + qb)
     rows.append(dict(setting="interval 80% raw q10/q90", n_test=len(test), **cv_raw))
     rows.append(dict(setting=f"interval 80% CQR (qhat={qhat:.4f} log)", n_test=len(test), **cv_cqr))
+    rows.append(dict(setting="interval 80% CQR binned by predicted price (5 bins)", n_test=len(test), **cv_bin))
+    dec_te = pd.qcut(np.exp(yte), 10, labels=[f"D{i}" for i in range(1, 11)])
+    cov_dec = pd.DataFrame({"decile": dec_te, "raw": (yte >= lo) & (yte <= hi), "cqr": (yte >= lo - qhat) & (yte <= hi + qhat),
+                            "cqr_binned": (yte >= lo - qb) & (yte <= hi + qb)}).groupby("decile", observed=True).mean()
+    cov_dec.to_csv(os.path.join(QC, "model_holdout_interval_by_decile.csv"))
+    log("interval coverage by decile:\n" + cov_dec.round(3).to_string())
     rt = pd.DataFrame(rows)
     rt.to_csv(os.path.join(QC, "model_holdout_results.csv"), index=False)
     log("holdout results:\n" + rt.round(4).to_string(index=False))

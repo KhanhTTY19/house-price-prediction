@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--n-jobs", type=int, default=5)
     ap.add_argument("--threads-per-fit", type=int, default=4)
     ap.add_argument("--tune-iter", type=int, default=30)
+    ap.add_argument("--space", default=None, help="sampling space for --steps tune, e.g. xgb_wide (default: the model's own)")
+    ap.add_argument("--round", default="", help="label added to result settings, e.g. r2")
     ap.add_argument("--min-gain", type=float, default=0.001, help="keep a step if mean medAPE drops by this (0.001 = 0.1 pt)")
     a = ap.parse_args()
     steps = set(a.steps.split(","))
@@ -121,18 +123,22 @@ def main():
     o_va = {(s, f): np.where(group_folds(groups, K, s) == f)[0] for s in a.seeds for f in range(K)}
     par = Parallel(n_jobs=a.n_jobs)
     thr = a.threads_per_fit
-    rows = []
+    rpath = os.path.join(QC, "model_improve_results.csv")
+    rows = pd.read_csv(rpath).to_dict("records") if os.path.exists(rpath) else []
     base_cfg = dict(te_levels=DEFAULT_TE, te_smooth=10.0, text=None, target="price", native=False)
+    fpath = os.path.join(QC, "model_improve_final.json")
+    prev_final = json.load(open(fpath)) if os.path.exists(fpath) else None
     ref = {s: oofp[f"{model}__gbest_s{s}"].values for s in a.seeds}
     ref_mean = np.mean([metrics(y, ref[s])["medAPE"] for s in a.seeds])
     log(f"reference ({model} gbest, standard features): medAPE {ref_mean*100:.2f}%")
 
     def record(step, setting, seed, pred, note=""):
+        setting = f"{setting}{('_' + a.round) if a.round else ''}"
         m = metrics(y, pred)
         m.update(step=step, setting=setting, seed=seed, note=note)
         rows.append(m)
         oofp[f"imp__{setting}_s{seed}"] = pred
-        pd.DataFrame(rows).to_csv(os.path.join(QC, "model_improve_results.csv"), index=False)
+        pd.DataFrame(rows).to_csv(rpath, index=False)
         log(f"  {step:8s} {setting:28s} seed {seed}: medAPE {m['medAPE']*100:.2f}% | ±20% {m['within20']*100:.1f}% | R² {m['R2']:.4f}")
         return m["medAPE"]
 
@@ -199,6 +205,12 @@ def main():
 
     # ---- combination -----------------------------------------------------------------------------
     combo = dict(base_cfg)
+    if not gains and prev_final:  # a later round that only re-tunes: start from the feature set already chosen
+        combo = dict(prev_final["feature_cfg"])
+        combo.pop("native", None)
+        combo["native"] = False
+        params = prev_final["params"].get(model, params)
+        log(f"[combo] no feature steps this round; using the stored feature cfg {combo} and params {params}")
     if gains:
         log("[combo] gains vs reference (pts): " + ", ".join(f"{k} {v*100:+.2f}" for k, v in gains.items()))
     street_best = max([k for k in gains if k.startswith("street")], key=lambda k: gains[k], default=None)
@@ -233,7 +245,7 @@ def main():
     if "tune" in steps:
         log(f"[tune] random search {a.tune_iter} configs on {model}, inner GroupKFold(3) inside each outer fold (seed 0)")
         s0 = a.seeds[0]
-        cfgs = sample_configs(model, a.tune_iter, seed=1)
+        cfgs = sample_configs(a.space or model, a.tune_iter, seed=1 if not a.space else 2)
         inner = []
         for f in range(K):
             tr = o_tr[(s0, f)]
@@ -285,9 +297,14 @@ def main():
         sc_all = record("final", "ens_best_seedavg", 0, p_all, note=",".join(best_set) + " x seeds")
         final = dict(models=best_set, params={m: (tuned if m == model else bp[m]["global_best"]) for m in best_set},
                      feature_cfg=combo, medAPE_oof_mean_over_seeds=best_sc, medAPE_oof_seedavg=sc_all,
-                     reference_single=float(ref_mean), tuned_model=model)
-        with open(os.path.join(QC, "model_improve_final.json"), "w") as fh:
-            json.dump(final, fh, indent=1, ensure_ascii=False, default=str)
+                     reference_single=float(ref_mean), tuned_model=model, round=a.round)
+        if prev_final and prev_final.get("medAPE_oof_mean_over_seeds", 1) <= best_sc:
+            log(f"  previous final ({prev_final['medAPE_oof_mean_over_seeds']*100:.2f}%) is not worse; keeping it, this round saved as model_improve_final_{a.round or 'alt'}.json")
+            with open(os.path.join(QC, f"model_improve_final_{a.round or 'alt'}.json"), "w") as fh:
+                json.dump(final, fh, indent=1, ensure_ascii=False, default=str)
+        else:
+            with open(fpath, "w") as fh:
+                json.dump(final, fh, indent=1, ensure_ascii=False, default=str)
         log(f"  best ensemble {best_set}: medAPE {best_sc*100:.2f}% (per-seed mean), {sc_all*100:.2f}% with seed averaging; "
             f"reference single model {ref_mean*100:.2f}%")
 

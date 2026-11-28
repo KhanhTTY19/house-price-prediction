@@ -28,6 +28,14 @@ SPACES = {
     "cat": dict(depth=[4, 6, 8], learning_rate=[0.03, 0.05, 0.1], l2_leaf_reg=[1.0, 3.0, 10.0], iterations=[1000]),
 }
 SPACES["cat_te"] = SPACES["cat"]
+# wider spaces for the second tuning round (the first search picked the largest tree count / smallest rate offered)
+SPACES["xgb_wide"] = dict(learning_rate=[0.01, 0.02, 0.03], max_depth=[6, 8, 10], min_child_weight=[5, 10, 20],
+                          reg_lambda=[1.0, 3.0, 10.0], subsample=[0.7, 0.8], colsample_bytree=[0.5, 0.7, 0.9],
+                          n_estimators=[1000, 1500, 2500], gamma=[0.0, 0.05])
+SPACES["cat_te_wide"] = dict(depth=[6, 8, 10], learning_rate=[0.03, 0.05, 0.1], l2_leaf_reg=[1.0, 3.0, 10.0],
+                             iterations=[1500, 3000], random_strength=[0.5, 1.0, 2.0])
+SPACES["hgb_wide"] = dict(learning_rate=[0.01, 0.02, 0.03], max_leaf_nodes=[31, 63, 127], min_samples_leaf=[10, 20, 40],
+                          l2_regularization=[1.0, 3.0, 10.0], max_iter=[1000, 2000])
 
 # the hand-set parameters of readiness_check.py (used as the "no tuning" reference)
 DEFAULTS = {
