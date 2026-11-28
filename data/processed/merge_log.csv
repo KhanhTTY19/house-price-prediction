@@ -1,0 +1,3 @@
+﻿step,rows_before,rows_after,removed,note
+concat alonhadat + nhatot,23240,23240,0,union of columns
+drop cross-source duplicates (keep nhatot),23240,23139,101,same province+ward+street+price+land area

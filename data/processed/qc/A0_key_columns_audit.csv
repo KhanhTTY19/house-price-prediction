@@ -1,0 +1,12 @@
+﻿nguồn,cột,dtype,ví dụ (3 giá trị),% thiếu,n khác nhau,vấn đề phát hiện,hành động
+alonhadat,gia,object,"7,8 tỷ | 6,6 tỷ | 8,2 tỷ",0.0,552,"chuỗi 4 dạng: 'x tỷ', 'x triệu', 'x triệu / m²' (giá theo m²), 'Thỏa thuận'; 1 dòng 'tỷ / m²' là typo",parse theo dạng; theo m² × diện tích; thỏa thuận → loại
+nhatot,price,int64,17900000000 | 12000000000 | 3890000000,0.0,1468,"đã là số nguyên; min 2,29 triệu, max 830 tỷ; 205 tin bị nền tảng gắn giá không hợp lệ",loại tin bị gắn cờ; ngưỡng ≥ 100 triệu; kiểm tra giá/m²
+nhatot,price_string,object,"17,9 tỷ | 12 tỷ | 3,89 tỷ",0.0,1419,"chuỗi giá gốc ('2,25 tỷ') — dư thừa nhưng dùng để truy vết",giữ thành price_raw
+alonhadat,dien_tich,object,112 m² | 72 m² | 40 m²,0.0,320,chuỗi '125 m²' (đơn vị nằm trong ô); có diện tích 1 m² và > 5 000 m²,bóc số; giữ [10; 5 000] m²
+nhatot,size,float64,150.0 | 73.0 | 50.7,0.8,1839,"số thực (diện tích ĐẤT, không phải sàn); thiếu 182 tin; max 14 500 m²",loại tin thiếu; giữ [10; 5 000] m²
+nhatot,living_size,float64,400.0 | 286.0 | 600.0,52.2,1368,diện tích sàn; thiếu ≈ 52 %; có giá trị 0 và gấp 3 636 lần diện tích đất,giá trị vô lý → rỗng (không xóa dòng)
+alonhadat,dia_chi,object,"Đường Nguyễn Trãi, Phường Thanh Xu | Đường Phạm Văn Đồng, Phường Dương  | Đường Giải Phóng, Phường Hoàng Liệ",0.0,1448,"một chuỗi 'số nhà, Đường X, Phường Y, Tỉnh' (địa chỉ MỚI); dấu thanh kiểu cũ ('Hoà')",tách đường/phường/tỉnh; chuẩn hóa dấu
+alonhadat,dia_chi_cu,object,"Đường Nguyễn Trãi, Phường Thanh Xu | Đường Phạm Văn Đồng, Phường Dương  | Đường Giải Phóng, Phường Hoàng Liệ",0.0,1608,địa chỉ CŨ có quận/huyện,lấy quận/huyện cũ → district_old
+nhatot,region_name_v3,object,TP Hồ Chí Minh | TP Hồ Chí Minh | TP Hồ Chí Minh,0.0,27,tỉnh theo địa chỉ MỚI ('TP Hồ Chí Minh'); khác region_name ở 12 % tin,bỏ 'TP'; dùng bản v3
+nhatot,ward_name_v3,object,Phường Sài Gòn | Phường Vườn Lài | Phường Phước Long,0.0,624,phường/xã MỚI (Phường/Xã/Đặc khu),giữ; hòa giải loại đơn vị với Alonhadat
+nhatot,street_name,object,Đường Đồng Khởi | Đường Nguyễn Văn Thương | Đường Số 6,3.1,6288,"người dùng tự gõ: chữ thường, thừa khoảng trắng, 'Ðiện Biên Phủ' (ký tự Ð ≠ Đ), 'Hẻm 284 Đường …', 'Gh'","chuẩn hóa Unicode, bỏ tiền tố, Title Case"

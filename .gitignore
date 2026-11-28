@@ -1,0 +1,24 @@
+# --- local runtime / caches (browser profile and crawl resume state, ~600 MB) ---
+/.runtime/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+*.log
+*.state.sqlite3*
+/data/raw/*.csv.tmp
+~$*
+
+# --- RAW crawl data: descriptions contain sellers' phone numbers -> never publish ---
+/data/raw/
+
+# --- big / re-downloadable external data (run src/external/download_hf.py) ---
+/data/external/hf/
+
+# --- external files not used by the pipeline (derived/synthetic columns, no date; see docs D62) ---
+/data/external/house_data_hcm.csv
+/data/external/House_data.xlsx
+
+# --- course materials and other people's reports (copyright) ---
+/tai_lieu/
+/*.pdf

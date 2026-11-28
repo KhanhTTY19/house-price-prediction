@@ -1,0 +1,17 @@
+# Python 3.10 (tested on Windows 10). Versions are those the project was run with.
+pandas==2.1.4
+numpy==1.24.3
+scipy==1.15.3
+scikit-learn==1.3.2
+pyarrow==14.0.1
+matplotlib==3.8.2
+openpyxl==3.1.5
+# crawling (src/collect)
+requests==2.31.0
+beautifulsoup4==4.13.4
+selenium==4.43.0
+# notebooks
+ipykernel==6.29.5
+jupyter_client==8.6.3
+nbclient==0.10.4
+nbformat==5.10.4
