@@ -17,7 +17,7 @@ TICKS = ["has_dining_room", "has_kitchen", "has_rooftop", "has_parking", "alley_
          "shape_narrow_back", "planning_affected", "no_completion_permit", "dilapidated", "land_not_converted",
          "other_condition"]
 # raw string columns used as keys for target encoding, or fed directly to CatBoost as categorical features
-LOC = ["province", "district_old", "ward", "property_type"]
+LOC = ["province", "district_old", "ward", "property_type", "street"]
 NATIVE_CATS = ["province", "district_old", "ward", "property_type", "direction", "legal_status", "furnishing_status",
                "source", "ward_type"]
 
@@ -28,6 +28,9 @@ TE_LEVELS = {
     "ward": (["province", "district_old", "ward"], "district"),
     "district_type": (["province", "district_old", "property_type"], "district"),
     "ward_type": (["province", "district_old", "ward", "property_type"], "ward"),
+    # street-level encodings (heavily shrunk towards the ward / district value; streets have few listings)
+    "street": (["province", "district_old", "ward", "street"], "ward"),
+    "street_d": (["province", "district_old", "street"], "district"),
 }
 DEFAULT_TE = ["province", "district", "ward"]
 
@@ -69,7 +72,9 @@ class FeatureBuilder:
         self.z = self.y - X["log_area"].values  # log(price per m2): what the location encoding predicts
         self.groups = np.asarray(groups)
         self.te_levels = list(te_levels or DEFAULT_TE)
-        self.m = float(te_smooth)
+        # one smoothing constant, or a dict per level (e.g. stronger shrinkage for streets)
+        self._m = dict(te_smooth) if isinstance(te_smooth, dict) else {}
+        self.m = float(te_smooth) if not isinstance(te_smooth, dict) else float(te_smooth.get("default", 10.0))
         self.txt_select, self.txt_t = txt_select, txt_t
         self.native_cats = native_cats
         self.drop = list(drop)
@@ -95,7 +100,8 @@ class FeatureBuilder:
             key = self._keys[name][idx]
             pv = self._parent(name, vals, len(idx), g)
             st = pd.DataFrame({"k": key, "z": z, "p": pv}).groupby("k").agg(s=("z", "sum"), n=("z", "size"), p=("p", "first"))
-            enc = (st["s"] + self.m * st["p"]) / (st["n"] + self.m)
+            m = float(self._m.get(name, self.m))
+            enc = (st["s"] + m * st["p"]) / (st["n"] + m)
             tables[name] = enc.to_dict()
             vals[name] = pd.Series(key).map(tables[name]).values.astype(float)
         return {"tables": tables, "g": g}
