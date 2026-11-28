@@ -64,13 +64,27 @@ def _as_category(Xtr, Xap, cat_idx):
     for i in cat_idx:
         c = Xtr.columns[i]
         a, b = Xtr[c], Xap[c]
-        if a.dtype.kind in "iu":
-            a = a.astype(float).where(a >= 0, np.nan)
-            b = b.astype(float).where(b >= 0, np.nan)
-        cats = sorted(set(a.dropna().unique()) | set(b.dropna().unique()))
+        if a.dtype.kind in "iuf":
+            # integer codes, -1 = missing -> nullable Int64 so the category index stays integer (XGBoost >= 3 rejects floats)
+            a = pd.Series(a).astype("Int64").mask(pd.Series(a) < 0).values
+            b = pd.Series(b).astype("Int64").mask(pd.Series(b) < 0).values
+            cats = sorted({int(v) for v in pd.Series(a).dropna().unique()} | {int(v) for v in pd.Series(b).dropna().unique()})
+        else:
+            a, b = a.astype(str).values, b.astype(str).values
+            cats = sorted(set(a) | set(b))
         Xtr[c] = pd.Categorical(a, categories=cats)
         Xap[c] = pd.Categorical(b, categories=cats)
     return Xtr, Xap
+
+
+def _nan_negative(X, cat_idx):
+    """LightGBM treats negative categorical codes as missing but warns on every fit; make it explicit."""
+    X = X.copy()
+    for i in cat_idx:
+        c = X.columns[i]
+        if X[c].dtype.kind in "iu":
+            X[c] = X[c].astype(float).where(X[c] >= 0, np.nan)
+    return X
 
 
 def _cat_strings(X, cat_idx):
@@ -107,6 +121,7 @@ def fit_predict(name, params, Xtr, ytr, Xap, cat_idx, seed=0, threads=4, sample_
         elif lib == "lgbm":
             import lightgbm as lgb
             obj = dict(objective="quantile", alpha=quantile) if quantile else {}
+            Xtr, Xap = _nan_negative(Xtr, cat_idx), _nan_negative(Xap, cat_idx)
             m = lgb.LGBMRegressor(n_jobs=threads, random_state=seed, verbose=-1, **obj, **params)
             m.fit(Xtr, ytr, sample_weight=sample_weight, categorical_feature=cat_idx or "auto")
         elif lib == "xgb":
