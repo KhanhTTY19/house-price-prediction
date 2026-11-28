@@ -320,6 +320,52 @@ Nhóm tìm thêm: `price_raw` (chuỗi giá gốc), `outlier_price_per_m2` (tín
 **D63 · s1: chỉ giữ dòng có giá và diện tích không mơ hồ**
 ✅ Nhận khi danh sách thực thể có đúng một giá và một diện tích hợp lệ (40 % dòng còn lại). ❌ Điền bằng suy đoán; ❌ lấy giá trị đầu tiên. *Vì sao:* s1 chỉ có văn bản/thực thể; thà mất dòng còn hơn đoán, vì sai số giá nhân thẳng vào chỉ số.
 
+### L. Mô hình chính thức (29/11/2026; mã `src/model/`, số liệu `data/processed/qc/model_*.csv`, kế hoạch `docs/plan_thi_nghiem_mo_hinh.md`)
+
+Mọi số dưới đây là **median APE trên tập dev** (85 % nhóm căn), `GroupKFold(5)` theo `house_group_id`, trung bình 3 seed, trừ khi ghi khác. Tập test giữ lại chỉ chấm ở D77.
+
+**D64 · Tách 15 % nhóm căn làm tập test giữ lại, chấm đúng một lần**
+✅ `GroupShuffleSplit(test_size=0.15, random_state=2025)` → 3 466 tin test, 19 673 tin dev; cơ cấu tỉnh/loại nhà/nguồn hai bên lệch ≤ 0,8 điểm %. ❌ Dùng cả 23 139 tin cho CV như giai đoạn thăm dò. *Vì sao:* mọi lựa chọn (mô hình, tham số, đặc trưng, ngưỡng phân khúc, hiệu chuẩn khoảng) đều học trên dev; số báo cáo cuối cần một tập chưa từng nhìn. *Bằng chứng:* `model_split.csv`, `model_split_balance.csv`.
+
+**D65 · Tinh chỉnh bằng random search lồng trong GroupKFold (12 cấu hình × 3 fold trong × 5 fold ngoài)**
+✅ Chọn tham số trong fold; báo cả "nested" (tham số riêng từng fold) và "global best" (một bộ cho cả 3 seed). ❌ Grid search trên toàn bộ dev rồi báo cùng số đó. *Vì sao:* nested ≈ global best (XGBoost 15,73 % so với 15,70 %) → việc chọn tham số không lạc quan hoá kết quả. Tinh chỉnh giúp 0,4–0,6 điểm so với tham số đặt tay của giai đoạn thăm dò (XGBoost 16,32 → 15,70; HGB 16,38 → 15,97; CatBoost 16,57 → 15,92). *Bằng chứng:* `model_compare_results.csv`, `model_compare_inner_scores.csv`.
+
+**D66 · So 5 GBM + Ridge + mốc; XGBoost là mô hình tinh chỉnh chính, CatBoost + TE ngang nhau**
+Kết quả: XGBoost 15,70 % · CatBoost + TE 15,71 % · CatBoost (biến phân loại gốc) 15,92 % · HistGradientBoosting 15,97 % · LightGBM 16,21 % · Ridge 19,48 % · mốc trung vị giá/m² quận × diện tích 26,87 %. Bốn GBM lệch nhau < 0,6 điểm → **thư viện không quan trọng bằng đặc trưng**; giữ cả bốn để ensemble (D74). Kiểm tra tỉnh táo trên XGBoost: xáo trộn nhãn R² = −0,08; chia ngẫu nhiên từng tin 15,47 % so với chia theo nhóm 15,68 % (lệch 0,2 điểm, không rò rỉ qua tin đăng lại).
+
+**D67 · Giữ 23 cờ `txt_*` cố định; không chọn lại trong fold**
+✅ Dùng cả 23 cờ. ❌ Chọn lại theo |t| ≥ 4 trong fold train (A3). *Vì sao:* chọn trong fold **tệ hơn 0,15 điểm** (15,85 % so với 15,70 %) vì bỏ mất cờ tín hiệu yếu nhưng có ích cho cây; rò rỉ do chọn cờ trên toàn bộ dữ liệu (lo ngại ở D41) đo được là ≤ 0,15 điểm → ghi nhận, chấp nhận.
+
+**D68 · Mã hoá vị trí giữ 3 cấp tỉnh → quận cũ → phường; không thêm phường × loại nhà, không mã hoá đường**
+C1a thêm phường × loại nhà 15,75 %; C1c thêm quận × loại nhà 15,73 % (≈ 15,70 %); C1b bỏ phường 16,50 % (tệ rõ). Mã hoá đường (làm mượt m = 10 hoặc 30, trong phường hoặc trong quận) chỉ +0,01–0,02 điểm → không đáng thêm 1–2 cột.
+
+**D69 · Không dùng trọng số mẫu để sửa hai đầu giá**
+✅ Báo cáo thiên lệch hai đầu như hạn chế. ❌ Trọng số `1 + α·|log giá − trung vị|`. *Vì sao (B1):* α = 0,5 / 1 / 2 làm medAPE tệ đi 0,2 / 0,5 / 0,6 điểm mà thiên lệch D1 chỉ giảm 19,2 → 16,6 %, D10 từ −15,7 → −14,5 %. Co về trung bình ở hai đầu là do nhiễu nhãn (nhà rất rẻ/rất đắt ít và giá rao tuỳ ý), không phải do mô hình thiếu động lực. *Bằng chứng:* `model_weights_sweep.csv`.
+
+**D70 · Loss quantile 0,5 không thay loss bình phương; khoảng dự đoán 80 % = q10/q90 + hiệu chuẩn conformal (CQR)**
+q = 0,5 cho 15,8 % so với 15,7 % (không hơn). Khoảng q10/q90 thô chỉ phủ **68,7 %**; CQR (điểm số `max(lo − y, y − hi)` trên OOF trong fold train, phân vị 0,8) đưa lên **80,7 %** nhưng khoảng rộng (độ rộng tương đối trung vị ≈ 100 % giá) và theo thập phân vị vẫn thiếu ở D1 (61 %) và D10 (60 %) → ở tập test dùng thêm CQR **theo bin giá dự đoán** (5 bin). *Bằng chứng:* `model_intervals.csv`, `model_intervals_coverage.csv`.
+
+**D71 · Phân khúc giá: ngưỡng cố định 3 tỷ và 10 tỷ, suy từ giá dự đoán; không cần classifier riêng**
+✅ Ngưỡng 3 / 10 tỷ (thấp 20 % · trung bình 59 % · cao 22 %). ❌ Tam phân vị như progress report. *Vì sao:* (i) tam phân vị phụ thuộc cơ cấu mẫu (72 % TP.HCM): áp vào Hà Nội 67 % tin là "cao", Tây Ninh 85 % là "thấp"; (ii) log giá chỉ có một đỉnh, GMM 3 cụm cho tâm 2,1 / 5,9 / 15,2 tỷ (tỷ trọng 20/58/22) → ranh giới tự nhiên gần 3 và 10 tỷ; (iii) số tròn có nghĩa với người mua. Kết quả (A2): suy từ giá dự đoán **accuracy 85,5 %, macro-F1 0,84**, nhầm thấp↔cao 0,1 %; classifier HGB trực tiếp 85,7 % (≈) → không cần mô hình thứ hai. Tam phân vị (tính trong fold) 81,0 %. Phân khúc tương đối theo quận (giá/m² so với tam phân vị quận) 63,7 %: khó hơn, chỉ báo cáo tham khảo. *Bằng chứng:* `model_segments.csv`, `model_segments_confusion.csv`.
+
+**D72 · Đưa mô tả vào bằng TF-IDF + Ridge dự đoán phần dư (OOF trong fold) + SVD 20 chiều, có che giá**
+✅ `src/model/text_model.py`: che mọi cụm tiền (`5,2 tỷ`, `950 triệu`, `9tr5`, `3.500.000.000 đ`, "giá: …") bằng `[MONEY]`, TF-IDF 1–2-gram (min_df 5, 30 000 từ) học trên fold train, Ridge dự đoán `log(giá/m²) − TE phường`, dự đoán OOF làm 1 đặc trưng `txt_ridge` + 20 thành phần SVD. ❌ Đưa TF-IDF thô vào cây (quá thưa) hoặc không che giá. *Kết quả:* **15,70 → 15,22 %** (+0,47 điểm), bước đơn lẻ hiệu quả nhất của giai đoạn 4. *Kiểm tra rò rỉ:* 25 từ trọng số lớn nhất là "nhà mặt", "tầng", "lầu", "sân thượng", "hầm", "thang máy", "khách sạn", "vinhomes", "góc" (+) và "nhà vườn", "đất", "trọ", "nhà cấp", "vi bằng", "sổ chung", "xã" (−): toàn mô tả vật lý/pháp lý, không có token tiền. *Bằng chứng:* `model_improve_results.csv`, `model_improve_text_terms.json`.
+
+**D73 · Không đổi biến mục tiêu sang log(giá/m²)**
+Dự đoán log(giá/m²) rồi cộng log diện tích cho 15,73 % so với 15,70 %: không khác. Giữ log(giá) cho dễ giải thích.
+
+**D74 · Mô hình cuối = trung bình log-giá của 4 GBM (XGBoost tinh chỉnh lại trên đặc trưng có văn bản, CatBoost + TE, HGB, CatBoost gốc) × 3 seed**
+Trên dev: XGBoost đơn sau tinh chỉnh lại 15,02 % → trung bình 2 mô hình 14,83 % → 4 mô hình **14,76 %** (mỗi seed) và **14,48 %** khi lấy trung bình cả 12 lần fit; thêm LightGBM thành 5 không giúp (14,81 %). So với 16,25 % của giai đoạn thăm dò và 26,9 % của mốc. *Vì sao ensemble:* các GBM sai ở những tin khác nhau; trung bình giảm phương sai mà không thêm giả định. *Đánh đổi:* 12 mô hình thay vì 1, thời gian dự đoán vẫn < 1 giây/tin. *Bằng chứng:* `model_improve_final.json`, `model_improve_results.csv`.
+
+**D75 · Không làm mô hình riêng cho TP.HCM; không tăng làm mượt TE cho vùng ít dữ liệu**
+Mô hình chỉ TP.HCM 14,36 % = mô hình chung chấm trên TP.HCM 14,36 %. Làm mượt m = 30 / 100 tệ hơn ở mọi vùng (Hà Nội 19,3 → 19,6 / 19,9 %). Kết luận: Hà Nội và tỉnh nhỏ sai nhiều hơn vì **thiếu dữ liệu**, không phải thiếu mô hình.
+
+**D76 · Hiệu chỉnh trôi giá là bước hậu xử lý tuỳ chọn, không phải đặc trưng**
+`src/model/drift.py::adjust_for_month` cộng `k tháng × slope thành phố` (Hà Nội 0,0157, TP.HCM 0,0042 log/tháng từ chỉ số tinixai) vào log dự đoán; ví dụ căn 5,85 tỷ dùng vào 03/2027: Hà Nội +6,5 %, TP.HCM +1,7 %. Là ngoại suy, ghi rõ khi dùng (D61).
+
+**D77 · Số báo cáo cuối lấy từ tập test giữ lại (3 466 tin, chấm một lần, 5 seed)**
+Ensemble D74 trên test: **median APE 14,08 %**, đúng ±20 % **65,1 %**, đúng ±10 % 38,1 %, R² (log) **0,898**, thiên lệch trung vị +0,4 %. Từng mô hình đơn (trung bình 5 seed): XGBoost 14,03 %, CatBoost 14,02 %, CatBoost + TE 14,06 %, HGB 14,67 % → trên test, ensemble không thắng mô hình đơn tốt nhất về medAPE (lệch 0,05 điểm, trong nhiễu) nhưng tốt hơn ở đúng ±20 % (65,1 so với 64,4–64,7 %), R² (0,898 so với 0,894–0,895) và RMSE log; giữ ensemble vì ổn định hơn giữa các seed và tập. Thiên lệch theo thập phân vị trên test nhỏ hơn trên dev: D1 +11 %, D10 −11 % (dev +19 / −16 %). Phân khúc 3/10 tỷ: accuracy **87,9 %**, macro-F1 0,863, không có tin nào nhầm thấp↔cao ngoài 1 tin. Khoảng 80 %: thô 70,2 % → CQR **81,7 %** (độ rộng tương đối trung vị 86 %), CQR theo bin 81,6 %, theo thập phân vị D1 74 % và D10 71 % vẫn thiếu. *Đọc:* test tốt hơn dev khoảng 0,4–0,6 điểm, có thể do fit trên nhiều dữ liệu hơn (toàn bộ dev) và trung bình 5 seed; khoảng cách so với mốc quận × diện tích (26,9 %) và giai đoạn thăm dò (16,25 %) là rõ ràng. *Bằng chứng:* `model_holdout_results.csv`, `model_holdout_breakdown.csv`, `model_holdout_segments.csv`, `model_holdout_interval_by_decile.csv`, `model_holdout_predictions.csv`.
+
 ### J. Kiểm chứng
 
 **D52 · Notebook 04 riêng cho "EDA phục vụ làm sạch"**

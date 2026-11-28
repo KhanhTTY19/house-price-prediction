@@ -1,6 +1,7 @@
 # Kế hoạch thí nghiệm mô hình (chạy tự động một lượt)
 
-> Trạng thái: **CHƯA CHẠY**. Chỉ bắt đầu khi được bảo "chạy".
+> Trạng thái: **ĐÃ CHẠY 29/11/2026** trên rack (tmux `house`). Kết quả: `docs/model_results.md`, quyết định D64–D77 trong `docs/so_tay_quyet_dinh.md`, nhật ký `data/processed/qc/model_run_log.md`.
+> **Khác với plan:** (i) thêm giai đoạn 4 mở rộng `run_improve.py` theo yêu cầu "hạ medAPE thấp nhất có thể": ensemble 4 GBM × seed, mã hoá đường, TF-IDF, đổi target, tinh chỉnh lại 2 vòng (vòng 2 lưới rộng vì vòng 1 chạm biên); (ii) ngưỡng phân khúc đổi từ tam phân vị sang 3/10 tỷ (D71); (iii) holdout dùng 5 seed thay vì 3 và thêm CQR theo bin giá; (iv) `report.py` chạy trên rack vì máy cá nhân thiếu pyarrow; (v) toàn bộ chạy xong trong ≈ 1,5 giờ máy thay vì 3 giờ ước tính.
 > Mục tiêu: từ dữ liệu sạch `data/processed/housing_merged.csv` (23 139 tin × 68 cột) đi tới bảng mô hình chính thức, phân khúc giá, khoảng dự đoán, và phân tích sai số, rồi cập nhật README / sổ tay quyết định. Người thực hiện tự phân tích kết quả, tự quyết định bước tiếp theo theo các quy tắc ở mục 7.
 
 ---

@@ -6,10 +6,10 @@
 
 ## Tóm tắt
 
-Dự án xây dựng quy trình khoa học dữ liệu để **dự đoán giá rao bán của nhà ở Việt Nam** từ thông tin trong tin đăng. Dữ liệu được thu thập từ hai trang rao vặt bất động sản (Alonhadat, Nhà Tốt), làm sạch và hợp nhất thành bảng **23 139 tin × 68 cột**, sau đó khám phá để trả lời các câu hỏi quyết định cách mô hình hóa. **Dự án dừng ở giai đoạn chuẩn bị và thăm dò dữ liệu; mô hình dự đoán chính thức (so sánh nhiều mô hình, tinh chỉnh, đánh giá đầy đủ) chưa được xây dựng.** Các kết quả chính:
+Dự án xây dựng quy trình khoa học dữ liệu để **dự đoán giá rao bán của nhà ở Việt Nam** từ thông tin trong tin đăng. Dữ liệu được thu thập từ hai trang rao vặt bất động sản (Alonhadat, Nhà Tốt), làm sạch và hợp nhất thành bảng **23 139 tin × 68 cột**, sau đó khám phá để trả lời các câu hỏi quyết định cách mô hình hóa, rồi xây dựng **mô hình dự đoán chính thức** (so sánh 5 họ gradient boosting và Ridge, tinh chỉnh lồng trong GroupKFold, đặc trưng văn bản từ mô tả, ensemble) và đánh giá **một lần trên tập test giữ lại**. Các kết quả chính:
 
 1. **Vị trí là yếu tố chi phối giá:** giải thích khoảng 70 % phương sai log(giá/m²) ngoài mẫu; kế đến là quy mô công trình (số tầng, diện tích) và tình trạng pháp lý.
-2. **Dữ liệu đủ tốt để mô hình hóa tiếp.** Một mô hình thăm dò (gradient boosting + mã hóa vị trí, chưa tinh chỉnh) cho sai số phần trăm trung vị khoảng 16 % và R² ≈ 0,86 khi chia theo nhóm "cùng một căn", so với 26,7 % của mốc "trung vị giá/m² theo quận"; kiểm tra xáo trộn nhãn không thấy rò rỉ. Đây là phép kiểm tra mức sẵn sàng của dữ liệu, **không phải kết quả mô hình cuối cùng**.
+2. **Mô hình chính thức** (trung bình 4 mô hình gradient boosting × 5 seed, mã hóa vị trí theo tỉnh → quận cũ → phường và đặc trưng văn bản rút từ mô tả) đạt trên **tập test giữ lại** (3 466 tin, 15 % nhóm căn, chưa từng dùng khi chọn mô hình): **sai số phần trăm trung vị 14,1 %**, 65 % tin đoán đúng trong ±20 %, R² = 0,90 trên log giá; so với 26,9 % của mốc "trung vị giá/m² theo quận" và 16,25 % của mô hình thăm dò. Phân khúc thấp / trung bình / cao (dưới 3 tỷ, 3–10 tỷ, trên 10 tỷ) suy từ giá dự đoán đúng 87,9 %. Khoảng dự đoán 80 % sau hiệu chuẩn conformal phủ 81,7 %. Kiểm tra xáo trộn nhãn và chia ngẫu nhiên so với chia theo nhóm không thấy rò rỉ.
 3. **Yếu tố thời gian** (khảo sát thăm dò trên thêm khoảng 1,6 triệu tin của các năm 2023–2026): giá đã kiểm soát khu vực tăng rõ ở Hà Nội (+14,1 % trong 9 tháng), yếu hơn ở TP.HCM (+4,9 %). Đưa thời gian vào chỉ giúp **bỏ độ lệch hệ thống** trong kiểm tra theo thời gian, không làm dự đoán từng căn chính xác hơn.
 
 Báo cáo đầy đủ: [`docs/BaoCao_DuDoanGiaNha.docx`](docs/BaoCao_DuDoanGiaNha.docx) (50 trang). Nhật ký 63 quyết định kỹ thuật kèm lý do: [`docs/so_tay_quyet_dinh.md`](docs/so_tay_quyet_dinh.md).
@@ -35,7 +35,7 @@ Giá nhà trải từ dưới 1 tỷ đến hàng trăm tỷ nên sai số phầ
 |---|---|---|
 | RQ1. Vị trí quyết định bao nhiêu phần của giá? | H1. Vị trí giải thích phần lớn (> 50 %) phương sai log(giá/m²) ngoài mẫu | ≈ 70 %: ủng hộ |
 | RQ2. Quy mô, pháp lý ảnh hưởng thế nào khi đã cố định vị trí? | H2. Giá tăng theo diện tích nhưng kém tỷ lệ. H3. Nhiều tầng, đường rộng, pháp lý rõ làm giá cao hơn. H4. Hướng nhà không đáng kể | Độ co giãn ≈ 0,52; số tầng 1 → 6+: −32 % → +70 %; hướng ≈ 0: ủng hộ cả ba |
-| RQ3. Mô hình nào dự đoán tốt? | H5. Gradient boosting + target encoding đạt median APE < 20 % | ≈ 16 % trong kiểm tra thăm dò: ủng hộ (chưa tinh chỉnh, chưa phải kết quả cuối) |
+| RQ3. Mô hình nào dự đoán tốt? | H5. Gradient boosting + target encoding đạt median APE < 20 % | 14,1 % trên tập test giữ lại (ensemble 4 GBM + văn bản): ủng hộ; bốn thư viện GBM lệch nhau < 0,6 điểm |
 | RQ4. Thời gian có ảnh hưởng đến giá? | H6. Trong 7 tuần dữ liệu tự crawl, giá không đổi theo ngày đăng. H7. Trong nguồn dài hơn có xu hướng rõ. H8. Hiệu chỉnh thời gian làm dự đoán từng căn chính xác hơn | H6, H7 ủng hộ (H7 rõ ở Hà Nội, yếu ở TP.HCM). H8 **không ủng hộ** về độ chính xác, chỉ bỏ độ lệch |
 
 Việc kiểm chứng dùng cùng dữ liệu khám phá nên đây là bằng chứng thăm dò, chưa phải kiểm định độc lập.
@@ -97,7 +97,15 @@ Phần này dùng để kiểm tra dữ liệu đã đủ tốt để mô hình 
 - **Đánh giá:** `GroupKFold(5)` theo `house_group_id` (cùng một căn không nằm ở cả train và test), lặp 3 hạt giống; mọi tham số tiền xử lý chỉ học trên tập huấn luyện.
 - **Cột bị cấm đưa vào đặc trưng:** `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2`, `title`/`description` nguyên văn, các định danh.
 
-### 3.3 Phân tích thời gian
+### 3.3 Mô hình chính thức
+Mã: `src/model/` (kế hoạch và sai khác so với kế hoạch: [`docs/plan_thi_nghiem_mo_hinh.md`](docs/plan_thi_nghiem_mo_hinh.md); quyết định D64–D77 trong sổ tay; kết quả đầy đủ: [`docs/model_results.md`](docs/model_results.md)).
+- **Tập test giữ lại:** 15 % nhóm căn (`GroupShuffleSplit`, seed 2025) tách ra trước mọi lựa chọn; mọi so sánh, tinh chỉnh, chọn đặc trưng, ngưỡng phân khúc và hiệu chuẩn khoảng chỉ dùng 85 % còn lại (dev) với `GroupKFold(5)` theo `house_group_id`, 3 seed.
+- **Tinh chỉnh lồng nhau:** random search (12 cấu hình, 3 fold trong) bên trong từng fold ngoài; kết quả "nested" và "global best" được báo cạnh nhau để thấy việc chọn tham số không làm đẹp số.
+- **Mô hình so sánh:** mốc trung vị giá/m² quận cũ × diện tích; Ridge; HistGradientBoosting, LightGBM, XGBoost, CatBoost (biến phân loại gốc) và CatBoost + target encoding.
+- **Đặc trưng thêm ở giai đoạn cải thiện:** TF-IDF 1–2-gram trên tiêu đề + mô tả **đã che mọi cụm tiền**, Ridge dự đoán phần dư log(giá/m²) sau mã hóa phường, học ngoài-fold trong tập train → một đặc trưng `txt_ridge` + 20 thành phần SVD. Đã thử và bỏ: mã hóa cấp đường, đổi mục tiêu sang giá/m², trọng số mẫu hai đầu giá, chọn lại cờ `txt_*` trong fold (xem D67–D73).
+- **Mô hình cuối:** trung bình log giá của XGBoost (tinh chỉnh lại trên lưới rộng), CatBoost + TE, HistGradientBoosting và CatBoost, mỗi mô hình 5 seed. **Khoảng dự đoán 80 %** từ hai mô hình quantile q10/q90, hiệu chuẩn conformal (CQR) trên dev. **Phân khúc** thấp / trung bình / cao với ngưỡng cố định 3 và 10 tỷ, suy từ giá dự đoán (lý do chọn ngưỡng: D71).
+
+### 3.4 Phân tích thời gian
 - **Chỉ số giá hedonic theo tháng:** hồi quy `log(giá/m²)` trên hiệu ứng quận, log diện tích, vị trí trong phố, loại nhà và biến giả theo tháng; cố định cơ cấu tin đăng nên tách được xu hướng giá khỏi sự thay đổi loại tin.
 - **Kiểm tra theo thời gian** (huấn luyện 06–12/2025, kiểm tra 01–03/2026): so mô hình không dùng thời gian (S0), mô hình trừ xu hướng khớp từ quá khứ (S1) và mô hình dùng chỉ số thật (S2, chặn trên).
 
@@ -136,7 +144,40 @@ Các kiểm tra tỉnh táo: xáo trộn nhãn cho R² = −0,003; chia ngẫu n
 - Khoảng dự đoán 80 % (phân vị 10–90) mới phủ 72,9 % nên cần hiệu chuẩn trước khi dùng.
 - Cùng một căn đăng nhiều lần chênh giá trung vị ≈ 8,8 %, giữa hai nguồn ≈ 17,9 %; đây là mức nhiễu vốn có của giá rao.
 
-### 4.3 Yếu tố thời gian (khảo sát thăm dò)
+### 4.3 Mô hình chính thức
+
+**So sánh trên dev** (`GroupKFold(5)` theo căn, 3 seed, tham số tốt nhất sau random search lồng nhau; hình `docs/figures/model_compare.png`):
+
+| Mô hình | median APE | Đúng ±20 % | R² (log) |
+|---|---:|---:|---:|
+| Mốc: trung vị giá/m² quận cũ × diện tích | 26,9 % | 38,6 % | 0,667 |
+| Ridge + mã hóa vị trí | 19,5 % | 51,1 % | 0,808 |
+| LightGBM | 16,2 % | 58,8 % | 0,854 |
+| HistGradientBoosting | 16,0 % | 59,1 % | 0,855 |
+| CatBoost (biến phân loại gốc) | 15,9 % | 59,5 % | 0,859 |
+| CatBoost + mã hóa vị trí | 15,7 % | 59,9 % | 0,859 |
+| XGBoost | 15,7 % | 59,8 % | 0,854 |
+| XGBoost + đặc trưng văn bản, tinh chỉnh lại | 14,9 % | 62,3 % | 0,876 |
+| **Ensemble 4 GBM + văn bản** (mỗi seed / trung bình seed) | **14,7 % / 14,5 %** | 63,0 % / 63,5 % | 0,881 / 0,883 |
+
+Tinh chỉnh giúp 0,4–0,6 điểm so với tham số đặt tay; bốn thư viện GBM lệch nhau dưới 0,6 điểm; đặc trưng văn bản là bước đơn lẻ hiệu quả nhất (+0,5 điểm); ensemble thêm 0,3–0,5 điểm. Mã hóa cấp đường, đổi mục tiêu sang giá/m², trọng số mẫu hai đầu giá và làm mượt mạnh hơn cho vùng ít dữ liệu đều không giúp (D68, D69, D73, D75).
+
+**Tập test giữ lại** (3 466 tin, chấm một lần, mô hình fit trên toàn bộ dev, 5 seed):
+
+| | Kết quả |
+|---|---:|
+| median APE | **14,1 %** |
+| Đúng ±20 % / ±10 % | **65,1 %** / 38,1 % |
+| R² (log giá) | **0,898** |
+| Thiên lệch trung vị | +0,4 % |
+| Phân khúc 3 / 10 tỷ: accuracy, macro-F1 | **87,9 %**, 0,863 |
+| Khoảng dự đoán 80 %: độ phủ thô → sau CQR | 70,2 % → **81,7 %** |
+
+Trên test, bốn mô hình đơn đạt 14,0–14,7 % và ensemble 14,1 %: ensemble không thắng mô hình đơn tốt nhất về median APE (lệch trong nhiễu) nhưng tốt hơn ở đúng ±20 %, R² và RMSE, và ổn định hơn giữa các seed, nên được giữ làm mô hình cuối (D77).
+
+**Phân tích sai số trên test.** Thiên lệch theo thập phân vị giá: D1 (rẻ nhất) +11 %, D10 (đắt nhất) −11 %, nhỏ hơn trên dev (+19 / −16 %) nhưng vẫn là hạn chế chính; trọng số mẫu không sửa được điều này mà chỉ làm sai số chung tệ hơn (D69). Độ phủ khoảng dự đoán ở hai đầu giá vẫn thiếu (D1 74 %, D10 71 %) dù đã hiệu chuẩn. Tầm quan trọng theo nhóm đặc trưng (xáo trộn, 5 fold): vị trí chi tiết > diện tích & kích thước > số tầng/phòng > loại nhà > cờ từ mô tả > pháp lý (hình `docs/figures/model_group_importance.png`).
+
+### 4.4 Yếu tố thời gian (khảo sát thăm dò)
 Chỉ số giá lấy từ dữ liệu ngoài; kiểm tra theo thời gian dùng một mô hình cây đơn giản, chưa tinh chỉnh, trên nguồn `tinixai`.
 
 
@@ -167,8 +208,9 @@ Nhận xét: trung vị thô của TP.HCM che mất mức tăng thật vì cơ c
 
 ## 6. Hướng phát triển
 
-1. **Pipeline mô hình chính thức:** chọn cờ chỉ trên tập huấn luyện, so sánh thêm các mô hình cây tăng cường (LightGBM, XGBoost, CatBoost) và rừng ngẫu nhiên, tinh chỉnh siêu tham số trong `GroupKFold` lồng nhau, lặp nhiều hạt giống và kiểm định chênh lệch giữa mô hình.
-2. **Xử lý điểm yếu đã đo:** hai đầu giá (hàm mất mát phân vị hoặc mô hình theo phân khúc), Hà Nội và tỉnh nhỏ, hiệu chuẩn khoảng dự đoán (conformal).
+1. **Hai đầu giá** vẫn lệch ±11 % trên test và khoảng dự đoán ở đó phủ thiếu; đã thử trọng số mẫu và loss quantile không giúp (D69, D70). Hướng còn lại: thêm dữ liệu nhà rất rẻ / rất đắt, hoặc mô hình riêng theo khoảng diện tích × loại nhà (quan sát được lúc dự đoán, không phải theo giá).
+2. **Hà Nội và tỉnh nhỏ** sai 19–24 % vì thiếu dữ liệu (mô hình riêng và làm mượt mạnh hơn không giúp, D75): cần crawl thêm ở các tỉnh này.
+3. **API dự đoán độc lập** cho demo: `data/processed/model_final.joblib` hiện lưu 20 estimator đã fit cùng cấu hình đặc trưng, nhưng việc dựng lại ma trận đặc trưng cho một tin mới (mã hóa vị trí, TF-IDF) chưa đóng gói thành hàm `predict(tin)`.
 3. **Đặc trưng vị trí chi tiết:** tọa độ và khoảng cách tới trung tâm/tiện ích, thử trên bộ `QuangHoDev` (12 667 tin TP.HCM có `lat/lng`).
 4. **Ứng dụng demo:** nhập thông tin nhà, trả về giá và khoảng giá, tin tương tự; nhận địa chỉ mới qua bảng phường mới → quận cũ (93 % trong 655 phường chỉ ứng với một quận cũ, có thể học từ dữ liệu).
 5. **Giải thích mô hình** (SHAP/PDP) và kiểm tra ổn định theo nguồn, theo vùng.
@@ -190,8 +232,11 @@ Nhận xét: trung vị thô của TP.HCM che mất mức tăng thật vì cơ c
 │   ├── collect/              crawler
 │   ├── clean/                hàm parse/chuẩn hóa/trích xuất dùng chung
 │   ├── external/             địa chỉ cũ/mới, bảng dữ liệu ngoài, chỉ số giá, kiểm tra theo thời gian
-│   └── model_check/          đánh giá mô hình
-└── docs/                     báo cáo Word, sổ tay quyết định, tài liệu dữ liệu ngoài, hình
+│   ├── model_check/          kiểm tra mức sẵn sàng của dữ liệu (giai đoạn thăm dò)
+│   └── model/                mô hình chính thức: data · features · text_model · models · evaluate ·
+│                             run_compare (so sánh, tinh chỉnh) · run_post (trọng số, khoảng, phân khúc, vùng, importance) ·
+│                             run_improve (văn bản, ensemble, tinh chỉnh lại) · run_holdout (test một lần) · report · drift
+└── docs/                     báo cáo Word, sổ tay quyết định, tài liệu dữ liệu ngoài, kế hoạch và kết quả mô hình, hình
 ```
 
 **Cài đặt** (Python 3.10):
@@ -208,7 +253,8 @@ pip install -r requirements.txt
 | Hợp nhất, kiểm tra, EDA | `notebooks/03` → `04` → `05` | chạy từ dữ liệu sạch có sẵn; notebook 05 mất 2–3 phút |
 | Tải dữ liệu ngoài | `python src/external/download_hf.py` | khoảng 2 GB; bỏ qua nếu dùng sẵn `external_listings.parquet` |
 | Dữ liệu ngoài và thời gian | `python src/external/build_external.py` → `time_index.py` → `time_forward_test.py` → `plot_time.py` | |
-| Đánh giá mô hình | `python src/model_check/readiness_check.py` | khoảng 10 phút |
+| Kiểm tra mức sẵn sàng (thăm dò) | `python src/model_check/readiness_check.py` | khoảng 10 phút |
+| Mô hình chính thức | `python src/model/run_compare.py` → `run_post.py` → `run_improve.py` → `run_improve.py --steps tune,final --space xgb_wide --round r2` → `run_holdout.py --seeds 0 1 2 3 4` → `report.py` | tổng ≈ 1,5 giờ trên máy 40 lõi với `--n-jobs 5 --threads-per-fit 4`; máy 4 lõi dùng `--n-jobs 1` và tính vài giờ. `run_holdout.py` chỉ chạy một lần; tạo `model_final.joblib` (125 MB, không có trên Git) |
 | Crawl lại | `python src/collect/crawl_nhatot.py --max-pages 1000 --max-items 50000 [--resume]`; `python src/collect/crawl_alonhadat.py --headless --resume` | Alonhadat dùng Selenium + Chrome, có thể yêu cầu xác minh |
 
 Nếu khi chạy lại notebook thấy giá trị tiếng Anh hoặc số có `.0`, hãy khởi động lại kernel rồi chạy từ đầu.
@@ -222,6 +268,8 @@ Nếu khi chạy lại notebook thấy giá trị tiếng Anh hoặc số có `.
 - [`docs/so_tay_quyet_dinh.md`](docs/so_tay_quyet_dinh.md): 63 quyết định (chọn A, không chọn B, lý do), quy tắc chống rò rỉ, bộ câu hỏi bảo vệ.
 - [`docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md`](docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md): dữ liệu ngoài, địa chỉ cũ/mới, phân tích thời gian.
 - [`docs/report_clean_merge.md`](docs/report_clean_merge.md): báo cáo giai đoạn làm sạch và hợp nhất.
+- [`docs/plan_thi_nghiem_mo_hinh.md`](docs/plan_thi_nghiem_mo_hinh.md): kế hoạch thí nghiệm mô hình, quy tắc tự quyết định và sai khác so với kế hoạch.
+- [`docs/model_results.md`](docs/model_results.md): mọi bảng và hình của giai đoạn mô hình (sinh tự động từ `data/processed/qc/model_*.csv`).
 
 **Nguồn dữ liệu.** Alonhadat; Nhà Tốt/Chợ Tốt (API công khai); Hugging Face: `tinixai/vietnam-real-estates`, `MikeGreen2710/s1`, `QuangHoDev/removed_outliers_data`, `QuangHoDev/go-vap-data`; Kaggle: *Vietnam Housing Dataset 2024*, *House Pricing Ho Chi Minh City*. Chưa kiểm tra giấy phép từng bộ; dữ liệu chỉ dùng cho mục đích học tập.
 

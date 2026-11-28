@@ -15,6 +15,9 @@ __pycache__/
 # --- big / re-downloadable external data (run src/external/download_hf.py) ---
 /data/external/hf/
 
+# --- fitted model bundle (125 MB, rebuilt by src/model/run_holdout.py) ---
+/data/processed/model_final.joblib
+
 # --- external files not used by the pipeline (derived/synthetic columns, no date; see docs D62) ---
 /data/external/house_data_hcm.csv
 /data/external/House_data.xlsx
@@ -22,3 +25,6 @@ __pycache__/
 # --- course materials and other people's reports (copyright) ---
 /tai_lieu/
 /*.pdf
+
+# --- raw stdout of the model runs (the .log files hold the same lines) ---
+/data/processed/qc/*.out
