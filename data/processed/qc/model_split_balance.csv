@@ -1,0 +1,14 @@
+column,value,dev_pct,test_pct
+province,Hồ Chí Minh,72.5,71.7
+province,Hà Nội,9.0,8.9
+province,Đà Nẵng,6.7,7.2
+province,Đồng Nai,2.8,2.9
+province,Tây Ninh,2.4,2.5
+province,Cần Thơ,1.7,2.0
+province,Lâm Đồng,0.7,0.6
+province,Đắk Lắk,0.7,0.8
+property_type,"Nhà ngõ, hẻm",58.7,59.0
+property_type,"Nhà mặt phố, mặt tiền",34.0,33.3
+property_type,"Biệt thự, nhà liền kề",7.3,7.7
+source,nhatot,91.5,92.2
+source,alonhadat,8.5,7.8

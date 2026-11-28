@@ -1,0 +1,55 @@
+{
+ "models": [
+  "xgb",
+  "cat_te",
+  "hgb",
+  "cat"
+ ],
+ "params": {
+  "xgb": {
+   "subsample": 0.7,
+   "reg_lambda": 1.0,
+   "n_estimators": 1500,
+   "min_child_weight": 20,
+   "max_depth": 10,
+   "learning_rate": 0.01,
+   "gamma": 0.05,
+   "colsample_bytree": 0.7
+  },
+  "cat_te": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 1.0,
+   "iterations": 1000,
+   "depth": 8
+  },
+  "hgb": {
+   "min_samples_leaf": 20,
+   "max_leaf_nodes": 63,
+   "max_iter": 600,
+   "learning_rate": 0.03,
+   "l2_regularization": 3.0
+  },
+  "cat": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 1.0,
+   "iterations": 1000,
+   "depth": 8
+  }
+ },
+ "feature_cfg": {
+  "te_levels": [
+   "province",
+   "district",
+   "ward"
+  ],
+  "te_smooth": 10.0,
+  "text": "ridge_svd",
+  "target": "price",
+  "native": false
+ },
+ "medAPE_oof_mean_over_seeds": 0.14684466817606615,
+ "medAPE_oof_seedavg": 0.14492154483753078,
+ "reference_single": 0.15697678244861346,
+ "tuned_model": "xgb",
+ "round": "r2"
+}
