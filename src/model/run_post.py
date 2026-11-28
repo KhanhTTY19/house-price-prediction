@@ -341,10 +341,12 @@ def main():
         log("[D1] drift adjustment example (median house 5.85 ty):\n  " + ex.to_string(index=False).replace("\n", "\n  "))
 
     # ---- save extended OOF -----------------------------------------------------------------------
+    new_cols = [c for c in oofp.columns if c.startswith(f"{model}__") and not c.split("__")[1].startswith(("gbest", "nested", "default"))]
+    out_oof = oofp[["listing_uid", "y_log"] + new_cols]
     try:
-        oofp.to_parquet(os.path.join(QC, "model_oof_predictions.parquet"), index=False)
+        out_oof.to_parquet(os.path.join(QC, f"model_oof_post{a.tag}.parquet"), index=False)
     except Exception:
-        oofp.to_csv(os.path.join(QC, "model_oof_predictions.csv"), index=False)
+        out_oof.to_csv(os.path.join(QC, f"model_oof_post{a.tag}.csv"), index=False)
     with open(os.path.join(QC, "model_run_log.md"), "a") as fh:
         fh.write(f"\n## run_post {time.strftime('%Y-%m-%d %H:%M')} parts={sorted(parts)} model={model}\n\nsee model_run_post{a.tag}.log and model_*.csv\n")
     log("run_post done")

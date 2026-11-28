@@ -1,0 +1,236 @@
+#!/usr/bin/env python
+"""Figures and markdown tables from the model_*.csv results. Writes docs/figures/model_*.png and
+docs/model_results.md. Colors: 3-slot categorical palette (blue, orange, aqua) + neutral gray; one hue per job."""
+import json
+import os
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+from src.model.data import FIG, QC, ROOT  # noqa: E402
+from src.model.evaluate import metrics, price_deciles  # noqa: E402
+
+BLUE, ORANGE, AQUA, GRAY, INK, MUTED = "#257de0", "#f47230", "#00b894", "#9c9c9c", "#191919", "#666666"
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRAY, "axes.linewidth": 0.6, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "axes.labelcolor": INK, "axes.titlecolor": INK, "axes.spines.top": False, "axes.spines.right": False,
+                     "grid.color": "#e6e6e6", "grid.linewidth": 0.5, "figure.dpi": 160})
+NAMES = {"base": "Mốc: trung vị giá/m² quận × DT", "ridge": "Ridge + TE vị trí", "hgb": "HistGradientBoosting", "lgbm": "LightGBM",
+         "xgb": "XGBoost", "cat": "CatBoost (cat gốc)", "cat_te": "CatBoost + TE"}
+
+
+def rd(name):
+    p = os.path.join(QC, name)
+    return pd.read_csv(p) if os.path.exists(p) else None
+
+
+def md(df, floatfmt=".4f"):
+    try:
+        return df.to_markdown(index=False, floatfmt=floatfmt)
+    except ImportError:
+        return "```\n" + df.to_string(index=False) + "\n```"
+
+
+def hbar(ax, labels, vals, errs=None, color=BLUE, fmt="{:.1f}%", xlabel=""):
+    yy = np.arange(len(labels))[::-1]
+    ax.barh(yy, vals, xerr=errs, color=color, height=0.55, error_kw=dict(ecolor=INK, lw=0.8, capsize=2))
+    for y_, v, e in zip(yy, vals, errs if errs is not None else [0] * len(vals)):
+        ax.text(v + (e or 0) + max(vals) * 0.01, y_, fmt.format(v), va="center", fontsize=8.5, color=INK)
+    ax.set_yticks(yy)
+    ax.set_yticklabels(labels)
+    ax.set_xlabel(xlabel)
+    ax.grid(axis="x")
+    ax.set_axisbelow(True)
+
+
+def fig_compare(res, out):
+    s = res[res.variant.isin(["gbest", "fixed"])].groupby("model").agg(m=("medAPE", "mean"), sd=("medAPE", "std"), w=("within20", "mean"))
+    dflt = res[res.variant == "default"].groupby("model").medAPE.mean()
+    s = s.sort_values("m", ascending=False)
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+    labels = [NAMES.get(m, m) for m in s.index]
+    cols = [GRAY if m == "base" else (AQUA if m == "ridge" else BLUE) for m in s.index]
+    yy = np.arange(len(s))[::-1]
+    ax[0].barh(yy, s.m * 100, xerr=s.sd.fillna(0) * 100, color=cols, height=0.55, error_kw=dict(ecolor=INK, lw=0.8, capsize=2))
+    for y_, m, v in zip(yy, s.index, s.m * 100):
+        ax[0].text(v + 0.5, y_, f"{v:.2f}%", va="center", fontsize=8.5, color=INK)
+        if m in dflt.index:
+            ax[0].plot([dflt[m] * 100], [y_], marker="|", color=ORANGE, ms=12, mew=1.6)
+    ax[0].set_yticks(yy)
+    ax[0].set_yticklabels(labels)
+    ax[0].set_xlabel("median APE trên tập dev, GroupKFold(5), 3 seed (thấp hơn = tốt)")
+    ax[0].set_xlim(0, max(s.m * 100) * 1.25)
+    ax[0].grid(axis="x")
+    ax[0].set_axisbelow(True)
+    ax[0].set_title("Sai số phần trăm trung vị", loc="left")
+    ax[1].barh(yy, s.w * 100, color=cols, height=0.55)
+    for y_, v in zip(yy, s.w * 100):
+        ax[1].text(v + 0.5, y_, f"{v:.1f}%", va="center", fontsize=8.5, color=INK)
+    ax[1].set_yticks(yy)
+    ax[1].set_yticklabels([])
+    ax[1].set_xlim(0, 100)
+    ax[1].set_xlabel("tỷ lệ tin đoán đúng trong ±20 %")
+    ax[1].grid(axis="x")
+    ax[1].set_axisbelow(True)
+    ax[1].set_title("Đúng ±20 %", loc="left")
+    fig.text(0.01, 0.005, "Thanh = tham số tốt nhất sau random search lồng trong GroupKFold; râu = độ lệch chuẩn 3 seed; vạch cam = tham số đặt tay của giai đoạn thăm dò.",
+             fontsize=7.5, color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def fig_decile(oof, y, cols, labels, out):
+    dec = price_deciles(y)
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
+    palette = [BLUE, ORANGE, AQUA]
+    x = np.arange(10)
+    w = 0.8 / len(cols)
+    for k, (c, lab) in enumerate(zip(cols, labels)):
+        p = oof[c].values
+        df = pd.DataFrame({"d": dec, "y": y, "p": p})
+        g = df.groupby("d", observed=True).apply(lambda s: pd.Series(metrics(s.y.values, s.p.values)))
+        ax[0].bar(x + (k - (len(cols) - 1) / 2) * w, g.medAPE * 100, w * 0.92, color=palette[k], label=lab)
+        ax[1].bar(x + (k - (len(cols) - 1) / 2) * w, g.bias_med_pct, w * 0.92, color=palette[k], label=lab)
+    for a_ in ax:
+        a_.set_xticks(x)
+        a_.set_xticklabels([f"D{i}" for i in range(1, 11)])
+        a_.grid(axis="y")
+        a_.set_axisbelow(True)
+    ax[0].set_ylabel("median APE (%)")
+    ax[0].set_title("Sai số theo thập phân vị giá (D1 rẻ nhất → D10 đắt nhất)", loc="left")
+    ax[1].axhline(0, color=INK, lw=0.6)
+    ax[1].set_ylabel("thiên lệch trung vị (%) — dương = đoán cao")
+    ax[1].set_title("Thiên lệch theo thập phân vị", loc="left")
+    ax[1].legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def fig_coverage(cov, out):
+    d = cov[cov.dimension == "decile"]
+    fig, ax = plt.subplots(figsize=(7, 3.4))
+    x = np.arange(10)
+    for name, col, lab in [("raw", GRAY, "q10/q90 thô"), ("cqr", BLUE, "sau hiệu chuẩn CQR")]:
+        s = d[d.interval == name].set_index("group").reindex([f"D{i}" for i in range(1, 11)])
+        ax.plot(x, s.coverage * 100, marker="o", ms=4, lw=2, color=col, label=lab)
+    ax.axhline(80, color=ORANGE, lw=1, ls="--")
+    ax.text(9.5, 80.8, "mục tiêu 80 %", color=ORANGE, fontsize=8, ha="right")
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"D{i}" for i in range(1, 11)])
+    ax.set_ylabel("độ phủ khoảng dự đoán 80 % (%)")
+    ax.set_title("Độ phủ khoảng dự đoán theo thập phân vị giá", loc="left")
+    ax.legend(frameon=False, fontsize=8)
+    ax.grid(axis="y")
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def fig_importance(imp, out):
+    g = imp.groupby("group").rmse_increase.agg(["mean", "std"]).sort_values("mean")
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    hbar(ax, list(g.index), g["mean"].values, g["std"].values, fmt="{:.3f}", xlabel="tăng RMSE(log) khi xáo trộn cả nhóm (trung bình 5 fold)")
+    ax.set_title("Nhóm đặc trưng nào quan trọng nhất", loc="left")
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def fig_improve(imp, out):
+    s = imp.groupby("setting").agg(m=("medAPE", "mean"), sd=("medAPE", "std"), step=("step", "first")).sort_values("m", ascending=False)
+    fig, ax = plt.subplots(figsize=(8, 0.28 * len(s) + 1.5))
+    hbar(ax, list(s.index), s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE trên dev (%)")
+    ax.set_xlim(min(s.m * 100) * 0.9, max(s.m * 100) * 1.05)
+    ax.set_title("Các bước cải thiện (giai đoạn 4)", loc="left")
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def main():
+    os.makedirs(FIG, exist_ok=True)
+    parts = ["# Kết quả mô hình hóa\n", f"Sinh tự động bởi `src/model/report.py` từ `data/processed/qc/model_*.csv`.\n"]
+    res = rd("model_compare_results.csv")
+    if res is not None:
+        fig_compare(res, os.path.join(FIG, "model_compare.png"))
+        s = res[res.variant.isin(["gbest", "fixed", "default", "nested"])].groupby(["model", "variant"]).agg(
+            medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), bias=("bias_med_pct", "mean")).reset_index().sort_values("medAPE")
+        s["model"] = s.model.map(lambda m: NAMES.get(m, m))
+        parts += ["\n## Giai đoạn 1 - so sánh mô hình (dev, GroupKFold(5), 3 seed)\n", "![](figures/model_compare.png)\n", md(s)]
+        v = res[res.variant.str.startswith(("A3", "C1"))].groupby(["model", "variant"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), note=("note", "first")).reset_index()
+        if not v.empty:
+            parts += ["\n### Biến thể đặc trưng (A3 chọn cờ trên train, C1 cấp mã hoá vị trí)\n", md(v)]
+        sn = res[res.variant.str.startswith("sanity")][["model", "variant", "medAPE", "R2", "note"]]
+        if not sn.empty:
+            parts += ["\n### Kiểm tra tỉnh táo\n", md(sn)]
+    try:
+        oof = pd.read_parquet(os.path.join(QC, "model_oof_predictions.parquet"))
+    except Exception:
+        oof = None
+    sw = rd("model_weights_sweep.csv")
+    if sw is not None:
+        a = sw.groupby("alpha")[["medAPE", "within20", "bias_D1", "bias_D10", "medAPE_D1", "medAPE_D10"]].mean().reset_index()
+        parts += ["\n## Giai đoạn 2 - trọng số mẫu hai đầu giá (B1)\n", md(a)]
+        post = os.path.join(QC, "model_oof_post.parquet")
+        if oof is not None and os.path.exists(post):
+            oof = oof.merge(pd.read_parquet(post).drop(columns=["y_log"]), on="listing_uid")
+            w1 = [c for c in oof.columns if "__w1.0_s0" in c]
+            base = [c for c in oof.columns if w1 and c == w1[0].split("__")[0] + "__gbest_s0"]
+            if base and w1:
+                fig_decile(oof, oof.y_log.values, [base[0], w1[0]], ["không trọng số", "trọng số α=1"], os.path.join(FIG, "model_bias_by_decile.png"))
+                parts += ["![](figures/model_bias_by_decile.png)\n"]
+    iv = rd("model_intervals.csv")
+    if iv is not None:
+        parts += ["\n## Giai đoạn 2 - loss quantile và khoảng dự đoán 80 % (B2)\n", md(iv)]
+        cov = rd("model_intervals_coverage.csv")
+        if cov is not None:
+            fig_coverage(cov, os.path.join(FIG, "model_interval_coverage.png"))
+            parts += ["![](figures/model_interval_coverage.png)\n"]
+    sg = rd("model_segments.csv")
+    if sg is not None:
+        parts += ["\n## Giai đoạn 3 - phân khúc giá (A2)\n", md(sg[["method", "cuts", "seed", "accuracy", "macro_f1", "f1_low", "f1_mid", "f1_high", "adjacent_acc"]])]
+        cm = rd("model_segments_confusion.csv")
+        if cm is not None:
+            parts += ["\nMa trận nhầm lẫn (hàng = thật, cột = dự đoán):\n", md(cm, floatfmt=".0f")]
+    rg = rd("model_regions.csv")
+    if rg is not None:
+        parts += ["\n## Giai đoạn 3 - Hà Nội, tỉnh nhỏ, mô hình riêng TP.HCM (B3)\n", md(rg.groupby(["setting", "group"]).agg(n=("n", "first"), medAPE=("medAPE", "mean"), within20=("within20", "mean")).reset_index())]
+    im = rd("model_group_importance.csv")
+    if im is not None:
+        fig_importance(im, os.path.join(FIG, "model_group_importance.png"))
+        parts += ["\n## Giai đoạn 3 - tầm quan trọng theo nhóm đặc trưng (C3)\n", "![](figures/model_group_importance.png)\n",
+                  md(im.groupby("group").rmse_increase.agg(["mean", "std"]).sort_values("mean", ascending=False).reset_index())]
+    dr = rd("model_drift_example.csv")
+    if dr is not None:
+        parts += ["\n## Giai đoạn 3 - hiệu chỉnh trôi giá (D1), ví dụ căn trung vị 5,85 tỷ\n", md(dr, floatfmt=".3f")]
+    ip = rd("model_improve_results.csv")
+    if ip is not None:
+        fig_improve(ip, os.path.join(FIG, "model_improve.png"))
+        s = ip.groupby(["step", "setting"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), note=("note", "first")).reset_index().sort_values("medAPE")
+        parts += ["\n## Giai đoạn 4 - hạ medAPE (ensemble, mã hoá đường, văn bản, target, tinh chỉnh)\n", "![](figures/model_improve.png)\n", md(s)]
+        fj = os.path.join(QC, "model_improve_final.json")
+        if os.path.exists(fj):
+            parts += ["\nCấu hình cuối:\n```json\n" + open(fj).read() + "\n```\n"]
+    ho = rd("model_holdout_results.csv")
+    if ho is not None:
+        parts += ["\n## Giai đoạn 5 - tập test giữ lại (15 % nhóm căn, chấm một lần)\n", md(ho)]
+        hb = rd("model_holdout_breakdown.csv")
+        if hb is not None:
+            parts += ["\nPhân rã sai số trên test:\n", md(hb)]
+        hs = rd("model_holdout_segments.csv")
+        if hs is not None:
+            parts += ["\nPhân khúc trên test:\n", md(hs)]
+    with open(os.path.join(ROOT, "docs", "model_results.md"), "w") as fh:
+        fh.write("\n".join(parts))
+    print("wrote docs/model_results.md and figures")
+
+
+if __name__ == "__main__":
+    main()

@@ -291,7 +291,8 @@ def main():
         log(f"  best ensemble {best_set}: medAPE {best_sc*100:.2f}% (per-seed mean), {sc_all*100:.2f}% with seed averaging; "
             f"reference single model {ref_mean*100:.2f}%")
 
-    oofp.to_parquet(os.path.join(QC, "model_oof_predictions.parquet"), index=False)
+    oofp[["listing_uid", "y_log"] + [c for c in oofp.columns if c.startswith("imp__")]].to_parquet(
+        os.path.join(QC, "model_oof_improve.parquet"), index=False)
     with open(os.path.join(QC, "model_run_log.md"), "a") as fh:
         fh.write(f"\n## run_improve {time.strftime('%Y-%m-%d %H:%M')} steps={sorted(steps)}\n\n")
         fh.write(f"reference {model}: {ref_mean*100:.2f}% | gains: {json.dumps({k: round(v*100, 2) for k, v in gains.items()})}\n\n")
