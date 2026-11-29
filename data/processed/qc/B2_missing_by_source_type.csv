@@ -1,4 +1,4 @@
-﻿source,property_type,Diện tích đất,Ngang,Dài,Số tầng,Phòng ngủ,WC,Đường trước nhà,Hướng,Pháp lý,DT sử dụng,n_tin
+﻿source,property_type,Land area,Width,Length,Floors,Bedrooms,Toilets,Road in front,Direction,Legal status,Usable area,n_tin
 alonhadat,"Biệt thự, nhà liền kề",0.0,0.0,20.0,0.0,0.0,100.0,0.0,70.0,10.0,100.0,10
 alonhadat,"Nhà mặt phố, mặt tiền",0.0,9.196428571428573,27.857142857142858,5.535714285714286,6.607142857142858,78.03571428571429,1.4285714285714286,76.78571428571429,26.16071428571429,100.0,1120
 alonhadat,"Nhà ngõ, hẻm",0.0,13.374233128834357,27.85276073619632,5.276073619631902,2.4539877300613497,70.67484662576688,0.49079754601227,81.96319018404908,11.411042944785276,100.0,815

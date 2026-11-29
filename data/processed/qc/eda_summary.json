@@ -11,70 +11,70 @@
  "price_max": 630000000000.0,
  "skew_area": 13.557878118953461,
  "skew_logarea": 0.6971943677340321,
- "elasticity_all": 0.5209017308640902,
+ "elasticity_all": 0.5209017308640255,
  "elasticity_by_type": {
-  "Tất cả": 0.5209017308640902,
-  "Biệt thự, nhà liền kề": 0.7975429858744143,
-  "Nhà mặt phố, mặt tiền": 0.40533144448967723,
-  "Nhà ngõ, hẻm": 0.37763764160973307
+  "All": 0.5209017308640255,
+  "Biệt thự, nhà liền kề": 0.7975429858744157,
+  "Nhà mặt phố, mặt tiền": 0.405331444489672,
+  "Nhà ngõ, hẻm": 0.3776376416097322
  },
  "spearman_price_area": 0.3727774016868048,
  "loc_levels": [
   {
-   "cấp vị trí": "Không dùng vị trí (trung bình chung)",
-   "số nhóm": 1,
-   "R² ngoài mẫu (GroupKFold)": -5.9754304612136266e-05,
-   "R² trong mẫu": 0.0,
-   "chênh lệch (overfit)": 5.9754304612136266e-05
+   "location level": "No location (global mean)",
+   "groups": 1,
+   "R² out-of-sample (GroupKFold)": -5.9754304612136266e-05,
+   "R² in-sample": 0.0,
+   "gap (overfit)": 5.9754304612136266e-05
   },
   {
-   "cấp vị trí": "Tỉnh",
-   "số nhóm": 27,
-   "R² ngoài mẫu (GroupKFold)": 0.32473181556552644,
-   "R² trong mẫu": 0.32612094306657324,
-   "chênh lệch (overfit)": 0.0013891275010468052
+   "location level": "Province",
+   "groups": 27,
+   "R² out-of-sample (GroupKFold)": 0.32473181556552644,
+   "R² in-sample": 0.32612094306657324,
+   "gap (overfit)": 0.0013891275010468052
   },
   {
-   "cấp vị trí": "Tỉnh × loại nhà",
-   "số nhóm": 73,
-   "R² ngoài mẫu (GroupKFold)": 0.33555315040427813,
-   "R² trong mẫu": 0.3400295078274108,
-   "chênh lệch (overfit)": 0.004476357423132682
+   "location level": "Province × house type",
+   "groups": 73,
+   "R² out-of-sample (GroupKFold)": 0.33555315040427813,
+   "R² in-sample": 0.3400295078274108,
+   "gap (overfit)": 0.004476357423132682
   },
   {
-   "cấp vị trí": "Quận cũ",
-   "số nhóm": 265,
-   "R² ngoài mẫu (GroupKFold)": 0.675609813871729,
-   "R² trong mẫu": 0.6888258885859198,
-   "chênh lệch (overfit)": 0.013216074714190729
+   "location level": "Old district",
+   "groups": 265,
+   "R² out-of-sample (GroupKFold)": 0.675609813871729,
+   "R² in-sample": 0.6888258885859198,
+   "gap (overfit)": 0.013216074714190729
   },
   {
-   "cấp vị trí": "Quận cũ × loại nhà",
-   "số nhóm": 552,
-   "R² ngoài mẫu (GroupKFold)": 0.7062327914008352,
-   "R² trong mẫu": 0.7280527475515008,
-   "chênh lệch (overfit)": 0.021819956150665676
+   "location level": "Old district × house type",
+   "groups": 552,
+   "R² out-of-sample (GroupKFold)": 0.7062327914008352,
+   "R² in-sample": 0.7280527475515008,
+   "gap (overfit)": 0.021819956150665676
   },
   {
-   "cấp vị trí": "Phường/xã mới",
-   "số nhóm": 655,
-   "R² ngoài mẫu (GroupKFold)": 0.6770675404483572,
-   "R² trong mẫu": 0.703363968939023,
-   "chênh lệch (overfit)": 0.026296428490665824
+   "location level": "New ward/commune",
+   "groups": 655,
+   "R² out-of-sample (GroupKFold)": 0.6770675404483572,
+   "R² in-sample": 0.703363968939023,
+   "gap (overfit)": 0.026296428490665824
   },
   {
-   "cấp vị trí": "Phường/xã × loại nhà",
-   "số nhóm": 1313,
-   "R² ngoài mẫu (GroupKFold)": 0.7037786174666368,
-   "R² trong mẫu": 0.7419079569475231,
-   "chênh lệch (overfit)": 0.03812933948088626
+   "location level": "Ward/commune × house type",
+   "groups": 1313,
+   "R² out-of-sample (GroupKFold)": 0.7037786174666368,
+   "R² in-sample": 0.7419079569475231,
+   "gap (overfit)": 0.03812933948088626
   },
   {
-   "cấp vị trí": "Đường (trong phường)",
-   "số nhóm": 7275,
-   "R² ngoài mẫu (GroupKFold)": 0.6828512980970767,
-   "R² trong mẫu": 0.7449700706217648,
-   "chênh lệch (overfit)": 0.062118772524688115
+   "location level": "Street (within ward)",
+   "groups": 7275,
+   "R² out-of-sample (GroupKFold)": 0.6828512980970767,
+   "R² in-sample": 0.7449700706217648,
+   "gap (overfit)": 0.062118772524688115
   }
  ],
  "province_ppm2": [
@@ -261,487 +261,487 @@
  "ward_ratio_max_min": 56.59861424280996,
  "r2_base_logprice": 0.45253464538670995,
  "feature_effects": {
-  "Số tầng": {
-   "1": -31.67540986469214,
-   "2": -10.919561619254415,
-   "3": 15.06832857931757,
-   "4": 35.190806308308844,
-   "5": 38.14655931583473,
-   "6+": 70.43706855253969
+  "Floors": {
+   "1": -31.67540986469203,
+   "2": -10.919561619254313,
+   "3": 15.06832857931768,
+   "4": 35.19080630830895,
+   "5": 38.14655931583471,
+   "6+": 70.43706855253956
   },
-  "Số phòng ngủ": {
-   "1": -25.936416640997994,
-   "2": -23.60474580989871,
-   "3": -7.549257797384145,
-   "4": 19.540297950931993,
-   "5": 32.52587041478532,
-   "6": 46.39537462176773,
-   "7+": 71.32914379850561
+  "Bedrooms": {
+   "1": -25.936416640997884,
+   "2": -23.60474580989861,
+   "3": -7.5492577973840564,
+   "4": 19.540297950932086,
+   "5": 32.52587041478539,
+   "6": 46.39537462176786,
+   "7+": 71.32914379850564
   },
-  "Độ rộng đường trước nhà": {
-   "≤3 m": -13.63678009929724,
-   "3–5 m": -9.39817697690799,
-   "5–8 m": -2.4033138414043975,
-   "8–12 m": 13.993579771805065,
-   ">12 m": 30.864595303204002
+  "Road width in front": {
+   "≤3 m": -13.636780099297152,
+   "3–5 m": -9.398176976907891,
+   "5–8 m": -2.4033138414043087,
+   "8–12 m": 13.993579771805265,
+   ">12 m": 30.864595303204425
   },
-  "Pháp lý": {
-   "Giấy tờ viết tay": -56.39756903513982,
-   "Sổ chung / công chứng vi bằng": -62.72077209754939,
-   "Sổ hồng/ Sổ đỏ": 5.521662760312429,
-   "Đang chờ sổ": -9.338252779358236
+  "Legal status": {
+   "Giấy tờ viết tay": -56.39756903513978,
+   "Sổ chung / công chứng vi bằng": -62.72077209754935,
+   "Sổ hồng/ Sổ đỏ": 5.521662760312518,
+   "Đang chờ sổ": -9.338252779358147
   },
-  "Hướng nhà": {
-   "Bắc": -0.1983011552103453,
-   "Nam": -3.335918141846883,
-   "Tây": -3.7181820610217464,
-   "Tây Bắc": 6.513078584084964,
-   "Tây Nam": 3.421834318381878,
-   "Đông": -7.1418391014098415,
-   "Đông Bắc": 0.45017887307354787,
-   "Đông Nam": 1.0106860902765247
+  "Direction": {
+   "Bắc": -0.1983011552102676,
+   "Nam": -3.3359181418467276,
+   "Tây": -3.7181820610216354,
+   "Tây Bắc": 6.513078584085119,
+   "Tây Nam": 3.4218343183820332,
+   "Đông": -7.14183910140973,
+   "Đông Bắc": 0.4501788730737033,
+   "Đông Nam": 1.01068609027668
   },
-  "Nội thất (Nhà Tốt)": {
-   "Bàn giao thô": -7.524991631202549,
-   "Hoàn thiện cơ bản": -11.92457713806242,
-   "Nội thất đầy đủ": -3.103916582381505,
-   "Nội thất cao cấp": 23.459767182951772
+  "Furnishing (Nhà Tốt)": {
+   "Bàn giao thô": -7.524991631202282,
+   "Hoàn thiện cơ bản": -11.924577138062343,
+   "Nội thất đầy đủ": -3.103916582381483,
+   "Nội thất cao cấp": 23.459767182951797
   }
  },
  "flag_effects": [
   {
-   "cờ": "txt_near_industrial_zone",
-   "loại": "từ mô tả",
-   "n có cờ": 453,
-   "% có cờ": 1.9577336963568,
-   "chênh lệch giá (%)": -58.24954966206728,
-   "KTC95 ±": 3.2536958453860136,
-   "t": -21.967633709144206
+   "flag": "txt_near_industrial_zone",
+   "kind": "from description",
+   "n with flag": 453,
+   "% with flag": 1.9577336963568,
+   "price difference (%)": -58.24954966206727,
+   "CI95 ±": 3.2536958453860163,
+   "t": -21.967633709144188
   },
   {
-   "cờ": "no_completion_permit",
-   "loại": "ô cấu trúc (Nhà Tốt)",
-   "n có cờ": 289,
-   "% có cờ": 1.3635934698499574,
-   "chênh lệch giá (%)": -45.446260144170644,
-   "KTC95 ±": 5.956123721771909,
-   "t": -10.87872473405443
+   "flag": "no_completion_permit",
+   "kind": "structured box (Nhà Tốt)",
+   "n with flag": 289,
+   "% with flag": 1.3635934698499574,
+   "price difference (%)": -45.446260144170644,
+   "CI95 ±": 5.956123721771913,
+   "t": -10.878724734054424
   },
   {
-   "cờ": "txt_near_market",
-   "loại": "từ mô tả",
-   "n có cờ": 5872,
-   "% có cờ": 25.377069017675787,
-   "chênh lệch giá (%)": -15.577294851357781,
-   "KTC95 ±": 1.59982860011856,
-   "t": -17.514007815639392
+   "flag": "txt_near_market",
+   "kind": "from description",
+   "n with flag": 5872,
+   "% with flag": 25.377069017675787,
+   "price difference (%)": -15.57729485135777,
+   "CI95 ±": 1.5998286001185602,
+   "t": -17.514007815639374
   },
   {
-   "cờ": "txt_urgent_sale",
-   "loại": "từ mô tả",
-   "n có cờ": 3972,
-   "% có cờ": 17.165823933618565,
-   "chênh lệch giá (%)": -15.190350053400115,
-   "KTC95 ±": 2.109771856991704,
-   "t": -12.981350592426661
+   "flag": "txt_urgent_sale",
+   "kind": "from description",
+   "n with flag": 3972,
+   "% with flag": 17.165823933618565,
+   "price difference (%)": -15.190350053400126,
+   "CI95 ±": 2.109771856991704,
+   "t": -12.981350592426663
   },
   {
-   "cờ": "txt_bank_support",
-   "loại": "từ mô tả",
-   "n có cờ": 1895,
-   "% có cờ": 8.189636544362331,
-   "chênh lệch giá (%)": -14.839775640432162,
-   "KTC95 ±": 2.3958056206948197,
-   "t": -11.191373492754417
+   "flag": "txt_bank_support",
+   "kind": "from description",
+   "n with flag": 1895,
+   "% with flag": 8.189636544362331,
+   "price difference (%)": -14.83977564043213,
+   "CI95 ±": 2.3958056206948206,
+   "t": -11.191373492754396
   },
   {
-   "cờ": "planning_affected",
-   "loại": "ô cấu trúc (Nhà Tốt)",
-   "n có cờ": 192,
-   "% có cờ": 0.9059167688968577,
-   "chênh lệch giá (%)": -13.194393379013302,
-   "KTC95 ±": 7.797938450467561,
-   "t": -3.087289356103634
+   "flag": "planning_affected",
+   "kind": "structured box (Nhà Tốt)",
+   "n with flag": 192,
+   "% with flag": 0.9059167688968577,
+   "price difference (%)": -13.194393379013336,
+   "CI95 ±": 7.797938450467558,
+   "t": -3.08728935610364
   },
   {
-   "cờ": "txt_near_highway",
-   "loại": "từ mô tả",
-   "n có cờ": 1637,
-   "% có cờ": 7.074635896106141,
-   "chênh lệch giá (%)": -11.665575067072886,
-   "KTC95 ±": 3.085610625873117,
-   "t": -6.959975526260951
+   "flag": "txt_near_highway",
+   "kind": "from description",
+   "n with flag": 1637,
+   "% with flag": 7.074635896106141,
+   "price difference (%)": -11.665575067072886,
+   "CI95 ±": 3.0856106258731177,
+   "t": -6.959975526260956
   },
   {
-   "cờ": "txt_near_school",
-   "loại": "từ mô tả",
-   "n có cờ": 5438,
-   "% có cờ": 23.50144777215956,
-   "chênh lệch giá (%)": -9.598556147118165,
-   "KTC95 ±": 1.716484916748945,
-   "t": -10.416586493827232
+   "flag": "txt_near_school",
+   "kind": "from description",
+   "n with flag": 5438,
+   "% with flag": 23.50144777215956,
+   "price difference (%)": -9.598556147118153,
+   "CI95 ±": 1.7164849167489453,
+   "t": -10.416586493827227
   },
   {
-   "cờ": "dilapidated",
-   "loại": "ô cấu trúc (Nhà Tốt)",
-   "n có cờ": 280,
-   "% có cờ": 1.3211286213079174,
-   "chênh lệch giá (%)": -8.230272856040843,
-   "KTC95 ±": 7.059431723714047,
-   "t": -2.188350110191751
+   "flag": "dilapidated",
+   "kind": "structured box (Nhà Tốt)",
+   "n with flag": 280,
+   "% with flag": 1.3211286213079174,
+   "price difference (%)": -8.230272856040855,
+   "CI95 ±": 7.059431723714049,
+   "t": -2.1883501101917546
   },
   {
-   "cờ": "alley_car_accessible",
-   "loại": "ô cấu trúc (Nhà Tốt)",
-   "n có cờ": 8473,
-   "% có cờ": 39.978295744078515,
-   "chênh lệch giá (%)": -0.7611900347969547,
-   "KTC95 ±": 1.728475888456041,
-   "t": -0.8598556653616063
+   "flag": "alley_car_accessible",
+   "kind": "structured box (Nhà Tốt)",
+   "n with flag": 8473,
+   "% with flag": 39.978295744078515,
+   "price difference (%)": -0.7611900347969769,
+   "CI95 ±": 1.7284758884560407,
+   "t": -0.8598556653616329
   },
   {
-   "cờ": "shape_wide_back",
-   "loại": "ô cấu trúc (Nhà Tốt)",
-   "n có cờ": 3690,
-   "% có cờ": 17.410587902236482,
-   "chênh lệch giá (%)": 4.751675652981824,
-   "KTC95 ±": 2.236334428656078,
-   "t": 4.26194266741668
+   "flag": "shape_wide_back",
+   "kind": "structured box (Nhà Tốt)",
+   "n with flag": 3690,
+   "% with flag": 17.410587902236482,
+   "price difference (%)": 4.751675652981824,
+   "CI95 ±": 2.236334428656078,
+   "t": 4.26194266741667
   },
   {
-   "cờ": "txt_car_access",
-   "loại": "từ mô tả",
-   "n có cờ": 5913,
-   "% có cờ": 25.55425904317386,
-   "chênh lệch giá (%)": 7.196322677108857,
-   "KTC95 ±": 1.8243729859929838,
-   "t": 8.003051813038248
+   "flag": "txt_car_access",
+   "kind": "from description",
+   "n with flag": 5913,
+   "% with flag": 25.55425904317386,
+   "price difference (%)": 7.1963226771087685,
+   "CI95 ±": 1.8243729859929818,
+   "t": 8.003051813038157
   },
   {
-   "cờ": "txt_alley_through",
-   "loại": "từ mô tả",
-   "n có cờ": 1778,
-   "% có cờ": 7.683996715501966,
-   "chênh lệch giá (%)": 7.442454764004713,
-   "KTC95 ±": 2.6202354450708802,
-   "t": 5.7693471796774745
+   "flag": "txt_alley_through",
+   "kind": "from description",
+   "n with flag": 1778,
+   "% with flag": 7.683996715501966,
+   "price difference (%)": 7.442454764004625,
+   "CI95 ±": 2.6202354450708785,
+   "t": 5.76934717967742
   },
   {
-   "cờ": "txt_negotiable",
-   "loại": "từ mô tả",
-   "n có cờ": 10638,
-   "% có cờ": 45.97432905484247,
-   "chênh lệch giá (%)": 8.191280067591089,
-   "KTC95 ±": 1.7816376665301308,
-   "t": 9.370708546726059
+   "flag": "txt_negotiable",
+   "kind": "from description",
+   "n with flag": 10638,
+   "% with flag": 45.97432905484247,
+   "price difference (%)": 8.191280067591089,
+   "CI95 ±": 1.7816376665301306,
+   "t": 9.370708546726064
   },
   {
-   "cờ": "txt_near_supermarket_mall",
-   "loại": "từ mô tả",
-   "n có cờ": 2599,
-   "% có cờ": 11.23211893340248,
-   "chênh lệch giá (%)": 10.67742654088686,
-   "KTC95 ±": 2.329038779093828,
-   "t": 9.449073893979742
+   "flag": "txt_near_supermarket_mall",
+   "kind": "from description",
+   "n with flag": 2599,
+   "% with flag": 11.23211893340248,
+   "price difference (%)": 10.677426540886836,
+   "CI95 ±": 2.3290387790938265,
+   "t": 9.449073893979735
   },
   {
-   "cờ": "txt_furnished",
-   "loại": "từ mô tả",
-   "n có cờ": 3837,
-   "% có cờ": 16.582393361856607,
-   "chênh lệch giá (%)": 12.2465835042604,
-   "KTC95 ±": 2.142049871063592,
-   "t": 11.865512946068911
+   "flag": "txt_furnished",
+   "kind": "from description",
+   "n with flag": 3837,
+   "% with flag": 16.582393361856607,
+   "price difference (%)": 12.246583504260332,
+   "CI95 ±": 2.14204987106359,
+   "t": 11.865512946068867
   },
   {
-   "cờ": "txt_near_water",
-   "loại": "từ mô tả",
-   "n có cờ": 1098,
-   "% có cờ": 4.745235316997277,
-   "chênh lệch giá (%)": 12.524072554665434,
-   "KTC95 ±": 4.351377452001054,
-   "t": 5.9806128444727475
+   "flag": "txt_near_water",
+   "kind": "from description",
+   "n with flag": 1098,
+   "% with flag": 4.745235316997277,
+   "price difference (%)": 12.524072554665477,
+   "CI95 ±": 4.351377452001053,
+   "t": 5.980612844472771
   },
   {
-   "cờ": "txt_near_center",
-   "loại": "từ mô tả",
-   "n có cờ": 1904,
-   "% có cờ": 8.228531915813129,
-   "chênh lệch giá (%)": 14.061202268399686,
-   "KTC95 ±": 3.6399728326473415,
-   "t": 8.080461758754087
+   "flag": "txt_near_center",
+   "kind": "from description",
+   "n with flag": 1904,
+   "% with flag": 8.228531915813129,
+   "price difference (%)": 14.061202268399754,
+   "CI95 ±": 3.6399728326473437,
+   "t": 8.080461758754124
   },
   {
-   "cờ": "txt_wide_back",
-   "loại": "từ mô tả",
-   "n có cờ": 2027,
-   "% có cờ": 8.760101992307359,
-   "chênh lệch giá (%)": 17.119641874756496,
-   "KTC95 ±": 2.963959182604109,
-   "t": 12.238877949783598
+   "flag": "txt_wide_back",
+   "kind": "from description",
+   "n with flag": 2027,
+   "% with flag": 8.760101992307359,
+   "price difference (%)": 17.119641874756475,
+   "CI95 ±": 2.9639591826041083,
+   "t": 12.238877949783578
   },
   {
-   "cờ": "txt_near_park",
-   "loại": "từ mô tả",
-   "n có cờ": 1584,
-   "% có cờ": 6.845585375340335,
-   "chênh lệch giá (%)": 19.07727866107274,
-   "KTC95 ±": 3.572770979762275,
-   "t": 11.40591797589249
+   "flag": "txt_near_park",
+   "kind": "from description",
+   "n with flag": 1584,
+   "% with flag": 6.845585375340335,
+   "price difference (%)": 19.077278661072718,
+   "CI95 ±": 3.5727709797622738,
+   "t": 11.405917975892478
   },
   {
-   "cờ": "txt_pool",
-   "loại": "từ mô tả",
-   "n có cờ": 271,
-   "% có cờ": 1.1711828514628981,
-   "chênh lệch giá (%)": 20.86092748786228,
-   "KTC95 ±": 10.20918922950489,
-   "t": 4.396347090551934
+   "flag": "txt_pool",
+   "kind": "from description",
+   "n with flag": 271,
+   "% with flag": 1.1711828514628981,
+   "price difference (%)": 20.86092748786237,
+   "CI95 ±": 10.209189229504897,
+   "t": 4.396347090551951
   },
   {
-   "cờ": "txt_corner_lot",
-   "loại": "từ mô tả",
-   "n có cờ": 2184,
-   "% có cờ": 9.438610138726824,
-   "chênh lệch giá (%)": 23.269543792143544,
-   "KTC95 ±": 3.464952517209852,
-   "t": 14.587567008661177
+   "flag": "txt_corner_lot",
+   "kind": "from description",
+   "n with flag": 2184,
+   "% with flag": 9.438610138726824,
+   "price difference (%)": 23.269543792143523,
+   "CI95 ±": 3.464952517209851,
+   "t": 14.587567008661168
   },
   {
-   "cờ": "txt_completed_permit",
-   "loại": "từ mô tả",
-   "n có cờ": 4761,
-   "% có cờ": 20.5756514974718,
-   "chênh lệch giá (%)": 24.842262827906737,
-   "KTC95 ±": 2.0232939174257134,
-   "t": 26.833576551656126
+   "flag": "txt_completed_permit",
+   "kind": "from description",
+   "n with flag": 4761,
+   "% with flag": 20.5756514974718,
+   "price difference (%)": 24.842262827906758,
+   "CI95 ±": 2.0232939174257134,
+   "t": 26.83357655165614
   },
   {
-   "cờ": "txt_rented_out",
-   "loại": "từ mô tả",
-   "n có cờ": 3000,
-   "% có cờ": 12.965123816932453,
-   "chênh lệch giá (%)": 27.394441929856427,
-   "KTC95 ±": 3.342704139769852,
-   "t": 18.085710040460906
+   "flag": "txt_rented_out",
+   "kind": "from description",
+   "n with flag": 3000,
+   "% with flag": 12.965123816932453,
+   "price difference (%)": 27.39444192985645,
+   "CI95 ±": 3.342704139769853,
+   "t": 18.08571004046091
   },
   {
-   "cờ": "txt_business",
-   "loại": "từ mô tả",
-   "n có cờ": 5232,
-   "% có cờ": 22.611175936730195,
-   "chênh lệch giá (%)": 28.885598230657305,
-   "KTC95 ±": 2.538586200291818,
-   "t": 25.251264934112353
+   "flag": "txt_business",
+   "kind": "from description",
+   "n with flag": 5232,
+   "% with flag": 22.611175936730195,
+   "price difference (%)": 28.885598230657394,
+   "CI95 ±": 2.5385862002918196,
+   "t": 25.251264934112424
   },
   {
-   "cờ": "txt_service_apartment",
-   "loại": "từ mô tả",
-   "n có cờ": 1873,
-   "% có cờ": 8.094558969704828,
-   "chênh lệch giá (%)": 28.97933123312091,
-   "KTC95 ±": 4.524563250341075,
-   "t": 14.218591196735762
+   "flag": "txt_service_apartment",
+   "kind": "from description",
+   "n with flag": 1873,
+   "% with flag": 8.094558969704828,
+   "price difference (%)": 28.979331233120842,
+   "CI95 ±": 4.524563250341072,
+   "t": 14.218591196735733
   },
   {
-   "cờ": "txt_rooftop",
-   "loại": "từ mô tả",
-   "n có cờ": 3810,
-   "% có cờ": 16.465707247504213,
-   "chênh lệch giá (%)": 46.73559270750083,
-   "KTC95 ±": 2.403894122034218,
-   "t": 45.87738379866254
+   "flag": "txt_rooftop",
+   "kind": "from description",
+   "n with flag": 3810,
+   "% with flag": 16.465707247504213,
+   "price difference (%)": 46.73559270750081,
+   "CI95 ±": 2.4038941220342176,
+   "t": 45.87738379866253
   },
   {
-   "cờ": "txt_elevator",
-   "loại": "từ mô tả",
-   "n có cờ": 1410,
-   "% có cờ": 6.093608193958253,
-   "chênh lệch giá (%)": 64.78243297391788,
-   "KTC95 ±": 4.586131564926502,
-   "t": 35.17365985487595
+   "flag": "txt_elevator",
+   "kind": "from description",
+   "n with flag": 1410,
+   "% with flag": 6.093608193958253,
+   "price difference (%)": 64.78243297391764,
+   "CI95 ±": 4.586131564926497,
+   "t": 35.17365985487584
   }
  ],
  "corr_price": {
-  "log giá": 1.0,
-  "log diện tích đất": 0.3727774016868048,
-  "DT sử dụng": 0.5553957768482954,
-  "ngang": 0.283822473033096,
-  "dài": 0.3454066307513755,
-  "số tầng": 0.5452112625191519,
-  "phòng ngủ": 0.5666066580329164,
-  "WC": 0.6373357078602255,
-  "đường": 0.43865815759447374,
-  "pháp lý (0–3)": 0.3063522641747037
+  "log price": 1.0,
+  "log land area": 0.3727774016868048,
+  "usable area": 0.5553957768482954,
+  "width": 0.283822473033096,
+  "length": 0.3454066307513755,
+  "floors": 0.5452112625191519,
+  "bedrooms": 0.5666066580329164,
+  "toilets": 0.6373357078602255,
+  "road": 0.43865815759447374,
+  "legal (0–3)": 0.3063522641747037
  },
  "missing_informative": [
   {
-   "nguồn": "nhatot",
-   "trường": "street",
-   "% thiếu": 4.133245258091913,
-   "chênh lệch giá khi THIẾU (%)": -38.05590031715364,
+   "source": "nhatot",
+   "field": "street",
+   "% missing": 4.133245258091913,
+   "price difference when MISSING (%)": -38.055900317153636,
    "t": -18.472968790359396,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "num_floors",
-   "% thiếu": 28.942153439652728,
-   "chênh lệch giá khi THIẾU (%)": -17.170129911304997,
-   "t": -17.933000005902773,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "nhatot",
+   "field": "num_floors",
+   "% missing": 28.942153439652728,
+   "price difference when MISSING (%)": -17.170129911304986,
+   "t": -17.933000005902752,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "rental_income_vnd_month",
-   "% thiếu": 91.0116070586015,
-   "chênh lệch giá khi THIẾU (%)": -17.20258702299927,
-   "t": -10.929104659224532,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "nhatot",
+   "field": "rental_income_vnd_month",
+   "% missing": 91.0116070586015,
+   "price difference when MISSING (%)": -17.20258702299924,
+   "t": -10.92910465922451,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "rental_income_vnd_month",
-   "% thiếu": 82.26221079691517,
-   "chênh lệch giá khi THIẾU (%)": -31.537553160981112,
-   "t": -10.843320883753508,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "alonhadat",
+   "field": "rental_income_vnd_month",
+   "% missing": 82.26221079691517,
+   "price difference when MISSING (%)": -31.5375531609811,
+   "t": -10.843320883753506,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "num_toilets",
-   "% thiếu": 75.06426735218508,
-   "chênh lệch giá khi THIẾU (%)": 26.2073142393495,
-   "t": 7.833949003308475,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "alonhadat",
+   "field": "num_toilets",
+   "% missing": 75.06426735218508,
+   "price difference when MISSING (%)": 26.207314239349387,
+   "t": 7.833949003308447,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "num_bedrooms",
-   "% thiếu": 3.2981032367651224,
-   "chênh lệch giá khi THIẾU (%)": -18.469218310805,
-   "t": -7.635760481727158,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "nhatot",
+   "field": "num_bedrooms",
+   "% missing": 3.2981032367651224,
+   "price difference when MISSING (%)": -18.469218310805203,
+   "t": -7.635760481727252,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "num_floors",
-   "% thiếu": 5.3984575835475574,
-   "chênh lệch giá khi THIẾU (%)": -34.51348450497286,
-   "t": -6.496423664553057,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "alonhadat",
+   "field": "num_floors",
+   "% missing": 5.3984575835475574,
+   "price difference when MISSING (%)": -34.51348450497276,
+   "t": -6.496423664553031,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "width_m",
-   "% thiếu": 18.708124941021044,
-   "chênh lệch giá khi THIẾU (%)": -6.56663384670606,
-   "t": -5.888808138058639,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "nhatot",
+   "field": "width_m",
+   "% missing": 18.708124941021044,
+   "price difference when MISSING (%)": -6.566633846706105,
+   "t": -5.888808138058676,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "num_bedrooms",
-   "% thiếu": 4.832904884318766,
-   "chênh lệch giá khi THIẾU (%)": 32.60067517510641,
-   "t": 3.991801788493629,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "alonhadat",
+   "field": "num_bedrooms",
+   "% missing": 4.832904884318766,
+   "price difference when MISSING (%)": 32.60067517510636,
+   "t": 3.9918017884936243,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "usable_area_m2",
-   "% thiếu": 51.73162215721431,
-   "chênh lệch giá khi THIẾU (%)": 3.03628644451579,
-   "t": 3.3756644051710394,
-   "thiếu có thông tin? (|t| > 3)": "CÓ"
+   "source": "nhatot",
+   "field": "usable_area_m2",
+   "% missing": 51.73162215721431,
+   "price difference when MISSING (%)": 3.0362864445157234,
+   "t": 3.3756644051709728,
+   "missing informative? (|t| > 3)": "YES"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "direction",
-   "% thiếu": 78.9203084832905,
-   "chênh lệch giá khi THIẾU (%)": 11.050751045048912,
-   "t": 2.9867944788687626,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "alonhadat",
+   "field": "direction",
+   "% missing": 78.9203084832905,
+   "price difference when MISSING (%)": 11.050751045048578,
+   "t": 2.9867944788686804,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "length_m",
-   "% thiếu": 23.81806171557988,
-   "chênh lệch giá khi THIẾU (%)": -2.7963939259506576,
-   "t": -2.6546095794965123,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "length_m",
+   "% missing": 23.81806171557988,
+   "price difference when MISSING (%)": -2.7963939259507464,
+   "t": -2.6546095794965883,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "legal_status",
-   "% thiếu": 19.897172236503856,
-   "chênh lệch giá khi THIẾU (%)": 8.845806315548677,
-   "t": 2.1855568452150598,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "alonhadat",
+   "field": "legal_status",
+   "% missing": 19.897172236503856,
+   "price difference when MISSING (%)": 8.845806315548653,
+   "t": 2.185556845215051,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "length_m",
-   "% thiếu": 27.81491002570694,
-   "chênh lệch giá khi THIẾU (%)": -3.839206465363676,
-   "t": -1.309689837163323,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "alonhadat",
+   "field": "length_m",
+   "% missing": 27.81491002570694,
+   "price difference when MISSING (%)": -3.8392064653637203,
+   "t": -1.3096898371633405,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "width_m",
-   "% thiếu": 10.899742930591259,
-   "chênh lệch giá khi THIẾU (%)": -5.374857975068492,
-   "t": -1.2867642459918893,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "alonhadat",
+   "field": "width_m",
+   "% missing": 10.899742930591259,
+   "price difference when MISSING (%)": -5.374857975068414,
+   "t": -1.2867642459918731,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "furnishing_status",
-   "% thiếu": 51.29281872227989,
-   "chênh lệch giá khi THIẾU (%)": -1.1034009727785676,
-   "t": -1.2529824368209044,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "furnishing_status",
+   "% missing": 51.29281872227989,
+   "price difference when MISSING (%)": -1.1034009727785676,
+   "t": -1.2529824368209048,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "num_toilets",
-   "% thiếu": 24.332358214589036,
-   "chênh lệch giá khi THIẾU (%)": 1.0181022365614023,
-   "t": 0.9459553235926697,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "num_toilets",
+   "% missing": 24.332358214589036,
+   "price difference when MISSING (%)": 1.0181022365613357,
+   "t": 0.9459553235926076,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "alonhadat",
-   "trường": "street",
-   "% thiếu": 1.9537275064267352,
-   "chênh lệch giá khi THIẾU (%)": -9.790510696064247,
-   "t": -0.8793186629498232,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "alonhadat",
+   "field": "street",
+   "% missing": 1.9537275064267352,
+   "price difference when MISSING (%)": -9.790510696063981,
+   "t": -0.8793186629497985,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "road_width_m",
-   "% thiếu": 72.15721430593564,
-   "chênh lệch giá khi THIẾU (%)": -0.4367382006370657,
-   "t": -0.4691031364295972,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "road_width_m",
+   "% missing": 72.15721430593564,
+   "price difference when MISSING (%)": -0.4367382006370546,
+   "t": -0.46910313642959267,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "direction",
-   "% thiếu": 72.62432763989808,
-   "chênh lệch giá khi THIẾU (%)": -0.31220399996726433,
-   "t": -0.31467272860667744,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "direction",
+   "% missing": 72.62432763989808,
+   "price difference when MISSING (%)": -0.31220399996733095,
+   "t": -0.31467272860674406,
+   "missing informative? (|t| > 3)": "no"
   },
   {
-   "nguồn": "nhatot",
-   "trường": "legal_status",
-   "% thiếu": 28.649617816363122,
-   "chênh lệch giá khi THIẾU (%)": 0.02255398530777164,
-   "t": 0.02257891680536429,
-   "thiếu có thông tin? (|t| > 3)": "không"
+   "source": "nhatot",
+   "field": "legal_status",
+   "% missing": 28.649617816363122,
+   "price difference when MISSING (%)": 0.022553985307749436,
+   "t": 0.022578916805350617,
+   "missing informative? (|t| > 3)": "no"
   }
  ],
  "time_rho": 0.0077564783316894275,
@@ -750,51 +750,51 @@
  "pilot": [
   {
    "model": "M0",
-   "R² (log giá)": 0.33888234722884325,
+   "R² (log price)": 0.33888234722884325,
    "RMSE (log)": 0.7075300662057469,
    "median APE": 0.33946667999999736,
    "MAPE": 0.8298592656534404,
-   "đúng ±20%": 0.3126323523056312
+   "within ±20%": 0.3126323523056312
   },
   {
    "model": "M1",
-   "R² (log giá)": 0.6561839188261895,
+   "R² (log price)": 0.6561839188261895,
    "RMSE (log)": 0.5102330847790574,
    "median APE": 0.26644872865217667,
-   "MAPE": 0.43672672513034194,
-   "đúng ±20%": 0.3865335580621462
+   "MAPE": 0.43672672513034233,
+   "within ±20%": 0.3865335580621462
   },
   {
    "model": "M2",
-   "R² (log giá)": 0.7930300193216089,
-   "RMSE (log)": 0.3958760265226377,
+   "R² (log price)": 0.7930300193216087,
+   "RMSE (log)": 0.3958760265226379,
    "median APE": 0.20421866253878487,
-   "MAPE": 0.31105235860797936,
-   "đúng ±20%": 0.4900384632006569
+   "MAPE": 0.3110523586079796,
+   "within ±20%": 0.4900384632006569
   },
   {
    "model": "M3",
-   "R² (log giá)": 0.7549742915589404,
+   "R² (log price)": 0.7549742915589404,
    "RMSE (log)": 0.43073617757710925,
    "median APE": 0.2194324860299714,
    "MAPE": 0.342733327315392,
-   "đúng ±20%": 0.46315743982021695
+   "within ±20%": 0.46315743982021695
   },
   {
    "model": "M4",
-   "R² (log giá)": 0.8555899018174555,
+   "R² (log price)": 0.8555899018174555,
    "RMSE (log)": 0.3306772403531412,
    "median APE": 0.16105239817199057,
    "MAPE": 0.24659582636934077,
-   "đúng ±20%": 0.5890055750032412
+   "within ±20%": 0.5890055750032412
   },
   {
    "model": "M5",
-   "R² (log giá)": 0.843563883104217,
+   "R² (log price)": 0.843563883104217,
    "RMSE (log)": 0.34417081209230904,
    "median APE": 0.16683036624705436,
    "MAPE": 0.258134542898682,
-   "đúng ±20%": 0.5760836682656986
+   "within ±20%": 0.5760836682656986
   }
  ],
  "err_by_decile": [
@@ -861,25 +861,25 @@
  ],
  "err_by_prov": [
   {
-   "nhóm tỉnh": "Hà Nội",
+   "province group": "Hà Nội",
    "n": 2078,
    "median_APE": 0.20059076576678986,
    "đúng_20": 0.4971126082771896
   },
   {
-   "nhóm tỉnh": "Hồ Chí Minh",
+   "province group": "Hồ Chí Minh",
    "n": 16746,
    "median_APE": 0.1481443151095284,
    "đúng_20": 0.6281500059715753
   },
   {
-   "nhóm tỉnh": "Tỉnh khác",
+   "province group": "Other provinces",
    "n": 2754,
    "median_APE": 0.23732081119067217,
    "đúng_20": 0.4411764705882353
   },
   {
-   "nhóm tỉnh": "Đà Nẵng",
+   "province group": "Đà Nẵng",
    "n": 1561,
    "median_APE": 0.17415238351400783,
    "đúng_20": 0.5522101217168481
@@ -921,77 +921,67 @@
  ],
  "group_importance": [
   {
-   "nhóm đặc trưng": "Diện tích & kích thước",
-   "tăng RMSE (log) khi xáo trộn": 0.4046657712536504,
+   "feature group": "Area & dimensions",
+   "RMSE (log) increase when permuted": 0.4046657712536504,
    "sd": 0.005801683468489451
   },
   {
-   "nhóm đặc trưng": "Vị trí chi tiết (TE quận cũ, phường)",
-   "tăng RMSE (log) khi xáo trộn": 0.39954274471115264,
+   "feature group": "Detailed location (TE old district, ward)",
+   "RMSE (log) increase when permuted": 0.39954274471115264,
    "sd": 0.002313406284629504
   },
   {
-   "nhóm đặc trưng": "Số tầng/phòng/WC",
-   "tăng RMSE (log) khi xáo trộn": 0.11954088148476627,
+   "feature group": "Floors/rooms/toilets",
+   "RMSE (log) increase when permuted": 0.11954088148476627,
    "sd": 0.0035017908922258204
   },
   {
-   "nhóm đặc trưng": "Tỉnh/TP + loại đơn vị",
-   "tăng RMSE (log) khi xáo trộn": 0.05754395003279114,
+   "feature group": "Province/city + unit type",
+   "RMSE (log) increase when permuted": 0.05754395003279114,
    "sd": 0.0016782581125677843
   },
   {
-   "nhóm đặc trưng": "Loại nhà",
-   "tăng RMSE (log) khi xáo trộn": 0.04368398404750974,
+   "feature group": "House type",
+   "RMSE (log) increase when permuted": 0.04368398404750974,
    "sd": 0.0019069792390532102
   },
   {
-   "nhóm đặc trưng": "Cờ từ mô tả (txt_*)",
-   "tăng RMSE (log) khi xáo trộn": 0.039573991861170325,
+   "feature group": "Text flags (txt_*)",
+   "RMSE (log) increase when permuted": 0.039573991861170325,
    "sd": 0.001407324023778025
   },
   {
-   "nhóm đặc trưng": "Pháp lý",
-   "tăng RMSE (log) khi xáo trộn": 0.02846680321957277,
+   "feature group": "Legal status",
+   "RMSE (log) increase when permuted": 0.02846680321957277,
    "sd": 0.0013748940957308152
   },
   {
-   "nhóm đặc trưng": "Đường trước nhà",
-   "tăng RMSE (log) khi xáo trộn": 0.008185720501239155,
+   "feature group": "Road in front",
+   "RMSE (log) increase when permuted": 0.008185720501239155,
    "sd": 0.001061712531223489
   },
   {
-   "nhóm đặc trưng": "Thu nhập cho thuê",
-   "tăng RMSE (log) khi xáo trộn": 0.006747538154045961,
+   "feature group": "Rental income",
+   "RMSE (log) increase when permuted": 0.006747538154045961,
    "sd": 0.0007042023481048317
   },
   {
-   "nhóm đặc trưng": "Ô cấu trúc (has_*, hẻm xe hơi…)",
-   "tăng RMSE (log) khi xáo trộn": 0.005549584849535341,
+   "feature group": "Structured boxes (has_*, car alley…)",
+   "RMSE (log) increase when permuted": 0.005549584849535341,
    "sd": 0.0007133143537590845
   },
   {
-   "nhóm đặc trưng": "Hướng & nội thất",
-   "tăng RMSE (log) khi xáo trộn": 0.00419288570741444,
+   "feature group": "Direction & furnishing",
+   "RMSE (log) increase when permuted": 0.00419288570741444,
    "sd": 0.0008937912737394419
   },
   {
-   "nhóm đặc trưng": "Nguồn (source)",
-   "tăng RMSE (log) khi xáo trộn": 0.0014399714684691853,
+   "feature group": "Source",
+   "RMSE (log) increase when permuted": 0.0014399714684691853,
    "sd": 0.00018472454607316392
   }
  ],
  "base_rmse_fold": 0.33092474533230265,
- "q9b_age": {
-  "orig_list_time_share": 0.8291422507267107,
-  "gap_median": 1.0,
-  "gap_p90": 15.0,
-  "refreshed_gt7": 0.19471341124095715,
-  "le1": 0.6057874234835837,
-  "changed": 0.19157477045171412,
-  "reduction_share": 0.7967244701348748,
-  "reduction_median": -0.0547945205479452
- },
  "q9b_group": {
   "groups": 2409,
   "diff_dates": 2235,
@@ -1006,25 +996,25 @@
  },
  "q9b_time_forward": [
   {
-   "setting": "Chia ngẫu nhiên theo nhóm (GroupKFold) – cùng các dòng test",
-   "R² (log giá)": 0.8770198012165433,
+   "setting": "Random grouped split (GroupKFold) – same test rows",
+   "R² (log price)": 0.8770198012165433,
    "median APE": 0.16177757746527066,
-   "đúng ±20%": 0.5916162489196197,
-   "thiên lệch TB (%; + = đoán cao hơn giá thật)": 0.6934343379850105
+   "within ±20%": 0.5916162489196197,
+   "mean bias (%; + = predicted above actual)": 0.6934343379850105
   },
   {
-   "setting": "Chia THEO THỜI GIAN, không có biến thời gian",
-   "R² (log giá)": 0.8673797238216678,
+   "setting": "TIME-FORWARD split, no time variable",
+   "R² (log price)": 0.8673797238216678,
    "median APE": 0.16493190678197453,
-   "đúng ±20%": 0.5732497839239412,
-   "thiên lệch TB (%; + = đoán cao hơn giá thật)": 0.4461396692523323
+   "within ±20%": 0.5732497839239412,
+   "mean bias (%; + = predicted above actual)": 0.4461396692523323
   },
   {
-   "setting": "Chia THEO THỜI GIAN, thêm biến ngày đăng",
-   "R² (log giá)": 0.8661088514817685,
+   "setting": "TIME-FORWARD split, plus posting-date variable",
+   "R² (log price)": 0.8661088514817685,
    "median APE": 0.16571474115302942,
-   "đúng ±20%": 0.5764909248055315,
-   "thiên lệch TB (%; + = đoán cao hơn giá thật)": -0.07907064377190576
+   "within ±20%": 0.5764909248055315,
+   "mean bias (%; + = predicted above actual)": -0.07907064377190576
   }
  ],
  "q9b_window": {

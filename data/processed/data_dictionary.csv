@@ -1,69 +1,69 @@
 ﻿column,dtype,description,pct_missing_alonhadat,pct_missing_nhatot,n_unique
-listing_uid,object,Khóa duy nhất = source + listing_id,0.0,0.0,23139
-source,object,Nguồn dữ liệu (alonhadat / nhatot),0.0,0.0,2
-listing_id,int64,Mã tin gốc trên site,0.0,0.0,23139
-url,object,Đường dẫn tin,0.0,0.0,23139
-posted_date,datetime64[ns],Ngày đăng,0.0,0.0,65
-title,object,Tiêu đề (đã che SĐT),0.0,0.0,22893
-description,object,Mô tả (đã che SĐT),0.0,0.0,23097
-price_vnd,Int64,TARGET – giá rao bán (VND),0.0,0.0,1525
-price_raw,object,Chuỗi giá gốc như crawl về (để truy ngược),0.0,0.0,1480
-price_per_m2_vnd,int64,Giá / m² đất (VND) = price_vnd / land_area_m2,0.0,0.0,10385
-land_area_m2,float64,Diện tích đất (m²),0.0,0.0,1856
-usable_area_m2,float64,Tổng diện tích sàn/sử dụng (m²) – chỉ Nhà Tốt,100.0,51.7,1346
-width_m,float64,Chiều ngang (m),10.9,18.7,500
-length_m,float64,Chiều dài (m),27.8,23.8,691
-num_floors,Int64,Số tầng,5.4,28.9,20
-num_bedrooms,Int64,Số phòng ngủ (11 = ≥11),4.8,3.3,11
-num_toilets,Int64,Số WC (Nhà Tốt: ô cấu trúc; Alonhadat: chỉ từ mô tả),75.1,24.3,12
-road_width_m,float64,Độ rộng đường/hẻm trước nhà (m),1.0,72.2,104
-rental_income_vnd_month,float64,Thu nhập cho thuê/tháng nêu trong mô tả (VND),82.3,91.0,160
-property_type,object,"Loại nhà: Nhà mặt phố, mặt tiền / Nhà ngõ, hẻm / Biệt thự, nhà liền kề",0.0,0.0,3
-direction,object,Hướng nhà,78.9,72.6,8
-legal_status,object,Tình trạng pháp lý (nhãn tiếng Việt),19.9,28.6,6
-legal_level,Int64,Pháp lý dạng thứ tự 0–3 (3 = sổ hồng/đỏ),19.9,28.6,4
-furnishing_status,object,Tình trạng nội thất (Bàn giao thô < Hoàn thiện cơ bản < Nội thất đầy đủ < Nội thất cao cấp) – chỉ Nhà Tốt,100.0,51.3,4
-province,object,Tỉnh/TP (địa chỉ mới),0.0,0.0,27
-district_old,object,Quận/huyện CŨ (trước sáp nhập),0.0,0.0,261
-ward_type,object,Phường / Xã / Đặc khu,0.1,0.0,3
-ward,object,Phường/Xã (địa chỉ mới),0.0,0.0,634
-street,object,Tên đường (đã chuẩn hóa),2.0,4.1,4394
-has_dining_room,Int64,"Có phòng ăn (ô tích) – chỉ Alonhadat [1 = có tích, rỗng = không khai báo]",51.1,100.0,1
-has_kitchen,Int64,"Có bếp – chỉ Alonhadat [1 = có tích, rỗng = không khai báo]",51.3,100.0,1
-has_rooftop,Int64,"Có sân thượng – chỉ Alonhadat [1 = có tích, rỗng = không khai báo]",56.2,100.0,1
-has_parking,Int64,"Có chỗ để xe hơi – chỉ Alonhadat [1 = có tích, rỗng = không khai báo]",55.7,100.0,1
-alley_car_accessible,Int64,"Hẻm xe hơi (ô tích) – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,60.0,1
-shape_wide_back,Int64,"Nhà nở hậu – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,82.6,1
-shape_narrow_back,Int64,"Nhà tóp hậu – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,99.3,1
-planning_affected,Int64,"Dính quy hoạch/lộ giới – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,99.1,1
-no_completion_permit,Int64,"Chưa hoàn công – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,98.6,1
-dilapidated,Int64,"Nhà nát – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,98.7,1
-land_not_converted,Int64,"Đất chưa chuyển thổ – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,99.2,1
-other_condition,Int64,"Hiện trạng khác – chỉ Nhà Tốt [1 = có tích, rỗng = không khai báo]",100.0,96.6,1
-txt_alley_through,int64,mô tả: hẻm thông,0.0,0.0,2
-txt_bank_support,int64,mô tả: hỗ trợ vay ngân hàng,0.0,0.0,2
-txt_business,int64,mô tả: kinh doanh/mặt bằng,0.0,0.0,2
-txt_car_access,int64,mô tả: ô tô vào được/hẻm xe hơi,0.0,0.0,2
-txt_completed_permit,int64,mô tả: hoàn công,0.0,0.0,2
-txt_corner_lot,int64,mô tả: căn góc/2 mặt tiền,0.0,0.0,2
-txt_elevator,int64,mô tả: có thang máy,0.0,0.0,2
-txt_furnished,int64,mô tả: có nội thất,0.0,0.0,2
-txt_near_center,int64,mô tả: gần trung tâm,0.0,0.0,2
-txt_near_highway,int64,mô tả: gần quốc lộ/đại lộ/mặt phố,0.0,0.0,2
-txt_near_industrial_zone,int64,mô tả: gần KCN/KCX,0.0,0.0,2
-txt_near_market,int64,mô tả: gần chợ,0.0,0.0,2
-txt_near_park,int64,mô tả: gần công viên/hồ,0.0,0.0,2
-txt_near_school,int64,mô tả: gần trường,0.0,0.0,2
-txt_near_supermarket_mall,int64,mô tả: gần siêu thị/TTTM,0.0,0.0,2
-txt_near_water,int64,mô tả: gần sông/biển/kênh,0.0,0.0,2
-txt_negotiable,int64,mô tả: thương lượng,0.0,0.0,2
-txt_pool,int64,mô tả: hồ bơi,0.0,0.0,2
-txt_rented_out,int64,mô tả: đang cho thuê/dòng tiền,0.0,0.0,2
-txt_rooftop,int64,mô tả: sân thượng,0.0,0.0,2
-txt_service_apartment,int64,mô tả: CHDV/nhà trọ/khách sạn,0.0,0.0,2
-txt_urgent_sale,int64,mô tả: bán gấp/ngộp/giảm giá,0.0,0.0,2
-txt_wide_back,int64,mô tả: nở hậu,0.0,0.0,2
-filled_from_text,object,Các trường được điền khuyết từ mô tả,71.6,61.2,13
-outlier_price_per_m2,int32,Cờ ngoại lai giá/m² (theo tỉnh),0.0,0.0,2
-outlier_land_area,int32,Cờ ngoại lai diện tích đất,0.0,0.0,2
-house_group_id,int64,Nhóm tin có thể cùng một căn (dùng cho GroupKFold),0.0,0.0,19016
+listing_uid,object,Unique key = source + listing_id,0.0,0.0,23139
+source,object,Data source (alonhadat / nhatot),0.0,0.0,2
+listing_id,int64,Listing id on the site,0.0,0.0,23139
+url,object,Listing URL,0.0,0.0,23139
+posted_date,datetime64[ns],Posting (or last refresh) date,0.0,0.0,65
+title,object,Title (phone numbers masked),0.0,0.0,22893
+description,object,Description (phone numbers masked),0.0,0.0,23097
+price_vnd,Int64,TARGET: asking price (VND),0.0,0.0,1525
+price_raw,object,Raw price string as crawled (for tracing),0.0,0.0,1480
+price_per_m2_vnd,int64,"Price per m² of land (VND) = price_vnd / land_area_m2; derived from the target, never an input",0.0,0.0,10385
+land_area_m2,float64,Land area (m²),0.0,0.0,1856
+usable_area_m2,float64,"Total floor / usable area (m²), Nhà Tốt only",100.0,51.7,1346
+width_m,float64,Frontage width (m),10.9,18.7,500
+length_m,float64,Depth (m),27.8,23.8,691
+num_floors,Int64,Number of floors,5.4,28.9,20
+num_bedrooms,Int64,Number of bedrooms (11 = 11 or more),4.8,3.3,11
+num_toilets,Int64,Number of toilets (Nhà Tốt: structured field; Alonhadat: from the description only),75.1,24.3,12
+road_width_m,float64,Width of the road / alley in front (m),1.0,72.2,104
+rental_income_vnd_month,float64,Monthly rental income stated in the description (VND),82.3,91.0,160
+property_type,object,"Property type: Nhà mặt phố, mặt tiền (street-front) / Nhà ngõ, hẻm (alley) / Biệt thự, nhà liền kề (villa, townhouse)",0.0,0.0,3
+direction,object,House orientation,78.9,72.6,8
+legal_status,object,Legal status (Vietnamese labels),19.9,28.6,6
+legal_level,Int64,Legal status as an ordinal 0–3 (3 = full title certificate),19.9,28.6,4
+furnishing_status,object,"Furnishing (Bàn giao thô < Hoàn thiện cơ bản < Nội thất đầy đủ < Nội thất cao cấp), Nhà Tốt only",100.0,51.3,4
+province,object,Province / city (new address),0.0,0.0,27
+district_old,object,OLD district (before the 2025 merger),0.0,0.0,261
+ward_type,object,Ward type: Phường / Xã / Đặc khu,0.1,0.0,3
+ward,object,Ward / commune (new address),0.0,0.0,634
+street,object,Street name (normalised),2.0,4.1,4394
+has_dining_room,Int64,"Dining room (tick-box), Alonhadat only [1 = ticked, empty = not declared]",51.1,100.0,1
+has_kitchen,Int64,"Kitchen, Alonhadat only [1 = ticked, empty = not declared]",51.3,100.0,1
+has_rooftop,Int64,"Rooftop terrace, Alonhadat only [1 = ticked, empty = not declared]",56.2,100.0,1
+has_parking,Int64,"Car parking, Alonhadat only [1 = ticked, empty = not declared]",55.7,100.0,1
+alley_car_accessible,Int64,"Car-accessible alley (tick-box), Nhà Tốt only [1 = ticked, empty = not declared]",100.0,60.0,1
+shape_wide_back,Int64,"Plot widens at the back, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,82.6,1
+shape_narrow_back,Int64,"Plot narrows at the back, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,99.3,1
+planning_affected,Int64,"Affected by planning / road boundary, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,99.1,1
+no_completion_permit,Int64,"No completion certificate, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,98.6,1
+dilapidated,Int64,"Dilapidated house, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,98.7,1
+land_not_converted,Int64,"Land not converted to residential use, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,99.2,1
+other_condition,Int64,"Other condition, Nhà Tốt only [1 = ticked, empty = not declared]",100.0,96.6,1
+txt_alley_through,int64,text: through alley,0.0,0.0,2
+txt_bank_support,int64,text: bank loan support,0.0,0.0,2
+txt_business,int64,text: suitable for business / commercial space,0.0,0.0,2
+txt_car_access,int64,text: car access / car-accessible alley,0.0,0.0,2
+txt_completed_permit,int64,text: completion certificate,0.0,0.0,2
+txt_corner_lot,int64,text: corner plot / two frontages,0.0,0.0,2
+txt_elevator,int64,text: elevator,0.0,0.0,2
+txt_furnished,int64,text: furnished,0.0,0.0,2
+txt_near_center,int64,text: near the centre,0.0,0.0,2
+txt_near_highway,int64,text: near a highway / boulevard / main street,0.0,0.0,2
+txt_near_industrial_zone,int64,text: near an industrial / export-processing zone,0.0,0.0,2
+txt_near_market,int64,text: near a market,0.0,0.0,2
+txt_near_park,int64,text: near a park / lake,0.0,0.0,2
+txt_near_school,int64,text: near a school,0.0,0.0,2
+txt_near_supermarket_mall,int64,text: near a supermarket / mall,0.0,0.0,2
+txt_near_water,int64,text: near a river / sea / canal,0.0,0.0,2
+txt_negotiable,int64,text: negotiable,0.0,0.0,2
+txt_pool,int64,text: swimming pool,0.0,0.0,2
+txt_rented_out,int64,text: currently rented / cash flow,0.0,0.0,2
+txt_rooftop,int64,text: rooftop terrace,0.0,0.0,2
+txt_service_apartment,int64,text: serviced apartments / boarding house / hotel,0.0,0.0,2
+txt_urgent_sale,int64,text: urgent sale / price cut,0.0,0.0,2
+txt_wide_back,int64,text: widens at the back,0.0,0.0,2
+filled_from_text,object,Fields filled from the description,71.6,61.2,13
+outlier_price_per_m2,int64,Outlier flag on price per m² (per province),0.0,0.0,2
+outlier_land_area,int64,Outlier flag on land area,0.0,0.0,2
+house_group_id,int64,Listings that may be the same house (groups for GroupKFold),0.0,0.0,19016
