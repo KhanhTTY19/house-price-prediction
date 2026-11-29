@@ -1,0 +1,1301 @@
+query	ok	lat	lon	cls	typ	display_name
+Quốc Lộ 91, Xã Châu Phú, An Giang	1	10.5621164	105.2533519	highway	trunk	Quốc lộ 91, Cái Dầu, Xã Châu Phú, Tỉnh An Giang, 90619, Việt Nam
+Ấp Chánh Hưng, Xã Châu Phú, An Giang	1	10.5613726	105.2559534	highway	residential	Cầu Chánh Hưng, Cái Dầu, Xã Châu Phú, Tỉnh An Giang, 90619, Việt Nam
+Chợ Rạch Vách, Xã Bình An, An Giang	0					
+Đường Chợ Rạch Vách, Xã Bình An, An Giang	0					
+Chợ Rạch Vách, An Giang	0					
+Xã Bình An, An Giang	1	9.8895755	105.1282995	boundary	administrative	Xã Bình An, Tỉnh An Giang, Việt Nam
+Dự Án Kdc Chợ Tắc Cậu, Xã Bình An, Huyện Châu Thành, Kiên Giang, Xã Bình An, An Giang	0					
+Đường Dự Án Kdc Chợ Tắc Cậu, Xã Bình An, Huyện Châu Thành, Kiên Giang, Xã Bình An, An Giang	0					
+Dự Án Kdc Chợ Tắc Cậu, Xã Bình An, Huyện Châu Thành, Kiên Giang, An Giang	0					
+Tháng 2 Mới 38M, Xã Bình An, An Giang	0					
+Đường Tháng 2 Mới 38M, Xã Bình An, An Giang	0					
+Tháng 2 Mới 38M, An Giang	0					
+Dự Án First Home Bình Hòa, Xã Bình Hòa, Huyện Châu Thành, An Giang, Xã Bình Hòa, An Giang	0					
+Đường Dự Án First Home Bình Hòa, Xã Bình Hòa, Huyện Châu Thành, An Giang, Xã Bình Hòa, An Giang	0					
+Dự Án First Home Bình Hòa, Xã Bình Hòa, Huyện Châu Thành, An Giang, An Giang	0					
+Xã Bình Hòa, An Giang	1	10.4653014	105.3385815	boundary	administrative	Xã Bình Hòa, Tỉnh An Giang, 90908, Việt Nam
+Tl946, Xã Hội An, An Giang	0					
+Đường Tl946, Xã Hội An, An Giang	0					
+Tl946, An Giang	0					
+Xã Hội An, An Giang	1	10.3930032	105.4883676	boundary	administrative	Xã Hội An, Tỉnh An Giang, 90221, Việt Nam
+Số 1, Xã Long Kiến, An Giang	0					
+Đường Số 1, Xã Long Kiến, An Giang	1	10.43186085	105.4545574	highway	secondary	Đường tỉnh 946, Xã Long Kiến, Tỉnh An Giang, 90217, Việt Nam
+Ấp Mỹ Thuận, Xã Nhơn Mỹ, An Giang	0					
+Đường Ấp Mỹ Thuận, Xã Nhơn Mỹ, An Giang	0					
+Ấp Mỹ Thuận, An Giang	0					
+Xã Nhơn Mỹ, An Giang	1	10.4987437	105.3737532	boundary	administrative	Xã Nhơn Mỹ, Tỉnh An Giang, 90209, Việt Nam
+Xã Long Thạnh, An Giang	1	9.8417312	105.2725959	boundary	administrative	Xã Long Thạnh, Tỉnh An Giang, Việt Nam
+Quốc Lộ 80, Phường Vĩnh Thông, An Giang	1	10.07334288	105.05493311999999	highway	trunk	Quốc lộ 80, Mỹ Trung, Phường Vĩnh Thông, Rạch Giá, Tỉnh An Giang, 91110, Việt Nam
+Cống Vàm Rầy, Xã Sơn Kiên, An Giang	0					
+Đường Cống Vàm Rầy, Xã Sơn Kiên, An Giang	0					
+Cống Vàm Rầy, An Giang	1	10.2194184	104.7856523	highway	residential	Cống Vàm Rầy, Vàm Rầy, Xã Bình Sơn, Tỉnh An Giang, 91309, Việt Nam
+Quốc Lộ 80, Xã Kiên Lương, An Giang	1	10.274225179999998	104.62884522000002	highway	trunk	Quốc lộ 80, Lò Bom, Xã Kiên Lương, Tỉnh An Giang, 91606, Việt Nam
+Dt 954, Xã Phú Tân, An Giang	1	10.594292450000001	105.3123715	highway	secondary	Đường tỉnh 954, Phú Mỹ, Xã Phú Tân, Tỉnh An Giang, 90324, Việt Nam
+Nguyễn Trung Trực, Xã Phú Tân, An Giang	1	10.5885781	105.3507724	highway	unclassified	Nguyễn Trung Trực, Phú Mỹ, Xã Phú Tân, Tỉnh An Giang, 90324, Việt Nam
+Phạm Ngọc Thảo, Xã Phú Hòa, An Giang	1	10.3596573	105.3749183	highway	residential	Phạm Ngọc Thảo, Ấp Phú Hữu, Xã Phú Hòa, Tỉnh An Giang, 90961, Việt Nam
+Tỉnh Lộ 943, Xã Phú Hòa, An Giang	0					
+Đường Tỉnh Lộ 943, Xã Phú Hòa, An Giang	0					
+Tỉnh Lộ 943, An Giang	1	10.3100349	105.08031665	highway	secondary	Tỉnh Lộ 943, Xã Cô Tô, Tỉnh An Giang, 90818, Việt Nam
+Xã Tân Hiệp, An Giang	1	10.0807144	105.3066194	boundary	administrative	Xã Tân Hiệp, Tỉnh An Giang, Việt Nam
+Quốc Lộ 91, Phường Tịnh Biên, An Giang	1	10.6024559	104.9361614	highway	trunk	Quốc lộ 91, Phường Tịnh Biên, Tịnh Biên, Tỉnh An Giang, 90706, Việt Nam
+Lý Phục Man, Xã Vĩnh Thuận, An Giang	0					
+Đường Lý Phục Man, Xã Vĩnh Thuận, An Giang	0					
+Lý Phục Man, An Giang	0					
+Xã Vĩnh Thuận, An Giang	1	9.5137138	105.1951517	boundary	administrative	Xã Vĩnh Thuận, Tỉnh An Giang, Việt Nam
+Lê Lợi, Phường Châu Đốc, An Giang	1	10.7071563	105.1265327	highway	secondary	Lê Lợi, Phường Châu Đốc, Châu Đốc, Tỉnh An Giang, 90513, Việt Nam
+Nguyễn Văn Thoại, Phường Châu Đốc, An Giang	1	10.707663700000001	105.11599825	highway	primary	Nguyễn Văn Thoại, Phường Châu Đốc, Châu Đốc, Tỉnh An Giang, 90513, Việt Nam
+Thủ Khoa Huân, Phường Châu Đốc, An Giang	1	10.7044252	105.1210266	highway	tertiary	Thủ Khoa Huân, Phường Châu Đốc, Châu Đốc, Tỉnh An Giang, 90513, Việt Nam
+Trưng Nữ Vương, Phường Châu Đốc, An Giang	1	10.7002932	105.1124634	highway	residential	Trưng Nữ Vương, Phường Châu Đốc, Châu Đốc, Tỉnh An Giang, 90513, Việt Nam
+Hàm Nghi, Phường Bình Đức, An Giang	1	10.3919334	105.4175047	highway	residential	Hàm Nghi, Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Ql 91, Phường Bình Đức, An Giang	1	10.3960831	105.4238742	highway	trunk	Trần Hưng Đạo, Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Số 2,Lê Hoàn, Phường Bình Đức, An Giang	1	10.3914112	105.4149264	highway	residential	Lê Hoàn, Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Tú Xương, Phường Bình Đức, An Giang	1	10.3956414	105.4287012	highway	residential	Tú Xương, Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Võ Văn Hoài, Phường Bình Đức, An Giang	1	10.3873406	105.4189128	highway	residential	Võ Văn Hoài, Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Bùi Văn Danh, Phường Long Xuyên, An Giang	1	10.3824388	105.425912	highway	residential	Bùi Văn Danh, Khóm Tây Khánh 2, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Cái Đôi, Phường Long Xuyên, An Giang	0					
+Đường Cái Đôi, Phường Long Xuyên, An Giang	0					
+Cái Đôi, An Giang	1	10.3866448	105.4604407	highway	secondary	Cầu Cái Đôi, Xã Hội An, Tỉnh An Giang, 90221, Việt Nam
+Cầu Mương Khai Lớn, Phường Long Xuyên, An Giang	1	10.3706719	105.4093208	highway	secondary	Cầu Mương Khai Lớn, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Hà Hoàng Hổ, Phường Long Xuyên, An Giang	1	10.3774229	105.42721976	highway	secondary	Hà Hoàng Hổ, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Hồ Nguyên Trừng, Phường Long Xuyên, An Giang	0					
+Đường Hồ Nguyên Trừng, Phường Long Xuyên, An Giang	0					
+Hồ Nguyên Trừng, An Giang	0					
+Phường Long Xuyên, An Giang	1	10.3825513	105.4275298	boundary	administrative	Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Lý Thái Tổ, Phường Long Xuyên, An Giang	1	10.37774336	105.44106678	highway	tertiary	Lý Thái Tổ, Khóm Đông An 5, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Nguyễn Huệ, Phường Long Xuyên, An Giang	1	10.3825257	105.4415532	highway	tertiary	Nguyễn Huệ A, Khóm Mỹ Long, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Số 8, Khu Dân Cư Tây Khánh 8, Phường Long Xuyên, An Giang	0					
+Đường Số 8, Khu Dân Cư Tây Khánh 8, Phường Long Xuyên, An Giang	0					
+Số 8, Khu Dân Cư Tây Khánh 8, An Giang	0					
+Trần Hưng Đạo, Phường Long Xuyên, An Giang	1	10.37287188	105.44365506	highway	trunk	Trần Hưng Đạo, Khóm Mỹ Quới, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Ung Văn Khiêm, Phường Long Xuyên, An Giang	1	10.36759816	105.43838045999999	highway	tertiary	Ung Văn Khiêm, Khóm Đông Thành, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Yết Kiêu, Phường Long Xuyên, An Giang	1	10.3839744	105.4342316	highway	residential	Yết Kiêu, Khóm Bình Long 3, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Điện Biên Phủ, Phường Long Xuyên, An Giang	1	10.3801105	105.4463162	highway	residential	Điện Biên Phủ, Khóm Mỹ Long 1, Phường Long Xuyên, Long Xuyên, Tỉnh An Giang, 90119, Việt Nam
+Búng Gội, Đặc khu Phú Quốc, An Giang	1	10.2638783	103.9585929	place	quarter	Búng Gội Cửa Dương, Đặc khu Phú Quốc, Tỉnh An Giang, 92516, Việt Nam
+Dt47, Đặc khu Phú Quốc, An Giang	0					
+Đường Dt47, Đặc khu Phú Quốc, An Giang	1	10.2221471	103.9602864	place	quarter	4 Dương Đông, Đặc khu Phú Quốc, Tỉnh An Giang, 92516, Việt Nam
+Gành Dầu, Đặc khu Phú Quốc, An Giang	1	10.3707684	103.8447154	place	quarter	Gành Dầu, Đặc khu Phú Quốc, Tỉnh An Giang, 92516, Việt Nam
+Khu Phố Búng Gội, Đặc khu Phú Quốc, An Giang	0					
+Đường Khu Phố Búng Gội, Đặc khu Phú Quốc, An Giang	0					
+Khu Phố Búng Gội, An Giang	0					
+Huỳnh Tấn Phát, Xã Nhà Bè, Hồ Chí Minh	1	10.68131464	106.75185402	highway	primary	Huỳnh Tấn Phát, Ấp 12, Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Quang Trung, Phường Thông Tây Hội, Hồ Chí Minh	1	10.839105739999999	106.65001342000001	highway	primary	Quang Trung, Khu phố 21, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Huỳnh Tấn Phát, Phường Phú Thuận, Hồ Chí Minh	1	10.71873472	106.73528762000001	highway	primary	Huỳnh Tấn Phát, Khu phố 18, Phường Phú Thuận, Nhà Bè, Thành phố Hồ Chí Minh, 72907, Việt Nam
+Quang Trung, Phường Gò Vấp, Hồ Chí Minh	1	10.830372574999998	106.67145465	highway	primary	Quang Trung, Khu phố 5, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Hương Lộ 2, Phường Bình Trị Đông, Hồ Chí Minh	1	10.7670119	106.60745153333333	highway	secondary	Hương lộ 2, Khu phố 27, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Dương Bá Trạc, Phường Chánh Hưng, Hồ Chí Minh	1	10.7478253	106.68868764000001	highway	tertiary	Dương Bá Trạc, Khu phố 17, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Lê Văn Khương, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.88063838	106.64825413999999	highway	secondary	Lê Văn Khương, Khu phố 22, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Quốc Lộ 13, Phường Hiệp Bình, Hồ Chí Minh	1	10.842223140000002	106.71694396000001	highway	trunk	Quốc lộ 13, Khu phố 15, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Huỳnh Văn Nghệ, Phường Trấn Biên, Đồng Nai	1	10.9751188	106.8008711	highway	primary	Đường Huỳnh Văn Nghệ, Khu phố Bửu Long, Phường Trấn Biên, Đồng Nai, Thành phố Đồng Nai, 76137, Việt Nam
+Lê Văn Quới, Phường Bình Trị Đông, Hồ Chí Minh	1	10.776284100000002	106.60760906	highway	secondary	Lê Văn Quới, Khu phố 9, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Âu Dương Lân, Phường Chánh Hưng, Hồ Chí Minh	1	10.74358254	106.68475541999999	highway	tertiary	Âu Dương Lân, Khu phố 28, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Phan Huy Ích, Phường An Hội Tây, Hồ Chí Minh	1	10.8371831	106.6362137	highway	secondary	Phan Huy Ích, Khu phố 26, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Dương Quảng Hàm, Phường An Nhơn, Hồ Chí Minh	1	10.82814664	106.69141376	highway	tertiary	Dương Quảng Hàm, Khu phố 7, Phường An Nhơn, Thành phố Hồ Chí Minh, 71424, Việt Nam
+Lê Văn Quới, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.776875024999999	106.602749525	highway	secondary	Lê Văn Quới, Khu phố 43, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Nguyễn Văn Đậu, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.81117756	106.69117868000001	highway	tertiary	Nguyễn Văn Đậu, Khu phố 13, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Phạm Văn Chiêu, Phường An Hội Tây, Hồ Chí Minh	1	10.8481619	106.6480304	highway	secondary	Phạm Văn Chiêu, Khu phố 36, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Xã Nhà Bè, Hồ Chí Minh	1	10.6953143	106.7148548	boundary	administrative	Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Phường Thông Tây Hội, Hồ Chí Minh	1	10.8424288	106.6569642	boundary	administrative	Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Phường Phú Thuận, Hồ Chí Minh	1	10.7311388	106.7351885	boundary	administrative	Phường Phú Thuận, Nhà Bè, Thành phố Hồ Chí Minh, 72907, Việt Nam
+Phường Gò Vấp, Hồ Chí Minh	1	10.8384167	106.6753431	boundary	administrative	Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Phường Bình Trị Đông, Hồ Chí Minh	1	10.7679017	106.6095921	boundary	administrative	Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Phường Chánh Hưng, Hồ Chí Minh	1	10.7450005	106.6758155	boundary	administrative	Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8771275	106.6409853	boundary	administrative	Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71511, Việt Nam
+Phường Hiệp Bình, Hồ Chí Minh	1	10.8391728	106.7253193	boundary	administrative	Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Phường Trấn Biên, Đồng Nai	1	10.9507748	106.8221068	boundary	administrative	Phường Trấn Biên, Đồng Nai, Thành phố Đồng Nai, 76137, Việt Nam
+Phường An Hội Tây, Hồ Chí Minh	1	10.8421489	106.6386769	boundary	administrative	Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Phường An Nhơn, Hồ Chí Minh	1	10.8370784	106.6829257	boundary	administrative	Phường An Nhơn, Thành phố Hồ Chí Minh, 71424, Việt Nam
+Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7979027	106.6032118	boundary	administrative	Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Phường Bình Lợi Trung, Hồ Chí Minh	1	10.8227002	106.7032473	boundary	administrative	Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Phường Tân Hưng, Hồ Chí Minh	1	10.739937	106.7034261	boundary	administrative	Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Phường An Hội Đông, Hồ Chí Minh	1	10.8498483	106.6650353	boundary	administrative	Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.835914	106.6221978	boundary	administrative	Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Phường Tân Mỹ, Hồ Chí Minh	1	10.7258082	106.7238126	boundary	administrative	Phường Tân Mỹ, Nhà Bè, Thành phố Hồ Chí Minh, 72916, Việt Nam
+Phường Bình Đông, Hồ Chí Minh	1	10.7283105	106.6379651	boundary	administrative	Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Phường Nhiêu Lộc, Hồ Chí Minh	1	10.7857564	106.6751204	boundary	administrative	Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Phường Phú Nhuận, Hồ Chí Minh	1	10.7954498	106.6754705	boundary	administrative	Phường Phú Nhuận, Thành phố Hồ Chí Minh, 72221, Việt Nam
+Phường Bảy Hiền, Hồ Chí Minh	1	10.7895387	106.6472288	boundary	administrative	Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.7893832	106.6273127	boundary	administrative	Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.8008925	106.6245749	boundary	administrative	Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Phường Bình Thạnh, Hồ Chí Minh	1	10.8111809	106.7033938	boundary	administrative	Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Phường Tân Sơn, Hồ Chí Minh	1	10.8233537	106.6357295	boundary	administrative	Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.7992914	106.7178441	boundary	administrative	Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Xã Hiệp Phước, Hồ Chí Minh	1	10.6351242	106.7510541	boundary	administrative	Xã Hiệp Phước, Thành phố Hồ Chí Minh, 73212, Việt Nam
+Phường Bình Thới, Hồ Chí Minh	1	10.7629692	106.6423264	boundary	administrative	Phường Bình Thới, Thành phố Hồ Chí Minh, 72622, Việt Nam
+Phường Gia Định, Hồ Chí Minh	1	10.8008668	106.6971226	boundary	administrative	Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Phường Chánh Hiệp, Hồ Chí Minh	1	11.0077372	106.6437989	boundary	administrative	Phường Chánh Hiệp, Thành phố Hồ Chí Minh, 75122, Việt Nam
+Phường Phú Thạnh, Hồ Chí Minh	1	10.7720313	106.626956	boundary	administrative	Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Phường Tân Thuận, Hồ Chí Minh	1	10.7525163	106.7283777	boundary	administrative	Phường Tân Thuận, Thành phố Hồ Chí Minh, 72917, Việt Nam
+Phường Phú Lâm, Hồ Chí Minh	1	10.7538527	106.6314752	boundary	administrative	Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Phường An Phú Đông, Hồ Chí Minh	1	10.8609713	106.6917863	boundary	administrative	Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Phường Phú Lợi, Hồ Chí Minh	1	10.9842022	106.6799645	boundary	administrative	Phường Phú Lợi, Thành phố Hồ Chí Minh, 75110, Việt Nam
+Phường An Lạc, Hồ Chí Minh	1	10.7381994	106.6148874	boundary	administrative	Phường An Lạc, Thành phố Hồ Chí Minh, 71906, Việt Nam
+Xã Bà Điểm, Hồ Chí Minh	1	10.8402684	106.5990908	boundary	administrative	Xã Bà Điểm, Thành phố Hồ Chí Minh, 71714, Việt Nam
+Phường Tây Thạnh, Hồ Chí Minh	1	10.8130355	106.6227282	boundary	administrative	Phường Tây Thạnh, Thành phố Hồ Chí Minh, 72009, Việt Nam
+Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.8590957	106.6177145	boundary	administrative	Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71507, Việt Nam
+Xã Bình Hưng, Hồ Chí Minh	1	10.7193081	106.6555215	boundary	administrative	Xã Bình Hưng, Thành phố Hồ Chí Minh, 71813, Việt Nam
+Phường Hòa Bình, Hồ Chí Minh	1	10.769777	106.6443804	boundary	administrative	Phường Hòa Bình, Thành phố Hồ Chí Minh, 72623, Việt Nam
+Phường Hạnh Thông, Hồ Chí Minh	1	10.8202873	106.6832189	boundary	administrative	Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Phường Bình Phú, Hồ Chí Minh	1	10.7385058	106.6274357	boundary	administrative	Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Phường Tân Tạo, Hồ Chí Minh	1	10.747748	106.5860503	boundary	administrative	Phường Tân Tạo, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Phường Long Trường, Hồ Chí Minh	1	10.7980997	106.8083853	boundary	administrative	Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Phường Hòa Lợi, Hồ Chí Minh	1	11.0604853	106.6442212	boundary	administrative	Phường Hòa Lợi, Thành phố Hồ Chí Minh, 75912, Việt Nam
+Phường Thới An, Hồ Chí Minh	1	10.8768983	106.6669426	boundary	administrative	Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Phường Long Biên, Hà Nội	1	21.0232241	105.898496	boundary	administrative	Phường Long Biên, Thành phố Hà Nội, 11814, Việt Nam
+Phường Tân Hòa, Hồ Chí Minh	1	10.7816253	106.6551229	boundary	administrative	Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Phường Thanh Khê, Đà Nẵng	1	16.071571	108.2093029	railway	station	Đà Nẵng, Đường Hải Phòng, Tổ dân phố 13 Tân Chính, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Phường Trảng Dài, Đồng Nai	1	10.9926055	106.865226	boundary	administrative	Phường Trảng Dài, Đồng Nai, Thành phố Đồng Nai, 76116, Việt Nam
+Phường Biên Hòa, Đồng Nai	1	10.9364123	106.8047174	boundary	administrative	Phường Biên Hòa, Đồng Nai, Thành phố Đồng Nai, 76136, Việt Nam
+Phường Xóm Chiếu, Hồ Chí Minh	1	10.7601949	106.7120907	boundary	administrative	Phường Xóm Chiếu, Thành phố Hồ Chí Minh, 72823, Việt Nam
+Phường Tân Triều, Đồng Nai	1	11.0097063	106.827895	boundary	administrative	Phường Tân Triều, Đồng Nai, Thành phố Đồng Nai, 76139, Việt Nam
+Phường Bình Tân, Hồ Chí Minh	1	10.7936653	106.5897712	boundary	administrative	Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Phường Cầu Kiệu, Hồ Chí Minh	1	10.7995793	106.6854007	boundary	administrative	Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Phường Đức Nhuận, Hồ Chí Minh	1	10.8059609	106.6784893	boundary	administrative	Phường Đức Nhuận, Thành phố Hồ Chí Minh, 72223, Việt Nam
+Phường Diên Hồng, Hồ Chí Minh	1	10.766125	106.6640402	boundary	administrative	Phường Diên Hồng, Thành phố Hồ Chí Minh, 72521, Việt Nam
+Phường Khánh Hội, Hồ Chí Minh	1	10.7598576	106.7023355	boundary	administrative	Phường Khánh Hội, Thành phố Hồ Chí Minh, 72822, Việt Nam
+Phường Bàn Cờ, Hồ Chí Minh	1	10.7700325	106.6820112	boundary	administrative	Phường Bàn Cờ, Thành phố Hồ Chí Minh, 72420, Việt Nam
+Phường Tân Sơn Hòa, Hồ Chí Minh	1	10.8023052	106.6660128	boundary	administrative	Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, 72122, Việt Nam
+Phường Tân Phú, Hồ Chí Minh	1	10.7761892	106.6384144	boundary	administrative	Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Phường Thuận Giao, Hồ Chí Minh	1	10.9620822	106.7087825	boundary	administrative	Phường Thuận Giao, Thành phố Hồ Chí Minh, 75211, Việt Nam
+Phường Hòa Hưng, Hồ Chí Minh	1	10.7805019	106.6690519	boundary	administrative	Phường Hòa Hưng, Thành phố Hồ Chí Minh, 72523, Việt Nam
+Phường Cầu Ông Lãnh, Hồ Chí Minh	1	10.7629746	106.6910898	boundary	administrative	Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, 71011, Việt Nam
+Xã Mỹ Hạnh, Tây Ninh	1	10.8416449	106.4791906	boundary	administrative	Xã Mỹ Hạnh, Tỉnh Tây Ninh, Việt Nam
+Phường Bình Tiên, Hồ Chí Minh	1	10.7429821	106.6433709	boundary	administrative	Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Phường Bạch Mai, Hà Nội	1	21.0031326	105.8509071	boundary	administrative	Phường Bạch Mai, Thành phố Hà Nội, 11618, Việt Nam
+Phường Phú Định, Hồ Chí Minh	1	10.7236637	106.6294917	boundary	administrative	Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Phường Tân Khánh, Hồ Chí Minh	1	11.0054253	106.7204605	boundary	administrative	Phường Tân Khánh, Thành phố Hồ Chí Minh, 75420, Việt Nam
+Xã Cần Giuộc, Tây Ninh	1	10.6080487	106.6711044	boundary	administrative	Xã Cần Giuộc, Tỉnh Tây Ninh, Việt Nam
+Phường Phước Long, Hồ Chí Minh	1	10.824553	106.7690916	boundary	administrative	Phường Phước Long, Thành phố Hồ Chí Minh, 71321, Việt Nam
+Xã Xuân Thới Sơn, Hồ Chí Minh	1	10.8879535	106.5569255	boundary	administrative	Xã Xuân Thới Sơn, Thành phố Hồ Chí Minh, 71712, Việt Nam
+Phường Bồ Đề, Hà Nội	1	21.0573506	105.8662488	boundary	administrative	Phường Bồ Đề, Thành phố Hà Nội, 11813, Việt Nam
+Xã Đông Thạnh, Hồ Chí Minh	1	10.8981946	106.6361448	boundary	administrative	Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Phường Đông Hòa, Hồ Chí Minh	1	10.8919345	106.7985207	boundary	administrative	Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Phường Hai Bà Trưng, Hà Nội	1	21.0149457	105.8520631	boundary	administrative	Phường Hai Bà Trưng, Thành phố Hà Nội, 11626, Việt Nam
+Phường An Khê, Đà Nẵng	1	16.0499526	108.1855365	boundary	administrative	Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam
+Phường Long Bình, Hồ Chí Minh	1	10.8480998	106.8314228	boundary	administrative	Phường Long Bình, Thành phố Hồ Chí Minh, 71217, Việt Nam
+Phường An Phú, Hồ Chí Minh	1	10.9491098	106.7387773	boundary	administrative	Phường An Phú, Thành phố Hồ Chí Minh, 75209, Việt Nam
+Xã Đức Lập, Tây Ninh	1	10.9051569	106.4738897	boundary	administrative	Xã Đức Lập, Tỉnh Tây Ninh, 82719, Việt Nam
+Phường Linh Xuân, Hồ Chí Minh	1	10.8727102	106.7649932	boundary	administrative	Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Xã Củ Chi, Hồ Chí Minh	1	10.9618162	106.5335368	boundary	administrative	Xã Củ Chi, Thành phố Hồ Chí Minh, 71627, Việt Nam
+Phường Bình Dương, Hồ Chí Minh	1	11.0603116	106.6879506	boundary	administrative	Phường Bình Dương, Thành phố Hồ Chí Minh, 75121, Việt Nam
+Xã Bến Lức, Tây Ninh	1	10.641631	106.4847592	boundary	administrative	Xã Bến Lức, Tỉnh Tây Ninh, 85000, Việt Nam
+Phường Việt Hưng, Hà Nội	1	21.0637621	105.9058988	boundary	administrative	Phường Việt Hưng, Thành phố Hà Nội, 11806, Việt Nam
+Xã Hóc Môn, Hồ Chí Minh	1	10.8860463	106.5927134	boundary	administrative	Xã Hóc Môn, Thành phố Hồ Chí Minh, 71706, Việt Nam
+Xã Tân Vĩnh Lộc, Hồ Chí Minh	1	10.786921	106.554303	boundary	administrative	Xã Tân Vĩnh Lộc, Thành phố Hồ Chí Minh, 71822, Việt Nam
+Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.8449268	106.7864288	boundary	administrative	Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Phường Hòa Cường, Đà Nẵng	1	16.0416286	108.2175304	boundary	administrative	Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam
+Xã Bình Chánh, Hồ Chí Minh	1	10.6638681	106.5703407	boundary	administrative	Xã Bình Chánh, Thành phố Hồ Chí Minh, 71814, Việt Nam
+Phường Tân An, Cần Thơ	1	10.0255553	105.7588041	boundary	administrative	Phường Tân An, Thành phố Cần Thơ, 94120, Việt Nam
+Phường Cái Răng, Cần Thơ	1	10.0053201	105.7510953	boundary	administrative	Phường Cái Răng, Thành phố Cần Thơ, Việt Nam
+Xã Vĩnh Lộc, Hồ Chí Minh	1	10.8195534	106.5506807	boundary	administrative	Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, 71823, Việt Nam
+Phường Thủ Đức, Hồ Chí Minh	1	10.8505674	106.7585291	boundary	administrative	Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Phường Hòa Xuân, Đà Nẵng	1	16.0049492	108.2204494	boundary	administrative	Phường Hòa Xuân, Hội An, Thành phố Đà Nẵng, 50707, Việt Nam
+Phường Dĩ An, Hồ Chí Minh	1	10.9080475	106.7589872	boundary	administrative	Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Phường Tam Bình, Hồ Chí Minh	1	10.8686181	106.7350611	boundary	administrative	Phường Tam Bình, Thành phố Hồ Chí Minh, 71312, Việt Nam
+Phường Vườn Lài, Hồ Chí Minh	1	10.7667271	106.6738236	boundary	administrative	Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Phường Phú An, Hồ Chí Minh	1	11.0437258	106.6187848	boundary	administrative	Phường Phú An, Thành phố Hồ Chí Minh, 75124, Việt Nam
+Phường Phúc Lợi, Hà Nội	1	21.0409262	105.918549	boundary	administrative	Phường Phúc Lợi, Thành phố Hà Nội, 11817, Việt Nam
+Phường Tân Bình, Hồ Chí Minh	1	10.7995218	106.6412817	boundary	administrative	Phường Tân Bình, Thành phố Hồ Chí Minh, 72123, Việt Nam
+Phường Bình Trưng, Hồ Chí Minh	1	10.7887654	106.7551053	boundary	administrative	Phường Bình Trưng, Thành phố Hồ Chí Minh, 71322, Việt Nam
+Phường An Khánh, Hồ Chí Minh	1	10.7850885	106.7293654	boundary	administrative	Phường An Khánh, Thành phố Hồ Chí Minh, 71108, Việt Nam
+Phường Thủ Dầu Một, Hồ Chí Minh	1	10.9808621	106.6537419	boundary	administrative	Phường Thủ Dầu Một, Thành phố Hồ Chí Minh, 75123, Việt Nam
+Phường Chánh Phú Hòa, Hồ Chí Minh	1	11.1453414	106.670039	boundary	administrative	Phường Chánh Phú Hòa, Thành phố Hồ Chí Minh, 75913, Việt Nam
+Phường Tây Hồ, Hà Nội	1	21.0627805	105.8184637	boundary	administrative	Phường Tây Hồ, Thành phố Hà Nội, 11214, Việt Nam
+Phường Tân Định, Hồ Chí Minh	1	10.790563	106.6944598	boundary	administrative	Phường Tân Định, Thành phố Hồ Chí Minh, 71008, Việt Nam
+Phường Chợ Quán, Hồ Chí Minh	1	10.7581094	106.6807105	boundary	administrative	Phường Chợ Quán, Thành phố Hồ Chí Minh, 72722, Việt Nam
+Phường Long Phước, Hồ Chí Minh	1	10.811931	106.859645	boundary	administrative	Phường Long Phước, Thành phố Hồ Chí Minh, 71214, Việt Nam
+Phường Tân Sơn Nhất, Hồ Chí Minh	1	10.7979113	106.658574	boundary	administrative	Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, 72121, Việt Nam
+Phường Xuân Hòa, Hồ Chí Minh	1	10.7824046	106.6895335	boundary	administrative	Phường Xuân Hòa, Thành phố Hồ Chí Minh, 72421, Việt Nam
+Phường Hải Châu, Đà Nẵng	1	16.0589539	108.2194844	boundary	administrative	Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam
+Phường Nghĩa Đô, Hà Nội	1	21.0432977	105.7943681	boundary	administrative	Phường Nghĩa Đô, Thành phố Hà Nội, 11307, Việt Nam
+Phường Lái Thiêu, Hồ Chí Minh	1	10.9045161	106.6999877	boundary	administrative	Phường Lái Thiêu, Thành phố Hồ Chí Minh, 75206, Việt Nam
+Phường Tân An, Đắk Lắk	1	12.7099722	108.1085201	boundary	administrative	Phường Tân An, Kmrơng Prong A, Tỉnh Đắk Lắk, 63000, Việt Nam
+Phường Cẩm Lệ, Đà Nẵng	1	16.0153046	108.2013088	boundary	administrative	Phường Cẩm Lệ, Thành phố Đà Nẵng, 50712, Việt Nam
+Phường Hòa Khánh, Đà Nẵng	1	16.0502691	108.1546403	boundary	administrative	Phường Hòa Khánh, Thành phố Đà Nẵng, 50613, Việt Nam
+Phường Tân Hiệp, Hồ Chí Minh	1	11.0496175	106.7575568	boundary	administrative	Phường Tân Hiệp, Thành phố Hồ Chí Minh, 75408, Việt Nam
+Phường Văn Miếu - Quốc Tử Giám, Hà Nội	1	21.0242336	105.8410067	railway	station	Hà Nội, 120, Đường Lê Duẩn, Yên Thế, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội, 11508, Việt Nam
+Phường Yên Hòa, Hà Nội	1	21.0142565	105.7956255	boundary	administrative	Phường Yên Hòa, Thành phố Hà Nội, 11312, Việt Nam
+Phường An Đông, Hồ Chí Minh	1	10.7548937	106.6716249	boundary	administrative	Phường An Đông, Thành phố Hồ Chí Minh, 72721, Việt Nam
+Phường Cầu Giấy, Hà Nội	1	21.0286704	105.7866045	boundary	administrative	Phường Cầu Giấy, Thành phố Hà Nội, 11314, Việt Nam
+Xã Đông Anh, Hà Nội	1	21.1104815	105.8757685	boundary	administrative	Xã Đông Anh, Thành phố Hà Nội, 12306, Việt Nam
+Phường Vĩnh Hội, Hồ Chí Minh	1	10.7561392	106.6936227	boundary	administrative	Phường Vĩnh Hội, Thành phố Hồ Chí Minh, 72821, Việt Nam
+Phường Minh Phụng, Hồ Chí Minh	1	10.7566993	106.6465801	boundary	administrative	Phường Minh Phụng, Thành phố Hồ Chí Minh, 72624, Việt Nam
+Xã Phước Lý, Tây Ninh	1	10.6408454	106.5995877	boundary	administrative	Xã Phước Lý, Tỉnh Tây Ninh, Việt Nam
+Phường An Bình, Cần Thơ	1	10.0109568	105.7522327	boundary	administrative	Phường An Bình, Thành phố Cần Thơ, Việt Nam
+Phường Tam Hiệp, Đồng Nai	1	10.952389	106.8589282	boundary	administrative	Phường Tam Hiệp, Đồng Nai, Thành phố Đồng Nai, 76109, Việt Nam
+Xã Tân An Hội, Hồ Chí Minh	1	10.9702851	106.4651356	boundary	administrative	Xã Tân An Hội, Thành phố Hồ Chí Minh, 75500, Việt Nam
+Phường Phú Diễn, Hà Nội	1	21.0488407	105.7634084	boundary	administrative	Phường Phú Diễn, Thành phố Hà Nội, 11916, Việt Nam
+Phường Bến Cát, Hồ Chí Minh	1	11.151419	106.5986922	boundary	administrative	Phường Bến Cát, Thành phố Hồ Chí Minh, 75915, Việt Nam
+Phường Cái Khế, Cần Thơ	1	10.0486787	105.7706916	boundary	administrative	Phường Cái Khế, Thành phố Cần Thơ, Việt Nam
+Phường Ngũ Hành Sơn, Đà Nẵng	1	16.010798	108.253178	boundary	administrative	Phường Ngũ Hành Sơn, Hội An, Thành phố Đà Nẵng, 50510, Việt Nam
+Phường Ô Chợ Dừa, Hà Nội	1	21.0230507	105.8257551	boundary	administrative	Phường Ô Chợ Dừa, Thành phố Hà Nội, 11511, Việt Nam
+Phường Tân Đông Hiệp, Hồ Chí Minh	1	10.9364819	106.7656245	boundary	administrative	Phường Tân Đông Hiệp, Thành phố Hồ Chí Minh, 75311, Việt Nam
+Phường Thới Hòa, Hồ Chí Minh	1	11.0973827	106.6256887	boundary	administrative	Phường Thới Hòa, Thành phố Hồ Chí Minh, 75911, Việt Nam
+Phường An Hải, Đà Nẵng	1	16.0700623	108.2364217	boundary	administrative	Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam
+Phường Vĩnh Tuy, Hà Nội	1	20.9982944	105.8677016	boundary	administrative	Phường Vĩnh Tuy, Thành phố Hà Nội, 11622, Việt Nam
+Phường Phú Thượng, Hà Nội	1	21.0841737	105.8023529	boundary	administrative	Phường Phú Thượng, Thành phố Hà Nội, 11210, Việt Nam
+Phường Tây Mỗ, Hà Nội	1	21.0002596	105.7482306	boundary	administrative	Phường Tây Mỗ, Thành phố Hà Nội, 11209, Việt Nam
+Phường Hải Vân, Đà Nẵng	1	16.1347996	108.1148552	boundary	administrative	Phường Hải Vân, Thành phố Đà Nẵng, 50611, Việt Nam
+Phường Phú Thọ, Hồ Chí Minh	1	10.7658696	106.6546226	boundary	administrative	Phường Phú Thọ, Thành phố Hồ Chí Minh, 72625, Việt Nam
+Phường Dương Nội, Hà Nội	1	20.9752796	105.7510178	boundary	administrative	Phường Dương Nội, Thành phố Hà Nội, 12114, Việt Nam
+Phường Bình Lộc, Đồng Nai	1	10.9721223	107.2382769	boundary	administrative	Phường Bình Lộc, Long Khánh, Thành phố Đồng Nai, 76461, Việt Nam
+Phường Định Công, Hà Nội	1	20.9779202	105.8244431	boundary	administrative	Phường Định Công, Thành phố Hà Nội, 11717, Việt Nam
+Phường Hoàng Mai, Hà Nội	1	20.9741008	105.8621072	boundary	administrative	Phường Hoàng Mai, Văn Điển, Thành phố Hà Nội, 11720, Việt Nam
+Phường Xuân Đỉnh, Hà Nội	1	21.0657324	105.7956402	boundary	administrative	Phường Xuân Đỉnh, Thành phố Hà Nội, 11908, Việt Nam
+Phường Chợ Lớn, Hồ Chí Minh	1	10.7518172	106.658971	boundary	administrative	Phường Chợ Lớn, Thành phố Hồ Chí Minh, 72723, Việt Nam
+Phường Sơn Trà, Đà Nẵng	1	16.1021731	108.2485821	boundary	administrative	Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam
+Xã Cần Giờ, Hồ Chí Minh	1	10.4453092	106.8982036	boundary	administrative	Xã Cần Giờ, Thành phố Hồ Chí Minh, 72018, Việt Nam
+Phường Cát Lái, Hồ Chí Minh	1	10.7698786	106.7746914	boundary	administrative	Phường Cát Lái, Thành phố Hồ Chí Minh, 71115, Việt Nam
+Xã Phúc Thịnh, Hà Nội	1	21.1587267	105.8087258	boundary	administrative	Xã Phúc Thịnh, Thành phố Hà Nội, 12331, Việt Nam
+Phường Ngọc Hà, Hà Nội	1	21.0394508	105.8171166	boundary	administrative	Phường Ngọc Hà, Thành phố Hà Nội, 11119, Việt Nam
+Xã Nhơn Trạch, Đồng Nai	1	10.6957352	106.9219927	landuse	military	Trường Bắn súng Bộ binh Xã Nhơn Trạch, Phường Nhơn Trạch, Thành phố Đồng Nai, 76268, Việt Nam
+Xã Hưng Thuận, Tây Ninh	1	11.1651976	106.38486	boundary	administrative	Xã Hưng Thuận, Tỉnh Tây Ninh, Việt Nam
+Phường Hương An, Huế	1	16.4880495	107.5513833	boundary	administrative	Phường Hương An, Hương Thuỷ, Thành phố Huế, Việt Nam
+Phường Từ Liêm, Hà Nội	1	21.0216051	105.766512	boundary	administrative	Phường Từ Liêm, Thành phố Hà Nội, 12016, Việt Nam
+Phường Ninh Kiều, Cần Thơ	1	10.0334767	105.7804091	boundary	administrative	Phường Ninh Kiều, Thành phố Cần Thơ, 94000, Việt Nam
+Phường Đống Đa, Hà Nội	1	21.0107304	105.8182024	boundary	administrative	Phường Đống Đa, Thành phố Hà Nội, 11527, Việt Nam
+Phường Cửa Nam, Hà Nội	1	21.0231627	105.8508042	boundary	administrative	Phường Cửa Nam, Thành phố Hà Nội, 11018, Việt Nam
+Phường Tam Thắng, Hồ Chí Minh	1	10.363007	107.0930778	boundary	administrative	Phường Tam Thắng, Thành phố Hồ Chí Minh, 78224, Việt Nam
+Xã Thanh Trì, Hà Nội	1	20.9395485	105.8613378	boundary	administrative	Xã Thanh Trì, Thành phố Hà Nội, 12522, Việt Nam
+Phường Kim Liên, Hà Nội	1	21.0062911	105.8311553	boundary	administrative	Phường Kim Liên, Thành phố Hà Nội, 11520, Việt Nam
+Phường Buôn Ma Thuột, Đắk Lắk	1	12.6843232	108.0508288	boundary	administrative	Phường Buôn Ma Thuột, Buôn Ma Thuột, Tỉnh Đắk Lắk, 63107, Việt Nam
+Xã Hưng Long, Hồ Chí Minh	1	10.6485854	106.6497096	amenity	townhall	UBND xã Hưng Long (Cơ sở 2), Hưng Long - Quy Đức, Ấp 7, Hưng Long, Thành phố Hồ Chí Minh, 71812, Việt Nam
+Phường Bình Tây, Hồ Chí Minh	1	10.7494898	106.6475693	boundary	administrative	Phường Bình Tây, Thành phố Hồ Chí Minh, 73121, Việt Nam
+Phường Cam Ly - Đà Lạt, Lâm Đồng	1	11.9493056	108.4316972	boundary	administrative	Phường Cam Ly - Đà Lạt, Đà Lạt, Tỉnh Lâm Đồng, 66113, Việt Nam
+Phường Xuân Phương, Hà Nội	1	21.0312367	105.7479104	boundary	administrative	Phường Xuân Phương, Thành phố Hà Nội, 12008, Việt Nam
+Phường Phương Liệt, Hà Nội	1	20.9934972	105.8315495	boundary	administrative	Phường Phương Liệt, Thành phố Hà Nội, 11412, Việt Nam
+Phường Tân Uyên, Hồ Chí Minh	1	11.060063	106.797519	boundary	administrative	Phường Tân Uyên, Thành phố Hồ Chí Minh, 75419, Việt Nam
+Phường Giảng Võ, Hà Nội	1	21.0270926	105.8168301	boundary	administrative	Phường Giảng Võ, Thành phố Hà Nội, 11110, Việt Nam
+Phường Vũng Tàu, Hồ Chí Minh	1	10.348189	107.0753349	boundary	administrative	Phường Vũng Tàu, Thành phố Hồ Chí Minh, 78223, Việt Nam
+Xã Nghĩa Trụ, Hưng Yên	0					
+Phường Ba Đình, Hà Nội	1	21.0395325	105.836423	boundary	administrative	Phường Ba Đình, Thành phố Hà Nội, 11120, Việt Nam
+Phường Khương Đình, Hà Nội	1	20.9907278	105.8134673	boundary	administrative	Phường Khương Đình, Thành phố Hà Nội, 11410, Việt Nam
+Phường Phước Tân, Đồng Nai	1	10.8934856	106.907039	boundary	administrative	Phường Phước Tân, Đồng Nai, Thành phố Đồng Nai, 76132, Việt Nam
+Phường Tương Mai, Hà Nội	1	20.9899766	105.8528436	boundary	administrative	Phường Tương Mai, Thành phố Hà Nội, 11715, Việt Nam
+Phường Bình Hòa, Hồ Chí Minh	1	10.9053272	106.7283944	boundary	administrative	Phường Bình Hòa, Thành phố Hồ Chí Minh, 75208, Việt Nam
+Phường Long Hưng, Đồng Nai	1	10.8951094	106.8634611	boundary	administrative	Phường Long Hưng, Đồng Nai, Thành phố Đồng Nai, 76131, Việt Nam
+Phường Chương Mỹ, Hà Nội	1	20.9230945	105.7036533	boundary	administrative	Phường Chương Mỹ, Thành phố Hà Nội, 13438, Việt Nam
+Phường Thuận An, Hồ Chí Minh	1	10.9464008	106.6915677	boundary	administrative	Phường Thuận An, Thành phố Hồ Chí Minh, 75216, Việt Nam
+Xã Bình Mỹ, Hồ Chí Minh	1	10.9801665	106.6101596	boundary	administrative	Xã Bình Mỹ, Thành phố Hồ Chí Minh, 71611, Việt Nam
+Phường Kiến Hưng, Hà Nội	1	20.9509503	105.7853025	boundary	historic	Phường Kiến Hưng, Xã Đại Thanh, Thành phố Hà Nội, 12523, Việt Nam
+Phường Bến Thành, Hồ Chí Minh	1	10.7703806	106.6951066	boundary	administrative	Phường Bến Thành, Thành phố Hồ Chí Minh, 71009, Việt Nam
+Phường Hà Đông, Hà Nội	1	20.9732937	105.7787998	boundary	administrative	Phường Hà Đông, Thành phố Hà Nội, 12123, Việt Nam
+Xã An Khánh, Hà Nội	1	20.9833286	105.7083908	boundary	administrative	Xã An Khánh, Thành phố Hà Nội, 13219, Việt Nam
+Phường Thanh Xuân, Hà Nội	1	20.9983575	105.8042396	boundary	administrative	Phường Thanh Xuân, Thành phố Hà Nội, 11417, Việt Nam
+Phường Hồng Hà, Hà Nội	1	21.0485646	105.8524216	boundary	administrative	Phường Hồng Hà, Thành phố Hà Nội, 11025, Việt Nam
+Phường Bình Thủy, Cần Thơ	1	10.0721939	105.7528039	boundary	administrative	Phường Bình Thủy, Thành phố Cần Thơ, Việt Nam
+Xã Mỹ Lộc, Tây Ninh	1	10.5948755	106.6232722	boundary	administrative	Xã Mỹ Lộc, Tỉnh Tây Ninh, Việt Nam
+Đặc khu Phú Quốc, An Giang	1	10.2163457	103.9587878	boundary	administrative	Đặc khu Phú Quốc, Tỉnh An Giang, 92516, Việt Nam
+Phường Quy Nhơn, Gia Lai	1	13.7700566	109.2317824	boundary	administrative	Phường Quy Nhơn, Quy Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường Láng, Hà Nội	1	21.0211391	105.8047007	boundary	administrative	Phường Láng, Thành phố Hà Nội, 11528, Việt Nam
+Phường Hoàng Liệt, Hà Nội	1	20.9619101	105.83654	boundary	historic	Phường Hoàng Liệt, Thành phố Hà Nội, 11719, Việt Nam
+Phường Long Bình, Đồng Nai	1	10.9726546	106.8874294	boundary	administrative	Phường Long Bình, Đồng Nai, Thành phố Đồng Nai, 76134, Việt Nam
+Phường Điện Bàn Đông, Đà Nẵng	1	15.9316216	108.2703109	boundary	administrative	Phường Điện Bàn Đông, Hội An, Thành phố Đà Nẵng, 51427, Việt Nam
+Xã Lương Hòa, Tây Ninh	1	10.7009755	106.4526726	boundary	administrative	Xã Lương Hòa, Tỉnh Tây Ninh, Việt Nam
+Phường Sài Gòn, Hồ Chí Minh	1	10.7791966	106.6999282	boundary	administrative	Phường Sài Gòn, Thành phố Hồ Chí Minh, 71016, Việt Nam
+Xã Tân Nhựt, Hồ Chí Minh	1	10.6980597	106.5702672	boundary	administrative	Xã Tân Nhựt, Thành phố Hồ Chí Minh, 71816, Việt Nam
+Phường Rạch Dừa, Hồ Chí Minh	1	10.3909172	107.1024755	boundary	administrative	Phường Rạch Dừa, Thành phố Hồ Chí Minh, 78219, Việt Nam
+Phường Võ Cường, Bắc Ninh	1	21.1563105	106.0555627	highway	motorway	Đường cao tốc Nội Bài – Bắc Ninh, Khả Lễ, Phường Võ Cường, Kinh Bắc, Thành phố Bắc Ninh, Việt Nam
+Phường Long Tuyền, Cần Thơ	1	10.0253018	105.7200918	boundary	administrative	Phường Long Tuyền, Thành phố Cần Thơ, Việt Nam
+Phường Liên Chiểu, Đà Nẵng	1	16.0767069	108.1392444	boundary	administrative	Phường Liên Chiểu, Thành phố Đà Nẵng, 50612, Việt Nam
+Phường Phú Thủy, Lâm Đồng	1	10.932413	108.1126001	boundary	administrative	Phường Phú Thủy, Phan Thiết, Tỉnh Lâm Đồng, 77120, Việt Nam
+Xã Thái Mỹ, Hồ Chí Minh	1	11.0365575	106.4347063	boundary	administrative	Xã Thái Mỹ, Thành phố Hồ Chí Minh, 71625, Việt Nam
+Xã Phước An, Đồng Nai	1	10.6551986	106.937652	boundary	administrative	Xã Phước An, Thành phố Đồng Nai, 76267, Việt Nam
+Xã Sơn Đồng, Hà Nội	1	21.026965	105.7085827	boundary	administrative	Xã Sơn Đồng, Thành phố Hà Nội, 13224, Việt Nam
+Phường Tân Lập, Đắk Lắk	1	12.6855126	108.0938229	boundary	administrative	Phường Tân Lập, Buôn Ma Thuột, Tỉnh Đắk Lắk, 63119, Việt Nam
+Xã Gia Lâm, Hà Nội	1	21.002391	105.9515672	boundary	administrative	Xã Gia Lâm, Thành phố Hà Nội, 12428, Việt Nam
+Phường Mỹ Hào, Hưng Yên	1	20.9324532	106.05786	building	yes	Xí nghiệp Lưới điện cao thế Hưng Yên, 1, Phố Nối, Phường Mỹ Hào, Bần Yên Nhân, Yên Tập, 17519, Việt Nam
+Phường Quảng Phú, Đà Nẵng	1	15.5983959	108.4962642	boundary	administrative	Phường Quảng Phú, Tam Kỳ, Thành phố Đà Nẵng, 51120, Việt Nam
+Phường Xuân Hương - Đà Lạt, Lâm Đồng	1	11.9524083	108.4418061	boundary	administrative	Phường Xuân Hương - Đà Lạt, Đà Lạt, Tỉnh Lâm Đồng, Việt Nam
+Phường An Cựu, Huế	1	16.4506976	107.6025692	boundary	administrative	Phường An Cựu, Hương Thuỷ, Thành phố Huế, Việt Nam
+Xã Đại Phước, Đồng Nai	1	10.703614	106.7881984	boundary	administrative	Xã Đại Phước, Thành phố Đồng Nai, 76259, Việt Nam
+Phường Nam Nha Trang, Khánh Hòa	1	12.1964093	109.1713525	boundary	administrative	Phường Nam Nha Trang, Nha Trang, Tỉnh Khánh Hòa, Việt Nam
+Phường Yên Nghĩa, Hà Nội	1	20.9499151	105.7372532	boundary	historic	Phường Yên Nghĩa, Thành phố Hà Nội, Việt Nam
+Phường Phước Thắng, Hồ Chí Minh	1	10.411211	107.1568519	boundary	administrative	Phường Phước Thắng, Thành phố Hồ Chí Minh, 78225, Việt Nam
+Phường Lĩnh Nam, Hà Nội	1	20.9764947	105.8962454	boundary	administrative	Phường Lĩnh Nam, Thành phố Hà Nội, 11709, Việt Nam
+Xã Phú Hòa Đông, Hồ Chí Minh	1	10.9888412	106.5561493	boundary	administrative	Xã Phú Hòa Đông, Thành phố Hồ Chí Minh, 71616, Việt Nam
+Phường Ngô Quyền, Hải Phòng	1	20.8669098	106.7014839	boundary	administrative	Phường Ngô Quyền, Thành phố Hải Phòng, 04219, Việt Nam
+Phường Tây Nha Trang, Khánh Hòa	1	12.2675972	109.1624264	boundary	administrative	Phường Tây Nha Trang, Nha Trang, Tỉnh Khánh Hòa, Việt Nam
+Phường Lê Chân, Hải Phòng	1	20.8450107	106.676396	boundary	administrative	Phường Lê Chân, Thành phố Hải Phòng, 04721, Việt Nam
+Phường Hải An, Hải Phòng	1	20.8297762	106.7221091	boundary	administrative	Phường Hải An, Thành phố Hải Phòng, 04814, Việt Nam
+Phường Hồng Bàng, Hải Phòng	1	20.868587	106.6518479	boundary	administrative	Phường Hồng Bàng, Thành phố Hải Phòng, 04117, Việt Nam
+Xã Đức Trọng, Lâm Đồng	1	11.6868507	108.3503379	boundary	administrative	Xã Đức Trọng, Tỉnh Lâm Đồng, Việt Nam
+Phường Long Đức, Vĩnh Long	1	9.9762521	106.3445798	boundary	administrative	Phường Long Đức, Tỉnh Vĩnh Long, Việt Nam
+Phường Phước Hậu, Vĩnh Long	1	10.2526939	105.9410019	boundary	historic	Thành phố Vĩnh Long, Phường Tân Hạnh, Tỉnh Vĩnh Long, Việt Nam
+Phường Thanh Đức, Vĩnh Long	1	10.2526939	105.9410019	boundary	historic	Thành phố Vĩnh Long, Phường Tân Hạnh, Tỉnh Vĩnh Long, Việt Nam
+Xã Châu Thành, Tây Ninh	1	11.3306206	106.0466438	boundary	administrative	Xã Châu Thành, Tỉnh Tây Ninh, Việt Nam
+Phường Long Châu, Vĩnh Long	1	10.2484009	105.9641068	boundary	administrative	Phường Long Châu, Vĩnh Long, Tỉnh Vĩnh Long, Việt Nam
+Phường Châu Sơn, Ninh Bình	1	20.5077879	105.8907626	boundary	administrative	Phường Châu Sơn, Kiện Khê, Tỉnh Ninh Bình, Việt Nam
+Xã Đức Hòa, Tây Ninh	1	10.8226052	106.4567714	boundary	administrative	Xã Đức Hòa, Tỉnh Tây Ninh, Việt Nam
+Phường Xuân Hòa, Phú Thọ	1	21.3231545	105.7312879	boundary	administrative	Phường Xuân Hòa, Phúc Yên, Tỉnh Phú Thọ, Việt Nam
+Phường Xuân Trường - Đà Lạt, Lâm Đồng	1	11.8976997	108.5394587	boundary	administrative	Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam
+Phường Tân Hạnh, Vĩnh Long	1	10.2526939	105.9410019	boundary	historic	Thành phố Vĩnh Long, Phường Tân Hạnh, Tỉnh Vĩnh Long, Việt Nam
+Phường Vĩnh Tân, Hồ Chí Minh	1	11.1137826	106.7071581	boundary	administrative	Phường Vĩnh Tân, Thành phố Hồ Chí Minh, 75409, Việt Nam
+Xã An Nhơn Tây, Hồ Chí Minh	1	11.088628	106.5140228	boundary	administrative	Xã An Nhơn Tây, Thành phố Hồ Chí Minh, 71619, Việt Nam
+Phường Nha Trang, Khánh Hòa	1	12.2348769	109.1941443	boundary	administrative	Phường Nha Trang, Nha Trang, Tỉnh Khánh Hòa, Việt Nam
+Xã Đất Đỏ, Hồ Chí Minh	1	10.4899209	107.2696605	boundary	administrative	Xã Đất Đỏ, Thành phố Hồ Chí Minh, 78306, Việt Nam
+Phường Hoàn Kiếm, Hà Nội	1	21.0323032	105.8506925	boundary	administrative	Phường Hoàn Kiếm, Thành phố Hà Nội, 11024, Việt Nam
+Phường Phú Lương, Hà Nội	1	20.9384472	105.7718521	boundary	historic	Phường Phú Lương, Thạch Bích, Thành phố Hà Nội, 12120, Việt Nam
+Phường Vĩnh Hưng, Hà Nội	1	20.9911891	105.8828976	boundary	administrative	Phường Vĩnh Hưng, Thành phố Hà Nội, 11712, Việt Nam
+Phường Vỹ Dạ, Huế	1	16.4796817	107.5989146	boundary	administrative	Phường Vỹ Dạ, Hương Thuỷ, Thành phố Huế, Việt Nam
+Xã An Phước, Đồng Nai	1	10.8229117	106.9263466	boundary	administrative	Xã An Phước, Thành phố Đồng Nai, 76210, Việt Nam
+Xã Yên Xuân, Hà Nội	1	20.9739465	105.4788546	boundary	administrative	Xã Yên Xuân, Thành phố Hà Nội, 13132, Việt Nam
+Xã Thiên Lộc, Hà Nội	1	21.1258664	105.760677	boundary	administrative	Xã Thiên Lộc, Thành phố Hà Nội, 12332, Việt Nam
+Phường Thuận Hóa, Huế	1	16.4564881	107.5780488	railway	station	Huế, Kiệt 21 Bùi Thị Xuân, Tổ dân phố 27, Phường Thuận Hóa, Hương Thuỷ, Thành phố Huế, 54000, Việt Nam
+Xã Ngọc Hồi, Hà Nội	1	20.9128431	105.8337875	boundary	administrative	Xã Ngọc Hồi, Thành phố Hà Nội, 12516, Việt Nam
+Phường Minh Hưng, Đồng Nai	1	11.4754606	106.6151412	boundary	administrative	Phường Minh Hưng, Thành phố Đồng Nai, 67912, Việt Nam
+Xã Quang Minh, Hà Nội	1	21.1988786	105.7528702	boundary	administrative	Xã Quang Minh, Thành phố Hà Nội, 12907, Việt Nam
+Xã Bát Tràng, Hà Nội	1	20.9685527	105.9075268	boundary	administrative	Xã Bát Tràng, Thành phố Hà Nội, 12423, Việt Nam
+Phường Đông Ngạc, Hà Nội	1	21.07612	105.7789506	boundary	administrative	Phường Đông Ngạc, Thành phố Hà Nội, 11909, Việt Nam
+Phường Thượng Cát, Hà Nội	1	21.0862255	105.7489147	boundary	administrative	Phường Thượng Cát, Thành phố Hà Nội, 11912, Việt Nam
+Phường Phú Lợi, Cần Thơ	1	9.5987252	105.9810822	boundary	administrative	Phường Phú Lợi, Sóc Trăng, Thành phố Cần Thơ, Việt Nam
+Phường Tây Tựu, Hà Nội	1	21.0648277	105.7394807	boundary	administrative	Phường Tây Tựu, Di Trạch, Thành phố Hà Nội, 11914, Việt Nam
+Phường Hội An Đông, Đà Nẵng	1	15.878608	108.3639777	boundary	administrative	Phường Hội An Đông, Hội An, Thành phố Đà Nẵng, 51320, Việt Nam
+Xã An Viễn, Đồng Nai	1	10.9079321	107.0118495	boundary	administrative	Xã An Viễn, Thành phố Đồng Nai, 76320, Việt Nam
+Phường Bình Quới, Hồ Chí Minh	1	10.8273371	106.7368775	boundary	administrative	Phường Bình Quới, Thành phố Hồ Chí Minh, 72328, Việt Nam
+Phường Phú Mỹ, Hồ Chí Minh	1	10.6234749	107.0545699	boundary	administrative	Phường Phú Mỹ, Thành phố Hồ Chí Minh, 78706, Việt Nam
+Xã Bình Đức, Tây Ninh	1	10.6422137	106.4439575	boundary	administrative	Xã Bình Đức, Tỉnh Tây Ninh, Việt Nam
+Phường Bà Rịa, Hồ Chí Minh	1	10.4933475	107.1789121	boundary	administrative	Phường Bà Rịa, Thành phố Hồ Chí Minh, 78117, Việt Nam
+Xã Mỹ Yên, Tây Ninh	1	10.6414616	106.5349825	boundary	administrative	Xã Mỹ Yên, Tỉnh Tây Ninh, Việt Nam
+Phường Tam Long, Hồ Chí Minh	1	10.5215213	107.2062823	boundary	administrative	Phường Tam Long, Phước Hữu, Thành phố Hồ Chí Minh, 78118, Việt Nam
+Xã Diên Điền, Khánh Hòa	1	12.3011272	109.0967332	boundary	administrative	Xã Diên Điền, Nha Trang, Tỉnh Khánh Hòa, Việt Nam
+Phường Bắc Nha Trang, Khánh Hòa	1	12.2809499	109.19411	boundary	administrative	Phường Bắc Nha Trang, Nha Trang, Tỉnh Khánh Hòa, Việt Nam
+Phường Bình Cơ, Hồ Chí Minh	1	11.1145484	106.7534852	boundary	administrative	Phường Bình Cơ, Thành phố Hồ Chí Minh, 75418, Việt Nam
+Phường La Gi, Lâm Đồng	1	10.6857799	107.7534076	boundary	administrative	Phường La Gi, La Gi, Tỉnh Lâm Đồng, 77650, Việt Nam
+Phường Lâm Viên - Đà Lạt, Lâm Đồng	1	11.9752442	108.4731291	boundary	administrative	Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam
+Phường Lang Biang - Đà Lạt, Lâm Đồng	1	12.0093975	108.4260842	boundary	administrative	Phường Lang Biang - Đà Lạt, Lạc Dương, Tỉnh Lâm Đồng, 66200, Việt Nam
+Phường Phước Hội, Lâm Đồng	1	10.6497755	107.7501647	boundary	administrative	Phường Phước Hội, La Gi, Tỉnh Lâm Đồng, Việt Nam
+Phường Hà Nam, Ninh Bình	1	20.5835632	105.9394135	boundary	administrative	Phường Hà Nam, Tỉnh Ninh Bình, Việt Nam
+Xã Hưng Nguyên, Nghệ An	1	18.6725556	105.6298155	boundary	administrative	Xã Hưng Nguyên, Tỉnh Nghệ An, Việt Nam
+Phường 2 Bảo Lộc, Lâm Đồng	1	11.5540947	107.8057259	boundary	administrative	Phường 2 Bảo Lộc, Bảo Lộc, Tỉnh Lâm Đồng, Việt Nam
+Xã Nam Ban Lâm Hà, Lâm Đồng	1	11.6614957	108.1335279	boundary	administrative	Tỉnh Lâm Đồng, Việt Nam
+Xã Vĩnh Thanh, Hà Nội	1	21.1034963	105.8175451	boundary	administrative	Xã Vĩnh Thanh, Thành phố Hà Nội, 12333, Việt Nam
+Xã Đại Thanh, Hà Nội	1	20.9343343	105.8190047	boundary	administrative	Xã Đại Thanh, Thành phố Hà Nội, 12523, Việt Nam
+Phường Thanh Liệt, Hà Nội	1	20.9703922	105.8024692	boundary	administrative	Phường Thanh Liệt, Hữu Lê, Thành phố Hà Nội, 12510, Việt Nam
+Xã Nam Phù, Hà Nội	1	20.9191327	105.8864588	boundary	administrative	Xã Nam Phù, Thành phố Hà Nội, 12524, Việt Nam
+Phường An Biên, Hải Phòng	1	20.8300834	106.6800525	boundary	administrative	Phường An Biên, Thành phố Hải Phòng, 04707, Việt Nam
+Phường Hồng An, Hải Phòng	1	20.9118953	106.6050029	boundary	administrative	Phường Hồng An, Thành phố Hải Phòng, 04118, Việt Nam
+Phường Hưng Đạo, Hải Phòng	1	20.7950472	106.7058953	boundary	administrative	Phường Hưng Đạo, Thành phố Hải Phòng, 04907, Việt Nam
+Xã Bàu Bàng, Hồ Chí Minh	1	11.2734666	106.6057271	boundary	administrative	Xã Bàu Bàng, Thành phố Hồ Chí Minh, 75713, Việt Nam
+Phường Hội An, Đà Nẵng	1	15.879426	108.3325425	boundary	administrative	Phường Hội An, Hội An, Thành phố Đà Nẵng, 51319, Việt Nam
+Phường Hải Dương, Hải Phòng	1	20.9378653	106.3370574	boundary	administrative	Phường Hải Dương, Thành phố Hải Phòng, 03127, Việt Nam
+Phường Gia Viên, Hải Phòng	1	20.856022	106.6875207	railway	station	Hải Phòng, Phố Lương Khánh Thiện (Phố Ga), Cầu Đất, Phường Gia Viên, Thành phố Hải Phòng, 04213, Việt Nam
+Phường Quy Nhơn Nam, Gia Lai	1	13.7562898	109.2121316	boundary	administrative	Phường Quy Nhơn Nam, Quy Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường Ngã Bảy, Cần Thơ	1	9.7965376	105.824984	boundary	administrative	Phường Ngã Bảy, Thành phố Cần Thơ, Việt Nam
+Phường Mỹ Xuyên, Cần Thơ	1	9.5552048	105.9260099	boundary	administrative	Phường Mỹ Xuyên, Thành phố Cần Thơ, Việt Nam
+Phường Phú Khương, Vĩnh Long	1	10.2272245	106.4071974	boundary	administrative	Phường Phú Khương, Tỉnh Vĩnh Long, Việt Nam
+Phường Sóc Trăng, Cần Thơ	1	9.6275447	105.9951047	boundary	administrative	Phường Sóc Trăng, Thành phố Cần Thơ, 96113, Việt Nam
+Phường Phú Tân, Vĩnh Long	1	10.2693325	106.3962973	boundary	administrative	Phường Phú Tân, Tỉnh Vĩnh Long, Việt Nam
+Xã Tân Phú, Đồng Nai	1	11.2789538	107.4742147	highway	bus_stop	UBND Xã Phú Thanh, Quốc lộ 20, Khu phố 1, Phường Tân Phú, Thành phố Đồng Nai, 76806, Việt Nam
+Phường Quy Nhơn Bắc, Gia Lai	1	13.7957751	109.1716009	boundary	administrative	Phường Quy Nhơn Bắc, Diêu Trì, Tỉnh Gia Lai, Việt Nam
+Phường Hố Nai, Đồng Nai	1	10.9654844	106.9248596	boundary	administrative	Phường Hố Nai, Đồng Nai, Thành phố Đồng Nai, 76138, Việt Nam
+Xã Trảng Bom, Đồng Nai	1	10.9447898	107.0613507	highway	bus_stop	UBND Xã Trung Hòa, Quốc lộ 1, Khu công nghiệp Bàu Xéo, Phường Trảng Bom, Đông Hòa, Xã Hưng Thịnh, Thành phố Đồng Nai, 76322, Việt Nam
+Phường Chơn Thành, Đồng Nai	1	11.4163925	106.6155519	boundary	administrative	Phường Chơn Thành, Thành phố Đồng Nai, 67915, Việt Nam
+Xã Hoài Đức, Hà Nội	1	21.0630487	105.7061118	boundary	administrative	Xã Hoài Đức, Thành phố Hà Nội, 13226, Việt Nam
+Xã Bình Khánh, Hồ Chí Minh	1	10.6434608	106.7873732	boundary	administrative	Xã Bình Khánh, Thành phố Hồ Chí Minh, 73310, Việt Nam
+Xã Ngãi Giao, Hồ Chí Minh	1	10.6471352	107.2457958	boundary	administrative	Xã Ngãi Giao, Thành phố Hồ Chí Minh, 78606, Việt Nam
+Phường Thành Nhất, Đắk Lắk	1	12.6437385	108.0047747	boundary	administrative	Phường Thành Nhất, Ea Rang, Tỉnh Đắk Lắk, Việt Nam
+Xã Nhuận Đức, Hồ Chí Minh	1	11.0295859	106.4985555	boundary	administrative	Xã Nhuận Đức, Thành phố Hồ Chí Minh, 71618, Việt Nam
+Phường Phú Xuân, Huế	1	16.4784925	107.5796874	boundary	administrative	Phường Phú Xuân, Hương Thuỷ, Thành phố Huế, Việt Nam
+Xã Long Thành, Đồng Nai	1	11.4250903	106.5929566	shop	convenience	TH-Đức Thọ-Tổ 1- Ấp 6 Xã Minh Long- TT Chơn Thành- Bình Phước, Đường Tỉnh 749B, Khu phố 6, Phường Minh Hưng, Chơn Thành, Thành phố Đồng Nai, Việt Nam
+Phường Dương Kinh, Hải Phòng	1	20.7773054	106.7293245	boundary	administrative	Phường Dương Kinh, Thành phố Hải Phòng, 04912, Việt Nam
+Phường An Hải, Hải Phòng	1	20.8608834	106.6373233	boundary	administrative	Phường An Hải, Thành phố Hải Phòng, 04423, Việt Nam
+Phường Đại Mỗ, Hà Nội	1	20.9933193	105.7766692	boundary	administrative	Phường Đại Mỗ, Thành phố Hà Nội, 12010, Việt Nam
+Phường Yên Sở, Hà Nội	1	20.9638518	105.8658241	boundary	historic	Phường Yên Sở, Xã Thanh Trì, Thành phố Hà Nội, 12522, Việt Nam
+Phường Thủy Nguyên, Hải Phòng	1	20.9179864	106.6748497	boundary	administrative	Phường Thủy Nguyên, Thành phố Hải Phòng, 04344, Việt Nam
+Phường Trần Lãm, Hưng Yên	1	20.4451104	106.3519396	amenity	hospital	Bệnh viện Phục hồi chức năng Hưng Yên, Đường số 4 Trần Lãm, Tỉnh Hưng Yên, 06100, Việt Nam
+Xã Mê Linh, Hà Nội	1	21.1472274	105.7346206	boundary	administrative	Xã Mê Linh, Thành phố Hà Nội, 12923, Việt Nam
+Phường Tân Ninh, Tây Ninh	1	11.3136555	106.0966969	place	city	Tây Ninh, Phường Tân Ninh, Tỉnh Tây Ninh, 84060, Việt Nam
+Xã Thạnh Xuân, Cần Thơ	1	9.935363	105.6969204	boundary	administrative	Xã Thạnh Xuân, Thành phố Cần Thơ, Việt Nam
+Phường Thới An Đông, Cần Thơ	1	10.0781622	105.6867063	boundary	administrative	Phường Thới An Đông, Thành phố Cần Thơ, Việt Nam
+Xã Châu Thành, Cần Thơ	1	9.9422494	105.8668341	boundary	administrative	Xã Châu Thành, Thành phố Cần Thơ, Việt Nam
+Xã Mỹ An Hưng, Đồng Tháp	1	10.4049546	105.6044461	boundary	administrative	Xã Mỹ An Hưng, Tỉnh Đồng Tháp, Việt Nam
+Xã Xuyên Mộc, Hồ Chí Minh	1	10.5498373	107.4597728	boundary	administrative	Xã Xuyên Mộc, Thành phố Hồ Chí Minh, 78518, Việt Nam
+Xã Tân Thới, Đồng Tháp	1	10.2734362	106.5836957	boundary	administrative	Xã Tân Thới, Tỉnh Đồng Tháp, Việt Nam
+Xã Rạch Kiến, Tây Ninh	1	10.60513	106.5738079	boundary	administrative	Xã Rạch Kiến, Tỉnh Tây Ninh, Việt Nam
+Phường Trung An, Đồng Tháp	1	10.3698737	106.3244205	boundary	administrative	Phường Trung An, Tỉnh Đồng Tháp, Việt Nam
+Xã Cần Đước, Tây Ninh	1	10.488095	106.5888989	boundary	administrative	Xã Cần Đước, Tỉnh Tây Ninh, Việt Nam
+Phường Rạch Giá, An Giang	1	9.9971685	105.0924414	boundary	administrative	Phường Rạch Giá, Rạch Giá, Tỉnh An Giang, 91118, Việt Nam
+Phường An Xuyên, Cà Mau	1	9.2218303	105.1784503	boundary	administrative	Phường An Xuyên, Tỉnh Cà Mau, 98100, Việt Nam
+Phường Vĩnh Trạch, Cà Mau	1	9.2982382	105.7739826	boundary	administrative	Phường Vĩnh Trạch, Tỉnh Cà Mau, Việt Nam
+Phường Long Khánh, Đồng Nai	1	10.9261189	107.24822	boundary	administrative	Phường Long Khánh, Long Khánh, Thành phố Đồng Nai, 76471, Việt Nam
+Phường Bình Phước, Đồng Nai	1	11.5374934	106.9021465	boundary	administrative	Phường Bình Phước, Đồng Xoài, Thành phố Đồng Nai, 67114, Việt Nam
+Xã Tân Trụ, Tây Ninh	1	10.5154391	106.5103978	boundary	administrative	Xã Tân Trụ, Châu Thành, Tỉnh Tây Ninh, Việt Nam
+Phường Kinh Bắc, Bắc Ninh	1	21.1784838	106.0562047	railway	station	Bắc Ninh, Phố Thành Bắc, Khu tâp thể Trường Sĩ quan Chính trị, Ninh Xá 2, Phường Kinh Bắc, Kinh Bắc, Thành phố Bắc Ninh, Việt Nam
+Phường Trảng Bàng, Tây Ninh	1	11.026506	106.3223474	boundary	administrative	Phường Trảng Bàng, Tỉnh Tây Ninh, 89150, Việt Nam
+Xã Long Hải, Hồ Chí Minh	1	10.4039451	107.2307547	boundary	administrative	Xã Long Hải, Thành phố Hồ Chí Minh, 78412, Việt Nam
+Xã Long Điền, Hồ Chí Minh	1	10.4851113	107.2119218	boundary	administrative	Xã Long Điền, Thành phố Hồ Chí Minh, 78406, Việt Nam
+Phường Hưng Phú, Cần Thơ	1	10.0107745	105.8039913	boundary	administrative	Phường Hưng Phú, Thành phố Cần Thơ, Việt Nam
+Phường Bình Minh, Tây Ninh	1	11.3656049	106.1296188	boundary	historic	Thành phố Tây Ninh, Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam
+Phường Tân An, Tây Ninh	1	10.5253866	106.4128542	boundary	administrative	Phường Tân An, Tỉnh Tây Ninh, Việt Nam
+Xã Đồng Sơn, Đồng Tháp	1	10.394988	106.5670272	boundary	administrative	Xã Đồng Sơn, Tỉnh Đồng Tháp, Việt Nam
+Xã Long Bình, Đồng Tháp	1	10.3082012	106.6373503	boundary	administrative	Xã Long Bình, Tỉnh Đồng Tháp, Việt Nam
+Xã Cái Bè, Đồng Tháp	1	10.361666	105.997177	boundary	administrative	Xã Cái Bè, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Nhuận Đông, Đồng Tháp	1	10.2147492	105.8425087	boundary	administrative	Xã Tân Nhuận Đông, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Phú Trung, Đồng Tháp	1	10.2667	105.75	boundary	administrative	Xã Tân Phú Trung, Tỉnh Đồng Tháp, Việt Nam
+Xã Bình Ninh, Đồng Tháp	1	10.3230579	106.4555539	boundary	administrative	Xã Bình Ninh, Tỉnh Đồng Tháp, Việt Nam
+Xã Chợ Gạo, Đồng Tháp	1	10.367586	106.4286911	boundary	administrative	Xã Chợ Gạo, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Thuận Bình, Đồng Tháp	1	10.3919094	106.4654308	boundary	administrative	Xã Tân Thuận Bình, Tỉnh Đồng Tháp, Việt Nam
+Xã Thanh Mỹ, Đồng Tháp	1	10.4402229	105.855507	boundary	administrative	Xã Thanh Mỹ, Tỉnh Đồng Tháp, Việt Nam
+Xã Lai Vung, Đồng Tháp	1	10.256645	105.5932863	boundary	administrative	Xã Lai Vung, Tỉnh Đồng Tháp, 81768, Việt Nam
+Xã Tân Hương, Đồng Tháp	1	10.4855165	106.3477246	boundary	administrative	Xã Tân Hương, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Đông, Đồng Tháp	1	10.4292737	106.705165	boundary	administrative	Xã Tân Đông, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Dương, Đồng Tháp	1	10.2799081	105.7164348	boundary	administrative	Xã Tân Dương, Tỉnh Đồng Tháp, Việt Nam
+Xã Lấp Vò, Đồng Tháp	1	10.3623994	105.5228555	boundary	administrative	Xã Lấp Vò, Tỉnh Đồng Tháp, Việt Nam
+Phường Xuân Lập, Đồng Nai	1	10.9297065	107.1865885	boundary	administrative	Phường Xuân Lập, Long Khánh, Thành phố Đồng Nai, 76468, Việt Nam
+Phường Bảo Vinh, Đồng Nai	1	10.9385215	107.2697648	boundary	administrative	Phường Bảo Vinh, Long Khánh, Thành phố Đồng Nai, 76459, Việt Nam
+Phường Hàng Gòn, Đồng Nai	1	10.8700641	107.2284101	boundary	administrative	Phường Hàng Gòn, Long Khánh, Thành phố Đồng Nai, 76470, Việt Nam
+Xã Châu Thành, Đồng Tháp	1	10.4340644	106.3307537	boundary	administrative	Xã Châu Thành, Tỉnh Đồng Tháp, Việt Nam
+Xã Phú Hựu, Đồng Tháp	1	10.2417736	105.8683117	boundary	administrative	Xã Phú Hựu, Tỉnh Đồng Tháp, Việt Nam
+Phường Đồng Xoài, Đồng Nai	1	11.5270864	106.862642	boundary	administrative	Phường Đồng Xoài, Đồng Xoài, Thành phố Đồng Nai, 67115, Việt Nam
+Phường Bình Long, Đồng Nai	1	11.6253305	106.6041854	boundary	administrative	Phường Bình Long, Thành phố Đồng Nai, 67862, Việt Nam
+Phường Thới Sơn, Đồng Tháp	1	10.3406955	106.3509839	boundary	administrative	Phường Thới Sơn, Tỉnh Đồng Tháp, Việt Nam
+Phường Mỹ Tho, Đồng Tháp	1	10.3513191	106.3713055	boundary	administrative	Phường Mỹ Tho, Tỉnh Đồng Tháp, Việt Nam
+Phường Sa Đéc, Đồng Tháp	1	10.330739	105.7388425	boundary	administrative	Phường Sa Đéc, Tỉnh Đồng Tháp, 81800, Việt Nam
+Phường Bình Xuân, Đồng Tháp	1	10.4032719	106.6404559	boundary	administrative	Phường Bình Xuân, Tỉnh Đồng Tháp, Việt Nam
+Phường Đạo Thạnh, Đồng Tháp	1	10.3770586	106.3606868	boundary	administrative	Phường Đạo Thạnh, Tỉnh Đồng Tháp, Việt Nam
+Phường Mỹ Phong, Đồng Tháp	1	10.3695747	106.3872459	boundary	administrative	Phường Mỹ Phong, Tỉnh Đồng Tháp, Việt Nam
+Phường Mỹ Trà, Đồng Tháp	1	10.4614684	105.6446546	boundary	administrative	Phường Mỹ Trà, Cao Lãnh, Tỉnh Đồng Tháp, Việt Nam
+Xã Tân Phước 2, Đồng Tháp	1	10.5284346	106.1446298	boundary	administrative	Xã Tân Phước 2, Tỉnh Đồng Tháp, Việt Nam
+Phường Cao Lãnh, Đồng Tháp	1	10.4562617	105.6329173	boundary	administrative	Phường Cao Lãnh, Cao Lãnh, Tỉnh Đồng Tháp, Việt Nam
+Phường Tam Phước, Đồng Nai	1	10.8630443	106.9245163	boundary	administrative	Phường Tam Phước, Đồng Nai, Thành phố Đồng Nai, 76133, Việt Nam
+Phường Ea Kao, Đắk Lắk	1	12.5976185	108.0350185	boundary	administrative	Phường Ea Kao, Thôn 3, Tỉnh Đắk Lắk, Việt Nam
+Xã Thống Nhất, Đồng Nai	1	11.1073083	107.1479495	boundary	administrative	Xã Thống Nhất, Thành phố Đồng Nai, 76323, Việt Nam
+Xã Dầu Giây, Đồng Nai	1	10.9383516	107.101648	highway	bus_stop	UBND Xã Hưng Lộc, Quốc lộ 1, Phường Dầu Giây, Hưng Thịnh, Xã Hưng Thịnh, Thành phố Đồng Nai, 76322, Việt Nam
+Xã Bàu Hàm, Đồng Nai	1	11.0264318	107.0779144	boundary	administrative	Xã Bàu Hàm, Thành phố Đồng Nai, 76309, Việt Nam
+Xã Hưng Thịnh, Đồng Nai	1	10.9314452	107.065928	boundary	administrative	Xã Hưng Thịnh, Thành phố Đồng Nai, 76322, Việt Nam
+Xã Bình Minh, Đồng Nai	1	10.9667825	106.9638274	boundary	administrative	Xã Bình Minh, Thành phố Đồng Nai, 76315, Việt Nam
+Phường Bình Kiến, Đắk Lắk	1	13.1256074	109.2792547	boundary	administrative	Phường Bình Kiến, Tuy Hòa, Tỉnh Đắk Lắk, 56120, Việt Nam
+Xã Sông Ray, Đồng Nai	1	10.7170752	107.3290432	boundary	administrative	Xã Sông Ray, Thành phố Đồng Nai, 76509, Việt Nam
+Xã Cẩm Mỹ, Đồng Nai	1	10.8066161	107.2669043	boundary	administrative	Xã Cẩm Mỹ, Thành phố Đồng Nai, 76519, Việt Nam
+Phường Đông Hòa, Đắk Lắk	1	12.9929344	109.3297256	boundary	administrative	Phường Đông Hòa, Đông Hòa, Tỉnh Đắk Lắk, Việt Nam
+Phường Xuân Đài, Đắk Lắk	1	13.3972811	109.2131768	boundary	administrative	Phường Xuân Đài, Sông Cầu, Tỉnh Đắk Lắk, Việt Nam
+Phường Sông Cầu, Đắk Lắk	1	13.4556972	109.2227551	boundary	administrative	Phường Sông Cầu, Sông Cầu, Tỉnh Đắk Lắk, Việt Nam
+Phường Tuy Hòa, Đắk Lắk	1	13.0846393	109.2995948	boundary	administrative	Phường Tuy Hòa, Tuy Hòa, Tỉnh Đắk Lắk, 62000, Việt Nam
+Phường Phú Yên, Đắk Lắk	1	13.051677	109.310371	boundary	administrative	Phường Phú Yên, Tỉnh Đắk Lắk, Việt Nam
+Xã Long Phước, Đồng Nai	1	10.7176186	107.0204105	boundary	administrative	Xã Long Phước, Thành phố Đồng Nai, 76213, Việt Nam
+Xã Lộc Ninh, Đồng Nai	1	11.885675	106.6116026	shop	convenience	Th-Gái Thảo-Ấp 5a-xã Lộc Tấn-Lộc Ninh-Bình Phước, Quốc lộ 13, Ấp 5C, Xã Lộc Tấn, Thành phố Đồng Nai, 67612, Việt Nam
+Xã Lộc Hưng, Đồng Nai	1	11.7834679	106.6547828	boundary	administrative	Xã Lộc Hưng, Thành phố Đồng Nai, 67616, Việt Nam
+Xã Phước Thái, Đồng Nai	1	10.6824033	107.069276	boundary	administrative	Xã Phước Thái, Thành phố Đồng Nai, 76214, Việt Nam
+Xã Xuân Lộc, Đồng Nai	1	10.9285743	107.2434621	amenity	clinic	Trung tâm Y tế Thị xã Long Khánh, Cách Mạng Tháng Tám, Khu phố Xuân Lộc, Phường Long Khánh, Long Khánh, Thành phố Đồng Nai, Việt Nam
+Phường Hội An Tây, Đà Nẵng	1	15.8973636	108.3108797	boundary	administrative	Phường Hội An Tây, Hội An, Thành phố Đà Nẵng, 51321, Việt Nam
+Xã Đồng Tâm, Đồng Nai	1	11.5750109	107.0292644	boundary	administrative	Xã Đồng Tâm, Thành phố Đồng Nai, 67213, Việt Nam
+Phường Bàn Thạch, Đà Nẵng	1	15.5852472	108.4672092	boundary	administrative	Phường Bàn Thạch, Tam Kỳ, Thành phố Đà Nẵng, 51121, Việt Nam
+Phường Hương Trà, Đà Nẵng	1	15.559363	108.5097489	boundary	administrative	Phường Hương Trà, Tam Kỳ, Thành phố Đà Nẵng, 51122, Việt Nam
+Xã Phú Lý, Đồng Nai	1	11.37583	107.1349407	boundary	administrative	Xã Phú Lý, Thành phố Đồng Nai, 76908, Việt Nam
+Xã Trị An, Đồng Nai	1	11.0964454	107.043348	landuse	residential	Cư xá Nhà máy Thuỷ điện Trị An, Vĩnh An 8, Phường Trị An, Thành phố Đồng Nai, 76910, Việt Nam
+Xã Ô Loan, Đắk Lắk	1	13.2547048	109.2581762	boundary	administrative	Xã Ô Loan, Tỉnh Đắk Lắk, Việt Nam
+Xã Phú Hòa 2, Đắk Lắk	1	13.1014272	109.1964097	boundary	administrative	Xã Phú Hòa 2, Tỉnh Đắk Lắk, Việt Nam
+Xã Krông Pắc, Đắk Lắk	1	12.701083	108.3061023	boundary	administrative	Xã Krông Pắc, Tỉnh Đắk Lắk, Việt Nam
+Phường Điện Bàn Bắc, Đà Nẵng	1	15.9319238	108.1943582	boundary	administrative	Phường Điện Bàn Bắc, Hội An, Thành phố Đà Nẵng, 51429, Việt Nam
+Phường Điện Bàn, Đà Nẵng	1	15.8891786	108.2492516	boundary	administrative	Phường Điện Bàn, Thành phố Đà Nẵng, 51426, Việt Nam
+Phường An Thắng, Đà Nẵng	1	15.9059975	108.2253705	boundary	administrative	Phường An Thắng, Hội An, Thành phố Đà Nẵng, 51428, Việt Nam
+Phường Tam Kỳ, Đà Nẵng	1	15.5637942	108.4821958	boundary	administrative	Phường Tam Kỳ, Tam Kỳ, Thành phố Đà Nẵng, 51119, Việt Nam
+Xã Ea Phê, Đắk Lắk	1	12.7253077	108.3616195	boundary	administrative	Xã Ea Phê, Tỉnh Đắk Lắk, Việt Nam
+Xã Cuôr Đăng, Đắk Lắk	1	12.7754073	108.1770878	boundary	administrative	Xã Cuôr Đăng, Tỉnh Đắk Lắk, Việt Nam
+Xã Ea Nuôl, Đắk Lắk	1	12.74153	107.9373101	boundary	administrative	Xã Ea Nuôl, Tỉnh Đắk Lắk, Việt Nam
+Xã Xuân Hòa, Đồng Nai	1	10.8757813	107.4858473	boundary	administrative	Xã Xuân Hòa, Thành phố Đồng Nai, 76619, Việt Nam
+Xã Phú Túc, Vĩnh Long	1	10.2946542	106.3018701	boundary	administrative	Xã Phú Túc, Tỉnh Vĩnh Long, Việt Nam
+Phường Tiến Thành, Lâm Đồng	1	10.9192614	108.0845061	boundary	administrative	Phường Tiến Thành, Phan Thiết, Tỉnh Lâm Đồng, Việt Nam
+Xã Giao Long, Vĩnh Long	1	10.3015826	106.406599	boundary	administrative	Xã Giao Long, Tỉnh Vĩnh Long, 86000, Việt Nam
+Xã Mỹ Thuận, Vĩnh Long	1	10.1333801	105.8187729	boundary	administrative	Xã Mỹ Thuận, Tỉnh Vĩnh Long, Việt Nam
+Xã Ba Tri, Vĩnh Long	1	10.0421451	106.5934959	boundary	administrative	Xã Ba Tri, Tỉnh Vĩnh Long, Việt Nam
+Phường Ninh Thạnh, Tây Ninh	1	11.3656049	106.1296188	boundary	historic	Thành phố Tây Ninh, Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam
+Xã Tiên Thủy, Vĩnh Long	1	10.2729336	106.2511426	boundary	administrative	Xã Tiên Thủy, Tỉnh Vĩnh Long, Việt Nam
+Xã Long Hồ, Vĩnh Long	1	10.1834173	105.9984948	boundary	administrative	Xã Long Hồ, Tỉnh Vĩnh Long, Việt Nam
+Phường 3 Bảo Lộc, Lâm Đồng	1	11.5328414	107.7814033	boundary	administrative	Phường 3 Bảo Lộc, Tân Bình, Tỉnh Lâm Đồng, 66464, Việt Nam
+Xã Phú Quới, Vĩnh Long	1	10.173236	105.9213496	boundary	administrative	Xã Phú Quới, Tỉnh Vĩnh Long, 85216, Việt Nam
+Phường BLao, Lâm Đồng	0					
+Xã Hưng Khánh Trung, Vĩnh Long	1	10.1836144	106.2450913	boundary	administrative	Xã Hưng Khánh Trung, Tỉnh Vĩnh Long, Việt Nam
+Phường Bình Thuận, Lâm Đồng	1	10.9375322	108.0877776	boundary	administrative	Phường Bình Thuận, Phan Thiết, Tỉnh Lâm Đồng, Việt Nam
+Phường Hàm Thắng, Lâm Đồng	1	10.9469292	108.1069922	boundary	administrative	Phường Hàm Thắng, Phan Thiết, Tỉnh Lâm Đồng, Việt Nam
+Phường Mũi Né, Lâm Đồng	1	10.9356073	108.2863836	boundary	administrative	Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam
+Phường Phan Thiết, Lâm Đồng	1	10.9237144	108.0981072	boundary	administrative	Phường Phan Thiết, Phan Thiết, Tỉnh Lâm Đồng, Việt Nam
+Xã Giồng Trôm, Vĩnh Long	1	10.1589389	106.5035598	boundary	administrative	Xã Giồng Trôm, Tỉnh Vĩnh Long, Việt Nam
+Xã Hải Hậu, Ninh Bình	1	20.2037942	106.2816508	boundary	administrative	Xã Hải Hậu, Yên Định, Tỉnh Ninh Bình, Việt Nam
+Phường Long An, Tây Ninh	1	10.5426616	106.4096159	boundary	administrative	Phường Long An, Tỉnh Tây Ninh, Việt Nam
+Phường Khánh Hậu, Tây Ninh	1	10.5181471	106.3792488	boundary	administrative	Phường Khánh Hậu, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Hải, Lâm Đồng	1	10.7450552	107.8305158	boundary	administrative	Xã Tân Hải, Tỉnh Lâm Đồng, Việt Nam
+Phường Trường Vinh, Nghệ An	1	18.6595616	105.6970309	boundary	administrative	Phường Trường Vinh, Tỉnh Nghệ An, Việt Nam
+Xã Bình Phước, Vĩnh Long	1	10.1938991	106.0395304	boundary	administrative	Xã Bình Phước, Tỉnh Vĩnh Long, Việt Nam
+Xã Tân Long Hội, Vĩnh Long	1	10.1394328	106.0716419	boundary	administrative	Xã Tân Long Hội, Tỉnh Vĩnh Long, Việt Nam
+Phường Bảo An, Khánh Hòa	1	11.5775453	108.9787805	boundary	administrative	Phường Bảo An, Phan Rang – Tháp Chàm, Tỉnh Khánh Hòa, Việt Nam
+Phường Ninh Chử, Khánh Hòa	1	11.5987491	109.0312137	boundary	administrative	Phường Ninh Chử, Phan Rang – Tháp Chàm, Tỉnh Khánh Hòa, Việt Nam
+Phường Đông Hải, Khánh Hòa	1	11.5621719	109.0129095	boundary	administrative	Phường Đông Hải, Phan Rang – Tháp Chàm, Tỉnh Khánh Hòa, Việt Nam
+Xã Nam Ninh Hòa, Khánh Hòa	1	12.4353408	109.0697373	boundary	administrative	Xã Nam Ninh Hòa, Tỉnh Khánh Hòa, Việt Nam
+Xã Tân Định, Khánh Hòa	1	12.4942435	109.0702159	boundary	administrative	Xã Tân Định, Tỉnh Khánh Hòa, Việt Nam
+Xã Bắc Hà, Lào Cai	1	22.5244582	104.3100208	boundary	administrative	Xã Bắc Hà, Tỉnh Lào Cai, Việt Nam
+Phường Lào Cai, Lào Cai	1	22.4922679	103.9783871	railway	station	Lào Cai, Phố Khánh Yên, Phường Lào Cai, Lào Cai, Tỉnh Lào Cai, 31100, Việt Nam
+Xã Bảo Lâm 4, Lâm Đồng	1	11.7644564	107.8305654	boundary	administrative	Xã Bảo Lâm 4, Tỉnh Lâm Đồng, Việt Nam
+Xã Hải Ninh, Lâm Đồng	1	11.3142182	108.5025912	boundary	administrative	Xã Hải Ninh, Tỉnh Lâm Đồng, Việt Nam
+Xã Cư Jút, Lâm Đồng	1	12.5974233	107.8487696	boundary	administrative	Xã Cư Jút, Tỉnh Lâm Đồng, Việt Nam
+Xã Bảo Thuận, Lâm Đồng	1	11.491804	108.1417957	boundary	administrative	Xã Bảo Thuận, Tỉnh Lâm Đồng, Việt Nam
+Xã Di Linh, Lâm Đồng	1	11.5473964	108.0341361	boundary	administrative	Xã Di Linh, Tỉnh Lâm Đồng, Việt Nam
+Xã Gia Hiệp, Lâm Đồng	1	11.5114746	108.2255966	boundary	administrative	Xã Gia Hiệp, Tỉnh Lâm Đồng, Việt Nam
+Xã Hàm Liêm, Lâm Đồng	1	11.0123956	108.084828	boundary	administrative	Xã Hàm Liêm, Tỉnh Lâm Đồng, Việt Nam
+Xã Nam Phước, Đà Nẵng	1	15.8276724	108.2577288	boundary	administrative	Xã Nam Phước, Thành phố Đà Nẵng, 51506, Việt Nam
+Phường Cái Vồn, Vĩnh Long	1	10.018573	105.8315299	boundary	administrative	Phường Cái Vồn, Tỉnh Vĩnh Long, Việt Nam
+Phường Tân Ngãi, Vĩnh Long	1	10.2582401	105.9110345	boundary	administrative	Phường Tân Ngãi, Vĩnh Long, Tỉnh Vĩnh Long, Việt Nam
+Xã Hàm Thuận, Lâm Đồng	1	11.0733078	108.0785076	boundary	administrative	Xã Hàm Thuận, Tỉnh Lâm Đồng, Việt Nam
+Phường An Hội, Vĩnh Long	1	10.2009202	106.3727946	boundary	administrative	Phường An Hội, Tỉnh Vĩnh Long, 07584, Việt Nam
+Xã Hiệp Thạnh, Lâm Đồng	1	11.8094415	108.4187584	boundary	administrative	Xã Hiệp Thạnh, Tỉnh Lâm Đồng, Việt Nam
+Xã Tà Hine, Lâm Đồng	1	11.5654798	108.3635312	boundary	administrative	Xã Tà Hine, Tỉnh Lâm Đồng, Việt Nam
+Phường Bến Tre, Vĩnh Long	1	10.2304648	106.3402017	boundary	administrative	Phường Bến Tre, Tỉnh Vĩnh Long, Việt Nam
+Phường 1 Bảo Lộc, Lâm Đồng	1	11.5507806	107.8087773	boundary	administrative	Phường 1 Bảo Lộc, Bảo Lộc, Tỉnh Lâm Đồng, 66456, Việt Nam
+Xã Long Hiệp, Vĩnh Long	1	9.7168274	106.3566307	boundary	administrative	Xã Long Hiệp, Tỉnh Vĩnh Long, Việt Nam
+Xã Tiểu Cần, Vĩnh Long	1	9.8402585	106.1728568	boundary	administrative	Xã Tiểu Cần, Tỉnh Vĩnh Long, Việt Nam
+Xã Song Phú, Vĩnh Long	1	10.102614	105.8911636	boundary	administrative	Xã Song Phú, Tỉnh Vĩnh Long, Việt Nam
+Phường Tam Bình, Vĩnh Long	1	10.0699081	105.8136246	leisure	park	Trung Tâm Hành Chính Phường Bình Minh, 194, Phường Bình Minh, Tỉnh Vĩnh Long, 94111, Việt Nam
+Xã Phúc Thọ Lâm Hà, Lâm Đồng	1	11.7850965	108.0460951	boundary	administrative	Xã Phúc Thọ Lâm Hà, Tỉnh Lâm Đồng, Việt Nam
+Xã Hàm Thuận Nam, Lâm Đồng	1	10.8534927	107.9056193	boundary	administrative	Xã Hàm Thuận Nam, Tỉnh Lâm Đồng, 77706, Việt Nam
+Xã Tuyên Quang, Lâm Đồng	1	10.9154226	108.049077	boundary	administrative	Xã Tuyên Quang, Tỉnh Lâm Đồng, Việt Nam
+Phường Trà Vinh, Vĩnh Long	1	9.9220129	106.3381726	boundary	administrative	Phường Trà Vinh, Tỉnh Vĩnh Long, Việt Nam
+Phường Nguyệt Hóa, Vĩnh Long	1	9.9333987	106.3121888	boundary	administrative	Phường Nguyệt Hóa, Tỉnh Vĩnh Long, Việt Nam
+Phường Hòa Thuận, Vĩnh Long	1	9.9465559	106.3679185	boundary	administrative	Phường Hòa Thuận, Tỉnh Vĩnh Long, Việt Nam
+Phường Sơn Đông, Vĩnh Long	1	10.2714275	106.3393737	boundary	administrative	Phường Sơn Đông, Tỉnh Vĩnh Long, 86116, Việt Nam
+Xã Lạc Dương, Lâm Đồng	1	12.13695	108.6121043	boundary	administrative	Xã Lạc Dương, Tỉnh Lâm Đồng, Việt Nam
+Đặc khu Phú Quý, Lâm Đồng	1	10.5261323	108.9429015	boundary	administrative	Đặc khu Phú Quý, Tỉnh Lâm Đồng, Việt Nam
+Xã Liên Hương, Lâm Đồng	1	11.2636209	108.7159121	boundary	administrative	Xã Liên Hương, Tỉnh Lâm Đồng, Việt Nam
+Xã Phan Rí Cửa, Lâm Đồng	1	11.1890156	108.5985882	boundary	administrative	Xã Phan Rí Cửa, Tỉnh Lâm Đồng, Việt Nam
+Xã DRan, Lâm Đồng	0					
+Xã Đơn Dương, Lâm Đồng	1	11.7383055	108.4418282	boundary	administrative	Xã Đơn Dương, Tỉnh Lâm Đồng, Việt Nam
+Xã Đạ Huoai, Lâm Đồng	1	11.4333338	107.5250087	boundary	administrative	Xã Đạ Huoai, Tỉnh Lâm Đồng, Việt Nam
+Xã Kiến Đức, Lâm Đồng	1	11.9222737	107.5413275	boundary	administrative	Xã Kiến Đức, Tỉnh Lâm Đồng, Việt Nam
+Xã Hoài Đức, Lâm Đồng	1	11.1632437	107.4883511	boundary	administrative	Xã Hoài Đức, Tỉnh Lâm Đồng, Việt Nam
+Phường Nam Hoa Lư, Ninh Bình	1	20.2420727	105.974559	railway	station	Ninh Bình, Đuờng Nguyễn Huệ, Nam Thành, Hoa Lư, Phường Hoa Lư, Tỉnh Ninh Bình, 08000, Việt Nam
+Phường Nam Định, Ninh Bình	1	20.4322072	106.1744252	boundary	administrative	Phường Nam Định, Tỉnh Ninh Bình, 42000, Việt Nam
+Phường Gia Lộc, Tây Ninh	1	11.0981015	106.338099	boundary	administrative	Phường Gia Lộc, Tỉnh Tây Ninh, Việt Nam
+Phường Long Hoa, Tây Ninh	1	11.2582621	106.1710353	boundary	administrative	Phường Long Hoa, Tỉnh Tây Ninh, 84060, Việt Nam
+Phường Hòa Thành, Tây Ninh	1	11.2586826	106.1168118	boundary	administrative	Phường Hòa Thành, Tỉnh Tây Ninh, Việt Nam
+Xã Truông Mít, Tây Ninh	1	11.2033758	106.3087369	boundary	administrative	Xã Truông Mít, Tỉnh Tây Ninh, Việt Nam
+Xã Phước Thạnh, Tây Ninh	1	11.1499508	106.2623687	boundary	administrative	Xã Phước Thạnh, Tỉnh Tây Ninh, Việt Nam
+Phường Gò Dầu, Tây Ninh	1	11.0845811	106.2669584	boundary	administrative	Phường Gò Dầu, Tỉnh Tây Ninh, Việt Nam
+Phường Thanh Điền, Tây Ninh	1	11.2675904	106.0803572	boundary	administrative	Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam
+Phường An Tịnh, Tây Ninh	1	11.0615141	106.4018186	boundary	administrative	Phường An Tịnh, Tỉnh Tây Ninh, Việt Nam
+Xã Thạnh Lợi, Tây Ninh	1	10.7420865	106.4061096	boundary	administrative	Xã Thạnh Lợi, Tỉnh Tây Ninh, Việt Nam
+Xã Ninh Điền, Tây Ninh	1	11.2365479	105.9873237	boundary	administrative	Xã Ninh Điền, Tỉnh Tây Ninh, Việt Nam
+Xã Thủ Thừa, Tây Ninh	1	10.6018802	106.4025896	boundary	administrative	Xã Thủ Thừa, Tỉnh Tây Ninh, Việt Nam
+Xã Mỹ An, Tây Ninh	1	10.5798784	106.3243778	boundary	administrative	Xã Mỹ An, Tỉnh Tây Ninh, Việt Nam
+Xã Mỹ Lệ, Tây Ninh	1	10.5604034	106.5762705	boundary	administrative	Xã Mỹ Lệ, Châu Thành, Tỉnh Tây Ninh, Việt Nam
+Xã Long Cang, Tây Ninh	1	10.5966574	106.5187231	boundary	administrative	Xã Long Cang, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Tập, Tây Ninh	1	10.5378762	106.7140336	boundary	administrative	Xã Tân Tập, Tỉnh Tây Ninh, Việt Nam
+Xã Phước Vĩnh Tây, Tây Ninh	1	10.5543248	106.6563493	boundary	administrative	Xã Phước Vĩnh Tây, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Lân, Tây Ninh	1	10.5103868	106.635426	boundary	administrative	Xã Tân Lân, Tỉnh Tây Ninh, Việt Nam
+Xã Dương Minh Châu, Tây Ninh	1	11.3827188	106.2279802	boundary	administrative	Xã Dương Minh Châu, Tỉnh Tây Ninh, Việt Nam
+Xã Cầu Khởi, Tây Ninh	1	11.302002	106.2448107	boundary	administrative	Xã Cầu Khởi, Tỉnh Tây Ninh, Việt Nam
+Phường Kon Tum, Quảng Ngãi	1	14.3458458	108.0041338	boundary	administrative	Phường Kon Tum, Kon Tum, Tỉnh Quảng Ngãi, Việt Nam
+Phường Cẩm Thành, Quảng Ngãi	1	15.1150602	108.811247	boundary	administrative	Phường Cẩm Thành, Quảng Ngãi, Tỉnh Quảng Ngãi, Việt Nam
+Phường Nghĩa Lộ, Quảng Ngãi	1	15.1209679	108.781329	railway	station	Quảng Ngãi, Trần Quốc Toản, Tổ dân phố 12, Phường Nghĩa Lộ, Quảng Ngãi, Tỉnh Quảng Ngãi, Việt Nam
+Xã Tịnh Khê, Quảng Ngãi	1	15.1647997	108.8354927	boundary	historic	Thành phố Quảng Ngãi, Xã Tịnh Khê, Tỉnh Quảng Ngãi, Việt Nam
+Phường Đức Phổ, Quảng Ngãi	1	14.8090234	108.9571731	boundary	administrative	Phường Đức Phổ, Đức Phổ, Tỉnh Quảng Ngãi, Việt Nam
+Phường Cửa Ông, Quảng Ninh	1	21.0049547	107.3087354	boundary	administrative	Phường Cửa Ông, Thành phố Quảng Ninh, Việt Nam
+Phường Bãi Cháy, Quảng Ninh	1	20.9552964	107.0236075	boundary	administrative	Phường Bãi Cháy, Thành phố Quảng Ninh, Việt Nam
+Phường Cao Xanh, Quảng Ninh	1	20.9744781	107.0811077	boundary	administrative	Phường Cao Xanh, Thành phố Quảng Ninh, 01035, Việt Nam
+Phường Hà Lầm, Quảng Ninh	1	20.964576	107.0979085	boundary	administrative	Phường Hà Lầm, Thành phố Quảng Ninh, Việt Nam
+Phường Hà Tu, Quảng Ninh	1	20.9684481	107.1593035	boundary	administrative	Phường Hà Tu, Thành phố Quảng Ninh, Việt Nam
+Phường Hạ Long, Quảng Ninh	1	20.9454443	107.1073079	boundary	administrative	Phường Hạ Long, Thành phố Quảng Ninh, Việt Nam
+Phường Hồng Gai, Quảng Ninh	1	20.9563503	107.0826205	boundary	administrative	Phường Hồng Gai, Thành phố Quảng Ninh, 01000, Việt Nam
+Phường Hà An, Quảng Ninh	1	20.9192943	106.8786171	boundary	administrative	Phường Hà An, Quảng Yên, Thành phố Quảng Ninh, Việt Nam
+Phường Mạo Khê, Quảng Ninh	1	21.0584359	106.5985485	boundary	administrative	Phường Mạo Khê, Đông Triều, Thành phố Quảng Ninh, Việt Nam
+Phường Nam Đông Hà, Quảng Trị	1	16.801621	107.1108368	boundary	administrative	Phường Nam Đông Hà, Tỉnh Quảng Trị, Việt Nam
+Xã Hoằng Lộc, Thanh Hóa	1	19.8142991	105.8445011	boundary	administrative	Xã Hoằng Lộc, Tỉnh Thanh Hóa, Việt Nam
+Phường Đông Sơn, Thanh Hóa	1	19.7956864	105.7922692	boundary	historic	Phường Đông Sơn, Đông Sơn, Phường Hạc Thành, Tỉnh Thanh Hóa, Việt Nam
+Phường Hàm Rồng, Thanh Hóa	1	19.8389439	105.7860937	boundary	administrative	Phường Hàm Rồng, Tỉnh Thanh Hóa, Việt Nam
+Xã Bình Sơn, Quảng Ngãi	1	15.3309584	108.7435629	boundary	administrative	Xã Bình Sơn, Tỉnh Quảng Ngãi, Việt Nam
+Xã Lương Sơn, Phú Thọ	1	20.8942117	105.5052442	boundary	administrative	Xã Lương Sơn, Tỉnh Phú Thọ, Việt Nam
+Phường Trường Thi, Ninh Bình	1	20.3656627	106.1371409	boundary	administrative	Phường Trường Thi, Tỉnh Ninh Bình, Việt Nam
+Phường Phủ Lý, Ninh Bình	1	20.5312467	105.919075	boundary	administrative	Phường Phủ Lý, Tỉnh Ninh Bình, Việt Nam
+Phường Yên Sơn, Ninh Bình	1	20.190414	105.87895	boundary	administrative	Phường Yên Sơn, Tỉnh Ninh Bình, Việt Nam
+Xã Cẩm Khê, Phú Thọ	1	21.4356776	105.1043233	boundary	administrative	Xã Cẩm Khê, Tỉnh Phú Thọ, Việt Nam
+Phường Hạc Thành, Thanh Hóa	1	19.8128131	105.7677621	railway	station	Thanh Hóa, Đường Dương Đình Nghệ, Phú Sơn, Phường Hạc Thành, Tỉnh Thanh Hóa, 45000, Việt Nam
+Phường Quảng Phú, Thanh Hóa	1	19.76829	105.8338179	boundary	administrative	Phường Quảng Phú, Tỉnh Thanh Hóa, Việt Nam
+Xã Tân Hưng, Tây Ninh	1	10.8123235	105.7213564	boundary	administrative	Xã Tân Hưng, Tỉnh Tây Ninh, Việt Nam
+Xã Hòa Khánh, Tây Ninh	1	10.8535365	106.3869462	boundary	administrative	Xã Hòa Khánh, Tỉnh Tây Ninh, Việt Nam
+Xã An Ninh, Tây Ninh	1	10.9763583	106.3152958	boundary	administrative	Xã An Ninh, Tỉnh Tây Ninh, Việt Nam
+Xã Đông Thành, Tây Ninh	1	10.8957332	106.3085023	boundary	administrative	Xã Đông Thành, Tỉnh Tây Ninh, Việt Nam
+Xã Vàm Cỏ, Tây Ninh	1	10.5065731	106.5399066	boundary	administrative	Xã Vàm Cỏ, Tỉnh Tây Ninh, Việt Nam
+Xã Nhựt Tảo, Tây Ninh	1	10.5690379	106.4791255	boundary	administrative	Xã Nhựt Tảo, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Thạnh, Tây Ninh	1	10.6070261	106.047372	boundary	administrative	Xã Tân Thạnh, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Phú, Tây Ninh	1	11.4678201	106.1660827	boundary	administrative	Xã Tân Phú, Tỉnh Tây Ninh, Việt Nam
+Xã Hậu Nghĩa, Tây Ninh	1	10.8947791	106.3930829	boundary	administrative	Xã Hậu Nghĩa, Tỉnh Tây Ninh, 82706, Việt Nam
+Xã Tân Hòa, Tây Ninh	1	11.574745	106.3766537	boundary	administrative	Xã Tân Hòa, Tỉnh Tây Ninh, Việt Nam
+Xã Tân Biên, Tây Ninh	1	11.54383	106.0028304	boundary	administrative	Xã Tân Biên, Tỉnh Tây Ninh, Việt Nam
+Phường Bá Xuyên, Thái Nguyên	1	21.4903549	105.8366459	boundary	administrative	Phường Bá Xuyên, Thái Nguyên, Tỉnh Thái Nguyên, Việt Nam
+Xã Bến Cầu, Tây Ninh	1	11.1160901	106.1779933	boundary	administrative	Xã Bến Cầu, Tỉnh Tây Ninh, Việt Nam
+Phường Long Nguyên, Hồ Chí Minh	1	11.1469835	106.582434	boundary	administrative	Phường Long Nguyên, Thành phố Hồ Chí Minh, 75709, Việt Nam
+Phường Tây Nam, Hồ Chí Minh	1	11.1292025	106.5238157	boundary	administrative	Phường Tây Nam, Thành phố Hồ Chí Minh, 75914, Việt Nam
+Phường Tân Thành, Hồ Chí Minh	1	10.6423445	107.1224029	boundary	administrative	Phường Tân Thành, Thành phố Hồ Chí Minh, 78716, Việt Nam
+Xã Châu Pha, Hồ Chí Minh	1	10.5807114	107.1333808	boundary	administrative	Xã Châu Pha, Thành phố Hồ Chí Minh, 78712, Việt Nam
+Xã Nam Cam Ranh, Khánh Hòa	1	11.8597914	109.0876555	boundary	administrative	Xã Nam Cam Ranh, Tỉnh Khánh Hòa, Việt Nam
+Phường Bắc Cam Ranh, Khánh Hòa	1	11.9594548	109.1893017	boundary	administrative	Phường Bắc Cam Ranh, Cam Ranh, Tỉnh Khánh Hòa, Việt Nam
+Xã Diên Khánh, Khánh Hòa	1	12.2598246	109.1000184	boundary	administrative	Xã Diên Khánh, Tỉnh Khánh Hòa, Việt Nam
+Xã Diên Thọ, Khánh Hòa	1	12.239794	109.0019579	boundary	administrative	Xã Diên Thọ, Tỉnh Khánh Hòa, 59000, Việt Nam
+Xã Suối Hiệp, Khánh Hòa	1	12.2141952	109.0473058	boundary	administrative	Xã Suối Hiệp, Tỉnh Khánh Hòa, 65000, Việt Nam
+Xã Ninh Hải, Khánh Hòa	1	11.6522036	109.0696655	boundary	administrative	Xã Ninh Hải, Tỉnh Khánh Hòa, Việt Nam
+Xã Vạn Ninh, Khánh Hòa	1	12.6903018	109.2037769	boundary	administrative	Xã Vạn Ninh, Vạn Giã, Tỉnh Khánh Hòa, Việt Nam
+Xã Hòa Tiến, Đà Nẵng	1	15.9601248	108.1324189	boundary	administrative	Xã Hòa Tiến, Thành phố Đà Nẵng, 50814, Việt Nam
+Xã Bà Nà, Đà Nẵng	1	16.0502044	108.0239741	boundary	administrative	Xã Bà Nà, Thành phố Đà Nẵng, 50818, Việt Nam
+Xã Hòa Vang, Đà Nẵng	1	15.9703571	108.028329	boundary	administrative	Xã Hòa Vang, Thành phố Đà Nẵng, 50817, Việt Nam
+Xã Châu Phú, An Giang	1	10.5117192	105.1995829	boundary	administrative	Xã Châu Phú, Tỉnh An Giang, 90619, Việt Nam
+Phường Tùng Thiện, Hà Nội	1	21.1224604	105.4586831	boundary	administrative	Phường Tùng Thiện, Thành phố Hà Nội, 12722, Việt Nam
+Xã Đoài Phương, Hà Nội	1	21.0639642	105.4949079	boundary	administrative	Xã Đoài Phương, Thành phố Hà Nội, 12723, Việt Nam
+Xã Nam Thụy Anh, Hưng Yên	1	20.5936216	106.5044313	tourism	artwork	nhà thờ Xá Thị, Đường tỉnh 456, Tỉnh Hưng Yên, 06455, Việt Nam
+Xã Thái Thụy, Hưng Yên	1	20.5759843	106.5611496	amenity	clinic	Trạm xá Thụy Trình cũ, Đường bộ ven biển Thái Bình, Tỉnh Hưng Yên, Diêm Điền, 06454, Việt Nam
+Phường Đông Hải, Hải Phòng	1	20.8473186	106.7327077	boundary	administrative	Phường Đông Hải, Thành phố Hải Phòng, 04815, Việt Nam
+Phường An Dương, Hải Phòng	1	20.8632083	106.6128039	boundary	administrative	Phường An Dương, Thành phố Hải Phòng, 04422, Việt Nam
+Phường Kiến An, Hải Phòng	1	20.8078776	106.6249332	boundary	administrative	Phường Kiến An, Thành phố Hải Phòng, 04616, Việt Nam
+Phường Phố Hiến, Hưng Yên	1	20.6589314	106.0619857	boundary	historic	Thành phố Hưng Yên, Tỉnh Hưng Yên, 17123, Việt Nam
+Phường Như Quỳnh, Hưng Yên	0					
+Xã Văn Giang, Hưng Yên	1	20.9288472	105.9405974	landuse	construction	Sân Vận Động PVF Hưng Yên, Tỉnh Hưng Yên, Ấp Kim Ngưu, D, 17656, Việt Nam
+Xã Phụng Công, Hưng Yên	0					
+Phường Thiên Hương, Hải Phòng	1	20.9226021	106.6445264	boundary	administrative	Phường Thiên Hương, Thành phố Hải Phòng, 04338, Việt Nam
+Phường Hòa Bình, Hải Phòng	1	20.9327795	106.7081747	boundary	administrative	Phường Hòa Bình, Thành phố Hải Phòng, 04308, Việt Nam
+Xã Nam Sách, Hải Phòng	1	20.9862986	106.3320138	boundary	administrative	Xã Nam Sách, Thành phố Hải Phòng, 03556, Việt Nam
+Đặc khu Cát Hải, Hải Phòng	1	20.7317982	107.0463818	boundary	administrative	Đặc khu Cát Hải, Thành phố Hải Phòng, 05418, Việt Nam
+Xã An Lão, Hải Phòng	1	20.8218683	106.5560419	boundary	administrative	Xã An Lão, Thành phố Hải Phòng, 04506, Việt Nam
+Xã Thanh An, Hồ Chí Minh	1	11.2479372	106.4314551	boundary	administrative	Xã Thanh An, Thành phố Hồ Chí Minh, 75807, Việt Nam
+Xã Minh Thạnh, Hồ Chí Minh	1	11.4438332	106.4655524	boundary	administrative	Xã Minh Thạnh, Thành phố Hồ Chí Minh, 75815, Việt Nam
+Xã Dầu Tiếng, Hồ Chí Minh	1	11.3307682	106.4030265	boundary	administrative	Xã Dầu Tiếng, Thành phố Hồ Chí Minh, 75806, Việt Nam
+Xã Chân Mộng, Hồ Chí Minh	0					
+Xã Bình Lợi, Hồ Chí Minh	1	10.7544689	106.5188456	boundary	administrative	Xã Bình Lợi, Thành phố Hồ Chí Minh, 71818, Việt Nam
+Phường Lê Thanh Nghị, Hải Phòng	1	20.9288814	106.328749	boundary	historic	Phường Lê Thanh Nghị, Hải Dương, Thành phố Hải Phòng, Việt Nam
+Xã Trừ Văn Thố, Hồ Chí Minh	1	11.3399962	106.5929507	boundary	administrative	Xã Trừ Văn Thố, Thành phố Hồ Chí Minh, 75707, Việt Nam
+Phường Tân Hưng, Hải Phòng	1	20.9061798	106.3293741	boundary	historic	Phường Tân Hưng, Hải Dương, Thành phố Hải Phòng, Việt Nam
+Xã Nghĩa Thành, Hồ Chí Minh	1	10.5832288	107.2636989	boundary	administrative	Xã Nghĩa Thành, Thành phố Hồ Chí Minh, 78617, Việt Nam
+Xã Kim Long, Hồ Chí Minh	1	10.6991979	107.2455432	boundary	administrative	Xã Kim Long, Thành phố Hồ Chí Minh, 78611, Việt Nam
+Xã Bình Giã, Hồ Chí Minh	1	10.6791217	107.287064	boundary	administrative	Xã Bình Giã, Thành phố Hồ Chí Minh, 78607, Việt Nam
+Xã Bắc Tân Uyên, Hồ Chí Minh	1	11.1711104	106.8634945	boundary	administrative	Xã Bắc Tân Uyên, Thành phố Hồ Chí Minh, 75516, Việt Nam
+Phường Thống Nhất, Gia Lai	1	14.0298231	107.9888227	boundary	administrative	Phường Thống Nhất, Pleiku, Tỉnh Gia Lai, Việt Nam
+Phường Pleiku, Gia Lai	1	13.977361	108.0002127	boundary	administrative	Phường Pleiku, Pleiku, Tỉnh Gia Lai, 61111, Việt Nam
+Phường An Phú, Gia Lai	1	13.9844845	108.0820074	boundary	administrative	Phường An Phú, Pleiku, Tỉnh Gia Lai, Việt Nam
+Xã Tuy Phước, Gia Lai	1	13.8330139	109.1910918	boundary	administrative	Xã Tuy Phước, Tỉnh Gia Lai, 55200, Việt Nam
+Phường Thới Long, Cần Thơ	1	10.1466155	105.5779695	boundary	administrative	Phường Thới Long, Thành phố Cần Thơ, 90000, Việt Nam
+Phường Phước Thới, Cần Thơ	1	10.1049964	105.6722427	boundary	administrative	Phường Phước Thới, Thành phố Cần Thơ, Việt Nam
+Phường Thốt Nốt, Cần Thơ	1	10.2707813	105.5334529	boundary	administrative	Phường Thốt Nốt, Thành phố Cần Thơ, Việt Nam
+Phường Thuận Hưng, Cần Thơ	1	10.2171291	105.5699873	boundary	administrative	Phường Thuận Hưng, Thành phố Cần Thơ, Việt Nam
+Xã Xuân Mai, Hà Nội	1	20.8612469	105.6024741	boundary	administrative	Xã Xuân Mai, Thành phố Hà Nội, 13417, Việt Nam
+Phường Hương Trà, Huế	1	16.5237448	107.4759005	boundary	administrative	Phường Hương Trà, Thành phố Huế, Việt Nam
+Phường Thủy Xuân, Huế	1	16.4345013	107.5734766	boundary	administrative	Phường Thủy Xuân, Hương Thuỷ, Thành phố Huế, Việt Nam
+Xã Thuận An, Hà Nội	1	21.0324401	105.9821874	boundary	administrative	Xã Thuận An, Thành phố Hà Nội, 12429, Việt Nam
+Phường Thuận An, Huế	1	16.5603713	107.6449912	boundary	administrative	Phường Thuận An, Thành phố Huế, Việt Nam
+Phường Hoài Nhơn, Gia Lai	1	14.501588	109.0340344	boundary	administrative	Phường Hoài Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường Bình Định, Gia Lai	1	13.8867977	109.1090826	boundary	administrative	Phường Bình Định, An Nhơn, Tỉnh Gia Lai, 55400, Việt Nam
+Phường An Nhơn Đông, Gia Lai	1	13.9023775	109.1052586	boundary	administrative	Phường An Nhơn Đông, An Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường An Bình, Gia Lai	1	13.96056	108.6387546	boundary	administrative	Phường An Bình, An Khê, Tỉnh Gia Lai, Việt Nam
+Xã Nhơn Châu, Gia Lai	1	13.6200562	109.3463072	boundary	administrative	Xã Nhơn Châu, Tỉnh Gia Lai, Việt Nam
+Phường Quy Nhơn Đông, Gia Lai	1	13.8169518	109.2594542	boundary	administrative	Phường Quy Nhơn Đông, Quy Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường Quy Nhơn Tây, Gia Lai	1	13.7638727	109.149096	boundary	administrative	Phường Quy Nhơn Tây, Quy Nhơn, Tỉnh Gia Lai, Việt Nam
+Phường Mỹ Thượng, Huế	1	16.4958428	107.6036166	boundary	administrative	Phường Mỹ Thượng, Hương Thuỷ, Thành phố Huế, Việt Nam
+Phường Kim Long, Huế	1	16.4601992	107.5451027	boundary	administrative	Phường Kim Long, Hương Thuỷ, Thành phố Huế, Việt Nam
+Phường Hóa Châu, Huế	1	16.55081	107.5770949	boundary	administrative	Phường Hóa Châu, Hương Thuỷ, Thành phố Huế, Việt Nam
+Xã Yên Phong, Bắc Ninh	1	21.2096673	105.9341623	highway	motorway	Đường cao tốc Nội Bài – Bắc Ninh, Xã Văn Môn, Yên Phong, Thành phố Bắc Ninh, 12232, Việt Nam
+Xã Đại Đồng, Bắc Ninh	1	21.0794674	105.9800708	man_made	works	Công ty TNHH KURABE INDUSTRIAL Bắc Ninh, Đường 7, Khu công nghiệp VSIP Bắc Ninh, Đại Trung, Phường Từ Sơn, Xã Đại Đồng, Thành phố Bắc Ninh, 16300, Việt Nam
+Xã Đông Phú, Bắc Ninh	1	21.3661768	106.4398146	boundary	administrative	Xã Đông Phú, Thành phố Bắc Ninh, Việt Nam
+Phường Long Phú, An Giang	1	10.7982505	105.2322677	boundary	administrative	Phường Long Phú, Tân Châu, Tỉnh An Giang, 90418, Việt Nam
+Phường Vĩnh Thông, An Giang	1	10.0192004	105.0932568	boundary	administrative	Phường Vĩnh Thông, Rạch Giá, Tỉnh An Giang, 91110, Việt Nam
+Phường Hạp Lĩnh, Bắc Ninh	1	21.1339482	106.083895	landuse	military	Bộ Chỉ huy quân sự Thành phố Bắc Ninh, Phường Hạp Lĩnh, Kinh Bắc, Thành phố Bắc Ninh, Việt Nam
+Phường Bạc Liêu, Cà Mau	1	9.289391	105.7085346	boundary	administrative	Phường Bạc Liêu, Tỉnh Cà Mau, 97000, Việt Nam
+Xã Gành Hào, Cà Mau	1	9.0827329	105.4293387	boundary	administrative	Xã Gành Hào, Tỉnh Cà Mau, Việt Nam
+Phường Đồng Nguyên, Bắc Ninh	1	21.1247604	105.9526656	amenity	university	Trường Đại học Thể dục thể thao Bắc Ninh, Đường Nguyễn Văn Cừ, Phố Mới, Phường Đồng Nguyên, Từ Sơn, Thành phố Bắc Ninh, 16300, Việt Nam
+Phường Từ Sơn, Bắc Ninh	1	21.0799208	105.9807154	landuse	industrial	Khu công nghiệp VSIP Bắc Ninh, Centa Diamond, Phường Từ Sơn, Từ Sơn, Thành phố Bắc Ninh, Việt Nam
+Phường Phù Khê, Bắc Ninh	1	21.1524334	105.9296305	boundary	administrative	Phường Phù Khê, Từ Sơn, Thành phố Bắc Ninh, Việt Nam
+Phường Vũ Ninh, Bắc Ninh	1	21.1760065	106.098063	landuse	cemetery	Nghĩa trang thành phố Bắc Ninh, Phường Vũ Ninh, Bắc Ninh, Thành phố Bắc Ninh, Việt Nam
+Phường Nam Sơn, Bắc Ninh	1	21.1351139	106.1042202	highway	construction	Đường cao tốc vành đai 4 vùng thủ đô Hà Nội, Sơn Nam, Phường Nam Sơn, Quế Võ, Thành phố Bắc Ninh, Việt Nam
+Phường Tịnh Biên, An Giang	1	10.6000444	104.9504292	boundary	administrative	Phường Tịnh Biên, Tịnh Biên, Tỉnh An Giang, 90706, Việt Nam
+Xã Phú Hòa, An Giang	1	10.3586587	105.3757115	boundary	administrative	Xã Phú Hòa, Tỉnh An Giang, 90961, Việt Nam
+Xã Phú Tân, An Giang	1	10.5765148	105.3340379	boundary	administrative	Xã Phú Tân, Tỉnh An Giang, 90324, Việt Nam
+Xã Kiên Lương, An Giang	1	10.2119904	104.6474897	boundary	administrative	Xã Kiên Lương, Tỉnh An Giang, 91606, Việt Nam
+Xã Sơn Kiên, An Giang	1	10.197946	104.9978996	boundary	administrative	Xã Sơn Kiên, Tỉnh An Giang, Việt Nam
+Xã Long Kiến, An Giang	1	10.4494974	105.4875581	boundary	administrative	Xã Long Kiến, Tỉnh An Giang, 90217, Việt Nam
+Phường Châu Đốc, An Giang	1	10.7097559	105.1216131	boundary	administrative	Phường Châu Đốc, Châu Đốc, Tỉnh An Giang, 90513, Việt Nam
+Phường Bình Đức, An Giang	1	10.3931306	105.4206794	boundary	administrative	Phường Bình Đức, Long Xuyên, Tỉnh An Giang, 90112, Việt Nam
+Phường Hiệp Thành, Cà Mau	1	9.2491559	105.770603	boundary	administrative	Phường Hiệp Thành, Tỉnh Cà Mau, Việt Nam
+Phường Lý Văn Lâm, Cà Mau	1	9.1608967	105.1267433	boundary	administrative	Phường Lý Văn Lâm, Tỉnh Cà Mau, Việt Nam
+Xã Trần Đề, Cần Thơ	1	9.5007966	106.1928289	boundary	administrative	Xã Trần Đề, Thành phố Cần Thơ, Việt Nam
+Xã Thới Lai, Cần Thơ	1	10.0382726	105.5530606	boundary	administrative	Xã Thới Lai, Thành phố Cần Thơ, Việt Nam
+Xã Phú Lộc, Cần Thơ	1	9.4351088	105.7112648	boundary	administrative	Xã Phú Lộc, Thành phố Cần Thơ, Việt Nam
+Xã Mỹ Hương, Cần Thơ	1	9.5976326	105.8504177	boundary	administrative	Xã Mỹ Hương, Thành phố Cần Thơ, Việt Nam
+Xã Đông Phước, Cần Thơ	1	9.9300677	105.7586361	boundary	administrative	Xã Đông Phước, Thành phố Cần Thơ, Việt Nam
+Đường Trung Yên 15, Hà Nội	1	20.9398074	105.733271	highway	trunk	Đường Quang Trung, Phường Yên Nghĩa, Thành phố Hà Nội, 13400, Việt Nam
+Xã Đan Phượng, Hà Nội	1	21.0966474	105.6727591	boundary	historic	Xã Đan Phượng, Thành phố Hà Nội, 13007, Việt Nam
+Xã Ô Diên, Hà Nội	1	21.1057078	105.7102051	boundary	administrative	Xã Ô Diên, Thành phố Hà Nội, 13022, Việt Nam
+Xã Thạch Thất, Hà Nội	1	21.0664645	105.5619171	boundary	administrative	Xã Thạch Thất, Thành phố Hà Nội, 13129, Việt Nam
+Xã Hòa Lạc, Hà Nội	1	21.0135176	105.5067601	boundary	administrative	Xã Hòa Lạc, Thành phố Hà Nội, 13131, Việt Nam
+Xã Thường Tín, Hà Nội	1	20.8700739	105.8446797	boundary	administrative	Xã Thường Tín, Thành phố Hà Nội, 13606, Việt Nam
+Xã Hồng Vân, Hà Nội	1	20.8797354	105.8981732	boundary	administrative	Xã Hồng Vân, Thành phố Hà Nội, 13611, Việt Nam
+Xã Thanh Oai, Hà Nội	1	20.8440838	105.7677486	boundary	administrative	Xã Thanh Oai, Thành phố Hà Nội, 13527, Việt Nam
+Xã Tiến Thắng, Hà Nội	1	21.2077839	105.685239	boundary	administrative	Xã Tiến Thắng, Thành phố Hà Nội, 12912, Việt Nam
+Xã Sóc Sơn, Hà Nội	1	21.2453317	105.849765	boundary	administrative	Xã Sóc Sơn, Thành phố Hà Nội, 12206, Việt Nam
+Xã Bình Minh, Hà Nội	1	20.9038999	105.7575205	boundary	administrative	Xã Bình Minh, Thành phố Hà Nội, 13512, Việt Nam
+Xã Đa Phúc, Hà Nội	1	21.247238	105.9129756	boundary	administrative	Xã Đa Phúc, Thành phố Hà Nội, 12232, Việt Nam
+Xã Nội Bài, Hà Nội	1	21.2359298	105.7734218	boundary	administrative	Xã Nội Bài, Thành phố Hà Nội, 12233, Việt Nam
+Xã Hưng Đạo, Hà Nội	1	20.9697279	105.6578173	boundary	administrative	Xã Hưng Đạo, Thành phố Hà Nội, 13325, Việt Nam
+Xã Kim Anh, Hà Nội	1	21.2954733	105.7737938	boundary	administrative	Xã Kim Anh, Thành phố Hà Nội, 12234, Việt Nam
+Xã Phú Cát, Hà Nội	1	20.9492243	105.5565077	boundary	administrative	Xã Phú Cát, Thành phố Hà Nội, 13314, Việt Nam
+Xã Kiều Phú, Hà Nội	1	20.9733027	105.6021605	boundary	administrative	Xã Kiều Phú, Thành phố Hà Nội, 13327, Việt Nam
+Xã Vĩnh Thạnh, Hà Nội	1	21.1034963	105.8175451	boundary	administrative	Xã Vĩnh Thanh, Thành phố Hà Nội, 12333, Việt Nam
+Xã Thư Lâm, Hà Nội	1	21.1625428	105.8844077	boundary	administrative	Xã Thư Lâm, Thành phố Hà Nội, 12330, Việt Nam
+Phường Long Hương, Hồ Chí Minh	1	10.5041899	107.1551599	boundary	administrative	Phường Long Hương, Thành phố Hồ Chí Minh, 78116, Việt Nam
+Xã Hòa Hội, Hồ Chí Minh	1	10.6267656	107.4259831	boundary	administrative	Xã Hòa Hội, Thành phố Hồ Chí Minh, 78511, Việt Nam
+Xã Phước Hòa, Hồ Chí Minh	1	11.2535365	106.7735395	boundary	administrative	Xã Phước Hòa, Thành phố Hồ Chí Minh, 75614, Việt Nam
+Xã Hồ Tràm, Hồ Chí Minh	1	10.5242284	107.3972208	boundary	administrative	Xã Hồ Tràm, Thành phố Hồ Chí Minh, 78519, Việt Nam
+Xã Phước Hải, Hồ Chí Minh	1	10.4257988	107.2921241	boundary	administrative	Xã Phước Hải, Thành phố Hồ Chí Minh, 78313, Việt Nam
+Phường Gò Công, Đồng Tháp	1	10.3540044	106.6688328	boundary	administrative	Phường Gò Công, Tỉnh Đồng Tháp, Việt Nam
+Trần Xuân Soạn, Phường Tân Hưng, Hồ Chí Minh	1	10.7514781	106.698660225	highway	secondary	Trần Xuân Soạn, Khu phố 1, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Lê Đức Thọ, Phường An Hội Đông, Hồ Chí Minh	1	10.851453359999999	106.66212293999999	highway	secondary	Lê Đức Thọ, Khu phố 32, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Nguyễn Văn Quá, Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.84293048	106.63259072000001	highway	secondary	Nguyễn Văn Quá, Khu phố 22, Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Nguyễn Văn Khối, Phường Thông Tây Hội, Hồ Chí Minh	1	10.84263086	106.65596343999998	highway	tertiary	Nguyễn Văn Khối, Khu phố 25, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Huỳnh Tấn Phát, Phường Tân Mỹ, Hồ Chí Minh	1	10.726579824999998	106.7327049	highway	primary	Huỳnh Tấn Phát, Phường Tân Mỹ, Nhà Bè, Thành phố Hồ Chí Minh, 72916, Việt Nam
+Phạm Thế Hiển, Phường Chánh Hưng, Hồ Chí Minh	1	10.748202179999998	106.68043888	highway	secondary	Phạm Thế Hiển, Khu phố 17, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Phan Văn Trị, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.816575420000001	106.69495432000001	highway	secondary	Phan Văn Trị, Khu phố 20, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Hưng Phú, Phường Chánh Hưng, Hồ Chí Minh	1	10.7453349	106.664092	highway	bus_stop	Hưng Phú, Đường Hưng Phú, Khu phố 11, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Phạm Thế Hiển, Phường Bình Đông, Hồ Chí Minh	1	10.729290759999998	106.64544301999999	highway	secondary	Phạm Thế Hiển, Khu phố 19, Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Lê Văn Sỹ, Phường Nhiêu Lộc, Hồ Chí Minh	1	10.786943080000002	106.67948882	highway	secondary	Lê Văn Sỹ, Khu phố 22, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Huỳnh Văn Bánh, Phường Phú Nhuận, Hồ Chí Minh	1	10.791879439999999	106.67436439999999	highway	tertiary	Huỳnh Văn Bánh, Khu phố 19, Phường Phú Nhuận, Thành phố Hồ Chí Minh, 72221, Việt Nam
+Lạc Long Quân, Phường Bảy Hiền, Hồ Chí Minh	1	10.776608150000001	106.6488979	highway	secondary	Lạc Long Quân, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Tân Hòa Đông, Phường Bình Trị Đông, Hồ Chí Minh	1	10.7614304	106.6224159	highway	tertiary	Tân Hòa Đông, Khu phố 34, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Lê Văn Thọ, Phường Thông Tây Hội, Hồ Chí Minh	1	10.8424986	106.65737768000001	highway	secondary	Lê Văn Thọ, Khu phố 15, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Quang Trung, Phường An Hội Tây, Hồ Chí Minh	1	10.844796440000001	106.63932661999999	highway	primary	Quang Trung, Khu phố 2, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Phú Thọ Hòa, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.783596750000001	106.63157509999999	highway	tertiary	Phú Thọ Hòa, Khu phố 57, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Thống Nhất, Phường An Hội Đông, Hồ Chí Minh	1	10.84788318	106.6650076	highway	secondary	Thống Nhất, Khu phố 29, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Gò Dầu, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.79570408	106.62126851999999	highway	tertiary	Gò Dầu, Khu phố 38, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Bùi Đình Túy, Phường Bình Thạnh, Hồ Chí Minh	1	10.807723866666665	106.70368029999999	highway	tertiary	Bùi Đình Tuý, Khu phố 24, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Nguyễn Sỹ Sách, Phường Tân Sơn, Hồ Chí Minh	1	10.8193465	106.6346292	highway	residential	Nguyễn Sỹ Sách, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Phan Huy Ích, Phường Tân Sơn, Hồ Chí Minh	1	10.83191	106.63374935	highway	secondary	Phan Huy Ích, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Xô Viết Nghệ Tĩnh, Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.807489180000001	106.71292466	highway	secondary	Xô Viết Nghệ Tĩnh, Khu phố 37, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Lê Đức Thọ, Phường Gò Vấp, Hồ Chí Minh	1	10.840376800000001	106.6776379	highway	tertiary	Lê Đức Thọ, Khu phố 16, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Lê Văn Lương, Xã Hiệp Phước, Hồ Chí Minh	1	10.67525022	106.69814851999999	highway	secondary	Lê Văn Lương, Ấp Nhơn Đức, Xã Hiệp Phước, Thành phố Hồ Chí Minh, 73212, Việt Nam
+Gò Xoài, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.783665	106.6036885	highway	tertiary	Gò Xoài, Khu phố 38, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Lạc Long Quân, Phường Bình Thới, Hồ Chí Minh	1	10.76262336	106.64109844	highway	secondary	Lạc Long Quân, Khu phố 6, Phường Bình Thới, Thành phố Hồ Chí Minh, 72622, Việt Nam
+Lê Văn Duyệt, Phường Gia Định, Hồ Chí Minh	1	10.7973286	106.69625004	highway	primary	Lê Văn Duyệt, Khu phố 30, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Tô Hiệu, Phường Phú Thạnh, Hồ Chí Minh	1	10.76952016	106.62664512	highway	tertiary	Tô Hiệu, Khu phố 24, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Huỳnh Tấn Phát, Phường Tân Thuận, Hồ Chí Minh	1	10.75059022	106.72747478000001	highway	primary	Huỳnh Tấn Phát, Khu phố 10, Phường Tân Thuận, Thành phố Hồ Chí Minh, 72917, Việt Nam
+Lâm Văn Bền, Phường Tân Hưng, Hồ Chí Minh	1	10.74156515	106.71627765	highway	tertiary	Lâm Văn Bền, Khu phố 15, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Bà Hom, Phường Phú Lâm, Hồ Chí Minh	1	10.7551032	106.6289826	highway	primary	Bà Hom, Khu phố 10, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Hà Huy Giáp, Phường An Phú Đông, Hồ Chí Minh	1	10.863337775	106.680546325	highway	primary	Hà Huy Giáp, Khu phố 24, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Chiến Lược, Phường Bình Trị Đông, Hồ Chí Minh	1	10.762121	106.6018379	highway	residential	Chiến Lược, Khu phố 3, Phường Tân Tạo, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Lê Văn Lương, Xã Nhà Bè, Hồ Chí Minh	1	10.70595096	106.70161344	highway	secondary	Lê Văn Lương, Ấp 31, Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Phạm Văn Chiêu, Phường Thông Tây Hội, Hồ Chí Minh	1	10.8481619	106.6480304	highway	secondary	Phạm Văn Chiêu, Khu phố 36, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Đào Tông Nguyên, Xã Nhà Bè, Hồ Chí Minh	1	10.68195245	106.74689459999999	highway	bus_stop	Đào Tông Nguyên, Huỳnh Tấn Phát, Ấp 9, Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Kinh Dương Vương, Phường An Lạc, Hồ Chí Minh	1	10.73532276	106.6130476	highway	primary	Kinh Dương Vương, Khu phố 22, Phường An Lạc, Thành phố Hồ Chí Minh, 71906, Việt Nam
+Phan Văn Hớn, Xã Bà Điểm, Hồ Chí Minh	1	10.85417016	106.58078344	highway	secondary	Phan Văn Hớn, Ấp Xuân Thới Thượng 8, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71717, Việt Nam
+Trần Văn Quang, Phường Bảy Hiền, Hồ Chí Minh	1	10.7796342	106.6472627	highway	residential	Trần Văn Quang, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Lê Trọng Tấn, Phường Tây Thạnh, Hồ Chí Minh	1	10.80888748	106.61803168000002	highway	secondary	Lê Trọng Tấn, Khu phố 16, Phường Tây Thạnh, Thành phố Hồ Chí Minh, 72009, Việt Nam
+Lâm Thị Hố, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.8709694	106.6285389	highway	residential	Lâm Thị Hố, Khu phố 21, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71716, Việt Nam
+Quốc Lộ 50, Xã Bình Hưng, Hồ Chí Minh	1	10.72525976	106.65588306	highway	primary	Quốc lộ 50, Ấp 26, Xã Bình Hưng, Thành phố Hồ Chí Minh, 71813, Việt Nam
+Tân Kỳ Tân Quý, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.78971094	106.60059263999999	highway	secondary	Tân Kỳ Tân Quý, Khu phố 28, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Lạc Long Quân, Phường Hòa Bình, Hồ Chí Minh	1	10.771153080000001	106.64543761999998	highway	secondary	Lạc Long Quân, Khu phố 4, Phường Hòa Bình, Thành phố Hồ Chí Minh, 72623, Việt Nam
+Phan Anh, Phường Bình Trị Đông, Hồ Chí Minh	1	10.769048166666666	106.62257126666667	highway	secondary	Phan Anh, Khu phố 29, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Bùi Tư Toàn, Phường An Lạc, Hồ Chí Minh	1	10.73231895	106.61751955	highway	tertiary	Bùi Tư Toàn, Khu phố 33, Phường An Lạc, Thành phố Hồ Chí Minh, 71959, Việt Nam
+Nguyễn Văn Công, Phường Hạnh Thông, Hồ Chí Minh	1	10.8228318	106.6766624	highway	residential	Hẻm 55/52 Nguyễn Văn Công, Khu phố 15, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Lê Đình Cẩn, Phường Tân Tạo, Hồ Chí Minh	1	10.759076766666666	106.59627593333335	highway	tertiary	Lê Đình Cẩn, Khu phố 3, Phường Tân Tạo, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Lê Văn Lương, Phường Tân Hưng, Hồ Chí Minh	1	10.7374823	106.70239283999999	highway	tertiary	Lê Văn Lương, Khu phố 30, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Tỉnh Lộ 10, Phường An Lạc, Hồ Chí Minh	1	10.757156649999999	106.612580725	highway	primary	Tỉnh lộ 10, Khu phố 1, Phường An Lạc, Thành phố Hồ Chí Minh, 71906, Việt Nam
+Nguyễn Duy Trinh, Phường Long Trường, Hồ Chí Minh	1	10.797540575000001	106.80380005	highway	secondary	Nguyễn Duy Trinh, Khu phố 8, Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Nguyễn Văn Lượng, Phường Gò Vấp, Hồ Chí Minh	1	10.838576075	106.673568625	highway	tertiary	Nguyễn Văn Lượng, Khu phố 25, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Âu Cơ, Phường Bảy Hiền, Hồ Chí Minh	1	10.78169436	106.6438079	highway	secondary	Âu Cơ, Khu phố 9, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Bình Trị Đông, Phường Bình Trị Đông, Hồ Chí Minh	1	10.760749449999999	106.6146614	highway	tertiary	Bình Trị Đông, Khu phố 39, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Tân Kỳ Tân Quý, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.801963259999999	106.62753688000001	highway	secondary	Tân Kỳ Tân Quý, Khu phố 22, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Thạnh Xuân 25, Phường Thới An, Hồ Chí Minh	1	10.8816763	106.6772835	highway	residential	Đường Thạnh Xuân 25, Khu phố 18, Phường Thới An, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Cổ Linh, Phường Long Biên, Hà Nội	1	21.0152404	105.92016539999999	highway	motorway_junction	Cổ Linh, Đi Cổ Linh, Phường Long Biên, Xã Gia Lâm, Thành phố Hà Nội, 12428, Việt Nam
+Mã Lò, Phường Bình Trị Đông, Hồ Chí Minh	1	10.77300188	106.60249838	highway	secondary	Mã Lò, Khu phố 15, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Tên Lửa, Phường An Lạc, Hồ Chí Minh	1	10.75405722	106.60880911999998	highway	secondary	Tên Lửa, Khu phố 12, Phường An Lạc, Thành phố Hồ Chí Minh, 73118, Việt Nam
+Lạc Long Quân, Phường Tân Hòa, Hồ Chí Minh	1	10.776045466666668	106.64869476666667	highway	secondary	Lạc Long Quân, Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Tỉnh Lộ 10, Phường Bình Trị Đông, Hồ Chí Minh	1	10.7575963	106.6163942	highway	primary	Tỉnh Lộ 10, Khu phố 36, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Trần Cao Vân, Phường Thanh Khê, Đà Nẵng	1	16.06880355	108.18928755	highway	secondary	Đường Trần Cao Vân, Tổ dân phố 05 Tam Thuận, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Hoàng Hoa Thám, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.8092995	106.68540706666668	highway	tertiary	Hoàng Hoa Thám, Khu phố 1, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Bông Sao, Phường Chánh Hưng, Hồ Chí Minh	0					
+Đường Bông Sao, Phường Chánh Hưng, Hồ Chí Minh	0					
+Bông Sao, Hồ Chí Minh	1	10.737385166666664	106.66289453333333	highway	tertiary	Bông Sao, Khu phố 3, Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Đồng Khởi, Phường Trảng Dài, Đồng Nai	1	10.9910987	106.8471013	highway	residential	Hẻm 1124 Đường Đồng Khởi, Khu phố 2, Phường Trảng Dài, Đồng Nai, Thành phố Đồng Nai, 76116, Việt Nam
+Tây Thạnh, Phường Tây Thạnh, Hồ Chí Minh	1	10.814049	106.62356052	highway	tertiary	Tây Thạnh, Khu phố 8, Phường Tây Thạnh, Thành phố Hồ Chí Minh, 72009, Việt Nam
+Phạm Hùng, Phường Chánh Hưng, Hồ Chí Minh	1	10.735673400000001	106.67125055	highway	primary	Phạm Hùng, Ấp 30, Phường Chánh Hưng, Xã Bình Hưng, Thành phố Hồ Chí Minh, 71813, Việt Nam
+Trường Chinh, Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.8310788	106.6227226	highway	primary	Trường Chinh, Khu phố 9, Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Bùi Hữu Nghĩa, Phường Biên Hòa, Đồng Nai	1	10.936511066666668	106.81171676666668	highway	primary	Đường Bùi Hữu Nghĩa, Bửu Hòa 1, Phường Biên Hòa, Đồng Nai, Thành phố Đồng Nai, 76136, Việt Nam
+Đoàn Văn Bơ, Phường Xóm Chiếu, Hồ Chí Minh	1	10.76043316	106.70869016000002	highway	tertiary	Đoàn Văn Bơ, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, 72823, Việt Nam
+Chu Văn An, Phường Bình Thạnh, Hồ Chí Minh	1	10.811005699999999	106.70365637999998	highway	tertiary	Chu Văn An, Khu phố 15, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Đồng Khởi, Phường Tân Triều, Đồng Nai	1	10.976593066666666	106.8495655	highway	secondary	Đường Đồng Khởi, Khu phố Tân Thành, Phường Tân Triều, Đồng Nai, Thành phố Đồng Nai, 76139, Việt Nam
+Vườn Lài, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.787503266666667	106.63092203333333	highway	tertiary	Vườn Lài, Khu phố 43, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Hậu Giang, Phường Bình Phú, Hồ Chí Minh	1	10.7481125	106.6371002	highway	residential	Hẻm Hậu Giang B, Khu phố 2, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Nguyễn Hữu Tiến, Phường Tây Thạnh, Hồ Chí Minh	1	10.809999125000001	106.62462182499999	highway	residential	Nguyễn Hữu Tiến, Khu phố 12, Phường Tây Thạnh, Thành phố Hồ Chí Minh, 72009, Việt Nam
+Nguyễn Oanh, Phường Gò Vấp, Hồ Chí Minh	1	10.84400454	106.67722336000001	highway	primary	Nguyễn Oanh, Khu phố 26, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Tạ Quang Bửu, Phường Chánh Hưng, Hồ Chí Minh	1	10.73928312	106.67526923999999	highway	secondary	Tạ Quang Bửu, Khu phố 44, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Ni Sư Huỳnh Liên, Phường Bảy Hiền, Hồ Chí Minh	1	10.7854548	106.6455888	highway	tertiary	Ni Sư Huỳnh Liên, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Thống Nhất, Phường Thông Tây Hội, Hồ Chí Minh	1	10.837328099999999	106.66476875999999	highway	residential	Thống Nhất, Khu phố 1, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Đặng Thùy Trâm, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.828899025	106.7022274	highway	secondary	Đặng Thùy Trâm, Khu phố 38, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Nơ Trang Long, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.818459020000002	106.70130804	highway	secondary	Nơ Trang Long, Khu phố 26, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Bình Thành, Phường Bình Tân, Hồ Chí Minh	1	10.81193822	106.58893678	highway	tertiary	Bình Thành, Khu phố 15, Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Phạm Văn Bạch, Phường Tân Sơn, Hồ Chí Minh	1	10.819626833333333	106.6366453	highway	tertiary	Phạm Văn Bạch, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Liên Khu 4-5, Phường Bình Tân, Hồ Chí Minh	1	10.79803905	106.59461404999999	highway	tertiary	Liên khu 4-5, Khu phố 21, Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Điện Biên Phủ, Phường Gia Định, Hồ Chí Minh	1	10.79882026	106.70653716	highway	primary	Điện Biên Phủ, Khu phố 60, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Phan Xích Long, Phường Cầu Kiệu, Hồ Chí Minh	1	10.799353299999998	106.68685994	highway	tertiary	Phan Xích Long, Khu phố 14, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Lê Thị Riêng, Phường Thới An, Hồ Chí Minh	1	10.8704397	106.65442070000002	highway	tertiary	Lê Thị Riêng, Khu phố 11, Phường Thới An, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Thích Quảng Đức, Phường Đức Nhuận, Hồ Chí Minh	1	10.8048164	106.6829517	highway	tertiary	Thích Quảng Đức, Phường Đức Nhuận, Thành phố Hồ Chí Minh, 72223, Việt Nam
+Lũy Bán Bích, Phường Phú Thạnh, Hồ Chí Minh	1	10.77380802	106.63386771999998	highway	secondary	Lũy Bán Bích, Khu phố 23, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Tân Sơn Nhì, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.801175	106.63418225	highway	tertiary	Tân Sơn Nhì, Khu phố 42, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Tám Danh, Phường Chánh Hưng, Hồ Chí Minh	1	10.7399041	106.6712904	highway	residential	Đường Tám Danh, Khu phố 43, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Thành Thái, Phường Diên Hồng, Hồ Chí Minh	1	10.77323364	106.66433858	highway	secondary	Thành Thái, Khu phố 1, Phường Diên Hồng, Thành phố Hồ Chí Minh, 72521, Việt Nam
+Tôn Đản, Phường Khánh Hội, Hồ Chí Minh	1	10.758543575	106.70703824999998	highway	tertiary	Tôn Đản, Khu phố 11, Phường Khánh Hội, Thành phố Hồ Chí Minh, 72822, Việt Nam
+Nguyễn Đình Chiểu, Phường Bàn Cờ, Hồ Chí Minh	1	10.770592259999999	106.68263356	highway	secondary	Nguyễn Đình Chiểu, Khu phố 8, Phường Bàn Cờ, Thành phố Hồ Chí Minh, 72420, Việt Nam
+Liên Khu 5-6, Phường Bình Tân, Hồ Chí Minh	1	10.7901658	106.5900801	highway	residential	Liên khu 5-6, Khu phố 29, Phường Bình Tân, Xã Tân Vĩnh Lộc, Thành phố Hồ Chí Minh, 71822, Việt Nam
+Thạch Bàn, Phường Long Biên, Hà Nội	1	21.0250979	105.9102468	place	quarter	Thạch Bàn, Phường Long Biên, Thành phố Hà Nội, 11814, Việt Nam
+Nguyễn Ảnh Thủ, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.877514699999999	106.638089525	highway	secondary	Nguyễn Ảnh Thủ, Ấp 3, Phường Tân Thới Hiệp, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Bùi Minh Trực, Phường Bình Đông, Hồ Chí Minh	1	10.7370317	106.65476726	highway	tertiary	Bùi Minh Trực, Khu phố 12, Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Lê Văn Sỹ, Phường Phú Nhuận, Hồ Chí Minh	1	10.7928075	106.67027432500001	highway	secondary	Lê Văn Sỹ, Khu phố 6, Phường Phú Nhuận, Thành phố Hồ Chí Minh, 72221, Việt Nam
+Bùi Quang Là, Phường An Hội Tây, Hồ Chí Minh	1	10.8351503	106.6394981	highway	residential	Bùi Quang Là, Khu phố 16, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Cách Mạng Tháng 8, Phường Nhiêu Lộc, Hồ Chí Minh	1	10.7871389	106.6663431	highway	residential	Hẻm 590 Cách Mạng Tháng 8, Khu phố 10, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Cao Lỗ, Phường Chánh Hưng, Hồ Chí Minh	1	10.74001628	106.67773726	highway	tertiary	Cao Lỗ, Khu phố 34, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Phạm Văn Hai, Phường Tân Sơn Hòa, Hồ Chí Minh	1	10.7967174	106.66419660000001	highway	tertiary	Phạm Văn Hai, Khu phố 2, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, 72122, Việt Nam
+Tân Hòa Đông, Phường Phú Lâm, Hồ Chí Minh	1	10.7583331	106.62790955	highway	tertiary	Tân Hòa Đông, Khu phố 10, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Tỉnh Lộ 10, Phường Tân Tạo, Hồ Chí Minh	1	10.75619152	106.59193198	highway	primary	Tỉnh lộ 10, Khu phố 9, Phường Tân Tạo, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Trịnh Đình Trọng, Phường Tân Phú, Hồ Chí Minh	1	10.775698	106.64108176666666	highway	tertiary	Trịnh Đình Trọng, Khu phố 20, Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Phan Văn Hớn, Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.83023898	106.61585828	highway	secondary	Phan Văn Hớn, Khu phố 3, Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Cư Xá Phú Lâm A, Phường Phú Lâm, Hồ Chí Minh	0					
+Đường Cư Xá Phú Lâm A, Phường Phú Lâm, Hồ Chí Minh	0					
+Cư Xá Phú Lâm A, Hồ Chí Minh	0					
+Tô Hiến Thành, Phường Hòa Hưng, Hồ Chí Minh	1	10.7783506	106.66613774999999	highway	secondary	Tô Hiến Thành, Khu phố 17, Phường Hòa Hưng, Thành phố Hồ Chí Minh, 72523, Việt Nam
+Lê Quang Định, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.81165846	106.69169303999999	highway	secondary	Lê Quang Định, Khu phố 9, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Điện Biên Phủ, Phường Thanh Khê, Đà Nẵng	1	16.066196533333333	108.19485593333333	highway	residential	Điện Biên Phủ, Chính Gián, Tổ dân phố 46 Chính Gián, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Nguyễn Kiệm, Phường Hạnh Thông, Hồ Chí Minh	1	10.81967638	106.67899866	highway	primary	Nguyễn Kiệm, Khu phố 18, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Trần Hưng Đạo, Phường Cầu Ông Lãnh, Hồ Chí Minh	1	10.7619178	106.69013519999999	highway	primary	Trần Hưng Đạo, Khu phố 6, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, 71011, Việt Nam
+Nguyễn Ảnh Thủ, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.868677250000001	106.61721895000001	highway	secondary	Nguyễn Ảnh Thủ, Ấp Trung Chánh 1, Phường Trung Mỹ Tây, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71716, Việt Nam
+An Dương Vương, Phường An Lạc, Hồ Chí Minh	1	10.734675619999999	106.62158592	highway	secondary	An Dương Vương, Khu phố 43, Phường An Lạc, Thành phố Hồ Chí Minh, 71906, Việt Nam
+Lê Văn Khương, Phường Thới An, Hồ Chí Minh	1	10.882201460000001	106.6481904	highway	secondary	Lê Văn Khương, Khu phố 13, Phường Thới An, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Tỉnh Lộ 9, Xã Mỹ Hạnh, Tây Ninh	1	10.8736308	106.525885	highway	primary	Cầu Tỉnh lộ 9, Ấp 1, Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, Xã Mỹ Hạnh, Tỉnh Tây Ninh, 71821, Việt Nam
+Hòa Bình, Phường Phú Thạnh, Hồ Chí Minh	1	10.771817200000001	106.62722388	highway	secondary	Hòa Bình, Khu phố 30, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Phạm Văn Chí, Phường Bình Tiên, Hồ Chí Minh	1	10.74151622	106.64084426	highway	secondary	Phạm Văn Chí, Khu phố 16, Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Nguyễn Thị Tần, Phường Chánh Hưng, Hồ Chí Minh	1	10.746879850000001	106.685810825	highway	secondary	Nguyễn Thị Tần, Khu phố 22, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Nguyễn Thị Kiểu, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.870120674999999	106.640263775	highway	residential	Nguyễn Thị Kiểu, Khu phố 9, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71511, Việt Nam
+Lê Trọng Tấn, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.814780260000001	106.60456044	highway	secondary	Lê Trọng Tấn, Khu phố 8, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71914, Việt Nam
+Phan Đình Phùng, Phường Cầu Kiệu, Hồ Chí Minh	1	10.795846280000001	106.68224732000002	highway	primary	Phan Đình Phùng, Khu phố 20, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Minh Khai, Phường Bạch Mai, Hà Nội	1	20.9965182	105.8587797	highway	residential	Ngõ 229 Phố Minh Khai, Tổ dân phố 34, Phường Bạch Mai, Thành phố Hà Nội, 11618, Việt Nam
+Cao Xuân Dục, Phường Phú Định, Hồ Chí Minh	1	10.745406	106.65864794999999	highway	tertiary	Đường Cao Xuân Dục, Khu phố 7, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Đinh Bộ Lĩnh, Phường Bình Thạnh, Hồ Chí Minh	1	10.811220600000002	106.71002214	highway	primary	Đinh Bộ Lĩnh, Khu phố 48, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Cách Mạng Tháng 8, Phường Hòa Hưng, Hồ Chí Minh	1	10.781786	106.6729527	highway	residential	Hẻm 493 Cách Mạng Tháng 8, Khu phố 7, Phường Hòa Hưng, Thành phố Hồ Chí Minh, 72523, Việt Nam
+Bưng Ông Thoàn, Phường Long Trường, Hồ Chí Minh	1	10.804723199999998	106.79890926666667	highway	tertiary	Bưng Ông Thoàn, Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Quốc Lộ 50, Xã Cần Giuộc, Tây Ninh	1	10.5853642	106.647851	highway	trunk	Quốc lộ 50, Xã Cần Giuộc, Tỉnh Tây Ninh, Việt Nam
+Nguyễn Bình, Xã Nhà Bè, Hồ Chí Minh	1	10.68288832	106.71930287999999	highway	secondary	Nguyễn Bình, Ấp 14, Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Tháng 3, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.799392625	106.606716925	highway	tertiary	Đường 26 Tháng 3, Khu phố 15, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Số 8, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7815631	106.6158985	highway	residential	Đường Số 8, Khu phố 51, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Miếu Gò Xoài, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7798138	106.6038223	highway	tertiary	Miếu Gò Xoài, Khu phố 42, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71915, Việt Nam
+Nguyễn Tư Giản, Phường An Hội Tây, Hồ Chí Minh	1	10.8326452	106.6386462	highway	residential	Nguyễn Tư Giản, Khu phố 17, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Đỗ Xuân Hợp, Phường Phước Long, Hồ Chí Minh	1	10.81349152	106.77448199999999	highway	residential	Đỗ Xuân Hợp, Khu phố 36, Phường Phước Long, Thành phố Hồ Chí Minh, 71321, Việt Nam
+Hiệp Bình, Phường Hiệp Bình, Hồ Chí Minh	1	10.84355482	106.72810024	highway	secondary	Hiệp Bình, Khu phố 36, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Nguyễn Minh Hoàng, Phường Bảy Hiền, Hồ Chí Minh	1	10.8001062	106.650248	highway	residential	Nguyễn Minh Hoàng, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Thạch Lam, Phường Phú Thạnh, Hồ Chí Minh	1	10.777894400000001	106.627837	highway	tertiary	Thạch Lam, Khu phố 13, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Đoàn Văn Bơ, Phường Khánh Hội, Hồ Chí Minh	1	10.761189779999999	106.70732762	highway	tertiary	Đoàn Văn Bơ, Khu phố 13, Phường Khánh Hội, Thành phố Hồ Chí Minh, 72822, Việt Nam
+Mã Lò, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.782195566666667	106.60082666666666	highway	secondary	Mã Lò, Khu phố 27, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+An Dương Vương, Phường Phú Định, Hồ Chí Minh	1	10.721178640000002	106.61962848	highway	secondary	An Dương Vương, Khu phố 44, Phường Phú Định, Tân Túc, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Bình Lợi, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.832335650000001	106.70445145	highway	tertiary	Bình Lợi, Khu phố 43, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Nơ Trang Long, Phường Bình Thạnh, Hồ Chí Minh	1	10.81207828	106.69640217999999	highway	secondary	Nơ Trang Long, Khu phố 11, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Nguyễn Văn Bứa, Xã Xuân Thới Sơn, Hồ Chí Minh	1	10.87289106	106.56486382	highway	primary	Nguyễn Văn Bứa, Ấp Nhị Xuân 1, Xã Xuân Thới Sơn, Thành phố Hồ Chí Minh, 71712, Việt Nam
+Nguyễn Văn Cừ, Phường Bồ Đề, Hà Nội	1	21.0416127	105.8697431	highway	primary	Đường Nguyễn Văn Cừ, Ái Mộ, Phường Bồ Đề, Thành phố Hà Nội, 11813, Việt Nam
+Phan Văn Trị, Phường Bình Thạnh, Hồ Chí Minh	1	10.8097425	106.69642743333333	highway	tertiary	Phan Văn Trị, Khu phố 5, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Hòa Hưng, Phường Hòa Hưng, Hồ Chí Minh	1	10.77869025	106.6729987	highway	tertiary	Hòa Hưng, Khu phố 3, Phường Hòa Hưng, Thành phố Hồ Chí Minh, 72523, Việt Nam
+Đặng Thúc Vịnh, Xã Đông Thạnh, Hồ Chí Minh	1	10.91633565	106.64975605000001	highway	residential	Đặng Thúc Vịnh, Ấp 40, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Huỳnh Văn Nghệ, Phường Tân Sơn, Hồ Chí Minh	1	10.8293643	106.6397613	highway	residential	Huỳnh Văn Nghệ, Khu phố 21, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Vạn Kiếp, Phường Gia Định, Hồ Chí Minh	1	10.799341959999998	106.69355826	highway	tertiary	Đường Vạn Kiếp, Khu phố 12, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Xuân Thới Sơn 12, Xã Xuân Thới Đông, Huyện Hóc Môn, Thành Phố Hồ Chí Minh, Việt Nam, Xã Xuân Thới Sơn, Hồ Chí Minh	0					
+Đường Xuân Thới Sơn 12, Xã Xuân Thới Đông, Huyện Hóc Môn, Thành Phố Hồ Chí Minh, Việt Nam, Xã Xuân Thới Sơn, Hồ Chí Minh	0					
+Xuân Thới Sơn 12, Xã Xuân Thới Đông, Huyện Hóc Môn, Thành Phố Hồ Chí Minh, Việt Nam, Hồ Chí Minh	0					
+Phạm Văn Chiêu, Phường An Hội Đông, Hồ Chí Minh	1	10.8518507	106.65879368	highway	secondary	Phạm Văn Chiêu, Khu phố 20, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Phan Văn Trị, Phường Gò Vấp, Hồ Chí Minh	1	10.832506600000002	106.67303713999999	highway	secondary	Phan Văn Trị, Khu phố 9, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Trần Hưng Đạo, Phường Đông Hòa, Hồ Chí Minh	1	10.900174	106.7790442	highway	secondary	Trần Hưng Đạo, Khu phố Bình Minh, Đông B, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Bạch Đằng, Phường Gia Định, Hồ Chí Minh	1	10.8033275	106.7047921	highway	primary	Bạch Đằng, Khu phố 44, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Nguyễn Sơn, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.78277848	106.62700428000001	highway	tertiary	Nguyễn Sơn, Khu phố 56, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Nguyễn Tri Phương, Phường Biên Hòa, Đồng Nai	1	10.9267228	106.80902255000001	highway	secondary	Nguyễn Tri Phương, Bửu Hòa 1, Phường Biên Hòa, Đồng Nai, Thành phố Đồng Nai, 76136, Việt Nam
+Bạch Mai, Phường Bạch Mai, Hà Nội	1	21.0058967	105.8495678	place	neighbourhood	Bạch Mai, Tổ dân phố 5, Phường Bạch Mai, Thành phố Hà Nội, 11618, Việt Nam
+Trần Thị Cờ, Phường Thới An, Hồ Chí Minh	1	10.881442299999998	106.65057879999999	highway	residential	Trần Thị Cờ, Khu phố 6, Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Vườn Lài, Phường An Phú Đông, Hồ Chí Minh	1	10.85428002	106.69240144	highway	secondary	Vườn Lài, Khu phố 1, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Lò Đúc, Phường Hai Bà Trưng, Hà Nội	1	21.0132571	105.85804266666666	highway	secondary	Phố Lò Đúc, Tổ dân phố Đồng Nhân 5, Phường Hai Bà Trưng, Thành phố Hà Nội, 11626, Việt Nam
+Trương Phước Phan, Phường Bình Trị Đông, Hồ Chí Minh	1	10.7728649	106.6141066	highway	residential	Trương Phước Phan, Khu phố 9, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 72031, Việt Nam
+Nguyễn Phước Nguyên, Phường An Khê, Đà Nẵng	1	16.0596995	108.1800812	highway	service	Nguyễn Phước Nguyên, Tổ dân phố Đông Xuân 3, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam
+Phú Định, Phường Phú Định, Hồ Chí Minh	1	10.7146261	106.62400801999999	highway	tertiary	Phú Định, Khu phố 43, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Nguyễn Xiển, Phường Long Bình, Hồ Chí Minh	1	10.8783936	106.8375484	highway	secondary	Nguyễn Xiển, Phường Long Bình, Thành phố Hồ Chí Minh, 71217, Việt Nam
+Lê Đức Thọ, Phường An Nhơn, Hồ Chí Minh	1	10.83949005	106.67939995	highway	tertiary	Lê Đức Thọ, Khu phố 35, Phường An Nhơn, Thành phố Hồ Chí Minh, 71424, Việt Nam
+Khuông Việt, Phường Tân Phú, Hồ Chí Minh	1	10.776885	106.6408675	highway	tertiary	Khuông Việt, Khu phố 20, Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Đặng Nhữ Lâm, Xã Nhà Bè, Hồ Chí Minh	1	10.6965747	106.74666880000001	highway	residential	Đặng Nhữ Lâm, Ấp 7, Xã Nhà Bè, Thành phố Hồ Chí Minh, 73206, Việt Nam
+Số 8, Phường Thông Tây Hội, Hồ Chí Minh	1	10.8374818	106.6634111	highway	residential	Hẻm 15 đường số 8, Khu phố 4, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Nguyễn Duy Cung, Phường An Hội Tây, Hồ Chí Minh	1	10.8406566	106.6421414	highway	residential	Nguyễn Duy Cung, Khu phố 3, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Ngọc Thụy, Phường Bồ Đề, Hà Nội	1	21.0415891	105.865217	highway	primary	Đường Long Biên – Xuân Quan, Ái Mộ, Phường Bồ Đề, Thành phố Hà Nội, 11813, Việt Nam
+Lý Thường Kiệt, Phường Tân Hòa, Hồ Chí Minh	1	10.78328962	106.65451403999998	highway	primary	Lý Thường Kiệt, Khu phố 1, Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Hà Huy Tập, Phường Thanh Khê, Đà Nẵng	1	16.066047599999997	108.191919325	highway	tertiary	Đường Hà Huy Tập, Tổ dân phố 56 Hòa Khê, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Tỉnh Lộ 9, Xã Đức Lập, Tây Ninh	1	10.8736889	106.525899	highway	primary	Cầu Tỉnh lộ 9, Ấp Nhị Xuân, Xã Xuân Thới Sơn, Thành phố Hồ Chí Minh, Xã Đức Lập, Tỉnh Tây Ninh, 71821, Việt Nam
+Lương Thế Vinh, Phường Phú Thạnh, Hồ Chí Minh	1	10.7638159	106.6294539	highway	residential	Lương Thế Vinh, Khu phố 45, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Nguyễn Văn Linh, Xã Bình Hưng, Hồ Chí Minh	1	10.70683326	106.63992312	highway	primary	Nguyễn Văn Linh, Ấp 6, Xã Bình Hưng, Thành phố Hồ Chí Minh, 71812, Việt Nam
+Dương Văn Dương, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.796606566666666	106.6172833	highway	residential	Dương Văn Dương, Khu phố 19, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Số 8, Phường Linh Xuân, Hồ Chí Minh	1	10.8737386	106.7764735	highway	residential	Hẻm 226/37 Đường Số 8, Khu phố 4, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Nguyễn Văn Quỳ, Phường Phú Thuận, Hồ Chí Minh	1	10.74032772	106.73667757999999	highway	residential	Nguyễn Văn Quỳ, Khu phố 7, Phường Phú Thuận, Thành phố Hồ Chí Minh, 72907, Việt Nam
+Thoại Ngọc Hầu, Phường Phú Thạnh, Hồ Chí Minh	1	10.77784738	106.62905504	highway	secondary	Thoại Ngọc Hầu, Khu phố 19, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Nguyễn Kiệm, Phường Đức Nhuận, Hồ Chí Minh	1	10.808731233333333	106.67871263333335	highway	primary	Nguyễn Kiệm, Phường Đức Nhuận, Thành phố Hồ Chí Minh, 72223, Việt Nam
+Số 6, Phường Bình Tân, Hồ Chí Minh	1	10.7936351	106.5904384	highway	residential	Đường Số 6, Khu phố 27, Phường Bình Tân, Xã Tân Vĩnh Lộc, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Tô Ngọc Vân, Phường Thới An, Hồ Chí Minh	1	10.868476560000001	106.67383788	highway	tertiary	Tô Ngọc Vân, Khu phố 22, Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Hà Huy Giáp, Phường Thới An, Hồ Chí Minh	1	10.884525	106.68238503999999	highway	primary	Hà Huy Giáp, Khu phố 17, Phường Thới An, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Nguyễn Thượng Hiền, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.80954175	106.6858015	highway	residential	Nguyễn Thượng Hiền, Khu phố 10, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Âu Cơ, Phường Tân Hòa, Hồ Chí Minh	1	10.772761625	106.64942335	highway	secondary	Âu Cơ, Khu phố 19, Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Hiệp Thành 13, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8842706	106.6384895	highway	residential	Hiệp Thành 13, Khu phố 24, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71511, Việt Nam
+Tỉnh 824, Xã Mỹ Hạnh, Tây Ninh	1	10.8524644	106.4818426	highway	primary	Đường tỉnh 824, Xã Mỹ Hạnh, Tỉnh Tây Ninh, 00723, Việt Nam
+Lê Hồng Phong, Phường Phú Lợi, Hồ Chí Minh	1	10.985116119999999	106.67816896	highway	tertiary	Lê Hồng Phong, Khu phố Chợ Đình, Phường Phú Lợi, Thành phố Hồ Chí Minh, 75111, Việt Nam
+Hậu Giang, Phường Phú Lâm, Hồ Chí Minh	1	10.7469046	106.6303916	highway	secondary	Hậu Giang, Khu phố 15, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Hương Lộ 3, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.802990633333332	106.61004003333335	highway	tertiary	Hương lộ 3, Khu phố 14, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Nguyễn Thị Lắng, Xã Củ Chi, Hồ Chí Minh	1	10.945945	106.5531491	highway	tertiary	Nguyễn Thị Lắng, Ấp Giồng Sao A, Xã Củ Chi, Thành phố Hồ Chí Minh, 71608, Việt Nam
+Kênh Nước Đen, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.791119850000001	106.60598859999999	highway	tertiary	Kênh Nước Đen, Khu phố 32, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+An Thạnh, Xã Bến Lức, Tây Ninh	0					
+Đường An Thạnh, Xã Bến Lức, Tây Ninh	1	10.6818971	106.4019185	highway	proposed	trục kết nối TP Tân An và TP Tây Ninh, Đường Vành đai 4 Thành phố Hồ Chí Minh, Ấp Voi Lá, Ấp Thạnh Trung, Xã Bình Đức, Tỉnh Tây Ninh, Việt Nam
+Huỳnh Thị Hai, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.867187366666665	106.63384426666666	highway	tertiary	Huỳnh Thị Hai, Khu phố 22, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71716, Việt Nam
+Số 9, Phường Linh Xuân, Hồ Chí Minh	1	10.87393625	106.76340285	highway	tertiary	Đường số 9, Khu phố 17, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Bùi Minh Trực, Phường Chánh Hưng, Hồ Chí Minh	0					
+Đường Bùi Minh Trực, Phường Chánh Hưng, Hồ Chí Minh	0					
+Bùi Minh Trực, Hồ Chí Minh	1	10.7370317	106.65476726	highway	tertiary	Bùi Minh Trực, Khu phố 12, Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Số 12, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7804715	106.6144002	highway	residential	Đường Số 12, Khu phố 50, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 72031, Việt Nam
+Trần Thị Năm, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.867323	106.6264887	highway	tertiary	Trần Thị Năm, Khu phố 19, Phường Trung Mỹ Tây, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Lê Thúc Hoạch, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.7873154	106.6233266	highway	residential	Lê Thúc Hoạch, Khu phố 50, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Nguyễn Thị Búp, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.874869449999998	106.62897430000001	highway	tertiary	Nguyễn Thị Búp, Khu phố 21, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71716, Việt Nam
+Số 5, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.8061381	106.6022564	highway	tertiary	Đường Số 5, Khu phố 12, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Bình Đông, Phường Phú Định, Hồ Chí Minh	1	10.7448106	106.65480074	highway	tertiary	Bình Đông, Khu phố 19, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Tân Xuân 1, Xã Hóc Môn, Hồ Chí Minh	1	10.87841575	106.60242554999999	highway	residential	Tân Xuân 1, Ấp 6, Xã Hóc Môn, Thành phố Hồ Chí Minh, 71717, Việt Nam
+Lưu Hữu Phước, Phường Phú Định, Hồ Chí Minh	1	10.718556320000001	106.6304361	highway	tertiary	Lưu Hữu Phước, Khu phố 21, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Võ Văn Vân, Xã Tân Vĩnh Lộc, Hồ Chí Minh	1	10.765092175	106.56839552500001	highway	tertiary	Võ Văn Vân, Ấp 2, Phường Bình Tân, Xã Tân Vĩnh Lộc, Thành phố Hồ Chí Minh, 71822, Việt Nam
+Lâm Văn Bền, Phường Phú Thuận, Hồ Chí Minh	0					
+Đường Lâm Văn Bền, Phường Phú Thuận, Hồ Chí Minh	0					
+Lâm Văn Bền, Hồ Chí Minh	1	10.74089066	106.71651704000001	highway	tertiary	Lâm Văn Bền, Khu phố 15, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Lê Thị Trung, Phường An Phú, Hồ Chí Minh	1	10.9481145	106.7388229	highway	tertiary	Lê Thị Trung, Khu phố 1A, Phường An Phú, Thành phố Hồ Chí Minh, 75209, Việt Nam
+Nguyễn Thị Tú, Phường Bình Tân, Hồ Chí Minh	1	10.81606305	106.59877605	highway	secondary	Nguyễn Thị Tú, Khu phố 11, Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Lê Quang Định, Phường Gia Định, Hồ Chí Minh	1	10.809485759999998	106.6934532	highway	secondary	Lê Quang Định, Khu phố 1, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Nguyễn Thái Sơn, Phường Hạnh Thông, Hồ Chí Minh	1	10.819284660000001	106.68268839999999	highway	secondary	Nguyễn Thái Sơn, Khu phố 24, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Bạch Đằng, Phường Bình Thạnh, Hồ Chí Minh	1	10.80336004	106.70559286	highway	primary	Bạch Đằng, Khu phố 32, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Trương Thị Hoa, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8662065	106.6426899	highway	tertiary	Trương Thị Hoa, Khu phố 8, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71500, Việt Nam
+Lê Văn Việt, Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.84591654	106.77988597999999	highway	secondary	Lê Văn Việt, Khu phố 37, Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Hoàng Diệu, Phường Hòa Cường, Đà Nẵng	1	16.055589	108.2149524	highway	residential	Kiệt 356 Hoàng Diệu, Tổ dân phố 15, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam
+Nơ Trang Long, Phường Gia Định, Hồ Chí Minh	1	10.80651885	106.69503114999999	highway	secondary	Nơ Trang Long, Khu phố 1, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Ông Ích Khiêm, Phường Hòa Bình, Hồ Chí Minh	1	10.766078100000001	106.64449095	highway	secondary	Ông Ích Khiêm, Khu phố 13, Phường Hòa Bình, Thành phố Hồ Chí Minh, 72623, Việt Nam
+Đinh Đức Thiện, Xã Bình Chánh, Hồ Chí Minh	1	10.661015325000001	106.576069	highway	secondary	Đinh Đức Thiện, Ấp 8, Xã Bình Chánh, Thành phố Hồ Chí Minh, 71814, Việt Nam
+Chánh Hưng, Phường Chánh Hưng, Hồ Chí Minh	1	10.7383177	106.6710385	highway	residential	Chánh Hưng, Khu phố 43, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Thành Phố Cần Thơ, Phường Tân An, Cần Thơ	1	10.018725	105.7675883	highway	bus_stop	Đài Phát thanh và Truyền hình Thành phố Cần Thơ, Đường 30 Tháng 4, Phường Tân An, Thành phố Cần Thơ, 94000, Việt Nam
+Điện Biên Phủ, Phường Bàn Cờ, Hồ Chí Minh	1	10.770683633333334	106.67855193333332	highway	primary	Điện Biên Phủ, Khu phố 28, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Nguyễn Văn Lượng, Phường An Hội Đông, Hồ Chí Minh	1	10.8386451	106.67266	highway	tertiary	Nguyễn Văn Lượng, Khu phố 25, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Số 4, Phường An Hội Đông, Hồ Chí Minh	1	10.8509191	106.6582662	highway	residential	Hẻm 191 Đường số 4, Khu phố 20, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Hưng Thạnh, Phường Cái Răng, Cần Thơ	0					
+Đường Hưng Thạnh, Phường Cái Răng, Cần Thơ	1	10.0163769	105.7912159	highway	services	TRẠM DỪNG CHÂN CẦU CẦN THƠ, Đường 2 Tháng 9, Khu vực 2, Phường Hưng Phú, Thành phố Cần Thơ, 94200, Việt Nam
+Liên Ấp 6-2, Xã Vĩnh Lộc, Hồ Chí Minh	1	10.830175149999999	106.55888834999999	highway	residential	Đường Liên Ấp 2-3-4, Ấp 6, Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, 71823, Việt Nam
+Bát Khối, Phường Long Biên, Hà Nội	0					
+Đường Bát Khối, Phường Long Biên, Hà Nội	1	21.01666252	105.89843262000002	highway	residential	Đường Bát Khối, Tư Đình, Phường Long Biên, Thành phố Hà Nội, 11814, Việt Nam
+Vành Đai Trong, Phường Long Trường, Hồ Chí Minh	1	10.7909863	106.7916417	highway	bus_stop	Vành đai trong - 817 Nguyễn Duy Trinh, Nguyễn Duy Trinh, Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Bến Phú Định, Phường Phú Định, Hồ Chí Minh	1	10.71883584	106.6267829	highway	tertiary	Phú Định, Khu phố 43, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Đặng Văn Bi, Phường Thủ Đức, Hồ Chí Minh	1	10.84578696	106.76135022000001	highway	secondary	Đặng Văn Bi, Khu phố 27, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Thanh Lương 10, Phường Hòa Xuân, Đà Nẵng	1	16.0084509	108.2266459	highway	residential	Đường Thanh Lương 10, Tổ dân phố Trung Lương 5, Phường Hòa Xuân, Hội An, Thành phố Đà Nẵng, 50707, Việt Nam
+Hồ Văn Cống, Phường Chánh Hiệp, Hồ Chí Minh	1	11.0125495	106.6325118	highway	tertiary	Hồ Văn Cống, Tương Bình Hiệp 5, Phường Chánh Hiệp, Thành phố Hồ Chí Minh, 75122, Việt Nam
+Dạ Nam, Phường Chánh Hưng, Hồ Chí Minh	1	10.7489394	106.6847429	highway	secondary	Dạ Nam, Khu phố 19, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Cô Giang, Phường Cầu Kiệu, Hồ Chí Minh	1	10.7962209	106.6834841	highway	residential	Đường Cô Giang, Khu phố 20, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Tỉnh Lộ 43, Phường Tam Bình, Hồ Chí Minh	1	10.87549616	106.73162208000001	highway	secondary	Tỉnh lộ 43, Khu phố 9, Phường Tam Bình, Thành phố Hồ Chí Minh, 71312, Việt Nam
+Trần Văn Đang, Phường Nhiêu Lộc, Hồ Chí Minh	1	10.78310615	106.6770765	highway	residential	Trần Văn Đang, Khu phố 15, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Nguyễn Văn Luông, Phường Bình Phú, Hồ Chí Minh	1	10.7481362	106.63540305000001	highway	bus_stop	Nguyễn Văn Luông, Đường Hậu Giang, Khu phố 3, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Tỉnh 768, Phường Tân Triều, Đồng Nai	1	11.00302726	106.82366418000001	highway	primary	Đường tỉnh 768, Khu phố Thạnh Phú, Phường Tân Triều, Đồng Nai, Thành phố Đồng Nai, 76139, Việt Nam
+Phạm Nhữ Tăng, Phường Thanh Khê, Đà Nẵng	1	16.0640278	108.1901996	highway	residential	Phạm Nhữ Tăng, Tổ dân phố 55 Hòa Khê, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Nguyễn Thiện Thuật, Phường Bàn Cờ, Hồ Chí Minh	1	10.7692423	106.6783993	highway	tertiary	Đường Nguyễn Thiện Thuật, Khu phố 21, Phường Bàn Cờ, Thành phố Hồ Chí Minh, 72420, Việt Nam
+Trần Thị Trọng, Phường Tân Sơn, Hồ Chí Minh	1	10.8261125	106.6338416	highway	residential	Trần Thị Trọng, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Âu Cơ, Phường Tân Phú, Hồ Chí Minh	1	10.78703834	106.64152808000001	highway	secondary	Âu Cơ, Khu phố 22, Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Nguyễn Tri Phương, Phường Vườn Lài, Hồ Chí Minh	1	10.7646193	106.66785686666667	highway	primary	Nguyễn Tri Phương, Khu phố 10, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Bờ Bao Tân Thắng, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.8072753	106.6223611	highway	bus_stop	Bờ bao Tân Thắng, Lê Trọng Tấn, Khu phố 2, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Hải Phòng, Phường Thanh Khê, Đà Nẵng	1	16.07104246666667	108.21081446666666	highway	tertiary	Đường Hải Phòng, Tổ dân phố 14 Tân Chính, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Bến Mễ Cốc, Phường Phú Định, Hồ Chí Minh	1	10.718491466666668	106.62779189999999	highway	tertiary	Mễ Cốc, Khu phố 26, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Số 4, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7851425	106.6000816	highway	residential	Đường số 4, Khu phố 38, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Hồ Học Lãm, Phường An Lạc, Hồ Chí Minh	1	10.72809672	106.6072976	highway	secondary	Hồ Học Lãm, Khu phố 47, Phường An Lạc, Tân Túc, Thành phố Hồ Chí Minh, 71906, Việt Nam
+An Dương Vương, Phường Phú Lâm, Hồ Chí Minh	1	10.751640900000002	106.62429686	highway	secondary	An Dương Vương, Khu phố 8, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Lý Thường Kiệt, Phường Hạnh Thông, Hồ Chí Minh	1	10.82368855	106.68309550000001	highway	residential	Lý Thường Kiệt, Khu phố 12, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Bình Tiên, Phường Bình Tiên, Hồ Chí Minh	1	10.744552980000002	106.64306497999999	highway	tertiary	Bình Tiên, Khu phố 10, Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Quách Điêu, Xã Vĩnh Lộc, Hồ Chí Minh	1	10.820344375000001	106.57514895	highway	secondary	Quách Điêu, Ấp 9, Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, 71823, Việt Nam
+Số 11, Phường Linh Xuân, Hồ Chí Minh	1	10.871040449999999	106.77191365	highway	secondary	Đường số 11, Khu phố 1, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Nguyễn Sơn, Phường Phú Thạnh, Hồ Chí Minh	1	10.78254475	106.62764705000001	highway	tertiary	Nguyễn Sơn, Khu phố 3, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Tân Hương, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.79026585	106.62365	highway	tertiary	Tân Hương, Khu phố 26, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Trần Thị Hè, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8787954	106.629803525	highway	residential	Trần Thị Hè, Khu phố 17, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71511, Việt Nam
+Nguyễn An Ninh, Phường Dĩ An, Hồ Chí Minh	1	10.91253955	106.7696541	highway	secondary	Nguyễn An Ninh, Khu phố Đông Tân, Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Tân Hương, Phường Tân Sơn Nhì, Hồ Chí Minh	0					
+Đường Tân Hương, Phường Tân Sơn Nhì, Hồ Chí Minh	0					
+Tân Hương, Hồ Chí Minh	1	10.79026585	106.62365	highway	tertiary	Tân Hương, Khu phố 26, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Trần Tấn, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.7964173	106.6350483	highway	residential	Trần Tấn, Khu phố 48, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Số 6, Phường Linh Xuân, Hồ Chí Minh	1	10.877756	106.7707254	highway	residential	Đường Số 6, Khu phố 5, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Phan Đăng Lưu, Phường Đức Nhuận, Hồ Chí Minh	1	10.8024795	106.685705	highway	primary	Phan Đăng Lưu, Phường Đức Nhuận, Thành phố Hồ Chí Minh, 72223, Việt Nam
+Số 30, Phường An Nhơn, Hồ Chí Minh	0					
+Đường Số 30, Phường An Nhơn, Hồ Chí Minh	1	10.8447353	106.6783738	highway	residential	Đường số 30, Khu phố 41, Phường An Nhơn, Thành phố Hồ Chí Minh, 71424, Việt Nam
+Tô Ngọc Vân, Phường Tam Bình, Hồ Chí Minh	1	10.861752633333333	106.74492023333335	highway	secondary	Tô Ngọc Vân, Khu phố 27, Phường Tam Bình, Thành phố Hồ Chí Minh, 71312, Việt Nam
+Lê Duẩn, Phường Thanh Khê, Đà Nẵng	1	16.06932553333333	108.21100510000001	highway	primary	Đường Lê Duẩn, Tổ dân phố 14 Tân Chính, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Phan Huy Thực, Phường Tân Hưng, Hồ Chí Minh	1	10.7482522	106.7061413	highway	residential	Phan Huy Thực, Khu phố 13, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Lý Thường Kiệt, Phường Diên Hồng, Hồ Chí Minh	1	10.768215600000001	106.65890546	highway	primary	Lý Thường Kiệt, Khu phố 12, Phường Diên Hồng, Thành phố Hồ Chí Minh, 72521, Việt Nam
+Số 5, Phường Linh Xuân, Hồ Chí Minh	1	10.8586851	106.7580851	highway	residential	Đường Số 5, Khu phố 18, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Bình Thới, Phường Hòa Bình, Hồ Chí Minh	1	10.76789492	106.65011822000001	highway	secondary	Bình Thới, Khu phố 18, Phường Hòa Bình, Thành phố Hồ Chí Minh, 72623, Việt Nam
+Nguyễn Tiểu La, Phường Diên Hồng, Hồ Chí Minh	1	10.7612963	106.6672069	highway	residential	Nguyễn Tiểu La, Khu phố 24, Phường Diên Hồng, Thành phố Hồ Chí Minh, 72521, Việt Nam
+Phan Văn Hân, Phường Gia Định, Hồ Chí Minh	1	10.7935295	106.7058674	highway	residential	Phan Văn Hân, Khu phố 55, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Nguyễn Thị Thập, Phường Tân Hưng, Hồ Chí Minh	1	10.739398825	106.70782120000001	highway	secondary	Nguyễn Thị Thập, Khu phố 22, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Man Thiện, Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.851023766666666	106.79013473333333	highway	tertiary	Man Thiện, Khu phố 34, Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Trường Chinh, Phường Tân Bình, Hồ Chí Minh	1	10.800857240000001	106.64173806000001	highway	primary	Trường Chinh, Khu phố 1, Phường Tân Bình, Thành phố Hồ Chí Minh, 72123, Việt Nam
+Huỳnh Văn Bánh, Phường Cầu Kiệu, Hồ Chí Minh	1	10.794271666666667	106.6809175	highway	tertiary	Huỳnh Văn Bánh, Khu phố 27, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Hồng Bàng, Phường Phú Lâm, Hồ Chí Minh	1	10.754454500000001	106.6352423	highway	primary	Hồng Bàng, Khu phố 2, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Tôn Đản, Phường An Khê, Đà Nẵng	1	16.0425306	108.1842623	highway	residential	Tôn Đản, Tổ dân phố Hòa Bình 1, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam
+Phan Anh, Phường Phú Thạnh, Hồ Chí Minh	1	10.76975912	106.62243357999998	highway	secondary	Phan Anh, Khu phố 42, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Tô Ký, Xã Đông Thạnh, Hồ Chí Minh	1	10.8680271	106.6161626	highway	bus_stop	Tô Ký, Nguyễn Ảnh Thủ, Khu phố 15, Phường Trung Mỹ Tây, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Nguyễn Duy Trinh, Phường Bình Trưng, Hồ Chí Minh	1	10.78880318	106.77217232000001	highway	secondary	Nguyễn Duy Trinh, Khu phố 16, Phường Bình Trưng, Thành phố Hồ Chí Minh, 71322, Việt Nam
+Trưng Nữ Vương, Phường Hòa Cường, Đà Nẵng	1	16.044684949999997	108.20885235	highway	residential	Đường Trưng Nữ Vương, Tổ dân phố 24, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam
+Phạm Thị Giây, Xã Đông Thạnh, Hồ Chí Minh	1	10.8840349	106.6210069	highway	residential	Phạm Thị Giây, Ấp 16, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Nguyễn Cửu Đàm, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.7994476	106.62961015	highway	tertiary	Nguyễn Cửu Đàm, Khu phố 39, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Phạm Văn Đồng, Phường Hiệp Bình, Hồ Chí Minh	1	10.83429676	106.72969771999999	highway	trunk	Phạm Văn Đồng, Khu phố 39, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Thái Thị Bôi, Phường Thanh Khê, Đà Nẵng	1	16.0683504	108.1967703	highway	tertiary	Đường Thái Thị Bôi, Tổ dân phố 45 Chính Gián, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Tam Bình, Phường Hiệp Bình, Hồ Chí Minh	1	10.8486231	106.7291412	highway	secondary	Tam Bình, Khu phố 38, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Võ Văn Ngân, Phường Thủ Đức, Hồ Chí Minh	1	10.850328880000001	106.76555882	highway	secondary	Võ Văn Ngân, Khu phố 19, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Hoàng Bật Đạt, Phường Tân Sơn, Hồ Chí Minh	1	10.824696	106.6350246	highway	residential	Hoàng Bật Đạt, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Số 4, Phường Thủ Đức, Hồ Chí Minh	1	10.843510266666668	106.75947006666667	highway	residential	Đường Số 4, Khu phố 11, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Hương Lộ 15, Phường Tân Triều, Đồng Nai	0					
+Đường Hương Lộ 15, Phường Tân Triều, Đồng Nai	0					
+Hương Lộ 15, Đồng Nai	1	10.864571633333332	106.85968180000002	highway	secondary	Đại lộ Nguyễn Hữu Cảnh, Khu phố 5, Phường Long Hưng, Đồng Nai, Thành phố Đồng Nai, 76131, Việt Nam
+Trường Chinh, Phường An Khê, Đà Nẵng	1	16.0302302	108.1898349	highway	tertiary	Trường Chinh, Tổ dân phố Phước Trường 7, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam
+Tỉnh 743A, Phường Thuận Giao, Hồ Chí Minh	1	10.987876459999999	106.70426438	highway	secondary	Đường tỉnh 743A, Khu phố Bình Quới A, Khu phố Bình Thoại, Phường Thuận Giao, Thành phố Hồ Chí Minh, 75211, Việt Nam
+Nguyễn Thị Thử, Xã Xuân Thới Sơn, Hồ Chí Minh	1	10.875466466666666	106.58061453333333	highway	tertiary	Nguyễn Thị Thử, Ấp Nam Xuân 2, Xã Xuân Thới Sơn, Thành phố Hồ Chí Minh, 71712, Việt Nam
+Lạc Long Quân, Phường Tây Hồ, Hà Nội	1	21.0578841	105.8069416	highway	residential	Ngõ 445 Đường Lạc Long Quân, Xuân Tảo, Kẻ Bưởi, Phường Tây Hồ, Thành phố Hà Nội, 11214, Việt Nam
+Nguyễn Công Hoan, Phường Cầu Kiệu, Hồ Chí Minh	1	10.797376866666667	106.69063883333332	highway	residential	Đường Nguyễn Công Hoan, Khu phố 12, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Trần Quang Khải, Phường Tân Định, Hồ Chí Minh	1	10.7922003	106.69310603333334	highway	tertiary	Trần Quang Khải, Khu phố 8, Phường Tân Định, Thành phố Hồ Chí Minh, 71008, Việt Nam
+Kênh Tân Hóa, Phường Tân Phú, Hồ Chí Minh	0					
+Đường Kênh Tân Hóa, Phường Tân Phú, Hồ Chí Minh	1	10.7741182	106.63772008000001	highway	tertiary	Đường Kênh Tân Hóa, Khu phố 41, Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Trần Bình Trọng, Phường Chợ Quán, Hồ Chí Minh	1	10.75581658	106.68145086	highway	tertiary	Trần Bình Trọng, Khu phố 17, Phường Chợ Quán, Thành phố Hồ Chí Minh, 72722, Việt Nam
+Nguyễn Thị Thập, Phường Tân Thuận, Hồ Chí Minh	1	10.73796222	106.72305844	highway	secondary	Nguyễn Thị Thập, Khu phố 19, Phường Tân Thuận, Thành phố Hồ Chí Minh, 72917, Việt Nam
+Hồ Bá Kiện, Phường Hòa Hưng, Hồ Chí Minh	1	10.7823198	106.6673893	highway	residential	Hồ Bá Kiện, Khu phố 17, Phường Hòa Hưng, Thành phố Hồ Chí Minh, 72523, Việt Nam
+Tháng 12, Phường Thuận Giao, Hồ Chí Minh	1	10.949964300000001	106.71169315	highway	secondary	Đường 22 Tháng 12, Khu phố 1A, Hoà Lân 2, Phường Thuận Giao, Thành phố Hồ Chí Minh, 75000, Việt Nam
+Cư Xá Phú Lâm D, Phường Bình Phú, Hồ Chí Minh	0					
+Đường Cư Xá Phú Lâm D, Phường Bình Phú, Hồ Chí Minh	1	10.7409526	106.6316189	highway	residential	Đường Cư Xá Phú Lâm D, Khu phố 9, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Phạm Hùng, Xã Bình Hưng, Hồ Chí Minh	1	10.72653776	106.67858626	highway	secondary	Phạm Hùng, Ấp 36, Xã Bình Hưng, Thành phố Hồ Chí Minh, 71813, Việt Nam
+Phạm Hữu Lầu, Phường Tân Mỹ, Hồ Chí Minh	1	10.70428695	106.73122365	highway	secondary	Phạm Hữu Lầu, Phường Tân Mỹ, Nhà Bè, Thành phố Hồ Chí Minh, 72916, Việt Nam
+Nguyễn Thị Thập, Phường Tân Mỹ, Hồ Chí Minh	1	10.73791464	106.72314764000001	highway	secondary	Nguyễn Thị Thập, Khu phố 19, Phường Tân Mỹ, Thành phố Hồ Chí Minh, 72916, Việt Nam
+Lô Tư, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7872119	106.6013236	highway	residential	Đường Lô Tư, Khu phố 28, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Lý Thái Tổ, Phường Vườn Lài, Hồ Chí Minh	1	10.76750754	106.67271252	highway	primary	Lý Thái Tổ, Khu phố 20, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Phạm Đăng Giảng, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.818311900000001	106.60464095	highway	tertiary	Phạm Đăng Giảng, Khu phố 7, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Hoàng Hoa Thám, Phường Gia Định, Hồ Chí Minh	1	10.805908333333335	106.6901892	highway	tertiary	Hoàng Hoa Thám, Khu phố 10, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Lò Lu, Phường Long Phước, Hồ Chí Minh	1	10.8249871	106.8287661	highway	bus_stop	Lò Lu, Đường Lò Lu, Khu phố 5, Phường Long Phước, Thành phố Hồ Chí Minh, 71214, Việt Nam
+Dương Thị Mười, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.862401049999999	106.63231435	highway	tertiary	Dương Thị Mười, Khu phố 10, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71507, Việt Nam
+Nguyễn Trọng Tuyển, Phường Tân Sơn Hòa, Hồ Chí Minh	1	10.798450820000001	106.66401450000001	highway	residential	Nguyễn Trọng Tuyển, Khu phố 12, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, 72122, Việt Nam
+Cộng Hòa, Phường Tân Sơn Nhất, Hồ Chí Minh	1	10.801180050000001	106.65573495	highway	primary	Cộng Hòa, Khu phố 6, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, 72121, Việt Nam
+Lũy Bán Bích, Phường Phú Thọ Hòa, Hồ Chí Minh	1	10.78729498	106.63667210000001	highway	secondary	Lũy Bán Bích, Khu phố 37, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Lê Văn Sỹ, Phường Tân Sơn Hòa, Hồ Chí Minh	1	10.797788833333334	106.66355293333334	highway	secondary	Lê Văn Sỹ, Khu phố 9, Phường Tân Sơn Hòa, Thành phố Hồ Chí Minh, 72122, Việt Nam
+Số 19, Phường Thủ Đức, Hồ Chí Minh	1	10.8547858	106.76365225	highway	residential	Đường Số 19, Khu phố 7, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Tân Thới Hiệp 21, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8629071	106.6358989	highway	residential	Tân Thới Hiệp 21, Khu phố 5, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71511, Việt Nam
+Lý Chính Thắng, Phường Xuân Hòa, Hồ Chí Minh	1	10.785684920000001	106.68459832	highway	secondary	Lý Chính Thắng, Khu phố 17, Phường Xuân Hòa, Thành phố Hồ Chí Minh, 72421, Việt Nam
+Tây Lân, Phường Bình Trị Đông, Hồ Chí Minh	0					
+Đường Tây Lân, Phường Bình Trị Đông, Hồ Chí Minh	0					
+Tây Lân, Hồ Chí Minh	1	10.7716324	106.5867791	highway	tertiary	Tây Lân, Khu phố 36, Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Lã Xuân Oai, Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.835136619999998	106.79896912	highway	secondary	Lã Xuân Oai, Khu công nghệ cao Thành phố Hồ Chí Minh, Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Phúc Lợi, Phường Phúc Lợi, Hà Nội	1	21.0362425	105.9322453	highway	bus_stop	Phúc Lợi (Chung cư Ruby City), Đường Phúc Lợi, Vo Trung, Phường Phúc Lợi, Thành phố Hà Nội, 11817, Việt Nam
+Phạm Phú Thứ, Phường Bình Tiên, Hồ Chí Minh	1	10.7439472	106.64415593999999	highway	secondary	Phạm Phú Thứ, Khu phố 9, Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Kha Vạn Cân, Phường Thủ Đức, Hồ Chí Minh	1	10.84718692	106.75029066000002	highway	secondary	Kha Vạn Cân, Khu phố 22, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Thạnh Lộc 29, Phường An Phú Đông, Hồ Chí Minh	1	10.879026575000001	106.68320435000001	highway	residential	Thạnh Lộc 29, Khu phố 34, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Thống Nhất, Phường Gò Vấp, Hồ Chí Minh	1	10.83643408	106.66478834	highway	secondary	Thống Nhất, Khu phố 10, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Thạnh Lộc 39, Phường An Phú Đông, Hồ Chí Minh	1	10.8805751	106.6840381	highway	residential	Thạnh Lộc 39, Khu phố 34, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Bùi Thiện Ngộ, Phường Hòa Xuân, Đà Nẵng	1	16.0054942	108.2237106	highway	residential	Bùi Thiện Ngộ, Tổ dân phố Diên Hồng, Phường Hòa Xuân, Hội An, Thành phố Đà Nẵng, 50707, Việt Nam
+Nguyễn Văn Nghi, Phường Hạnh Thông, Hồ Chí Minh	1	10.823921425000002	106.6864676	highway	secondary	Nguyễn Văn Nghi, Khu phố 11, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Trương Đăng Quế, Phường Hạnh Thông, Hồ Chí Minh	1	10.81374875	106.68263145	highway	residential	Trương Đăng Quế, Khu phố 35, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Ông Ích Khiêm, Phường Hải Châu, Đà Nẵng	1	16.07765315	108.2096265	highway	secondary	Đường Ông Ích Khiêm, Tổ dân phố 16 Thanh Bình, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam
+Hoàng Quốc Việt, Phường Nghĩa Đô, Hà Nội	0					
+Đường Hoàng Quốc Việt, Phường Nghĩa Đô, Hà Nội	1	21.046215075	105.7949355	highway	secondary	Đường Hoàng Quốc Việt, Làng Nghĩa Đô, Phường Nghĩa Đô, Thành phố Hà Nội, 11307, Việt Nam
+Phan Văn Trị, Phường Hạnh Thông, Hồ Chí Minh	1	10.826656849999999	106.687006575	highway	secondary	Phan Văn Trị, Khu phố 5, Phường Hạnh Thông, Thành phố Hồ Chí Minh, 71423, Việt Nam
+Tân Thới Nhất 1, Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.83206285	106.61536104999999	highway	tertiary	Tân Thới Nhất 1, Khu phố 10, Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Trường Sa, Phường Nhiêu Lộc, Hồ Chí Minh	1	10.7882487	106.67751576	highway	tertiary	Trường Sa, Khu phố 21, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Xuân Thới Thượng, Xã Bà Điểm, Hồ Chí Minh	1	10.8645989	106.5705463	highway	residential	Xuân Thới Thượng, Ấp Ngã Ba Giồng, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71717, Việt Nam
+Trần Văn Mười, Xã Bà Điểm, Hồ Chí Minh	1	10.857709199999999	106.58932855	highway	tertiary	Trần Văn Mười, Ấp Xuân Thới Thượng 3, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71717, Việt Nam
+Nguyễn Cửu Vân, Phường Gia Định, Hồ Chí Minh	1	10.797324699999999	106.70422873333332	highway	trunk_link	Nguyễn Cửu Vân, Khu phố 45, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Mễ Cốc, Phường Phú Định, Hồ Chí Minh	1	10.72272138	106.62979872000001	highway	tertiary	Mễ Cốc, Khu phố 29, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Lê Minh Nhựt, Xã Củ Chi, Hồ Chí Minh	1	10.9460051	106.51114519999999	highway	tertiary	Đường Lê Minh Nhựt, Ấp Thượng, Xã Củ Chi, Thành phố Hồ Chí Minh, 71627, Việt Nam
+Hồ Văn Tắng, Xã Củ Chi, Hồ Chí Minh	1	10.9408694	106.5418416	highway	tertiary	Hồ Văn Tắng, Ấp Đình, Xã Củ Chi, Thành phố Hồ Chí Minh, 71608, Việt Nam
+Số 1, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.781791566666664	106.60785183333333	highway	residential	Đường Số 1, Khu phố 36, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 72031, Việt Nam
+Nguyễn Chí Thanh, Phường Tân An, Đắk Lắk	1	12.7023545	108.07566775000001	highway	primary	Nguyễn Chí Thanh, Phường Tân An, Buôn Ma Thuột, Tỉnh Đắk Lắk, 63119, Việt Nam
+Trần Văn Kiểu, Phường Bình Phú, Hồ Chí Minh	1	10.7398067	106.62773316666669	highway	tertiary	Trần Văn Kiểu, Khu phố 13, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Cách Mạng Tháng Tám, Phường Cẩm Lệ, Đà Nẵng	1	16.01716514	108.20517599999998	highway	trunk	Đường Cách Mạng Tháng Tám, Tổ dân phố 15, Phường Cẩm Lệ, Hội An, Thành phố Đà Nẵng, 50712, Việt Nam
+Lê Văn Thọ, Phường An Hội Đông, Hồ Chí Minh	1	10.8528485	106.656194	highway	secondary	Lê Văn Thọ, Khu phố 19, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Số 22, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.8197743	106.6087107	highway	residential	Đường Số 22, Khu phố 3, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71914, Việt Nam
+Tôn Đức Thắng, Phường Hòa Khánh, Đà Nẵng	1	16.0629557	108.15834056666667	highway	trunk	Đường Tôn Đức Thắng, Hòa Minh, Phường Hòa Khánh, Thành phố Đà Nẵng, 50613, Việt Nam
+Mai Xuân Thưởng, Phường Bình Tiên, Hồ Chí Minh	1	10.7447242	106.6491032	highway	tertiary	Mai Xuân Thưởng, Khu phố 4, Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Trần Bình Trọng, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.8128397	106.6882617	highway	residential	Trần Bình Trọng, Khu phố 7, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Lê Quang Định, Phường Bình Thạnh, Hồ Chí Minh	1	10.806448560000002	106.69661720000002	highway	secondary	Lê Quang Định, Khu phố 4, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Số 2, Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.84236495	106.78453160000001	highway	residential	Đường Số 2, Khu phố 66, Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Đình Phong Phú, Phường Tăng Nhơn Phú, Hồ Chí Minh	1	10.8355654	106.782258975	highway	tertiary	Đình Phong Phú, Khu phố 64, Phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh, 71320, Việt Nam
+Hồ Văn Long, Phường Bình Tân, Hồ Chí Minh	1	10.761000079999999	106.58741114	highway	tertiary	Hồ Văn Long, Khu phố 39, Phường Bình Tân, Thành phố Hồ Chí Minh, 71916, Việt Nam
+Đình Nghi Xuân, Phường Bình Trị Đông, Hồ Chí Minh	1	10.7693778	106.6204312	highway	residential	Đình Nghi Xuân, Khu phố 30, Phường Bình Trị Đông, Thành phố Hồ Chí Minh, 71910, Việt Nam
+Hl409, Phường Tân Hiệp, Hồ Chí Minh	0					
+Đường Hl409, Phường Tân Hiệp, Hồ Chí Minh	0					
+Hl409, Hồ Chí Minh	1	11.0679041	106.7638789	highway	unclassified	HL409, Phường Tân Uyên, Thành phố Hồ Chí Minh, 75419, Việt Nam
+Lê Hoàng Phái, Phường Gò Vấp, Hồ Chí Minh	1	10.8410081	106.675354	highway	tertiary	Lê Hoàng Phái, Khu phố 26, Phường Gò Vấp, Thành phố Hồ Chí Minh, 71422, Việt Nam
+Trần Quốc Toản, Phường Xuân Hòa, Hồ Chí Minh	1	10.78771158	106.68841968000001	highway	tertiary	Trần Quốc Toản, Khu phố 7, Phường Xuân Hòa, Thành phố Hồ Chí Minh, 72421, Việt Nam
+Nguyễn Xí, Phường Bình Lợi Trung, Hồ Chí Minh	1	10.821010660000002	106.70325774	highway	tertiary	Nguyễn Xí, Khu phố 34, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh, 72329, Việt Nam
+Lê Cơ, Phường An Lạc, Hồ Chí Minh	1	10.728183366666668	106.612364	highway	tertiary	Đường Lê Cơ, Khu phố 41, Phường An Lạc, Tân Túc, Thành phố Hồ Chí Minh, 71959, Việt Nam
+Lê Thị Hà, Xã Hóc Môn, Hồ Chí Minh	1	10.877696033333335	106.5980728	highway	tertiary	Lê Thị Hà, Ấp 8, Xã Hóc Môn, Thành phố Hồ Chí Minh, 71706, Việt Nam
+Tôn Đức Thắng, Phường Văn Miếu - Quốc Tử Giám, Hà Nội	1	21.0284872	105.8347427	highway	secondary	Phố Tôn Đức Thắng, Thanh Giám, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội, 11508, Việt Nam
+Nguyễn Thị Định, Phường Yên Hòa, Hà Nội	1	21.0112584	105.8045139	highway	tertiary	Phố Nguyễn Thị Định, Trung Kính Thượng, Kẻ Giàn (Trung Kính), Phường Yên Hòa, Thành phố Hà Nội, 11312, Việt Nam
+Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.7949869	106.71935676000001	highway	primary	Nguyễn Hữu Cảnh, Khu phố 17, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Ngô Tất Tố, Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.78987832	106.71501839999999	highway	tertiary	Ngô Tất Tố, Khu phố 5, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Cách Mạng Tháng 8, Phường Tân Sơn Nhất, Hồ Chí Minh	1	10.7904367	106.6547771	highway	residential	Hẻm 1073 Cách Mạng Tháng 8, Khu phố 19, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, 72121, Việt Nam
+An Bình, Phường An Đông, Hồ Chí Minh	1	10.750128875000001	106.673501775	highway	trunk_link	An Bình, Khu phố 3, Phường An Đông, Thành phố Hồ Chí Minh, 72721, Việt Nam
+Trường Chinh, Phường Tân Sơn, Hồ Chí Minh	1	10.823462933333333	106.62931473333333	highway	primary	Trường Chinh, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Thụy Khuê, Phường Tây Hồ, Hà Nội	1	21.0430646	105.8218397	place	neighbourhood	Thụy Khuê, Phường Tây Hồ, Thành phố Hà Nội, 11214, Việt Nam
+Trần Quốc Hoàn, Phường Cầu Giấy, Hà Nội	1	21.0417679	105.7827528	highway	tertiary	Phố Trần Quốc Hoàn, Hoài Đức Phủ, Kẻ Vòng (Dịch Vọng), Phường Cầu Giấy, Thành phố Hà Nội, 11314, Việt Nam
+Hoài Thanh, Phường Phú Định, Hồ Chí Minh	1	10.7377331	106.6480975	highway	tertiary	Hoài Thanh, Khu phố 13, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Dương Thị Mười, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.8701659	106.6370656	highway	tertiary	Dương Thị Mười, Khu phố 6, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh, 71507, Việt Nam
+Vành Đai 2, Phường Long Trường, Hồ Chí Minh	1	10.7952664	106.79553709999999	highway	motorway_junction	Vành đai 2, Đường cao tốc Thành phố Hồ Chí Minh – Long Thành – Dầu Giây, Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Trần Hưng Đạo, Phường Chợ Quán, Hồ Chí Minh	1	10.755645699999999	106.68237916000001	highway	primary	Trần Hưng Đạo, Khu phố 12, Phường Chợ Quán, Thành phố Hồ Chí Minh, 72722, Việt Nam
+Lý Phục Man, Phường Tân Thuận, Hồ Chí Minh	1	10.74278435	106.72399	highway	tertiary	Lý Phục Man, Khu phố 26, Phường Tân Thuận, Thành phố Hồ Chí Minh, 72917, Việt Nam
+An Dương Vương, Phường Bình Phú, Hồ Chí Minh	1	10.73299088	106.62127648	highway	secondary	An Dương Vương, Khu phố 13, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Bình Phú, Phường Bình Phú, Hồ Chí Minh	1	10.74526966	106.63158893999999	highway	tertiary	Bình Phú, Khu phố 4, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Khánh Hội, Phường Vĩnh Hội, Hồ Chí Minh	1	10.757088419999999	106.70035316	highway	tertiary	Khánh Hội, Phường Vĩnh Hội, Thành phố Hồ Chí Minh, 72821, Việt Nam
+Hồng Bàng, Phường Minh Phụng, Hồ Chí Minh	1	10.754209275000001	106.643801225	highway	primary	Hồng Bàng, Khu phố 22, Phường Minh Phụng, Thành phố Hồ Chí Minh, 72624, Việt Nam
+Nguyễn Súy, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.7929582	106.6225122	highway	residential	Nguyễn Súy, Khu phố 5, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Thống Nhất, Phường Đông Hòa, Hồ Chí Minh	1	10.888478966666666	106.80622143333335	highway	secondary	Thống Nhất, Khu phố Hiệp Thắng, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Tân Quý, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.796600466666666	106.6196279	highway	tertiary	Tân Quý, Khu phố 20, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Nguyễn Văn Tạo, Xã Hiệp Phước, Hồ Chí Minh	1	10.667705133333333	106.72081526666666	highway	bus_stop	Nguyễn Văn Tạo, Đường Nguyễn Văn Tạo, Ấp Nhơn Nghĩa, Xã Hiệp Phước, Thành phố Hồ Chí Minh, 73212, Việt Nam
+Thạnh Lộc 37, Phường An Phú Đông, Hồ Chí Minh	1	10.8783145	106.6829754	highway	residential	Thạnh Lộc 37, Khu phố 33, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Thạnh Lộc 41, Phường An Phú Đông, Hồ Chí Minh	1	10.8843016	106.68703552	highway	residential	Thạnh Lộc 41, Khu phố 33, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71515, Việt Nam
+Nguyễn Trãi, Phường Cầu Ông Lãnh, Hồ Chí Minh	1	10.7613485	106.68521605000001	highway	secondary	Nguyễn Trãi, Khu phố 1, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, 71011, Việt Nam
+Số 4, Phường Hiệp Bình, Hồ Chí Minh	1	10.8413747	106.7136783	highway	residential	Đường số 4, Khu đô thị Vạn Phúc, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Hương Lộ 11, Xã Phước Lý, Tây Ninh	1	10.6492076	106.6261946	highway	bus_stop	Ấp 2 - C5/31D Hương lộ 11, Đoàn Nguyễn Tuấn, Ấp 1, Thành phố Hồ Chí Minh, Tỉnh Tây Ninh, 71812, Việt Nam
+Quốc Lộ 1K, Phường Đông Hòa, Hồ Chí Minh	1	10.88938838	106.78022194	highway	primary	Quốc lộ 1K, Tây B, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Hoàng Quốc Việt, Phường An Bình, Cần Thơ	1	10.018828249999999	105.7434345	highway	tertiary	Hoàng Quốc Việt, Phường An Bình, Thành phố Cần Thơ, 94000, Việt Nam
+Võ Thị Sáu, Phường Đông Hòa, Hồ Chí Minh	1	10.892989400000001	106.77516482499999	highway	residential	Võ Thị Sáu, Tây A, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Đồng Khởi, Phường Tam Hiệp, Đồng Nai	1	10.95725525	106.8620329	highway	secondary	Đường Đồng Khởi, Khu phố 5, Phường Tam Hiệp, Đồng Nai, Thành phố Đồng Nai, 76109, Việt Nam
+Cầu Tỉnh Lộ 9, Xã Mỹ Hạnh, Tây Ninh	1	10.8736308	106.525885	highway	primary	Cầu Tỉnh lộ 9, Ấp 1, Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, Xã Mỹ Hạnh, Tỉnh Tây Ninh, 71821, Việt Nam
+Nam Kỳ Khởi Nghĩa, Phường Xuân Hòa, Hồ Chí Minh	1	10.786967619999999	106.68695842	highway	primary	Nam Kỳ Khởi Nghĩa, Khu phố 16, Phường Xuân Hòa, Thành phố Hồ Chí Minh, 72421, Việt Nam
+Phan Xích Long, Phường Đức Nhuận, Hồ Chí Minh	1	10.802286500000001	106.6825107	highway	residential	Phan Xích Long, Phường Đức Nhuận, Thành phố Hồ Chí Minh, 72223, Việt Nam
+Dũng Sĩ Thanh Khê, Phường Thanh Khê, Đà Nẵng	1	16.0768793	108.1699242	highway	residential	Dũng Sĩ Thanh Khê, Tổ dân phố 73 Thanh Khê Tây, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Tân Thắng, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.80353238	106.61934056	highway	tertiary	Tân Thắng, Khu phố 6, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Cù Chính Lan, Phường Thanh Khê, Đà Nẵng	1	16.0637251	108.1857232	highway	service	Cù Chính Lan, Tổ dân phố 64 Hòa Khê, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Nguyễn Văn Khạ, Xã Tân An Hội, Hồ Chí Minh	1	10.992440199999999	106.49894552	highway	tertiary	Nguyễn Văn Khạ, Ấp Cây Sộp 2, Xã Tân An Hội, Thành phố Hồ Chí Minh, 71618, Việt Nam
+Bình Long, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.782658139999999	106.6193235	highway	secondary	Bình Long, Khu phố 13, Phường Phú Thọ Hòa, Thành phố Hồ Chí Minh, 72012, Việt Nam
+Hòa Hảo, Phường Vườn Lài, Hồ Chí Minh	1	10.7623593	106.67067666	highway	residential	Hòa Hảo, 249, Khu phố 7, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Hồng Lạc, Phường Bảy Hiền, Hồ Chí Minh	1	10.78675795	106.6449937	highway	tertiary	Hồng Lạc, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Đoàn Thị Điểm, Phường Cầu Kiệu, Hồ Chí Minh	1	10.7992268	106.6814817	highway	residential	Đường Đoàn Thị Điểm, Khu phố 17, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Phú Diễn, Phường Phú Diễn, Hà Nội	1	21.0532775	105.7607114	place	neighbourhood	Phú Diễn, Kẻ Diễn, Phường Phú Diễn, Thành phố Hà Nội, 11916, Việt Nam
+Nguyễn Thị Huê, Xã Bà Điểm, Hồ Chí Minh	1	10.846103725	106.605345875	highway	tertiary	Nguyễn Thị Huê, Ấp Trung Lân 1, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71714, Việt Nam
+Trần Duy Hưng, Phường Yên Hòa, Hà Nội	1	21.007392600000003	105.7958022	highway	primary	Đường Trần Duy Hưng, Trung Kính Hạ, Kẻ Giàn (Trung Kính), Phường Yên Hòa, Thành phố Hà Nội, 11312, Việt Nam
+Thạnh Xuân 52, Phường Thới An, Hồ Chí Minh	1	10.8953072	106.6802594	highway	residential	Đường Thạnh Xuân 52, Khu phố 15, Phường Thới An, Thành phố Hồ Chí Minh, 71514, Việt Nam
+Đông Hưng Thuận 2, Phường Đông Hưng Thuận, Hồ Chí Minh	1	10.833759766666667	106.62733153333333	highway	residential	Đông Hưng Thuận 2, Khu phố 18, Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, 71508, Việt Nam
+Tiền Lân 15, Xã Bà Điểm, Hồ Chí Minh	0					
+Đường Tiền Lân 15, Xã Bà Điểm, Hồ Chí Minh	1	10.8271299	106.6006248	highway	residential	Đường Tiền Lân 15, Ấp Tiền Lân 4, Xã Bà Điểm, Thành phố Hồ Chí Minh, 71914, Việt Nam
+Lê Trọng Tấn, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.80583464	106.62720402	highway	secondary	Lê Trọng Tấn, Khu phố 4, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Lã Xuân Oai, Phường Long Trường, Hồ Chí Minh	1	10.8251114	106.8076665	highway	secondary	Lã Xuân Oai, Khu phố 1, Phường Long Trường, Thành phố Hồ Chí Minh, 71213, Việt Nam
+Thành Mỹ, Phường Tân Hòa, Hồ Chí Minh	1	10.7817015	106.6534867	highway	residential	Thành Mỹ, Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Cống Lở, Phường Tân Sơn, Hồ Chí Minh	1	10.8261125	106.6338416	highway	residential	Trần Thị Trọng, Phường Tân Sơn, Thành phố Hồ Chí Minh, 72126, Việt Nam
+Thới An 17A, Phường Thới An, Hồ Chí Minh	1	10.8586166	106.6605876	highway	residential	Thới An 17A, Khu phố 1, Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Số 25, Phường Hiệp Bình, Hồ Chí Minh	0					
+Đường Số 25, Phường Hiệp Bình, Hồ Chí Minh	1	10.84531825	106.73703	highway	residential	Đường Số 25, Khu phố 50, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Bờ Bao, Phường Tân Sơn Nhì, Hồ Chí Minh	1	10.8070102	106.6195678	highway	tertiary	Đường Bờ Bao 1, Khu phố 7, Phường Tân Sơn Nhì, Thành phố Hồ Chí Minh, 72008, Việt Nam
+Lũy Bán Bích, Phường Tân Phú, Hồ Chí Minh	1	10.775891580000001	106.63433763999998	highway	secondary	Lũy Bán Bích, Khu phố 26, Phường Tân Phú, Thành phố Hồ Chí Minh, 72017, Việt Nam
+Bến Vân Đồn, Phường Vĩnh Hội, Hồ Chí Minh	1	10.7571562	106.6917141	highway	secondary	Bến Vân Đồn, Phường Vĩnh Hội, Thành phố Hồ Chí Minh, 72821, Việt Nam
+Võ Duy Ninh, Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.7919029	106.7163562	highway	service	Võ Duy Ninh, Khu phố 18, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Vĩnh Hội, Phường Vĩnh Hội, Hồ Chí Minh	1	10.75536665	106.69994589999999	highway	tertiary	Vĩnh Hội, Phường Vĩnh Hội, Thành phố Hồ Chí Minh, 72821, Việt Nam
+Phạm Ngũ Lão, Phường Cái Khế, Cần Thơ	1	10.0461819	105.77625743333334	highway	tertiary	Phạm Ngũ Lão, Phường Cái Khế, Thành phố Cần Thơ, 94111, Việt Nam
+Châu Thị Vĩnh Tế, Phường Ngũ Hành Sơn, Đà Nẵng	1	16.049469950000002	108.2407573	highway	residential	Đường Châu Thị Vĩnh Tế, Tổ dân phố An Hiệp 2, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam
+Hào Nam, Phường Ô Chợ Dừa, Hà Nội	1	21.0251446	105.8252181	place	neighbourhood	Hào Nam, Tổ dân phố 10, Phường Ô Chợ Dừa, Thành phố Hà Nội, 11511, Việt Nam
+Xô Viết Nghệ Tĩnh, Phường Gia Định, Hồ Chí Minh	1	10.79694744	106.70944736000001	highway	primary	Xô Viết Nghệ Tĩnh, Khu phố 61, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Thới Hòa, Xã Vĩnh Lộc, Hồ Chí Minh	1	10.829527	106.5789824	highway	tertiary	Thới Hòa, Ấp 14, Xã Vĩnh Lộc, Thành phố Hồ Chí Minh, 71823, Việt Nam
+Phạm Văn Thuận, Phường Tam Hiệp, Đồng Nai	1	10.9546786	106.8519918	highway	primary	Phạm Văn Thuận, Khu phố 13, Phường Tam Hiệp, Đồng Nai, Thành phố Đồng Nai, 76109, Việt Nam
+Lý Thường Kiệt, Phường Dĩ An, Hồ Chí Minh	1	10.90768045	106.75939059999999	highway	secondary	Lý Thường Kiệt, Khu phố Thống Nhất 1, Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Phạm Văn Bạch, Phường An Hội Tây, Hồ Chí Minh	1	10.833941866666668	106.6435633	highway	tertiary	Phạm Văn Bạch, Khu phố 21, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71427, Việt Nam
+Nguyễn Thị Tươi, Phường Tân Đông Hiệp, Hồ Chí Minh	1	10.95061345	106.7544261	highway	tertiary	Nguyễn Thị Tươi, Khu phố Tân Hiệp 2, Phường Tân Đông Hiệp, Thành phố Hồ Chí Minh, 75311, Việt Nam
+Gia Phú, Phường Bình Tiên, Hồ Chí Minh	1	10.746254366666667	106.65182286666668	highway	tertiary	Gia Phú, Khu phố 5, Phường Bình Tiên, Thành phố Hồ Chí Minh, 73120, Việt Nam
+Số 9, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.8002689	106.6003935	highway	residential	Đường số 9, Khu phố 17, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Trần Đình Xu, Phường Cầu Ông Lãnh, Hồ Chí Minh	1	10.76038828	106.69089502	highway	tertiary	Trần Đình Xu, Khu phố 12, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, 71011, Việt Nam
+Dương Đình Nghệ, Phường An Hải, Đà Nẵng	1	16.0693146	108.23906395	highway	residential	Đường Dương Đình Nghệ, Tổ dân phố An Nhơn 2, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam
+Thạnh Lộc 16, Phường An Phú Đông, Hồ Chí Minh	1	10.866368633333332	106.68553576666666	highway	residential	Thạnh Lộc 16, Khu phố 23, Phường An Phú Đông, Thành phố Hồ Chí Minh, 71516, Việt Nam
+Tôn Thất Thuyết, Phường Xóm Chiếu, Hồ Chí Minh	1	10.75331815	106.71027760000001	highway	secondary	Tôn Thất Thuyết, Phường Xóm Chiếu, Thành phố Hồ Chí Minh, 72823, Việt Nam
+Số 3, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.8094693	106.60407760000001	highway	residential	Đường số 3, Khu phố 10, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Bùi Hữu Nghĩa, Phường Gia Định, Hồ Chí Minh	1	10.8006881	106.7013191	highway	residential	Hẻm 282 Đường Bùi Hữu Nghĩa, Khu phố 35, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Lý Chiêu Hoàng, Phường Bình Phú, Hồ Chí Minh	1	10.7401352	106.6236068	highway	bus_stop	Lý Chiêu Hoàng, An Dương Vương, Khu phố 7, Phường Bình Phú, Thành phố Hồ Chí Minh, 73122, Việt Nam
+Kdc Bình Phú, Phường Bình Phú, Hồ Chí Minh	0					
+Đường Kdc Bình Phú, Phường Bình Phú, Hồ Chí Minh	1	10.8663938	106.7555161	highway	tertiary	Đường Trần Thị Vững, Khu phố Bình Đường 6, Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Số 16, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.781766	106.6054784	highway	residential	Đường số 16, Khu phố 36, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 71913, Việt Nam
+Nguyễn Trãi, Phường Chợ Quán, Hồ Chí Minh	1	10.757246949999999	106.6783144	highway	secondary	Nguyễn Trãi, Khu phố 14, Phường Chợ Quán, Thành phố Hồ Chí Minh, 72722, Việt Nam
+Lạc Trung, Phường Vĩnh Tuy, Hà Nội	1	21.0075657	105.865651	place	neighbourhood	Lạc Trung, Phường Vĩnh Tuy, Thành phố Hà Nội, 11622, Việt Nam
+Thạch Thị Thanh, Phường Tân Định, Hồ Chí Minh	1	10.7901475	106.6930586	highway	residential	Thạch Thị Thanh, Khu phố 10, Phường Tân Định, Thành phố Hồ Chí Minh, 71008, Việt Nam
+Sư Vạn Hạnh, Phường Vườn Lài, Hồ Chí Minh	1	10.76528656	106.67210512	highway	tertiary	Sư Vạn Hạnh, Khu phố 8, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Ung Văn Khiêm, Phường Thạnh Mỹ Tây, Hồ Chí Minh	1	10.80562436	106.71864479999999	highway	secondary	Ung Văn Khiêm, Khu phố 45, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, 72331, Việt Nam
+Nguyễn Trãi, Phường An Đông, Hồ Chí Minh	1	10.754461639999999	106.66886966	highway	secondary	Nguyễn Trãi, Khu phố 15, Phường An Đông, Thành phố Hồ Chí Minh, 72721, Việt Nam
+Chế Lan Viên, Phường Tây Thạnh, Hồ Chí Minh	1	10.811681933333332	106.62830593333332	highway	residential	Chế Lan Viên, Khu phố 24, Phường Tây Thạnh, Thành phố Hồ Chí Minh, 72009, Việt Nam
+Vĩnh Viễn, Phường Vườn Lài, Hồ Chí Minh	1	10.764663850000002	106.671776225	highway	tertiary	Vĩnh Viễn, Khu phố 14, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Nguyễn Văn Cừ, Phường Tân An, Cần Thơ	1	10.0323756	105.75378365	highway	secondary	Nguyễn Văn Cừ, Phường Tân An, Thành phố Cần Thơ, 94120, Việt Nam
+Tân Hóa, Phường Phú Lâm, Hồ Chí Minh	1	10.7574143	106.63535473333333	highway	secondary	Tân Hóa, Khu phố 1, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73123, Việt Nam
+Lê Văn Chí, Phường Linh Xuân, Hồ Chí Minh	1	10.857045366666668	106.77703826666668	highway	secondary	Lê Văn Chí, Khu phố 12, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Nguyễn Văn Yến, Phường Phú Thạnh, Hồ Chí Minh	1	10.7646643	106.6252714	highway	residential	Nguyễn Văn Yến, Khu phố 42, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Đông Bắc, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.8555275	106.62317064999999	highway	bus_stop	Đông Bắc, Đường Tô Ký, Khu phố 11, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71507, Việt Nam
+Tạ Quang Bửu, Phường Bình Đông, Hồ Chí Minh	1	10.7331076	106.65364960000002	highway	tertiary	Tạ Quang Bửu, Khu phố 14, Phường Bình Đông, Thành phố Hồ Chí Minh, 73024, Việt Nam
+Số 7, Phường Linh Xuân, Hồ Chí Minh	1	10.8593522	106.76146539999999	highway	residential	Đường số 7, Khu phố 14, Phường Linh Xuân, Thành phố Hồ Chí Minh, 71309, Việt Nam
+Tùng Thiện Vương, Phường Phú Định, Hồ Chí Minh	1	10.746275180000001	106.66021474000001	highway	primary	Tùng Thiện Vương, Khu phố 6, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Xô Viết Nghệ Tĩnh, Phường Bình Thạnh, Hồ Chí Minh	1	10.8107145	106.71366438	highway	secondary	Xô Viết Nghệ Tĩnh, Khu phố 51, Phường Bình Thạnh, Thành phố Hồ Chí Minh, 72326, Việt Nam
+Trần Văn Mười, Xã Xuân Thới Sơn, Hồ Chí Minh	1	10.868473166666666	106.5895818	highway	tertiary	Trần Văn Mười, Ấp Xuân Thới Đông 4, Xã Xuân Thới Sơn, Thành phố Hồ Chí Minh, 71712, Việt Nam
+Trần Đại Nghĩa, Phường Bạch Mai, Hà Nội	1	21.0063852	105.8419795	place	square	Quảng trường Trần Đại Nghĩa, Tổ dân phố 1, Phường Bạch Mai, Thành phố Hà Nội, 11618, Việt Nam
+Tân Chánh Hiệp 35, Phường Trung Mỹ Tây, Hồ Chí Minh	1	10.860947266666665	106.62132856666666	highway	residential	Tân Chánh Hiệp 35, Khu phố 12, Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh, 71716, Việt Nam
+Số 9, Phường Thông Tây Hội, Hồ Chí Minh	1	10.8459552	106.653869	highway	residential	Hẻm 130 Đường số 9, Khu phố 24, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, 71426, Việt Nam
+Miếu Bình Đông, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7803296	106.609825	highway	residential	Hẻm 40 Miếu Gò Xoài, Khu phố 47, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 72031, Việt Nam
+An Dương Vương, Phường Chợ Quán, Hồ Chí Minh	1	10.7590741	106.6781108	highway	secondary	An Dương Vương, Khu phố 16, Phường Chợ Quán, Thành phố Hồ Chí Minh, 72722, Việt Nam
+Ngô Chí Quốc, Phường Tam Bình, Hồ Chí Minh	1	10.8758844	106.7269598	highway	secondary	Ngô Chí Quốc, Khu phố 15, Phường Tam Bình, Thành phố Hồ Chí Minh, 71312, Việt Nam
+Đông Minh, Phường Đông Hòa, Hồ Chí Minh	1	10.8999112	106.7713217	highway	residential	Đông Minh, Khu phố Bình Minh, Tây A, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Làng Vân, Phường Hòa Hiệp Bắc, Quận Liên Chiểu, Tp. Đà Nẵng, Phường Hải Vân, Đà Nẵng	0					
+Đường Làng Vân, Phường Hòa Hiệp Bắc, Quận Liên Chiểu, Tp. Đà Nẵng, Phường Hải Vân, Đà Nẵng	0					
+Làng Vân, Phường Hòa Hiệp Bắc, Quận Liên Chiểu, Tp. Đà Nẵng, Đà Nẵng	0					
+Nguyễn Thế Lộc, Phường An Hải, Đà Nẵng	1	16.07836695	108.23127205	highway	residential	Đường Nguyễn Thế Lộc, Tổ dân phố An Tân 1, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam
+Lương Văn Can, Phường Phú Định, Hồ Chí Minh	1	10.7347843	106.6399066	highway	residential	Đường Lương Văn Can, Khu phố 17, Phường Phú Định, Thành phố Hồ Chí Minh, 73022, Việt Nam
+Đất Thánh, Phường Tân Hòa, Hồ Chí Minh	1	10.7824879	106.659095	highway	residential	Đất Thánh, Phường Tân Hòa, Thành phố Hồ Chí Minh, 72125, Việt Nam
+Lê Hữu Trác, Phường An Hải, Đà Nẵng	1	16.058432449999998	108.23693965	highway	residential	Đường Lê Hữu Trác, Tổ dân phố An Trung Đông 2, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam
+Chính Hữu, Phường An Hải, Đà Nẵng	1	16.071165999999998	108.23982265999999	highway	tertiary	Đường Chính Hữu, Tổ dân phố An Cư 3, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam
+Sài Đồng, Phường Phúc Lợi, Hà Nội	1	21.0387039	105.9014024	place	neighbourhood	Sài Đồng, Phường Phúc Lợi, Thành phố Hà Nội, 11817, Việt Nam
+Số 9, Phường An Hội Đông, Hồ Chí Minh	1	10.8448864	106.6684252	highway	residential	Đường số 9, Khu phố 10, Phường An Hội Đông, Thành phố Hồ Chí Minh, 71425, Việt Nam
+Phan Tây Hồ, Phường Cầu Kiệu, Hồ Chí Minh	1	10.8020374	106.687097	highway	residential	Phan Tây Hồ, Khu phố 8, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Chợ Khâm Thiên, Phường Văn Miếu - Quốc Tử Giám, Hà Nội	1	21.0158922	105.8378175	highway	residential	Ngõ Chợ Khâm Thiên, Mỹ Đức, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội, 11508, Việt Nam
+Lâm Văn Bền, Phường Tân Thuận, Hồ Chí Minh	1	10.74323525	106.71665305	highway	tertiary	Lâm Văn Bền, Khu phố 15, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Hoàng Sa, Phường Tân Định, Hồ Chí Minh	1	10.794499380000001	106.69086018	highway	tertiary	Hoàng Sa, Khu phố 2, Phường Tân Định, Thành phố Hồ Chí Minh, 71008, Việt Nam
+Bùi Thế Mỹ, Phường Bảy Hiền, Hồ Chí Minh	1	10.7849327	106.6483479	highway	residential	Bùi Thế Mỹ, Phường Bảy Hiền, Thành phố Hồ Chí Minh, 72124, Việt Nam
+Bà Hạt, Phường Vườn Lài, Hồ Chí Minh	1	10.766102533333333	106.66938979999999	highway	tertiary	Bà Hạt, Khu phố 20, Phường Vườn Lài, Thành phố Hồ Chí Minh, 72522, Việt Nam
+Đặng Thúc Liêng, Phường Chánh Hưng, Hồ Chí Minh	1	10.74153485	106.66967355	highway	residential	Đặng Thúc Liêng, Khu phố 43, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Hai Bà Trưng, Phường Đông Hòa, Hồ Chí Minh	1	10.897336925000001	106.778998925	highway	residential	Hai Bà Trưng, Green Square, Tây B, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam
+Trần Quang Diệu, Phường Nhiêu Lộc, Hồ Chí Minh	1	10.78648516	106.67835064	highway	tertiary	Trần Quang Diệu, Khu phố 26, Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, 72422, Việt Nam
+Dương Đình Hội, Phường Phước Long, Hồ Chí Minh	1	10.8240541	106.77945253333333	highway	tertiary	Dương Đình Hội, Khu phố 48, Phường Phước Long, Thành phố Hồ Chí Minh, 71321, Việt Nam
+16A, Phường Bình Hưng Hòa, Hồ Chí Minh	1	10.7805622	106.6091382	highway	residential	Đường số 16A, Khu phố 44, Phường Bình Hưng Hòa, Thành phố Hồ Chí Minh, 72031, Việt Nam
+Thạnh Xuân 21, Phường Thới An, Hồ Chí Minh	1	10.8859185	106.6782513	highway	residential	Thạnh Xuân 33, Khu phố 14, Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Xuân La, Phường Tây Hồ, Hà Nội	1	21.0633822	105.8056907	highway	residential	Ngõ 99 Đường Xuân La, Xuân Tảo, Phường Tây Hồ, Thành phố Hà Nội, 11214, Việt Nam
+Bàu Cát, Phường Tân Bình, Hồ Chí Minh	1	10.7925083	106.6423246	highway	tertiary	Bàu Cát, Khu phố 30, Phường Tân Bình, Thành phố Hồ Chí Minh, 72123, Việt Nam
+Bùi Văn Ba, Phường Tân Thuận, Hồ Chí Minh	1	10.7488897	106.73313865	highway	residential	Bùi Văn Ba, Khu phố 4, Phường Tân Thuận, Thành phố Hồ Chí Minh, 72917, Việt Nam
+Thới Hòa, Phường Thới Hòa, Hồ Chí Minh	1	11.0885051	106.6242764	highway	residential	Đường Thối Hòa 42, Tây Hòa, Phường Thới Hòa, Thành phố Hồ Chí Minh, 75911, Việt Nam
+Phùng Văn Cung, Phường Cầu Kiệu, Hồ Chí Minh	1	10.801089333333332	106.68539983333334	highway	residential	Đường Phùng Văn Cung, Khu phố 9, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, 72222, Việt Nam
+Tôn Thất Thuyết, Phường Vĩnh Hội, Hồ Chí Minh	1	10.753109425	106.6981245	highway	secondary	Tôn Thất Thuyết, Phường Vĩnh Hội, Thành phố Hồ Chí Minh, 72821, Việt Nam
+Cộng Hòa, Phường Tân Bình, Hồ Chí Minh	1	10.80329546	106.6400916	highway	primary	Cộng Hòa, Khu phố 1, Phường Tân Bình, Thành phố Hồ Chí Minh, 72123, Việt Nam
+Hoàng Hoa Thám, Phường Tân Bình, Hồ Chí Minh	1	10.8036387	106.64761145	highway	tertiary	Hoàng Hoa Thám, Khu phố 19, Phường Tân Bình, Thành phố Hồ Chí Minh, 72123, Việt Nam
+Số 10, Phường Thủ Đức, Hồ Chí Minh	1	10.8485772	106.7571021	highway	residential	Hẻm 17 Đường Số 10, Khu phố 19, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Văn Cao, Phường Phú Thạnh, Hồ Chí Minh	1	10.78348425	106.62112785	highway	tertiary	Văn Cao, Khu phố 9, Phường Phú Thạnh, Thành phố Hồ Chí Minh, 72013, Việt Nam
+Lê Đại Hành, Phường Minh Phụng, Hồ Chí Minh	1	10.76047503333333	106.65770983333333	highway	secondary	Lê Đại Hành, Khu phố 13, Phường Minh Phụng, Thành phố Hồ Chí Minh, 72624, Việt Nam
+Hoàng Trọng Mậu, Phường Tân Hưng, Hồ Chí Minh	1	10.73609574	106.69454335999998	highway	secondary	Hoàng Trọng Mậu, Khu phố 30, Phường Tân Hưng, Thành phố Hồ Chí Minh, 72912, Việt Nam
+Đội Cung, Phường Phú Thọ, Hồ Chí Minh	1	10.7670891	106.6501996	highway	residential	Đường Đội Cung, Khu phố 13, Phường Phú Thọ, Thành phố Hồ Chí Minh, 72625, Việt Nam
+Nguyễn Du, Phường Dĩ An, Hồ Chí Minh	1	10.915858475	106.75813045	highway	tertiary	Nguyễn Du, Khu phố Đông Tân 1, Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Long Thuận, Phường Long Phước, Hồ Chí Minh	1	10.81312255	106.8444074	highway	tertiary	Long Thuận, Khu phố 6, Phường Long Phước, Thành phố Hồ Chí Minh, 71214, Việt Nam
+Lê Trọng Tấn, Phường Dương Nội, Hà Nội	1	20.9641529	105.7616362	highway	primary	Đường Lê Trọng Tấn, Phường Dương Nội, Thành phố Hà Nội, 12114, Việt Nam
+Nguyễn Tri Phương, Phường Dĩ An, Hồ Chí Minh	1	10.893004399999999	106.76144145	highway	secondary	Đường Nguyễn Tri Phương, Khu phố Bình Đường 1, Phường Dĩ An, Thành phố Hồ Chí Minh, 75306, Việt Nam
+Nguyễn Đình Chiểu, Phường Ngũ Hành Sơn, Đà Nẵng	1	16.0239959	108.2456617	highway	residential	Đường Nguyễn Đình Chiểu, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam
+Đống Đa, Phường Hải Châu, Đà Nẵng	0					
+Đường Đống Đa, Phường Hải Châu, Đà Nẵng	1	16.077846060000002	108.21689794	highway	secondary	Đường Đống Đa, Tổ dân phố 24 Thạch Thang, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam
+Âu Cơ, Phường Hòa Bình, Hồ Chí Minh	1	10.772254280000002	106.64971292	highway	secondary	Âu Cơ, Khu phố 22, Phường Hòa Bình, Thành phố Hồ Chí Minh, 72623, Việt Nam
+Số 12, Phường An Lạc, Hồ Chí Minh	1	10.7409596	106.615265825	highway	residential	Đường số 12, Khu phố 17, Phường An Lạc, Thành phố Hồ Chí Minh, 73118, Việt Nam
+Lê A, Phường Bình Lộc, Đồng Nai	1	10.959399099999999	107.23687837499999	highway	tertiary	Lê A, Khu phố 1, Phường Bình Lộc, Long Khánh, Thành phố Đồng Nai, Việt Nam
+Nguyễn Thị Búp, Phường Tân Thới Hiệp, Hồ Chí Minh	1	10.874869449999998	106.62897430000001	highway	tertiary	Nguyễn Thị Búp, Khu phố 16, Phường Tân Thới Hiệp, Xã Đông Thạnh, Thành phố Hồ Chí Minh, 71708, Việt Nam
+Phan Đăng Lưu, Phường Gia Định, Hồ Chí Minh	1	10.80300402	106.69344126000001	highway	primary	Phan Đăng Lưu, Khu phố 10, Phường Gia Định, Thành phố Hồ Chí Minh, 72330, Việt Nam
+Ba Đình, Phường Chánh Hưng, Hồ Chí Minh	1	10.749129139999999	106.67354128	highway	tertiary	Ba Đình, Khu phố 9, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Lê Văn Hiến, Phường Ngũ Hành Sơn, Đà Nẵng	1	15.9982024	108.259334	highway	secondary	Lê Văn Hiến, Phường Ngũ Hành Sơn, Hội An, Thành phố Đà Nẵng, 50510, Việt Nam
+Hoàng Văn Thụ, Phường Tân Sơn Nhất, Hồ Chí Minh	1	10.797380833333333	106.65785266666667	highway	primary	Hoàng Văn Thụ, Khu phố 1, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, 72121, Việt Nam
+Số 4, Phường Bình Tân, Hồ Chí Minh	1	10.823307	106.5978768	highway	residential	Đường số 4, Khu công nghiệp Vĩnh Lộc, Phường Bình Tân, Thành phố Hồ Chí Minh, 71914, Việt Nam
+Vĩnh Lộc, Xã Tân Vĩnh Lộc, Hồ Chí Minh	1	10.806174075	106.57021435000001	highway	secondary	Đường Vĩnh Lộc, Ấp 13, Xã Tân Vĩnh Lộc, Thành phố Hồ Chí Minh, 71821, Việt Nam
+Nguyễn Thái Bình, Phường Tân Sơn Nhất, Hồ Chí Minh	1	10.799075466666666	106.65679503333332	highway	tertiary	Nguyễn Thái Bình, Khu phố 5, Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, 72121, Việt Nam
+Nguyễn Thị Minh Khai, Phường Phú Lợi, Hồ Chí Minh	1	10.9770837	106.689566575	highway	secondary	Nguyễn Thị Minh Khai, Khu phố Phú Hòa, Phường Phú Lợi, Thành phố Hồ Chí Minh, 75110, Việt Nam
+Nguyễn Duy, Phường Chánh Hưng, Hồ Chí Minh	1	10.74513636	106.66899658	highway	tertiary	Nguyễn Duy, Khu phố 4, Phường Chánh Hưng, Thành phố Hồ Chí Minh, 73023, Việt Nam
+Liên Tỉnh 5, Phường Chánh Hưng, Hồ Chí Minh	0					
+Đường Liên Tỉnh 5, Phường Chánh Hưng, Hồ Chí Minh	0					
+Liên Tỉnh 5, Hồ Chí Minh	1	20.7435419	105.6401097	highway	trunk	Quốc lộ 21 - Đường Hồ Chí Minh, Xã Trần Phú, Thành phố Hà Nội, Xã Cao Dương, Tỉnh Phú Thọ, Việt Nam
+Định Công Thượng, Phường Định Công, Hà Nội	1	20.9827012	105.8231543	place	neighbourhood	Định Công Thượng, Kẻ Lủ, Định Công, Phường Định Công, Thành phố Hà Nội, 11717, Việt Nam
+Thạnh Xuân 33, Phường Thới An, Hồ Chí Minh	1	10.8863992	106.6731183	highway	residential	Thạnh Xuân 33, Khu phố 14, Phường Thới An, Thành phố Hồ Chí Minh, 71513, Việt Nam
+Số 59, Phường An Hội Tây, Hồ Chí Minh	1	10.8533575	106.6503032	highway	residential	Hẻm 61 Đường Số 59, Khu phố 40, Phường An Hội Tây, Thành phố Hồ Chí Minh, 71500, Việt Nam
+Số 2, Phường Thủ Đức, Hồ Chí Minh	1	10.8559354	106.7650125	highway	residential	Số 2, Khu phố 11, Phường Thủ Đức, Thành phố Hồ Chí Minh, 71319, Việt Nam
+Số 12, Phường Hiệp Bình, Hồ Chí Minh	1	10.837784999999998	106.72217773333334	highway	residential	Đường số 12, Khu đô thị Vạn Phúc, Phường Hiệp Bình, Thành phố Hồ Chí Minh, 71318, Việt Nam
+Hoàng Quốc Việt, Phường Tân Mỹ, Hồ Chí Minh	1	10.713964149999999	106.734881575	highway	secondary	Hoàng Quốc Việt, Phường Tân Mỹ, Nhà Bè, Thành phố Hồ Chí Minh, 72916, Việt Nam
+Hùng Vương, Phường Thanh Khê, Đà Nẵng	1	16.065761950000002	108.21136345	highway	tertiary	Đường Hùng Vương, Tổ dân phố 16 Vĩnh Trung, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam
+Tháng 2, Phường Diên Hồng, Hồ Chí Minh	1	10.765668100000001	106.66337208	highway	primary	3 Tháng 2, Khu phố 22, Phường Diên Hồng, Thành phố Hồ Chí Minh, 72521, Việt Nam
+Đặng Văn Ngữ, Phường Phú Nhuận, Hồ Chí Minh	1	10.794459633333332	106.66905783333334	highway	tertiary	Đặng Văn Ngữ, Khu phố 16, Phường Phú Nhuận, Thành phố Hồ Chí Minh, 72221, Việt Nam
+Nguyễn Văn Luông, Phường Phú Lâm, Hồ Chí Minh	1	10.7480026	106.6346278	highway	bus_stop	Nguyễn Văn Luông, Đường Hậu Giang, Khu phố 19, Phường Phú Lâm, Thành phố Hồ Chí Minh, 73122, Việt Nam

@@ -71,3 +71,16 @@ final: ['xgb', 'cat_te', 'hgb', 'cat'] medAPE 14.68% | features {'te_levels': ['
                  interval 80% CQR (qhat=0.0712 log)    3466     NaN    NaN       NaN       NaN    NaN       NaN           NaN            NaN    0.8165         0.8580
 interval 80% CQR binned by predicted price (5 bins)    3466     NaN    NaN       NaN       NaN    NaN       NaN           NaN            NaN    0.8156         0.8760
 ```
+
+## run_holdout_r3 2026-11-29 16:51 config=model_round2_final.json
+
+```
+                                            setting  n_test  medAPE   MAPE  within10  within20     R2  RMSE_log  bias_med_pct  bias_mean_pct  coverage  width_med_rel
+                  PRIMARY ensemble (models x seeds)    3466  0.1254 0.1919    0.4048    0.6795 0.9116    0.2588       -0.3539         0.5313       NaN            NaN
+                              single xgb (seed avg)    3466  0.1297 0.1943    0.4031    0.6806 0.9092    0.2623       -0.1435         0.5638       NaN            NaN
+                           single cat_te (seed avg)    3466  0.1286 0.1940    0.4010    0.6774 0.9099    0.2613       -0.4706         0.3995       NaN            NaN
+                              single cat (seed avg)    3466  0.1292 0.1932    0.4100    0.6696 0.9108    0.2600       -0.2209         0.6309       NaN            NaN
+                           interval 80% raw q10/q90    3466     NaN    NaN       NaN       NaN    NaN       NaN           NaN            NaN    0.6050         0.4384
+                 interval 80% CQR (qhat=0.1140 log)    3466     NaN    NaN       NaN       NaN    NaN       NaN           NaN            NaN    0.8229         0.8067
+interval 80% CQR binned by predicted price (5 bins)    3466     NaN    NaN       NaN       NaN    NaN       NaN           NaN            NaN    0.8217         0.8027
+```

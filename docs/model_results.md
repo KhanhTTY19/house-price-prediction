@@ -317,3 +317,175 @@ Phân khúc trên test:
 | method               | cuts    |   accuracy |   macro_f1 |   f1_low |   f1_mid |   f1_high |   adjacent_acc |
 |:---------------------|:--------|-----------:|-----------:|---------:|---------:|----------:|---------------:|
 | from_predicted_price | 3/10 ty |     0.8791 |     0.8631 |   0.8522 |   0.9016 |    0.8356 |         0.9997 |
+
+## Vòng 2 - nguồn thông tin mới (giá ngoài theo đường, tọa độ, embedding, trọng số đăng lại)
+
+Tham chiếu = cấu hình cuối giai đoạn 4 (TF-IDF) với XGBoost đã tinh chỉnh, cùng GroupKFold(5) × 3 seed trên dev. Giá ngoài: tinixai 1,22 triệu tin nhà 06/2025-03/2026 (bảng tra theo tỉnh|quận|đường, không dùng giá của mình). Tọa độ: tâm đường từ Nominatim + OSM Vietnam, fallback tâm phường; láng giềng ngoài: 12,7 nghìn tin TP.HCM có lat/lng.
+
+![](figures/model_round2.png)
+
+| step   | setting                                |   medAPE |       sd |   within20 |     R2 | note                    |
+|:-------|:---------------------------------------|---------:|---------:|-----------:|-------:|:------------------------|
+| final  | ens_best_seedavg                       |   0.1328 | nan      |     0.6694 | 0.8963 | xgb,cat_te,cat x seeds  |
+| final  | ens_top3                               |   0.1359 |   0.0006 |     0.6615 | 0.8940 | xgb,cat_te,cat          |
+| final  | ens_top4                               |   0.1362 |   0.0010 |     0.6604 | 0.8935 | xgb,cat_te,cat,hgb      |
+| final  | ens_top2                               |   0.1363 |   0.0009 |     0.6607 | 0.8934 | xgb,cat_te              |
+| final  | ens_top5                               |   0.1366 |   0.0006 |     0.6585 | 0.8933 | xgb,cat_te,cat,hgb,lgbm |
+| tune   | gộp + tinh chỉnh lại                   |   0.1376 |   0.0014 |     0.6558 | 0.8913 | n_features=120          |
+| final  | final_xgb                              |   0.1376 |   0.0014 |     0.6558 | 0.8913 | n_features=120          |
+| final  | ens_top1                               |   0.1376 |   0.0014 |     0.6558 | 0.8913 | xgb                     |
+| tune   | gộp + tham số giai đoạn 4              |   0.1387 |   0.0015 |     0.6535 | 0.8905 | n_features=120          |
+| combo  | gộp giá ngoài + tọa độ                 |   0.1387 |   0.0015 |     0.6535 | 0.8905 | n_features=120          |
+| ext    | giá ngoài + mô hình chuyển giao        |   0.1403 |   0.0010 |     0.6470 | 0.8885 | n_features=106          |
+| combo  | gộp, bỏ tọa độ                         |   0.1403 |   0.0010 |     0.6470 | 0.8885 | n_features=106          |
+| final  | final_cat_te                           |   0.1405 |   0.0003 |     0.6486 | 0.8894 | n_features=120          |
+| final  | final_cat                              |   0.1408 |   0.0014 |     0.6469 | 0.8895 | n_features=118          |
+| combo  | gộp, bỏ giá ngoài                      |   0.1424 |   0.0007 |     0.6423 | 0.8851 | n_features=99           |
+| geo    | tọa độ + láng giềng + láng giềng ngoài |   0.1424 |   0.0007 |     0.6423 | 0.8851 | n_features=99           |
+| final  | final_hgb                              |   0.1424 |   0.0006 |     0.6427 | 0.8863 | n_features=120          |
+| geo    | tọa độ + k láng giềng                  |   0.1426 |   0.0005 |     0.6429 | 0.8849 | n_features=95           |
+| ext    | giá ngoài theo đường (đủ cột)          |   0.1427 |   0.0007 |     0.6406 | 0.8859 | n_features=104          |
+| final  | final_lgbm                             |   0.1430 |   0.0006 |     0.6382 | 0.8877 | n_features=120          |
+| geo    | tọa độ + khoảng cách trung tâm         |   0.1432 |   0.0004 |     0.6394 | 0.8834 | n_features=91           |
+| ext    | giá ngoài theo đường (5 cột)           |   0.1443 |   0.0003 |     0.6370 | 0.8849 | n_features=90           |
+| ref    | tham chiếu giai đoạn 4 (TF-IDF)        |   0.1487 |   0.0012 |     0.6232 | 0.8757 | n_features=85           |
+| emb    | PhoBERT (ridge)                        |   0.1487 |   0.0011 |     0.6231 | 0.8758 | n_features=86           |
+| emb    | PhoBERT (ridge + PCA)                  |   0.1490 |   0.0008 |     0.6215 | 0.8748 | n_features=102          |
+| emb    | multilingual-e5 (ridge + PCA)          |   0.1490 |   0.0006 |     0.6233 | 0.8753 | n_features=102          |
+| weight | trọng số 1/√n đăng lại                 |   0.1494 |   0.0005 |     0.6224 | 0.8754 | n_features=85           |
+| weight | trọng số 1/n đăng lại                  |   0.1504 |   0.0009 |     0.6192 | 0.8750 | n_features=85           |
+
+Cấu hình cuối vòng 2:
+```json
+{
+ "models": [
+  "xgb",
+  "cat_te",
+  "cat"
+ ],
+ "params": {
+  "xgb": {
+   "subsample": 0.8,
+   "reg_lambda": 3.0,
+   "n_estimators": 2500,
+   "min_child_weight": 10,
+   "max_depth": 10,
+   "learning_rate": 0.02,
+   "gamma": 0.05,
+   "colsample_bytree": 0.5
+  },
+  "cat_te": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 1.0,
+   "iterations": 1000,
+   "depth": 8
+  },
+  "cat": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 1.0,
+   "iterations": 1000,
+   "depth": 8
+  }
+ },
+ "feature_cfg": {
+  "te_levels": [
+   "province",
+   "district",
+   "ward"
+  ],
+  "te_smooth": 10.0,
+  "text": "ridge_svd",
+  "target": "price",
+  "native": false,
+  "ext": "all_model",
+  "geo": true,
+  "knn": [
+   10,
+   30
+  ],
+  "extknn": true
+ },
+ "medAPE_oof_mean_over_seeds": 0.13590032916657308,
+ "medAPE_oof_seedavg": 0.132789088571449,
+ "reference_stage4_single": 0.14865005145639462,
+ "reference_stage4_ensemble": 0.14684466817606615,
+ "tuned_model": "xgb",
+ "stacking": {
+  "order": [
+   "xgb",
+   "cat_te",
+   "cat",
+   "hgb",
+   "lgbm"
+  ],
+  "weights": [
+   0.4257498836762094,
+   0.2479072357922342,
+   0.26467523657362235,
+   0.0,
+   0.06166764395793398
+  ],
+  "medAPE_other_seeds": 0.13562474304480437,
+  "used": false
+ },
+ "round": "r3"
+}
+```
+
+
+## Vòng 2 - tập test giữ lại, **lần chấm thứ hai** (cùng 3 466 tin; lần một ở trên)
+
+| setting                                             |   n_test |   medAPE |     MAPE |   within10 |   within20 |       R2 |   RMSE_log |   bias_med_pct |   bias_mean_pct |   coverage |   width_med_rel |
+|:----------------------------------------------------|---------:|---------:|---------:|-----------:|-----------:|---------:|-----------:|---------------:|----------------:|-----------:|----------------:|
+| PRIMARY ensemble (models x seeds)                   |     3466 |   0.1254 |   0.1919 |     0.4048 |     0.6795 |   0.9116 |     0.2588 |        -0.3539 |          0.5313 |   nan      |        nan      |
+| single xgb (seed avg)                               |     3466 |   0.1297 |   0.1943 |     0.4031 |     0.6806 |   0.9092 |     0.2623 |        -0.1435 |          0.5638 |   nan      |        nan      |
+| single cat_te (seed avg)                            |     3466 |   0.1286 |   0.1940 |     0.4010 |     0.6774 |   0.9099 |     0.2613 |        -0.4706 |          0.3995 |   nan      |        nan      |
+| single cat (seed avg)                               |     3466 |   0.1292 |   0.1932 |     0.4100 |     0.6696 |   0.9108 |     0.2600 |        -0.2209 |          0.6309 |   nan      |        nan      |
+| interval 80% raw q10/q90                            |     3466 | nan      | nan      |   nan      |   nan      | nan      |   nan      |       nan      |        nan      |     0.6050 |          0.4384 |
+| interval 80% CQR (qhat=0.1140 log)                  |     3466 | nan      | nan      |   nan      |   nan      | nan      |   nan      |       nan      |        nan      |     0.8229 |          0.8067 |
+| interval 80% CQR binned by predicted price (5 bins) |     3466 | nan      | nan      |   nan      |   nan      | nan      |   nan      |       nan      |        nan      |     0.8217 |          0.8027 |
+
+Phân rã sai số trên test (vòng 2):
+
+| dimension      | group                 |    n |   price_med_ty |   medAPE |   within20 |   bias_med_pct |
+|:---------------|:----------------------|-----:|---------------:|---------:|-----------:|---------------:|
+| price_decile   | D3                    |  342 |         3.5500 |   0.1260 |     0.6901 |         3.8625 |
+| price_decile   | D10                   |  347 |        24.8900 |   0.1842 |     0.5418 |        -9.7772 |
+| price_decile   | D6                    |  343 |         6.1500 |   0.0977 |     0.7668 |        -2.2528 |
+| price_decile   | D9                    |  346 |        12.8000 |   0.1587 |     0.6040 |        -6.6882 |
+| price_decile   | D4                    |  353 |         4.4800 |   0.1074 |     0.7394 |         2.1988 |
+| price_decile   | D7                    |  335 |         7.3000 |   0.1016 |     0.7612 |        -3.2756 |
+| price_decile   | D8                    |  347 |         8.6000 |   0.1187 |     0.7147 |        -2.2037 |
+| price_decile   | D5                    |  355 |         5.2000 |   0.1067 |     0.8000 |        -0.8656 |
+| price_decile   | D1                    |  353 |         1.3600 |   0.1814 |     0.5524 |        12.4969 |
+| price_decile   | D2                    |  345 |         2.5500 |   0.1465 |     0.6261 |         5.0723 |
+| province_group | Hồ Chí Minh           | 2486 |         5.6000 |   0.1186 |     0.7112 |        -0.1464 |
+| province_group | Đà Nẵng               |  250 |         7.6900 |   0.1265 |     0.6960 |         3.2330 |
+| province_group | Hà Nội                |  310 |        10.9950 |   0.1655 |     0.5742 |        -3.6899 |
+| province_group | Tỉnh khác             |  420 |         2.9250 |   0.1750 |     0.5595 |        -1.2422 |
+| source         | alonhadat             |  270 |        10.5000 |   0.1220 |     0.6889 |        -1.1571 |
+| source         | nhatot                | 3196 |         5.5000 |   0.1257 |     0.6787 |        -0.2321 |
+| property_type  | Nhà ngõ, hẻm          | 2044 |         4.9000 |   0.1155 |     0.7270 |        -0.6585 |
+| property_type  | Nhà mặt phố, mặt tiền | 1154 |         8.0000 |   0.1535 |     0.6014 |         0.5055 |
+| property_type  | Biệt thự, nhà liền kề |  268 |         6.5000 |   0.1378 |     0.6530 |         0.1723 |
+
+Phân khúc trên test (vòng 2):
+
+| method               | cuts    |   accuracy |   macro_f1 |   f1_low |   f1_mid |   f1_high |   adjacent_acc |
+|:---------------------|:--------|-----------:|-----------:|---------:|---------:|----------:|---------------:|
+| from_predicted_price | 3/10 ty |     0.8875 |     0.8733 |   0.8523 |   0.9075 |    0.8600 |         1.0000 |
+
+Độ phủ khoảng 80 % theo thập phân vị giá (vòng 2):
+
+| decile   |   raw |   cqr |   cqr_binned |
+|:---------|------:|------:|-------------:|
+| D1       | 0.479 | 0.691 |        0.742 |
+| D2       | 0.612 | 0.829 |        0.846 |
+| D3       | 0.693 | 0.860 |        0.836 |
+| D4       | 0.671 | 0.873 |        0.853 |
+| D5       | 0.665 | 0.893 |        0.870 |
+| D6       | 0.647 | 0.869 |        0.831 |
+| D7       | 0.666 | 0.893 |        0.869 |
+| D8       | 0.617 | 0.882 |        0.836 |
+| D9       | 0.569 | 0.801 |        0.801 |
+| D10      | 0.435 | 0.643 |        0.735 |
