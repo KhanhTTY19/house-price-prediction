@@ -33,7 +33,7 @@ class Pack2(Pack):
 def load_ext(d):
     t = pd.read_csv(os.path.join(PROC, "ext_prior.csv")).set_index("listing_uid")
     p = os.path.join(PROC, "ext_model.csv")
-    if os.path.exists(p):  # transfer model trained on the external listings (ext_model.py)
+    if os.path.exists(p):  # transfer model trained on the external listings (tables/external_model.py)
         t = t.join(pd.read_csv(p).set_index("listing_uid"), how="left")
     return t.reindex(d.listing_uid.values).reset_index(drop=True)
 
@@ -81,7 +81,7 @@ def load_geo(d):
     p = os.path.join(EXT, "street_coords_ext.csv")
     if os.path.exists(p):
         from ..external.address import spatial_key
-        from .ext_prior import street_key
+        from .tables.external_prices import street_key
         e = pd.read_csv(p)
         kd = pd.Series([spatial_key(a, b) for a, b in zip(d.province, d.district_old)], index=d.index).fillna("")
         ks = (kd + "|" + d.street.fillna("").map(street_key)).where(d.street.notna(), "")

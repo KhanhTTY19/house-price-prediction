@@ -17,7 +17,7 @@ import time
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 from src.external.address import ascii_key  # noqa: E402
 from src.model.data import PROC, ROOT  # noqa: E402
 

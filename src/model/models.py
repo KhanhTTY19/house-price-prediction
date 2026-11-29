@@ -9,7 +9,9 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import Lasso, LinearRegression, Ridge
+from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import ParameterSampler
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -26,6 +28,11 @@ SPACES = {
     "xgb": dict(learning_rate=[0.03, 0.05, 0.1], max_depth=[4, 6, 8], min_child_weight=[1, 5, 10],
                 reg_lambda=[1.0, 3.0, 10.0], subsample=[0.8, 1.0], colsample_bytree=[0.7, 0.9], n_estimators=[300, 600]),
     "cat": dict(depth=[4, 6, 8], learning_rate=[0.03, 0.05, 0.1], l2_leaf_reg=[1.0, 3.0, 10.0], iterations=[1000]),
+    # the models covered in the course slides (L7): OLS, LASSO, a single decision tree, random forest
+    "ols": dict(fit_intercept=[True]),
+    "lasso": dict(alpha=[1e-4, 3e-4, 1e-3, 3e-3, 1e-2]),
+    "dtree": dict(max_depth=[6, 8, 12, 16, None], min_samples_leaf=[5, 10, 20, 50]),
+    "rf": dict(n_estimators=[300, 500], max_features=[0.3, 0.5, 0.8], min_samples_leaf=[1, 3, 5, 10], max_depth=[None, 20]),
 }
 SPACES["cat_te"] = SPACES["cat"]
 # wider spaces for the second tuning round (the first search picked the largest tree count / smallest rate offered)
@@ -45,11 +52,13 @@ DEFAULTS = {
     "xgb": dict(learning_rate=0.05, max_depth=6, min_child_weight=5, reg_lambda=1.0, n_estimators=400),
     "cat": dict(depth=6, learning_rate=0.05, l2_leaf_reg=3.0, iterations=1000),
     "cat_te": dict(depth=6, learning_rate=0.05, l2_leaf_reg=3.0, iterations=1000),
+    "ols": dict(), "lasso": dict(alpha=1e-3), "dtree": dict(max_depth=12, min_samples_leaf=20),
+    "rf": dict(n_estimators=300, max_features=0.5, min_samples_leaf=3),
 }
 
 
 def available():
-    out = ["base", "ridge", "hgb"]
+    out = ["base", "ridge", "hgb", "ols", "lasso", "dtree", "rf"]
     for lib, names in [("lightgbm", ["lgbm"]), ("xgboost", ["xgb"]), ("catboost", ["cat", "cat_te"])]:
         try:
             __import__(lib)
@@ -112,14 +121,25 @@ def fit_predict(name, params, Xtr, ytr, Xap, cat_idx, seed=0, threads=4, sample_
     lib = name.split("_")[0]
     params = dict(params or {})
     with threadpool_limits(limits=threads):
-        if lib == "ridge":
+        if lib in ("ridge", "ols", "lasso"):
             num_idx = [i for i in range(Xtr.shape[1]) if i not in cat_idx]
             pre = ColumnTransformer([
                 ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), num_idx),
                 ("cat", OneHotEncoder(handle_unknown="ignore"), cat_idx),
             ])
-            m = Pipeline([("pre", pre), ("ridge", Ridge(alpha=params.get("alpha", 10.0)))])
-            m.fit(Xtr, ytr, ridge__sample_weight=sample_weight)
+            est = {"ridge": lambda: Ridge(alpha=params.get("alpha", 10.0)),
+                   "ols": lambda: LinearRegression(),
+                   "lasso": lambda: Lasso(alpha=params.get("alpha", 1e-3), max_iter=5000)}[lib]()
+            m = Pipeline([("pre", pre), ("est", est)])
+            m.fit(Xtr, ytr, est__sample_weight=sample_weight)
+        elif lib in ("dtree", "rf"):
+            # sklearn 1.3 trees need imputed numerics; categorical columns are already integer codes (-1 = missing)
+            if lib == "dtree":
+                est = DecisionTreeRegressor(random_state=seed, **params)
+            else:
+                est = RandomForestRegressor(random_state=seed, n_jobs=threads, **params)
+            m = Pipeline([("imp", SimpleImputer(strategy="median")), ("est", est)])
+            m.fit(Xtr, ytr, est__sample_weight=sample_weight)
         elif lib == "hgb":
             kw = dict(early_stopping=False, random_state=seed, categorical_features=cat_idx or None)
             if quantile:

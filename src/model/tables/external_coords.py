@@ -11,10 +11,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 from src.external.address import spatial_key  # noqa: E402
 from src.model.data import ROOT  # noqa: E402
-from src.model.ext_prior import street_key  # noqa: E402
+from src.model.tables.external_prices import street_key  # noqa: E402
 
 HF = os.path.join(ROOT, "data", "external", "hf")
 OUT = os.path.join(ROOT, "data", "external", "street_coords_ext.csv")

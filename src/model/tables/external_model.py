@@ -2,10 +2,12 @@
 """Transfer model: LightGBM trained on the external tinixai listings (1.2 M rows) to predict log(price/m2) from
 area, floors, rooms, frontage, road width, position (street / alley) and smoothed street / district encodings fitted
 on the external data itself. Applied to our listings it gives one feature, `ext_model_z`, that conditions the
-external price level on the house's own attributes (the medians in ext_prior.py do not).
+external price level on the house's own attributes (the medians in external_prices.py do not).
 
-Output: data/processed/ext_model.csv (listing_uid, ext_model_z, ext_model_price_log).
+Output: data/processed/ext_model.csv (listing_uid, ext_model_z, ext_model_price_log); the booster (ext_model.txt),
+its street / district encodings and metadata are saved next to it for the predictor.
 """
+import json
 import os
 import sys
 import time
@@ -15,10 +17,10 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 from src.external.address import spatial_key  # noqa: E402
 from src.model.data import PROC, load  # noqa: E402
-from src.model.ext_prior import load_external, street_key  # noqa: E402
+from src.model.tables.external_prices import load_external, street_key  # noqa: E402
 
 OUT = os.path.join(PROC, "ext_model.csv")
 FRONT = {"mt": 0, "hem": 1, "na": 2}
@@ -81,6 +83,13 @@ def main():
     z = m.predict(Xo)
     out = pd.DataFrame({"listing_uid": o.listing_uid, "ext_model_z": z, "ext_model_price_log": z + Xo.log_area.values})
     out.to_csv(OUT, index=False)
+    # the fitted booster and its encodings, for scoring new listings (predictor.py); not on Git (size)
+    m.booster_.save_model(os.path.join(PROC, "ext_model.txt"))
+    g, td, ts, ns = te_tables(d)
+    pd.DataFrame({"key": list(td), "te_d": list(td.values())}).to_csv(os.path.join(PROC, "ext_model_te_district.csv"), index=False)
+    pd.DataFrame({"key": list(ts), "te_s": list(ts.values()), "n_s": [ns[k] for k in ts]}).to_csv(os.path.join(PROC, "ext_model_te_street.csv"), index=False)
+    with open(os.path.join(PROC, "ext_model_meta.json"), "w") as fh:
+        json.dump(dict(global_mean=g, provinces=provs, front=FRONT, features=list(Xo.columns)), fh, ensure_ascii=False, indent=1)
     zo = np.log(o.price_vnd / o.land_area_m2)
     print(f"corr(ext_model_z, our log ppm2) = {np.corrcoef(z, zo)[0, 1]:.3f}; naive medAPE of ext_model_price on our rows "
           f"{np.median(np.abs(np.exp(out.ext_model_price_log - np.log(o.price_vnd)) - 1))*100:.1f}% ; written {OUT}")

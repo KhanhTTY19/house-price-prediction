@@ -5,11 +5,14 @@ import pandas as pd
 
 def metrics(y_log, p_log):
     y_log, p_log = np.asarray(y_log, float), np.asarray(p_log, float)
-    ape = np.abs(np.exp(p_log) - np.exp(y_log)) / np.exp(y_log)
+    err = np.exp(p_log) - np.exp(y_log)          # VND
+    ape = np.abs(err) / np.exp(y_log)
     d = p_log - y_log
     ss = ((y_log - y_log.mean()) ** 2).sum()
     return dict(
         medAPE=float(np.median(ape)), MAPE=float(ape.mean()),
+        MAE_trieu=float(np.abs(err).mean() / 1e6), MedAE_trieu=float(np.median(np.abs(err)) / 1e6),
+        RMSE_trieu=float(np.sqrt((err ** 2).mean()) / 1e6),
         within10=float((ape <= .10).mean()), within20=float((ape <= .20).mean()),
         R2=float(1 - (d ** 2).sum() / ss) if ss > 0 else float("nan"),
         RMSE_log=float(np.sqrt((d ** 2).mean())),

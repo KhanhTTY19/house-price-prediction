@@ -6,7 +6,8 @@ For every listing of ours, look up the median log(price/m2) of the external list
 external prices only, never from our own prices, so they are leak-free and can be attached to dev and test rows alike.
 External rows are shifted to 03/2026 with the per-city drift slopes before aggregation.
 
-Output: data/processed/ext_prior.csv (listing_uid + ext_* columns) and a coverage summary on stdout.
+Output: data/processed/ext_prior.csv (listing_uid + ext_* columns), the key-level tables ext_prior_{district,street,
+district_front,street_front}.csv used by predictor.py, and a coverage summary on stdout.
 """
 import glob
 import os
@@ -16,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 from src.external.address import ascii_key, spatial_key  # noqa: E402
 from src.model.data import PROC, ROOT, load  # noqa: E402
 from src.model.drift import FALLBACK_SLOPE  # noqa: E402
@@ -114,6 +115,11 @@ def main():
     o["ext_sf_shrunk"] = (o.ext_sf_med.fillna(0) * o.ext_sf_n.fillna(0) + m * o.ext_df_med) / (o.ext_sf_n.fillna(0) + m)
     cols = ["listing_uid"] + [c for c in o.columns if c.startswith("ext_")]
     o[cols].to_csv(OUT, index=False)
+    # key-level tables, so a new listing can be looked up without the 1.2 M external rows (predictor.py)
+    td.to_csv(os.path.join(PROC, "ext_prior_district.csv"))
+    ts.to_csv(os.path.join(PROC, "ext_prior_street.csv"))
+    tdf.to_csv(os.path.join(PROC, "ext_prior_district_front.csv"))
+    tsf.to_csv(os.path.join(PROC, "ext_prior_street_front.csv"))
     cov = o.groupby(ours.province.values).agg(n=("listing_uid", "size"), district=("ext_d_med", lambda s: s.notna().mean()),
                                               street=("ext_s_med", lambda s: s.notna().mean()),
                                               street_n_med=("ext_s_n", "median"))
