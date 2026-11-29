@@ -1,17 +1,15 @@
-"""Round-2 feature add-ons, all fitted inside the fold where they read the target.
+"""Round-2 feature add-ons (external price priors and coordinates), fitted inside the fold wherever they read
+the target.
 
-ext   external street / district price priors (ext_prior.csv; built from external prices only -> row-wise join)
-geo   street-centroid coordinates (geocode_streets.csv) + distance to the city centre; `knn` adds the median
-      log(price/m2) of the k nearest TRAIN listings (out-of-fold inside the train part)
-emb   sentence embeddings of title + description -> ridge on the location residual (OOF inside train) + PCA comps
-weight  sample weights against re-posted listings: 1 / (listings of the house in train), or sqrt of that
+ext   external street / district price priors and the transfer-model prediction (ext_prior.csv, ext_model.csv;
+      built from external prices only, so they are a plain row-wise join)
+geo   street-centroid coordinates + distance to the city centre; `knn` adds the median log(price/m2) of the k
+      nearest TRAIN listings (out-of-fold inside the train part); `extknn` the same over external listings
 """
 import os
 
 import numpy as np
 import pandas as pd
-from sklearn.decomposition import PCA
-from sklearn.linear_model import Ridge
 from sklearn.neighbors import BallTree
 
 from .data import PROC, ROOT, group_folds
@@ -26,9 +24,9 @@ EXT_COLS_SMALL = ["ext_d_med", "ext_s_shrunk", "ext_s_n", "ext_s_premium", "ext_
 
 
 class Pack2(Pack):
-    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None, emb=None, posted=None):
+    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None):
         super().__init__(X, keys, native, y, groups, txt, texts)
-        self.ext, self.geo, self.emb, self.posted = ext, geo, emb, posted
+        self.ext, self.geo = ext, geo
 
 
 # ---- tables ---------------------------------------------------------------------------------------------
@@ -136,14 +134,6 @@ def load_geo(d):
     return out
 
 
-def load_emb(d, name):
-    E = np.load(os.path.join(PROC, f"text_emb_{name}.npy"))
-    uids = pd.read_csv(os.path.join(PROC, "text_emb_uids.csv")).listing_uid.values
-    pos = pd.Series(np.arange(len(uids)), index=uids).reindex(d.listing_uid.values).values
-    assert not np.isnan(pos).any(), "embeddings do not cover all rows"
-    return E[pos.astype(int)]
-
-
 def haversine(lat1, lon1, lat2, lon2):
     a, b, c, e = map(np.radians, (lat1, lon1, lat2, lon2))
     h = np.sin((c - a) / 2) ** 2 + np.cos(a) * np.cos(c) * np.sin((e - b) / 2) ** 2
@@ -186,37 +176,8 @@ def knn_feature(geo, z, groups, tr, ap, ks=(10, 30), seed=0):
     return ftr, fap
 
 
-def emb_feature(E, resid_fn, groups, tr, ap, n_pca=16, alpha=10.0, seed=0):
-    """Ridge on the residual (OOF inside train) + PCA components fitted on the train embeddings."""
-    r = resid_fn(tr)
-    fid = group_folds(groups[tr], 5, seed)
-    oof = np.zeros(len(tr))
-    for f in range(5):
-        m = Ridge(alpha=alpha).fit(E[tr[fid != f]], r[fid != f])
-        oof[fid == f] = m.predict(E[tr[fid == f]])
-    m = Ridge(alpha=alpha).fit(E[tr], r)
-    pap = m.predict(E[ap])
-    ftr, fap = pd.DataFrame({"emb_ridge": oof}), pd.DataFrame({"emb_ridge": pap})
-    if n_pca:
-        pca = PCA(n_components=n_pca, random_state=seed).fit(E[tr])
-        ctr, cap = pca.transform(E[tr]), pca.transform(E[ap])
-        for j in range(n_pca):
-            ftr[f"emb_pc{j}"], fap[f"emb_pc{j}"] = ctr[:, j], cap[:, j]
-    return ftr, fap
-
-
-def group_weights(groups, tr, mode):
-    s = pd.Series(groups[tr])
-    n = s.map(s.value_counts()).values.astype(float)
-    if mode == "inv_group":
-        return 1.0 / n
-    if mode == "sqrt_inv_group":
-        return 1.0 / np.sqrt(n)
-    raise ValueError(mode)
-
-
 def build_mats2(pack, cfg, tr, va, seed):
-    """run_improve.build_mats + round-2 add-ons. Returns Xtr, Xva, cat_idx, ytr, offset, weights, info."""
+    """run_improve.build_mats + round-2 add-ons. Returns Xtr, Xva, cat_idx, ytr, offset, sample_weight (None), info."""
     Xtr, Xva, ci, ytr, off, info = build_mats(pack, cfg, tr, va, seed)
     z = pack.y - pack.X["log_area"].values
     add_tr, add_va = [], []
@@ -241,20 +202,8 @@ def build_mats2(pack, cfg, tr, va, seed):
             ktr, kva = knn_feature(pack.geo, z, pack.groups, tr, va, ks=tuple(cfg["knn"]), seed=seed)
             add_tr.append(ktr)
             add_va.append(kva)
-    if cfg.get("emb"):
-        def resid_fn(idx):
-            col = "te_ward" if "te_ward" in Xtr else ("te_district" if "te_district" in Xtr else None)
-            if col is not None and len(idx) == len(tr):
-                return z[idx] - Xtr[col].values
-            from .features import FeatureBuilder
-            side = FeatureBuilder(pack.X, pack.keys, pack.native, pack.y, pack.groups, pack.txt).te_oof(idx, seed)
-            return z[idx] - side["te_ward"].values
-        etr, eva = emb_feature(pack.emb[cfg["emb"]], resid_fn, pack.groups, tr, va, n_pca=cfg.get("emb_pca", 16), seed=seed)
-        add_tr.append(etr)
-        add_va.append(eva)
     if add_tr:
         Xtr = pd.concat([Xtr.reset_index(drop=True)] + add_tr, axis=1)
         Xva = pd.concat([Xva.reset_index(drop=True)] + add_va, axis=1)
-    w = group_weights(pack.groups, tr, cfg["weight"]) if cfg.get("weight") else None
     info["n_features"] = Xtr.shape[1]
-    return Xtr, Xva, ci, ytr, off, w, info
+    return Xtr, Xva, ci, ytr, off, None, info

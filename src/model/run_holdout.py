@@ -24,7 +24,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import PROC, QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import coverage, error_breakdown, metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_emb, load_ext, load_geo  # noqa: E402
+from src.model.extra import Pack2, build_mats2, load_ext, load_geo  # noqa: E402
 from src.model.features import DEFAULT_TE, base_table  # noqa: E402
 from src.model.models import fit_predict  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -92,11 +92,10 @@ def main():
     y = np.log(df.price_vnd.values.astype(float))
     X, keys, native, txt = base_table(df)
     texts = prepare(df) if cfg.get("text") else np.array([""] * len(df), dtype=object)
-    r2 = any(cfg.get(k) for k in ("ext", "geo", "emb", "weight"))
+    r2 = any(cfg.get(k) for k in ("ext", "geo"))
     if r2:
         pack = Pack2(X, keys, native, y, df.house_group_id.values, txt, texts,
-                     ext=load_ext(df) if cfg.get("ext") else None, geo=load_geo(df) if cfg.get("geo") else None,
-                     emb={cfg["emb"]: load_emb(df, cfg["emb"])} if cfg.get("emb") else {})
+                     ext=load_ext(df) if cfg.get("ext") else None, geo=load_geo(df) if cfg.get("geo") else None)
         if cfg.get("geo"):
             log(f"geo sources on all rows: {pack.geo.attrs.get('sources')}; levels {pack.geo.geo_level.value_counts().sort_index().to_dict()}")
 
@@ -175,10 +174,6 @@ def main():
     for m in models:
         pm = np.mean([preds[("point", m, s)] for s in a.seeds], 0)
         rows.append(dict(setting=f"single {m} (seed avg)", n_test=len(test), **metrics(yte, pm)))
-    stk = final.get("stacking") if os.path.exists(fpath) else None
-    if stk and all(m in models for m in stk["order"]):
-        pst = sum(w * np.mean([preds[("point", m, s)] for s in a.seeds], 0) for m, w in zip(stk["order"], stk["weights"]) if m in models)
-        rows.append(dict(setting="SECONDARY NNLS-stacked (weights from dev)", n_test=len(test), **metrics(yte, pst)))
     if alpha > 0:
         ensw = np.mean([preds[("weighted", m, s)] for m in models for s in a.seeds], 0)
         rows.append(dict(setting=f"SECONDARY tail-weighted alpha={alpha}", n_test=len(test), **metrics(yte, ensw)))

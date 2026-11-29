@@ -3,13 +3,14 @@
 3 seeds, median APE). Reference = the stage-4 final feature set (TF-IDF text) with the tuned XGBoost.
 
 steps: ref     reference run (same code path, so later steps are compared like with like)
-       weight  sample weights against re-posted houses
-       ext     external street / district price priors (tinixai, 1.3 M listings)
+       ext     external street / district price priors (tinixai, 1.2 M listings)
+       extm    the priors plus the transfer model trained on the external listings
        geo     street-centroid coordinates, distance to centre, k-nearest-neighbour price
-       emb     PhoBERT / multilingual-e5 embeddings of the description
        combo   all steps that cleared the gain threshold, together (falls back to the best single step)
        tune    random search on the combo features (xgb_wide space)
-       final   every GBM on the combo features x seeds, greedy ensemble; NNLS stacking checked on held-out seeds
+       final   every GBM on the combo features x seeds, greedy ensemble
+Experiments that were run once and dropped (sample weights against re-posted houses, PhoBERT / e5 embeddings,
+NNLS stacking) are kept only as rows in qc/model_round2_results.csv and in the decision log (D81, D82, D84).
 Outputs: qc/model_round2_results.csv, qc/model_round2_final.json, qc/model_oof_round2.parquet, qc/model_run_round2.log
 """
 import argparse
@@ -21,12 +22,11 @@ import time
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
-from scipy.optimize import nnls
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_emb, load_ext, load_geo  # noqa: E402
+from src.model.extra import Pack2, build_mats2, load_ext, load_geo  # noqa: E402
 from src.model.features import base_table  # noqa: E402
 from src.model.models import fit_predict, sample_configs  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -51,14 +51,13 @@ def fit_task(model, params, Xtr, ytr, Xva, ci, seed, threads, offset, w):
 def main():
     global LOGF
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", default="ref,weight,ext,geo,emb,combo,tune,final")
+    ap.add_argument("--steps", default="ref,ext,extm,geo,combo,tune,final")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--n-jobs", type=int, default=5)
     ap.add_argument("--threads-per-fit", type=int, default=4)
     ap.add_argument("--tune-iter", type=int, default=24)
     ap.add_argument("--space", default="xgb_wide")
     ap.add_argument("--min-gain", type=float, default=0.001)
-    ap.add_argument("--emb-names", nargs="+", default=["phobert", "e5"])
     a = ap.parse_args()
     steps = set(a.steps.split(","))
     LOGF = open(os.path.join(QC, "model_run_round2.log"), "a")
@@ -82,13 +81,7 @@ def main():
     X, keys, native, txt = base_table(d)
     ext = load_ext(d) if os.path.exists(os.path.join(QC, "..", "ext_prior.csv")) else None
     geo = load_geo(d) if "geo" in steps or "combo" in steps or "tune" in steps or "final" in steps else None
-    emb = {}
-    for nm in a.emb_names:
-        try:
-            emb[nm] = load_emb(d, nm)
-        except FileNotFoundError:
-            log(f"  embeddings {nm} not found; skipped")
-    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo, emb=emb, posted=d.posted_date.values)
+    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo)
     if ext is not None:
         log(f"ext prior: street prior on {ext.ext_s_med.notna().mean()*100:.1f}% of dev rows")
     if geo is not None:
@@ -140,10 +133,6 @@ def main():
         gains[setting], settings[setting] = ref_mean - sc, cfg
         log(f"  -> {setting}: {(ref_mean - sc)*100:+.2f} pts vs reference")
 
-    if "weight" in steps:
-        log("[weight] sample weights against re-posted houses")
-        for mode in ["inv_group", "sqrt_inv_group"]:
-            try_cfg("weight", f"w_{mode}", dict(base_cfg, weight=mode))
     if "ext" in steps and ext is not None:
         log("[ext] external price priors")
         try_cfg("ext", "ext_small", dict(base_cfg, ext="small"))
@@ -157,17 +146,12 @@ def main():
         try_cfg("geo", "geo_knn", dict(base_cfg, geo=True, knn=[10, 30]))
         if "extknn10_z" in geo.columns:
             try_cfg("geo", "geo_knn_extknn", dict(base_cfg, geo=True, knn=[10, 30], extknn=True))
-    if "emb" in steps and emb:
-        log("[emb] description embeddings")
-        for nm in emb:
-            try_cfg("emb", f"emb_{nm}", dict(base_cfg, emb=nm))
-            try_cfg("emb", f"emb_{nm}_nopca", dict(base_cfg, emb=nm, emb_pca=0))
 
     # ---- combination ---------------------------------------------------------------------------------
     # steps measured in an earlier invocation (same results file) take part in the combination as well
     rr = pd.DataFrame(rows)
     if len(rr):
-        for setting, grp in rr[rr.step.isin(["weight", "ext", "geo", "emb"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
+        for setting, grp in rr[rr.step.isin(["ext", "geo"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
             if setting not in gains:
                 gains[setting] = ref_mean - float(grp.medAPE.mean())
                 settings[setting] = json.loads(grp.cfg.iloc[0])
@@ -177,7 +161,7 @@ def main():
     def best_of(prefix):
         c = [k for k in gains if k.startswith(prefix)]
         return max(c, key=lambda k: gains[k]) if c else None
-    for prefix in ["w_", "ext_", "geo_", "emb_"]:
+    for prefix in ["ext_", "geo_"]:
         b = best_of(prefix)
         if b and gains[b] >= a.min_gain:
             for k, v in settings[b].items():
@@ -191,7 +175,7 @@ def main():
             log(f"  combo ({sc*100:.2f}%) not better than best single step {best_single}; using that")
             combo = dict(settings[best_single])
         # ablation: drop each kept piece once
-        kept = [p for p in ["weight", "ext", "geo", "emb"] if combo.get(p)]
+        kept = [p for p in ["ext", "geo"] if combo.get(p)]
         if len(kept) > 1:
             for p in kept:
                 c2 = dict(combo)
@@ -199,8 +183,6 @@ def main():
                 if p == "geo":
                     c2.pop("knn", None)
                     c2.pop("extknn", None)
-                if p == "emb":
-                    c2.pop("emb_pca", None)
                 run_cfg("combo", f"combo_minus_{p}", c2)
     elif "combo" in steps:
         log("[combo] nothing cleared the threshold; combo = reference features")
@@ -254,28 +236,12 @@ def main():
             sc = [record("final", f"ens_top{k}", s, np.mean([preds[m][s] for m in sub], 0), note=",".join(sub)) for s in a.seeds]
             if np.mean(sc) < best_sc:
                 best_set, best_sc = sub, float(np.mean(sc))
-        # NNLS stacking weights: fit on one seed's OOF, score on the other seeds
-        stack_sc, wts = [], []
-        for s in a.seeds:
-            A = np.c_[[preds[m][s] for m in order]].T
-            w, _ = nnls(A, y)
-            w = w / w.sum()
-            wts.append(w)
-            for s2 in a.seeds:
-                if s2 != s:
-                    stack_sc.append(metrics(y, np.c_[[preds[m][s2] for m in order]].T @ w)["medAPE"])
-        w_mean = np.mean(wts, 0)
-        log(f"  NNLS weights (mean over seeds): " + ", ".join(f"{m} {w:.2f}" for m, w in zip(order, w_mean))
-            + f" -> medAPE on other seeds {np.mean(stack_sc)*100:.2f}% vs best mean ensemble {best_sc*100:.2f}%")
-        use_stack = np.mean(stack_sc) < best_sc - a.min_gain
         p_all = np.mean([preds[m][s] for m in best_set for s in a.seeds], 0)
         sc_all = record("final", "ens_best_seedavg", 0, p_all, note=",".join(best_set) + " x seeds")
         final = dict(models=best_set, params={m: (tuned if m == model else bp[m]["global_best"]) for m in best_set},
                      feature_cfg=combo, medAPE_oof_mean_over_seeds=best_sc, medAPE_oof_seedavg=sc_all,
                      reference_stage4_single=float(ref_mean), reference_stage4_ensemble=prev["medAPE_oof_mean_over_seeds"],
-                     tuned_model=model, stacking=dict(order=order, weights=[float(x) for x in w_mean],
-                                                      medAPE_other_seeds=float(np.mean(stack_sc)), used=bool(use_stack)),
-                     round="r3")
+                     tuned_model=model, round="r3")
         with open(os.path.join(QC, "model_round2_final.json"), "w") as fh:
             json.dump(final, fh, indent=1, ensure_ascii=False, default=str)
         log(f"  best ensemble {best_set}: medAPE {best_sc*100:.2f}% (per-seed mean), {sc_all*100:.2f}% seed-avg; "
