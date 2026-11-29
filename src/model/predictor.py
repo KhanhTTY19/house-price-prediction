@@ -112,7 +112,10 @@ class Predictor:
         self.seeds = models["seeds"]
         self.models = bundle["models"]
         import lightgbm as lgb
-        self.ext_booster = lgb.Booster(model_file=bundle["ext_model"]["booster_path"])
+        booster = os.path.join(PROC, "ext_model.txt")  # the bundle may come from another machine: resolve locally
+        if not os.path.exists(booster):
+            booster = bundle["ext_model"]["booster_path"]
+        self.ext_booster = lgb.Booster(model_file=booster)
         k = bundle["knn"]
         self.tree = BallTree(np.radians(np.c_[k["lat"], k["lon"]]), metric="haversine")
 
@@ -256,7 +259,7 @@ class Predictor:
         return Xc
 
     def predict(self, rows, target_month=None, n_similar=5):
-        """rows: DataFrame of raw listing fields. Returns one row per listing: price, 80 % interval, segment."""
+        """rows: DataFrame of raw listing fields. Returns one row per listing: price, 80% interval, segment."""
         frames, r = self.features(rows)
         point, lo, hi = [], [], []
         for m in self.models:
@@ -334,7 +337,7 @@ def main():
         ])
         out = P.predict(ex)
         for i, o in out.iterrows():
-            print(f"\n{ex.loc[i, 'title']}\n  price {o.pred_price_vnd/1e9:.2f} bn VND (80 %: {o.lo80_vnd/1e9:.2f}-{o.hi80_vnd/1e9:.2f}), "
+            print(f"\n{ex.loc[i, 'title']}\n  price {o.pred_price_vnd/1e9:.2f} bn VND (80%: {o.lo80_vnd/1e9:.2f}-{o.hi80_vnd/1e9:.2f}), "
                   f"{o.pred_ppm2_vnd/1e6:.0f} M VND/m², segment {o.segment}, coordinate level {o.geo_level}, {o.ext_street_n:.0f} external listings on the street")
             print(o.similar.to_string(index=False)[:600] if len(o.similar) else "  (no similar listing)")
 
