@@ -158,7 +158,7 @@ for tr, te in kf.split(df):
 print("random split by listing (NOT by group):", {k: round(v, 4) for k, v in metrics(y, pr).items()}, "← compare with GroupKFold to see the leakage through re-posted houses")
 
 # --- learning curve
-print("\n=== Learning curve (G1): error with 25/50/75/100 % of the training data ===")
+print("\n=== Learning curve (G1): error with 25/50/75/100% of the training data ===")
 fid = folds(df.house_group_id.values, 0); lc = {}
 for frac in [0.25, 0.5, 0.75, 1.0]:
     pr = np.zeros(len(df)); rng = np.random.RandomState(1)
@@ -175,4 +175,4 @@ for f in range(5):
     te = np.where(fid == f)[0]; tr = np.where(fid != f)[0]
     lo[te] = run("gbm", FEAT_BASE, tr, te, 0, quant=0.1); hi[te] = run("gbm", FEAT_BASE, tr, te, 0, quant=0.9)
 cov = ((y >= lo) & (y <= hi)).mean(); wid = np.median(np.exp(hi - lo))
-print(f"\n=== 80 % prediction interval (quantiles 10–90): actual coverage {cov:.3f} (target 0.80); median width = ×{wid:.2f} (upper / lower)")
+print(f"\n=== 80% prediction interval (quantiles 10–90): actual coverage {cov:.3f} (target 0.80); median width = ×{wid:.2f} (upper / lower)")

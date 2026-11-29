@@ -154,7 +154,7 @@ def parse_count(s):
 
 def parse_check(s):
     """'check' -> 1 ; '---' / NaN -> <NA>  (checkbox fields of alonhadat).
-    An un-ticked box means "not declared", not "confirmed absent": 7-18 % of un-ticked
+    An un-ticked box means "not declared", not "confirmed absent": 7-18% of un-ticked
     listings still mention the feature in the description (see notebook 04)."""
     ticked = s.astype(str).str.strip().str.lower() == "check"
     return pd.Series(np.where(ticked, 1, pd.NA), index=s.index, dtype="Int64")

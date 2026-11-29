@@ -79,10 +79,10 @@ def fig_compare(res, out):
     ax[1].set_yticks(yy)
     ax[1].set_yticklabels([])
     ax[1].set_xlim(0, 100)
-    ax[1].set_xlabel("share of listings predicted within ±20 %")
+    ax[1].set_xlabel("share of listings predicted within ±20%")
     ax[1].grid(axis="x")
     ax[1].set_axisbelow(True)
-    ax[1].set_title("Within ±20 %", loc="left")
+    ax[1].set_title("Within ±20%", loc="left")
     fig.text(0.01, 0.005, "Bars: best configuration of the nested random search; whiskers: sd over 3 seeds; orange ticks: hand-set parameters of the pilot.",
              fontsize=7.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
@@ -126,10 +126,10 @@ def fig_coverage(cov, out):
         s = d[d.interval == name].set_index("group").reindex([f"D{i}" for i in range(1, 11)])
         ax.plot(x, s.coverage * 100, marker="o", ms=4, lw=2, color=col, label=lab)
     ax.axhline(80, color=ORANGE, lw=1, ls="--")
-    ax.text(9.5, 80.8, "nominal 80 %", color=ORANGE, fontsize=8, ha="right")
+    ax.text(9.5, 80.8, "nominal 80%", color=ORANGE, fontsize=8, ha="right")
     ax.set_xticks(x)
     ax.set_xticklabels([f"D{i}" for i in range(1, 11)])
-    ax.set_ylabel("coverage of the 80 % interval (%)")
+    ax.set_ylabel("coverage of the 80% interval (%)")
     ax.set_title("Interval coverage by price decile", loc="left")
     ax.legend(frameon=False, fontsize=8)
     ax.grid(axis="y")
@@ -214,7 +214,7 @@ def main():
                 parts += ["![](figures/model_bias_by_decile.png)\n"]
     iv = rd("model_intervals.csv")
     if iv is not None:
-        parts += ["\n## Stage 2: quantile loss and 80 % prediction intervals (B2)\n", md(iv)]
+        parts += ["\n## Stage 2: quantile loss and 80% prediction intervals (B2)\n", md(iv)]
         cov = rd("model_intervals_coverage.csv")
         if cov is not None:
             fig_coverage(cov, os.path.join(FIG, "model_interval_coverage.png"))
@@ -246,7 +246,7 @@ def main():
             parts += ["\nFinal configuration:\n```json\n" + open(fj).read() + "\n```\n"]
     ho = rd("model_holdout_results.csv")
     if ho is not None:
-        parts += ["\n## Stage 5: held-out test set (15 % of house groups, first scoring)\n", md(ho)]
+        parts += ["\n## Stage 5: held-out test set (15% of house groups, first scoring)\n", md(ho)]
         hb = rd("model_holdout_breakdown.csv")
         if hb is not None:
             parts += ["\nError breakdown on the test set:\n", md(hb)]
@@ -268,7 +268,7 @@ def main():
             parts += ["\nFinal configuration of round 2:\n```json\n" + open(fj).read() + "\n```\n"]
     ho3 = rd("model_holdout_results_r3.csv")
     if ho3 is not None:
-        parts += ["\n## Round 2: held-out test set, **second scoring** (same 3 466 listings; the first scoring is above)\n", md(ho3)]
+        parts += ["\n## Round 2: held-out test set, **second scoring** (same 3466 listings; the first scoring is above)\n", md(ho3)]
         hb = rd("model_holdout_breakdown_r3.csv")
         if hb is not None:
             parts += ["\nError breakdown on the test set (round 2):\n", md(hb)]
@@ -277,7 +277,7 @@ def main():
             parts += ["\nSegments on the test set (round 2):\n", md(hs)]
         cd = os.path.join(QC, "model_holdout_interval_by_decile_r3.csv")
         if os.path.exists(cd):
-            parts += ["\nCoverage of the 80 % interval by price decile (round 2):\n", md(pd.read_csv(cd), floatfmt=".3f")]
+            parts += ["\nCoverage of the 80% interval by price decile (round 2):\n", md(pd.read_csv(cd), floatfmt=".3f")]
     with open(os.path.join(ROOT, "docs", "model_results.md"), "w") as fh:
         fh.write("\n".join(parts))
     print("wrote docs/model_results.md and figures")

@@ -142,7 +142,7 @@ def main():
     wards = combos[["province", "ward"]].dropna().drop_duplicates()
     for j, (P, W) in enumerate(zip(wards.province, wards.ward)):
         cache.lookup(f"{W}, {P}", P, False)
-        if (j + 1) % 100 == 0:
+        if (j + 1)% 100 == 0:
             print(f"{time.strftime('%H:%M:%S')} wards {j+1}/{len(wards)}, {cache.n_new} new queries", flush=True)
     wrows = []
     for P, W in zip(wards.province, wards.ward):
@@ -178,7 +178,7 @@ def main():
                 level = "province" if hit else "none"
         rows.append(dict(province=P, district_old=D, ward=W, street=S, lat=hit["lat"] if hit else None,
                          lon=hit["lon"] if hit else None, geo_level=level, display_name=hit["display_name"] if hit else ""))
-        if (i + 1) % 100 == 0 or i == len(combos) - 1:
+        if (i + 1)% 100 == 0 or i == len(combos) - 1:
             done = pd.DataFrame(rows)
             done.to_csv(OUT, index=False)
             lv = done.geo_level.value_counts().to_dict()

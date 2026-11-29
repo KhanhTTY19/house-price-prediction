@@ -11,16 +11,16 @@
 
 | | Alonhadat | Nhà Tốt | Combined |
 |---|---:|---:|---:|
-| Listings collected (raw) | 2 149 | 21 673 | 23 822 |
-| Listings after cleaning | 2 046 | 21 194 | |
-| Listings in the merged table (after removing 101 cross-source duplicates) | 1 945 | 21 194 | **23 139** |
+| Listings collected (raw) | 2149 | 21673 | 23822 |
+| Listings after cleaning | 2046 | 21194 | |
+| Listings in the merged table (after removing 101 cross-source duplicates) | 1945 | 21194 | **23139** |
 | Columns in the merged table | | | **68** |
 
 **Three main messages**
 
-1. **Every cleaning step is tied to a finding from the data**, not done out of habit. For example: an "unticked" box on Alonhadat does *not* mean "absent" (7–18 % of unticked listings still mention that amenity in the description), so it is left empty instead of being set to 0; listings with price/m² > 2 billion were removed as input errors (e.g. "599,999 tỷ" instead of 59.9 billion), not as genuinely expensive houses.
+1. **Every cleaning step is tied to a finding from the data**, not done out of habit. For example: an "unticked" box on Alonhadat does *not* mean "absent" (7–18% of unticked listings still mention that amenity in the description), so it is left empty instead of being set to 0; listings with price/m² > 2 billion were removed as input errors (e.g. "599,999 tỷ" instead of 59.9 billion), not as genuinely expensive houses.
 2. **The two sources can be merged but are not homogeneous.** The gap in median price/m² between Alonhadat and Nhà Tốt (≈ 1.4×) is **not** caused by a different mix of house types; it shrinks to ≈ 1.15× when we compare within the same *ward × house type* → the main cause is that Alonhadat concentrates on more expensive wards. Fine-grained location is the key factor.
-3. **The data is ready for EDA and modelling, but with constraints**: heavily skewed towards Ho Chi Minh City (72 %) and towards Nhà Tốt (92 %); many fields are missing structurally (not at random); one house can appear several times → train/test must be split by group (`house_group_id`).
+3. **The data is ready for EDA and modelling, but with constraints**: heavily skewed towards Ho Chi Minh City (72%) and towards Nhà Tốt (92%); many fields are missing structurally (not at random); one house can appear several times → train/test must be split by group (`house_group_id`).
 
 ---
 
@@ -44,8 +44,8 @@ The technical frame follows lecture L3: field extraction → normalisation → f
 | Collection method | `crawl_alonhadat.py` (Selenium/Chrome), `crawl_alonhadat_requests.py` (requests + BeautifulSoup); list page → detail page; price, area and address sit in the summary block at the end of the description, so they are split out with `split_description` | `crawl_nhatot.py`: ≤ 50 listings per call, ≥ 3 seconds between calls, checkpoint (sqlite) to resume |
 | Privacy | — | All seller/account identifiers, photos and coordinates dropped |
 | Stored values | Strings as displayed (`"11,5 tỷ"`, `"125 m²"`, `---` = empty) | **Raw API values**: categories are **numeric codes** (`house_type = 1…4`…), nested lists/objects are JSON |
-| Size | 2 149 listings × 22 columns | 21 673 listings × 37 columns |
-| Posting period | 03/12/2025 – 25/11/2026 (2 137 of 2 149 listings in 11/2026) | 22/09/2026 – 20/11/2026 |
+| Size | 2149 listings × 22 columns | 21673 listings × 37 columns |
+| Posting period | 03/12/2025 – 25/11/2026 (2137 of 2149 listings in 11/2026) | 22/09/2026 – 20/11/2026 |
 
 ### 2.2 Consequences of the collection method for cleaning
 
@@ -57,7 +57,7 @@ The technical frame follows lecture L3: field extraction → normalisation → f
 
 * **Asking prices, not transaction prices.** The model will estimate asking prices.
 * **A single snapshot** (about 2 months, mostly November 2026): not long enough to learn time trends.
-* **Only listings still visible** at crawl time (survivorship bias) and **geographic skew**: Ho Chi Minh City accounts for 72 % of all listings.
+* **Only listings still visible** at crawl time (survivorship bias) and **geographic skew**: Ho Chi Minh City accounts for 72% of all listings.
 * **Two sources of very different size** (Nhà Tốt ≈ 10× Alonhadat).
 
 ---
@@ -68,9 +68,9 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 
 | Indicator | Alonhadat | Nhà Tốt |
 |---|---:|---:|
-| Number of rows | 2 149 | 21 673 |
+| Number of rows | 2149 | 21673 |
 | Duplicate listing ids / duplicate URLs | 0 / 0 | 0 / 0 |
-| Price parsed as a number | 2 147 | 21 673 |
+| Price parsed as a number | 2147 | 21673 |
 | &nbsp;&nbsp;of which price per m² (needs multiplying by area) | 6 | – |
 | &nbsp;&nbsp;of which "x tỷ / m²" (typo) | 1 | – |
 | Price "Thỏa thuận" (negotiable) | 2 | 0 |
@@ -104,10 +104,10 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | The two sources use different column names/languages | Rename to unified English names, **unit moved into the column name** (`land_area_m2`, `price_vnd`, `width_m`); cells contain numbers only | Renaming tables in notebook 01 section 2, notebook 02 section 4 |
 | Nhà Tốt has 4 constant columns (`category_name`="Nhà ở", `type`="s", `status`="active", `size_unit_string`="m²") | Drop | `nunique()=1` |
 | `price_million_per_m2`, `original_price`, `price_diff`, `orig_list_time` are derived values or price history | Drop; price/m² recomputed with **the same formula** for both sources | |
-| `is_main_street` (Nhà Tốt) is 49 % missing **and contradicts** `house_type` (6 933 *alley* houses have `True`) | Drop | Cross-tab in notebook 02 section 3 |
-| `street_number` is 84 % missing and contains **phone numbers** | Drop | |
-| `chinh_chu` (Alonhadat, "owner-direct"): 14 of 2 149 rows have a value (0.7 %) | Drop; replaced by the flag `txt_owner_direct`, which was finally removed too because it carries no price signal | `value_counts` |
-| `feature_params` (JSON) | Split into 8 columns, **cross-checked against the existing columns (97–100 % match)** → it is just a repackaging; used as the **decoding table** code → label, then dropped | Notebook 02 section 2.2 |
+| `is_main_street` (Nhà Tốt) is 49% missing **and contradicts** `house_type` (6933 *alley* houses have `True`) | Drop | Cross-tab in notebook 02 section 3 |
+| `street_number` is 84% missing and contains **phone numbers** | Drop | |
+| `chinh_chu` (Alonhadat, "owner-direct"): 14 of 2149 rows have a value (0.7%) | Drop; replaced by the flag `txt_owner_direct`, which was finally removed too because it carries no price signal | `value_counts` |
+| `feature_params` (JSON) | Split into 8 columns, **cross-checked against the existing columns (97–100% match)** → it is just a repackaging; used as the **decoding table** code → label, then dropped | Notebook 02 section 2.2 |
 
 ### 5.2 Price (target variable)
 
@@ -118,7 +118,7 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | Rental or business-transfer listings ("Sang nhượng quán BBQ… 700 triệu", "Cho thuê đất…") | Remove listings whose title **starts with** "cho thuê" (for rent) or contains "sang nhượng/sang quán" (business transfer) without "bán" (for sale); do **not** remove house-sale listings whose title says "đang cho thuê 20tr/tháng" (currently rented at 20 million/month), because that is useful information | 2 listings removed (the first version wrongly removed 10; fixed) |
 | Nhà Tốt: `is_price_not_valid = True` | Remove (the platform itself flags the price as wrong; not usable as a label) | 205 listings |
 | Price < 100 million (e.g. Nhà Tốt minimum 2.29 million; "50 triệu" for 140 m² is rent or an input error) | Remove | 1 Alonhadat listing, 4 Nhà Tốt listings |
-| Price/m² outside [1 million; 2 billion] | Remove. **Removed listings were checked**: "599,999 tỷ" (actually 59.9 billion), "830 tỷ" for a 19.5 m² house ("nhà nhỏ nhắn", a tiny house), "560 tỷ" for a single-storey house in Huế = input errors; the low end is garden land of 1 000–3 300 m² | 13 Nhà Tốt listings (`qc/D3_threshold_audit.csv`) |
+| Price/m² outside [1 million; 2 billion] | Remove. **Removed listings were checked**: "599,999 tỷ" (actually 59.9 billion), "830 tỷ" for a 19.5 m² house ("nhà nhỏ nhắn", a tiny house), "560 tỷ" for a single-storey house in Huế = input errors; the low end is garden land of 1000–3300 m² | 13 Nhà Tốt listings (`qc/D3_threshold_audit.csv`) |
 | Price is extremely right-skewed: skewness ≈ **15**, after log ≈ **0.3** | Keep the price as is; **recommend predicting log(price)** in the modelling step | Figure `fig_price_distribution.png` |
 
 ![Distribution of price and price/m²](figures/fig_price_distribution.png)
@@ -132,13 +132,13 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | Mistyped dimensions (`10,m`, `4m5m`, `3,5/6m`, `17mm`) | Strict parsing with `parse_meters`; ambiguous strings → **empty** (better missing than wrong) | |
 | width × length deviates from land area outside [0.5; 1.8] times | The pair is treated as a wrong entry → both blanked | 40 Alonhadat listings, 295 Nhà Tốt |
 | 612, 246… floors; 345… bedrooms; `floors = 0` | Floors ∉ [1; 20] → empty; bedrooms > 20 → empty; 11–20 collapsed to **11** (Nhà Tốt encodes "more than 10 bedrooms" as 11) | Alonhadat: 3 abnormal floor counts + 40 abnormal bedroom counts |
-| Implausible `living_size` (min 0; up to 3 636 times the land area) | < 10 m² or > 15 × land area → empty | 22 listings |
+| Implausible `living_size` (min 0; up to 3636 times the land area) | < 10 m² or > 15 × land area → empty | 22 listings |
 | Road width 0 m or 230 m (Alonhadat) | Outside [1; 60] → empty | |
-| Land area outside [10; 5 000] m² (agricultural plots, 1 m²) | Remove | 17 + 8 listings |
+| Land area outside [10; 5000] m² (agricultural plots, 1 m²) | Remove | 17 + 8 listings |
 
 ### 5.4 Address
 
-* **Nhà Tốt's `_v3` fields = the new administrative address after the 2025 mergers** (evidence: Bình Dương → TP.HCM, Long An → Tây Ninh; 12.1 % of listings change province between the old and the v3 version). Only the new version is used: `province`, `ward`, `street`. Alonhadat: `dia_chi` is the new address, split by the pattern "[house number], Đường X, Phường Y, Tỉnh".
+* **Nhà Tốt's `_v3` fields = the new administrative address after the 2025 mergers** (evidence: Bình Dương → TP.HCM, Long An → Tây Ninh; 12.1% of listings change province between the old and the v3 version). Only the new version is used: `province`, `ward`, `street`. Alonhadat: `dia_chi` is the new address, split by the pattern "[house number], Đường X, Phường Y, Tỉnh".
 * We keep **`district_old`** (the old district, from `area_name` / `dia_chi_cu`): there are > 600 new wards/communes, which is quite fine-grained, while the old district is a useful intermediate level for EDA. It can be dropped if not needed.
 * **Text normalisation so that the two sources match** (based on errors actually encountered): the character `Ð` (U+00D0) ≠ `Đ` (U+0110); tone mark position (`Hoà` ↔ `Hòa`, `Thuý` ↔ `Thúy`, but keep `Hoàng`, `Huỳnh`, `Quý`); drop the prefixes `TP`, `Đường`, house numbers, alley prefixes; user-typed street names (`tô ngọc vân`, `Xa lộ hà nội `) → Title Case; phone-number strings that are not street names → empty.
 
@@ -153,7 +153,7 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | `legal_status` | Sổ hồng/ Sổ đỏ; Giấy tờ hợp lệ | Đã có sổ; Đang chờ sổ; Sổ chung / công chứng vi bằng; Giấy tờ viết tay; Không có sổ | **Sổ hồng/ Sổ đỏ** (title deed issued; = Đã có sổ); the other labels unchanged |
 | `furnishing_status` | — | Bàn giao thô < Hoàn thiện cơ bản < Nội thất đầy đủ < Nội thất cao cấp | unchanged (Nhà Tốt only) |
 
-* **Apartments, land, offices, hotels and boarding houses (64 Alonhadat listings) were removed.** Evidence (notebook 04, B1): these types have very high missing rates for floors/bedrooms (land: 65–100 %, offices 22 %, apartments 18 %) compared with town houses (5 %). They do not share the same attribute set and pricing mechanism as houses.
+* **Apartments, land, offices, hotels and boarding houses (64 Alonhadat listings) were removed.** Evidence (notebook 04, B1): these types have very high missing rates for floors/bedrooms (land: 65–100%, offices 22%, apartments 18%) compared with town houses (5%). They do not share the same attribute set and pricing mechanism as houses.
 * `legal_level` (0–3: Không sổ < Sổ chung/viết tay < Đang chờ sổ/Giấy tờ hợp lệ < Sổ hồng/đỏ) is only a *derived column for convenient comparison*; the original value lives in `legal_status`.
 
 ### 5.6 Empty cells and tick boxes: empty does not mean 0
@@ -162,9 +162,9 @@ This is a decision verified with data (notebook 04, section C).
 
 | Check | Result |
 |---|---|
-| Alonhadat: % of descriptions mentioning the amenity, by ticked / unticked box | Garage/parking: **24 %** vs **18 %**; kitchen: 21 % vs 16 %; rooftop: 16 % vs **7 %** |
-| Empty legal status: % of descriptions still mentioning "sổ hồng/đỏ" (title deed) | Alonhadat **26 %** (vs 42 % in the group with a deed); Nhà Tốt **32 %** (vs 51 %) |
-| Nhà Tốt: listings mentioning "hẻm xe hơi" (car-accessible alley) without the box ticked | 2 025 / 5 443 listings (37 %) |
+| Alonhadat: % of descriptions mentioning the amenity, by ticked / unticked box | Garage/parking: **24%** vs **18%**; kitchen: 21% vs 16%; rooftop: 16% vs **7%** |
+| Empty legal status: % of descriptions still mentioning "sổ hồng/đỏ" (title deed) | Alonhadat **26%** (vs 42% in the group with a deed); Nhà Tốt **32%** (vs 51%) |
+| Nhà Tốt: listings mentioning "hẻm xe hơi" (car-accessible alley) without the box ticked | 2025 / 5443 listings (37%) |
 
 **Conclusion:** an unticked or undeclared box means *unknown*, not *confirmed absent*. **Action:** `check` → **1**, `---` → **empty** (not 0) for `has_*` (Alonhadat) and Nhà Tốt's characteristic boxes (`alley_car_accessible`, …); empty `legal_status` stays empty. Whether to fill in "Unknown" or add a missing indicator column is decided at modelling time. *(Our first version assigned 0; corrected after this check.)*
 
@@ -183,9 +183,9 @@ Phone numbers in titles/descriptions (20 Alonhadat listings, 603 Nhà Tốt list
 | Within-source duplicates (price + area + ward + description) | −17 | −67 |
 | No price ("Thỏa thuận") | −2 | – |
 | Price < 100 million | −1 | −4 |
-| Area ∉ [10; 5 000] m² | −17 | −8 |
+| Area ∉ [10; 5000] m² | −17 | −8 |
 | Price/m² ∉ [1 million; 2 billion] | 0 | −13 |
-| **After cleaning** | **2 046** (95.2 %) | **21 194** (97.8 %) |
+| **After cleaning** | **2046** (95.2%) | **21194** (97.8%) |
 
 ---
 
@@ -195,7 +195,7 @@ Phone numbers in titles/descriptions (20 Alonhadat listings, 603 Nhà Tốt list
 Handle the placeholder symbols `---`/`_`; parse price/area/dimensions; split the address into street–ward–province; convert `check` cells; normalise direction and legal status; `dd/mm/yyyy` → date. (Notebook `01_clean_alonhadat.ipynb`.)
 
 ### 6.2 Nhà Tốt: decoding from the data itself
-`feature_params` contains the text labels of the numeric codes. Instead of typing a code table by hand, we **built the decoding table from the data** and checked that it is single-valued (each code ↔ exactly one label, 100 % purity), avoiding mistakes. The field `pty_characteristics` is a list of codes (multi-label) → split into 8 columns 0/1/empty (car-accessible alley, widening to the back, narrowing to the back, affected by planning, no completion permit, dilapidated, land not converted to residential, other). `list_time` (epoch ms) → Vietnam date-time. (Notebook `02_clean_nhatot.ipynb`.)
+`feature_params` contains the text labels of the numeric codes. Instead of typing a code table by hand, we **built the decoding table from the data** and checked that it is single-valued (each code ↔ exactly one label, 100% purity), avoiding mistakes. The field `pty_characteristics` is a list of codes (multi-label) → split into 8 columns 0/1/empty (car-accessible alley, widening to the back, narrowing to the back, affected by planning, no completion permit, dilapidated, land not converted to residential, other). `list_time` (epoch ms) → Vietnam date-time. (Notebook `02_clean_nhatot.ipynb`.)
 
 ---
 
@@ -207,7 +207,7 @@ Descriptions contain relative-location information and house condition that the 
 
 1. Normalise the text (NFC, unified tone marks, lower case) and **cut the description at the phrase "một số căn tương tự…"** (some similar houses…), because the rest describes other houses.
 2. **Mine the phrases "gần/sát/cạnh/đối diện + X"** (near/next to/beside/opposite + X) to see what sellers mention (market, school, park, Mỹ Khê beach, AEON Mall, Phú Mỹ Hưng, airport…) → keyword groups chosen from real data.
-3. Create location flags `txt_near_*`, attribute flags `txt_*`, and the number `rental_income_vnd_month` (monthly rental income stated in the description; 345 Alonhadat listings, 1 905 Nhà Tốt listings).
+3. Create location flags `txt_near_*`, attribute flags `txt_*`, and the number `rental_income_vnd_month` (monthly rental income stated in the description; 345 Alonhadat listings, 1905 Nhà Tốt listings).
 4. **Verified imputation** of fields that are often left blank (width × length, bedrooms, toilets, road width): only fill when the original column is empty; width × length must be ≈ land area (0.6–1.6 times); every filled cell is recorded in `filled_from_text`.
 
 **Flags chosen by measurement, not by intuition.** Initially there were 32 candidate flags. A linear model of log(price/m²) on *province + house type + log(area) + source* has R² = **0.448**; adding the 32 flags → **0.561**. For each flag, we computed the difference in *residuals* between listings with and without the flag (t-stat) and **removed 9 flags with |t| < 4** (near hospital, near airport/bus station/railway station, garage, new house, garden, title deed, owner-direct, old house, planning). The 23 remaining flags give R² = 0.560 (no signal lost). Measurement table in notebook 03, section 7.3.
@@ -220,7 +220,7 @@ Descriptions contain relative-location information and house condition that the 
 **Limitations to state in the report**
 * A flag only says "mentioned", it **does not measure real distance**; the regex still has small noise (e.g. "ngay trung tâm Nguyễn Đình Chiểu" is a street name).
 * Some flags (rooftop, elevator) may be measuring "big house / many floors" rather than a direct effect on price → to be checked in EDA.
-* Nhà Tốt descriptions and structured boxes only **partly overlap** (≈ 63 % of listings mentioning "hẻm xe hơi" have the box ticked) → keep both groups of columns.
+* Nhà Tốt descriptions and structured boxes only **partly overlap** (≈ 63% of listings mentioning "hẻm xe hơi" have the box ticked) → keep both groups of columns.
 * **Upgrade path:** geocode addresses → coordinates → distance to centre/POI (OSM/Google API); not done yet because it needs an external service.
 
 ---
@@ -237,14 +237,14 @@ A unique key `listing_uid = source_listing_id` is added (the two sites' ids can 
 
 ### 8.2 Reconciling representations of the same entity
 
-* **Administrative unit type:** Alonhadat calls every unit "Phường" (ward, e.g. *Phường Củ Chi*), while Nhà Tốt distinguishes *Xã/Phường/Đặc khu* (commune/ward/special zone, e.g. *Xã Củ Chi*). The unit type carries urban ↔ rural information (directly related to land prices). We split out `ward_type` and **look up the unit type from Nhà Tốt** (the source with the official classification) for 98.9 % of Alonhadat listings, changing 34 listings (e.g. Phường → Xã).
+* **Administrative unit type:** Alonhadat calls every unit "Phường" (ward, e.g. *Phường Củ Chi*), while Nhà Tốt distinguishes *Xã/Phường/Đặc khu* (commune/ward/special zone, e.g. *Xã Củ Chi*). The unit type carries urban ↔ rural information (directly related to land prices). We split out `ward_type` and **look up the unit type from Nhà Tốt** (the source with the official classification) for 98.9% of Alonhadat listings, changing 34 listings (e.g. Phường → Xã).
 * **Spelling:** `Quy Nhơn`/`Qui Nhơn`.
 
 ### 8.3 Cross-source deduplication
 Two listings are the same house when they match simultaneously on *province + ward + street + price + land area* (5 fields, only for listings with a street name). **101 pairs** → keep the Nhà Tốt version (more structured attributes), drop the Alonhadat version.
 
 ### 8.4 "Possibly the same house" groups (`house_group_id`)
-After deduplication there are still listings with the same street + area (reposted, different price). We do not delete them but attach **`house_group_id`** (province + ward + street + land area): **19 016 groups; 2 409 groups with ≥ 2 listings (6 532 listings); largest group 21 listings**.
+After deduplication there are still listings with the same street + area (reposted, different price). We do not delete them but attach **`house_group_id`** (province + ward + street + land area): **19016 groups; 2409 groups with ≥ 2 listings (6532 listings); largest group 21 listings**.
 The unit of analysis in the table is *a listing*, not a house. If train/test were split randomly by listing, a house present in both sets would make the evaluation score **artificially high** → at modelling time use `GroupKFold`/`GroupShuffleSplit` with `groups = house_group_id`.
 
 ### 8.5 Statistical outliers → flags
@@ -260,10 +260,10 @@ The unit of analysis in the table is *a listing*, not a house. If train/test wer
 
 | Finding | Interpretation | Action |
 |---|---|---|
-| `usable_area_m2`, `furnishing_status`: 100 % empty on Alonhadat | **The source does not have the field** (not an error) | Left empty by design |
-| `direction` is 70–83 % missing in **both** sources | Posters usually skip it | Not used as a main feature without special handling |
-| Legal status missing: Alonhadat street-front houses 26 % vs alley houses 11 %; Nhà Tốt 26–34 % | **Differs by listing type** → not completely at random | Keep empty; add a missing indicator column at modelling time |
-| Floors missing 5 % (Alonhadat) vs 28–30 % (Nhà Tốt); toilets missing 71–78 % (Alonhadat, from description only) vs 19–33 % (Nhà Tốt) | The two sources are **not directly comparable** on these fields | Fill from the description with tracing; look at each source separately in analysis |
+| `usable_area_m2`, `furnishing_status`: 100% empty on Alonhadat | **The source does not have the field** (not an error) | Left empty by design |
+| `direction` is 70–83% missing in **both** sources | Posters usually skip it | Not used as a main feature without special handling |
+| Legal status missing: Alonhadat street-front houses 26% vs alley houses 11%; Nhà Tốt 26–34% | **Differs by listing type** → not completely at random | Keep empty; add a missing indicator column at modelling time |
+| Floors missing 5% (Alonhadat) vs 28–30% (Nhà Tốt); toilets missing 71–78% (Alonhadat, from description only) vs 19–33% (Nhà Tốt) | The two sources are **not directly comparable** on these fields | Fill from the description with tracing; look at each source separately in analysis |
 
 ### 9.2 Are the two sources' prices per m² compatible?
 
@@ -294,7 +294,7 @@ See sections 8.3–8.4.
 
 ## 10. Final data table
 
-`data/processed/housing_merged.csv` — **23 139 rows × 68 columns**; full dictionary (description, type, % missing by source): `data/processed/data_dictionary.csv`.
+`data/processed/housing_merged.csv` — **23139 rows × 68 columns**; full dictionary (description, type, % missing by source): `data/processed/data_dictionary.csv`.
 
 | Group | Columns |
 |---|---|
@@ -312,18 +312,18 @@ See sections 8.3–8.4.
 
 **Data types.** Integer columns are written without `.0` (CSV: `price_vnd = 75000000000`, `num_floors = 6`); decimal columns use a compact format (`52.5`, not `100.0`). When read back with pandas, integer columns with empty cells become `float64`; use `pd.read_csv(..., dtype_backend="numpy_nullable")` or `df.convert_dtypes()` to keep `Int64`.
 
-**Size and distribution:** median price 5.85 billion; mean 9.3 billion; maximum 630 billion. Ho Chi Minh City 72.4 %, Hà Nội 9.0 %, Đà Nẵng 6.7 %. Nhà Tốt 91.6 %.
+**Size and distribution:** median price 5.85 billion; mean 9.3 billion; maximum 630 billion. Ho Chi Minh City 72.4%, Hà Nội 9.0%, Đà Nẵng 6.7%. Nhà Tốt 91.6%.
 
 ---
 
 ## 11. Limitations and risks
 
 1. **Asking price ≠ transaction price**; there is a tendency to "ask high, negotiate down" (see `txt_negotiable`).
-2. **Geographic and source skew**: 72 % Ho Chi Minh City; Alonhadat is small and concentrated in expensive locations. Model results for small provinces will be less reliable.
+2. **Geographic and source skew**: 72% Ho Chi Minh City; Alonhadat is small and concentrated in expensive locations. Model results for small provinces will be less reliable.
 3. **Structural missingness**, not at random (see 9.1): do not blindly impute means.
-4. **Short time span** (≈ 2 months): price trends over time cannot be assessed. Note: Nhà Tốt's `posted_date` is the *latest refresh* (19.5 % of listings refreshed > 7 days after the first post); the time check (notebook 05, Q9b) shows no price drift and adding a date variable does not help → time is not included in the model (D53).
+4. **Short time span** (≈ 2 months): price trends over time cannot be assessed. Note: Nhà Tốt's `posted_date` is the *latest refresh* (19.5% of listings refreshed > 7 days after the first post); the time check (notebook 05, Q9b) shows no price drift and adding a date variable does not help → time is not included in the model (D53).
 5. **Rule-based** extraction from descriptions has errors; real distances are not measured.
-6. **Label leakage** to avoid: `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2` are computed from or contain the price → **must not be used as features** (full list: `decision_log.md` section 4). `rental_income_vnd_month` taken from descriptions is legitimate but sparse (≈ 10 %).
+6. **Label leakage** to avoid: `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2` are computed from or contain the price → **must not be used as features** (full list: `decision_log.md` section 4). `rental_income_vnd_month` taken from descriptions is legitimate but sparse (≈ 10%).
 7. **One house, many listings**: splitting by `house_group_id` is mandatory.
 
 ---
@@ -360,7 +360,7 @@ Each notebook reloads `src/clean/*` itself (`importlib.reload`) so the kernel do
 | Decision | First version | Changed to | Reason (finding) |
 |---|---|---|---|
 | Categorical values | Translated to English | Kept in Vietnamese as in the source | Requirement to keep values unchanged; only column names change |
-| Unticked boxes | 0 | **Empty** | 7–18 % of unticked listings still mention the amenity (section 5.6) |
+| Unticked boxes | 0 | **Empty** | 7–18% of unticked listings still mention the amenity (section 5.6) |
 | Rental filter | Remove every title containing "cho thuê" without "bán" (wrongly removed 10 sale listings) | Only remove titles that **start with** "cho thuê" or contain "sang nhượng" | Sale listings saying "đang cho thuê 20tr/tháng" are useful information |
 | Flags from descriptions | 32 flags | **23 flags** | 9 flags have no price signal (|t| < 4); R² 0.561 → 0.560 |
 | Explanation of the price gap between sources | "Due to the mix of house types" | "Due to Alonhadat concentrating on more expensive wards" | Check: still 1.46× within the same house type; only 1.15× within the same ward × house type |

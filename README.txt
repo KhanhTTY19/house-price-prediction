@@ -12,7 +12,7 @@ Full documentation (Vietnamese): README.md, docs/decision_log.md (decision log),
    Optional, for the demo only:  pip install streamlit
 
 2. DATA
-   data/processed/housing_merged.csv      cleaned and merged table, 23 139 listings x 68 columns (ready to use)
+   data/processed/housing_merged.csv      cleaned and merged table, 23139 listings x 68 columns (ready to use)
    data/processed/data_dictionary.csv     meaning, type and missing rate of every column
    data/processed/ext_prior*.csv, ext_model*.csv, data/external/*.csv
                                           look-up tables of round 2 (external street prices, coordinates), ready to use

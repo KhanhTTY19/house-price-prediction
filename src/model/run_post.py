@@ -154,7 +154,7 @@ def main():
 
     # =============================================================================================
     if "intervals" in parts:
-        log("[B2] quantile loss and 80 % prediction intervals")
+        log("[B2] quantile loss and 80% prediction intervals")
         tasks, meta = [], []
         for s in a.seeds:
             for q in [0.5, 0.1, 0.9]:

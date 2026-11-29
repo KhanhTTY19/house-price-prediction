@@ -249,7 +249,7 @@ def main():
     log(f"  permuted labels: R² {mperm['R2']:.4f} (expect ~0), medAPE {mperm['medAPE']*100:.1f}%")
     rows.append(dict(mperm, model=winner, variant="sanity_permuted", seed=s0, params=json.dumps(wparams), note="labels shuffled"))
 
-    rid = rng.permutation(n) % a.outer  # random rows, ignores house groups
+    rid = rng.permutation(n)% a.outer  # random rows, ignores house groups
     tasks = []
     for f in range(a.outer):
         tr, va = np.where(rid != f)[0], np.where(rid == f)[0]

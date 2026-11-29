@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Stage 5 - the one and only evaluation on the held-out test set (15 % of house groups, never used before).
+"""Stage 5 - the one and only evaluation on the held-out test set (15% of house groups, never used before).
 
 Configuration is read from qc/model_improve_final.json (models, params, feature cfg) when it exists, otherwise
 from the stage-1 winner with standard features. Every model is fitted on the full dev set with 3 seeds; test

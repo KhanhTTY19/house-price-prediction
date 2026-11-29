@@ -9,8 +9,8 @@
 ## 0. Summary
 
 1. **Our instructor allowed us to use additional existing data as support.** We gathered 5 external sources (≈ 1.6 million house listings in total after cleaning) plus our own crawled data, and assembled them into three time windows: **2023–04/2024**, **06/2025–03/2026**, **10–11/2026**. The gaps **05/2024–05/2025** and **04–10/2026** have no listing-level data anywhere (we searched Hugging Face, Kaggle, GitHub).
-2. **Addresses:** the old data (and `tinixai` even after 01/07/2025) uses *old province/district/ward*; our crawled data has *new wards* but still keeps the *old district* (`district_old`). The shared spatial key is **new province | normalised old district**; wards are **not** used across periods because the old→new ward mapping is many-to-many. Key coverage after processing: 98.7–100 %.
-3. **Time does affect prices, but it should be used as a "price drift adjustment", not as a raw feature.** Within a single source (`tinixai`, 10 continuous months), prices controlled for area, size and position **rose +14.1 % in Hà Nội and +4.9 % in Ho Chi Minh City** (06/2025→03/2026). Forward test: without time the model is **biased −7.1 % (Hà Nội)**; the trend adjustment brings the bias to **+0.7 %**, while the median error only drops from 18.45 % to 18.30 % (accuracy almost unchanged, because the noise between houses is far larger than the price drift).
+2. **Addresses:** the old data (and `tinixai` even after 01/07/2025) uses *old province/district/ward*; our crawled data has *new wards* but still keeps the *old district* (`district_old`). The shared spatial key is **new province | normalised old district**; wards are **not** used across periods because the old→new ward mapping is many-to-many. Key coverage after processing: 98.7–100%.
+3. **Time does affect prices, but it should be used as a "price drift adjustment", not as a raw feature.** Within a single source (`tinixai`, 10 continuous months), prices controlled for area, size and position **rose +14.1% in Hà Nội and +4.9% in Ho Chi Minh City** (06/2025→03/2026). Forward test: without time the model is **biased −7.1% (Hà Nội)**; the trend adjustment brings the bias to **+0.7%**, while the median error only drops from 18.45% to 18.30% (accuracy almost unchanged, because the noise between houses is far larger than the price drift).
 4. **Price indices cannot be chained across windows from different sources:** the jump between windows mixes real price change with source differences (not separable). Trends are interpreted *within each window* only.
 
 ---
@@ -29,15 +29,15 @@ Why not "pool everything into one training table and add a time variable": (i) t
 
 | Source | Raw rows | Actual period | How it is used | Notes / reason |
 |---|---:|---|---|---|
-| **tinixai/vietnam-real-estates** (Hugging Face, fetched via the parquet API) | 3 500 744 (1 905 178 kept: houses, villas, shophouses) | 01/06/2025 – 30/03/2026, **continuous month by month** | Main window for measuring the trend | Complete columns: province/district/ward/street, price, area, floors, frontage, access road, posting date. Apartments and land dropped because they are a different problem. |
-| **MikeGreen2710/s1** (Hugging Face) | 800 000 | 02/2023 – 04/2024 | Old window | No numeric type/price/area columns: only text and an entity list → must be extracted by rules (section 4.2). |
-| **crawl_data.csv** (provided by a teammate) | 9 988 | 09/2022 – 12/2023, Ho Chi Minh City only | Small window, used to check source bias | Mixed with door/service advertisements; price mixes units (tỷ/triệu/VND/"TT"). |
-| **vietnam_housing_dataset.csv** (Kaggle 2024) | 30 229 | 2024, **no date column** | One block "2024, month unknown" | Price in billions; old-style addresses. |
-| **HousePricingHCM.csv** | 1 363 days | 01/2017 – 06/2022, Districts 1–9 | Long-term reference series | Unit **unverified** → used only as an *index* normalised to 2017Q1 = 100, levels not compared with other sources. |
-| **QuangHoDev/removed_outliers_data** and **go-vap-data** | 12 667 and 4 359 | 11–12/2025, Ho Chi Minh City | **Not used for time yet**; kept for the coordinate experiment | Has `lat/lng` and distances to the centre/airport. |
-| **house_data_hcm.csv** | 40 000 | no date | **Dropped** | `Land_Value = Area × Land_Price/1000` holds for 99.9 % → derived column; `Frontage` repeats values (4.0 appears 5 077 times), mixed with apartments; source cannot be verified → suspected synthetic/augmented data. |
-| **House_data.xlsx** | 4 386 | no date | **Dropped** | Ho Chi Minh City only, no date, few rows, adds nothing to the time axis. |
-| **Our own crawled data** (Nhà Tốt + Alonhadat) | 23 139 | 10–11/2026 (99 % of listings between 29/09 and 20/11/2026) | Latest window | Decision already made in D53: no time variable in the main model. |
+| **tinixai/vietnam-real-estates** (Hugging Face, fetched via the parquet API) | 3500744 (1905178 kept: houses, villas, shophouses) | 01/06/2025 – 30/03/2026, **continuous month by month** | Main window for measuring the trend | Complete columns: province/district/ward/street, price, area, floors, frontage, access road, posting date. Apartments and land dropped because they are a different problem. |
+| **MikeGreen2710/s1** (Hugging Face) | 800000 | 02/2023 – 04/2024 | Old window | No numeric type/price/area columns: only text and an entity list → must be extracted by rules (section 4.2). |
+| **crawl_data.csv** (provided by a teammate) | 9988 | 09/2022 – 12/2023, Ho Chi Minh City only | Small window, used to check source bias | Mixed with door/service advertisements; price mixes units (tỷ/triệu/VND/"TT"). |
+| **vietnam_housing_dataset.csv** (Kaggle 2024) | 30229 | 2024, **no date column** | One block "2024, month unknown" | Price in billions; old-style addresses. |
+| **HousePricingHCM.csv** | 1363 days | 01/2017 – 06/2022, Districts 1–9 | Long-term reference series | Unit **unverified** → used only as an *index* normalised to 2017Q1 = 100, levels not compared with other sources. |
+| **QuangHoDev/removed_outliers_data** and **go-vap-data** | 12667 and 4359 | 11–12/2025, Ho Chi Minh City | **Not used for time yet**; kept for the coordinate experiment | Has `lat/lng` and distances to the centre/airport. |
+| **house_data_hcm.csv** | 40000 | no date | **Dropped** | `Land_Value = Area × Land_Price/1000` holds for 99.9% → derived column; `Frontage` repeats values (4.0 appears 5077 times), mixed with apartments; source cannot be verified → suspected synthetic/augmented data. |
+| **House_data.xlsx** | 4386 | no date | **Dropped** | Ho Chi Minh City only, no date, few rows, adds nothing to the time axis. |
+| **Our own crawled data** (Nhà Tốt + Alonhadat) | 23139 | 10–11/2026 (99% of listings between 29/09 and 20/11/2026) | Latest window | Decision already made in D53: no time variable in the main model. |
 
 Final time coverage:
 
@@ -62,7 +62,7 @@ Searched: Hugging Face, Kaggle, GitHub (repository search API), Apify crawls (on
 | tinixai (including after 07/2025) | **old** (63 provinces: "Bình Dương", "Bà Rịa - Vũng Tàu"…) | old ("Thủ Đức", "12", "8") | old ("Phúc Diễn", "5") |
 | s1, Kaggle 2024, crawl_data | old | old | old |
 
-Key check: in `tinixai`, the share of wards written as numbers (e.g. old-style "Phường 5") **does not fall** after 07/2025 (20.8 % → 24.1 %) and all 63 provinces are present → the source sites kept the old structure until 03/2026. Therefore **the posting date cannot be used to guess whether a listing uses the old or the new address**.
+Key check: in `tinixai`, the share of wards written as numbers (e.g. old-style "Phường 5") **does not fall** after 07/2025 (20.8% → 24.1%) and all 63 provinces are present → the source sites kept the old structure until 03/2026. Therefore **the posting date cannot be used to guess whether a listing uses the old or the new address**.
 
 ### 3.3 Decision: shared spatial key (D56)
 
@@ -79,21 +79,21 @@ spatial_key = NEW PROVINCE | normalised OLD DISTRICT
 |---|---|---|
 | Convert everything to the **new** address (province + new ward) | Needs a complete old→new ward table (many-to-many); old data has no new wards → random assignment or lost rows | No |
 | Convert everything to the **old** address (province + district + old ward) | Our crawled data only has *new* wards; old wards cannot be recovered | No |
-| Use **province** only | Too coarse: within the same city, the area explains ≈70 % of the variance in price/m² (EDA result) | No |
-| **New province + old district** (chosen) | Both groups of data have it; 98.7–100 % match | **Chosen** |
+| Use **province** only | Too coarse: within the same city, the area explains ≈70% of the variance in price/m² (EDA result) | No |
+| **New province + old district** (chosen) | Both groups of data have it; 98.7–100% match | **Chosen** |
 
 ### 3.5 Rules for splitting addresses from strings (s1, Kaggle 2024)
-- s1: `"Đ.Cát Linh, P.Cát Linh, Q.Đống Đa, Hà Nội"` → province = last part; district = the part starting with Quận/Q./Huyện/H./Thị xã/TX./Thành phố/TP.; ward = the part starting with Phường/P./Xã/Thị trấn. Two exception patterns were encountered and handled: (a) district written **without a prefix** ("Phường Trung Hòa, Cầu Giấy, Hà Nội") → take the part right after the ward; (b) stray dots (".Quận 1") → strip leading/trailing dots. Before the fix, 23 % of s1 rows lost the district; after the fix, under 1 %.
+- s1: `"Đ.Cát Linh, P.Cát Linh, Q.Đống Đa, Hà Nội"` → province = last part; district = the part starting with Quận/Q./Huyện/H./Thị xã/TX./Thành phố/TP.; ward = the part starting with Phường/P./Xã/Thị trấn. Two exception patterns were encountered and handled: (a) district written **without a prefix** ("Phường Trung Hòa, Cầu Giấy, Hà Nội") → take the part right after the ward; (b) stray dots (".Quận 1") → strip leading/trailing dots. Before the fix, 23% of s1 rows lost the district; after the fix, under 1%.
 - Kaggle 2024: `"..., <ward>, <district>, <province>"` (district without prefix) → take the last three parts; drop stray dots ("Hà Nội.").
 
 ### 3.6 The 2021 boundary change: Thủ Đức (D58)
-Discovered through the match-rate check: s1 and crawl_data still record "Quận 2", "Quận 9", "TP. Thủ Đức - Quận 2", while Nhà Tốt (our data) records "Thành phố Thủ Đức". Before the fix, about 1 700 rows of s1 and crawl_data (mainly "Quận 9" 758+304, "Quận 2" 405+76, "TP. Thủ Đức - Quận 2/9" ~160) did not match. Rule: within HCM, `2`, `9` and `thủ đức` all → key `Hồ Chí Minh|thu duc`. After the fix: s1 matches 99.2 %, crawl_data 100 %.
+Discovered through the match-rate check: s1 and crawl_data still record "Quận 2", "Quận 9", "TP. Thủ Đức - Quận 2", while Nhà Tốt (our data) records "Thành phố Thủ Đức". Before the fix, about 1700 rows of s1 and crawl_data (mainly "Quận 9" 758+304, "Quận 2" 405+76, "TP. Thủ Đức - Quận 2/9" ~160) did not match. Rule: within HCM, `2`, `9` and `thủ đức` all → key `Hồ Chí Minh|thu duc`. After the fix: s1 matches 99.2%, crawl_data 100%.
 
 ### 3.7 Key coverage (measured)
-Share of rows whose key matches a district present in our crawled data: crawl_data 100 %, s1 99.2 %, Kaggle 2024 98.7 %, tinixai 97.6 % (the unmatched part is mainly districts with no listing in our crawled data, or wrongly written prefixes such as "Tx.Sa Pa"). This is **coverage**, not accuracy: there is no ground truth to measure the accuracy of district assignment.
+Share of rows whose key matches a district present in our crawled data: crawl_data 100%, s1 99.2%, Kaggle 2024 98.7%, tinixai 97.6% (the unmatched part is mainly districts with no listing in our crawled data, or wrongly written prefixes such as "Tx.Sa Pa"). This is **coverage**, not accuracy: there is no ground truth to measure the accuracy of district assignment.
 
 ### 3.8 When a user enters a *new* address in the demo app
-Our crawled data has both the *new ward* and the *old district*, so a **new ward → old district table can be learned** from the data itself: of 655 new wards, **610 (93.1 %)** correspond to **one** old district only; by listing count, 85.8 % of listings lie in unambiguous wards, and 97.4 % of listings belong to wards where one district accounts for ≥ 90 %. Ambiguous wards are usually new wards assembled from several old districts (e.g. Phường Gia Định: 3 districts). → This table only covers the 27 provinces present in the data. Not done yet; added to the to-do list.
+Our crawled data has both the *new ward* and the *old district*, so a **new ward → old district table can be learned** from the data itself: of 655 new wards, **610 (93.1%)** correspond to **one** old district only; by listing count, 85.8% of listings lie in unambiguous wards, and 97.4% of listings belong to wards where one district accounts for ≥ 90%. Ambiguous wards are usually new wards assembled from several old districts (e.g. Phường Gia Định: 3 districts). → This table only covers the 27 provinces present in the data. Not done yet; added to the to-do list.
 
 ---
 
@@ -109,19 +109,19 @@ Common thresholds (kept identical to the main table's cleaning so results are co
 
 | Source | Step | Before → After | Reason |
 |---|---|---:|---|
-| tinixai | has a posting date | 1 905 178 → 1 894 780 | Without a date it cannot be placed on the time axis |
-| tinixai | **drop reposts** (key: province, district, ward, street, price, area, floors, bedrooms; keep the first) | → 1 417 118 (−25 %) | The same house is reposted many times; if all are kept, slow-selling houses are counted several times and the index is biased towards hard-to-sell houses |
-| tinixai | price/area thresholds | → 1 330 800 | As in the main table |
-| s1 | drop apartments/land/rentals based on the **start of the text** | 800 000 → 678 972 | No type column, so it must be guessed from the first 200 characters (heuristic; a few may be missed or misclassified) |
-| s1 | usable posting date | → 629 272 | Real dates `dd/mm/yyyy`; "Hôm nay" (today) = update date, "Hôm qua" (yesterday) = update date − 1; mixed-in labels such as "Sổ hồng" are rejected |
-| s1 | price **and** area unambiguous | → 251 379 | Accepted only when the entity list has exactly one valid value (prices per m² or per month rejected; two prices differing by >5 % rejected; two different areas rejected). We accept losing 60 % of rows so that we **do not have to guess** (D63) |
-| s1 | drop reposts (address, price, area) | → 227 235 → 226 309 after thresholds | as above |
-| crawl_data | keep house-like titles | 9 988 → 7 430 | File mixed with door/service advertisements |
-| crawl_data | drop reposts → thresholds | → 6 954 → 5 850 | |
-| Kaggle 2024 | thresholds | 30 229 → 30 223 | |
-| Our crawl | — | 23 139 | Already cleaned in notebooks 01–03 |
+| tinixai | has a posting date | 1905178 → 1894780 | Without a date it cannot be placed on the time axis |
+| tinixai | **drop reposts** (key: province, district, ward, street, price, area, floors, bedrooms; keep the first) | → 1417118 (−25%) | The same house is reposted many times; if all are kept, slow-selling houses are counted several times and the index is biased towards hard-to-sell houses |
+| tinixai | price/area thresholds | → 1330800 | As in the main table |
+| s1 | drop apartments/land/rentals based on the **start of the text** | 800000 → 678972 | No type column, so it must be guessed from the first 200 characters (heuristic; a few may be missed or misclassified) |
+| s1 | usable posting date | → 629272 | Real dates `dd/mm/yyyy`; "Hôm nay" (today) = update date, "Hôm qua" (yesterday) = update date − 1; mixed-in labels such as "Sổ hồng" are rejected |
+| s1 | price **and** area unambiguous | → 251379 | Accepted only when the entity list has exactly one valid value (prices per m² or per month rejected; two prices differing by >5% rejected; two different areas rejected). We accept losing 60% of rows so that we **do not have to guess** (D63) |
+| s1 | drop reposts (address, price, area) | → 227235 → 226309 after thresholds | as above |
+| crawl_data | keep house-like titles | 9988 → 7430 | File mixed with door/service advertisements |
+| crawl_data | drop reposts → thresholds | → 6954 → 5850 | |
+| Kaggle 2024 | thresholds | 30229 → 30223 | |
+| Our crawl | — | 23139 | Already cleaned in notebooks 01–03 |
 
-Why **crawl_data prices** use a magnitude rule: the column mixes units. 0.3–500 → billions; 500–500 000 → millions; ≥ 1 e8 → VND; the rest (including "TT" = negotiable) → dropped. Risk: some prices in "500–1000" could be millions or billions; accepted because the price/m² threshold later removes most implausible cases.
+Why **crawl_data prices** use a magnitude rule: the column mixes units. 0.3–500 → billions; 500–500000 → millions; ≥ 1 e8 → VND; the rest (including "TT" = negotiable) → dropped. Risk: some prices in "500–1000" could be millions or billions; accepted because the price/m² threshold later removes most implausible cases.
 
 ### 4.3 The "position on the street" flag (`frontage_type`)
 Available in every source through the **title**: "hẻm/ngõ" (alley: hẻm, ngõ, kiệt, ngách, hxh) takes priority over "mặt phố" (street-front: mặt phố/mặt tiền/mặt đường/mt); otherwise empty. Used instead of the property type because s1 has no type column. Limitation: if the title says nothing, the flag is empty (about half of the listings).
@@ -136,9 +136,9 @@ Code: `src/external/time_index.py`. For each city (Hà Nội, Ho Chi Minh City):
 ```
 log(price/m²) = district effect (FE) + b1·log(area) + b2·log(area)² + alley + street-front + villa/shophouse + month effect
 ```
-Month coefficient → `exp − 1` = % price change **in the same area, same house size, same position** relative to the base month (06/2025). Solved by sparse least squares (`scipy lsqr`); each month needs ≥ 300 listings in the city; each district ≥ 30 listings. The 95 % confidence interval is **approximate** (σ_residual/√n, ignoring the error of the district effects) and therefore narrower than reality.
+Month coefficient → `exp − 1` = % price change **in the same area, same house size, same position** relative to the base month (06/2025). Solved by sparse least squares (`scipy lsqr`); each month needs ≥ 300 listings in the city; each district ≥ 30 listings. The 95% confidence interval is **approximate** (σ_residual/√n, ignoring the error of the district effects) and therefore narrower than reality.
 
-**Why not the raw median price/m²?** The raw median mixes in *composition*: a month with more listings in expensive districts shows a higher median even if prices did not change. Measured on tinixai: Ho Chi Minh City raw median −0.8 % but controlled index +4.9 % (Figure 2). In Hà Nội raw +15.5 %, controlled +14.1 %. We had already learned this lesson with the price gap between our two crawled sources (a composition effect).
+**Why not the raw median price/m²?** The raw median mixes in *composition*: a month with more listings in expensive districts shows a higher median even if prices did not change. Measured on tinixai: Ho Chi Minh City raw median −0.8% but controlled index +4.9% (Figure 2). In Hà Nội raw +15.5%, controlled +14.1%. We had already learned this lesson with the price gap between our two crawled sources (a composition effect).
 
 **Why hedonic dummies and not "repeat sales"?** The data does not follow the same house over several points in time (and we deliberately dropped reposts). Monthly dummies are the standard approach when only cross-sections are available.
 
@@ -159,37 +159,37 @@ Within **the same source** (reliable):
 
 | Window | Hà Nội | Ho Chi Minh City |
 |---|---|---|
-| tinixai, 06/2025 → 03/2026 (9 months) | **+14.1 %** (≈ +1.5 %/month, fairly steady rise; peak +15.2 % in February) | **+4.9 %** (≈ +0.5 %/month; peak +10.2 % in February, then falling) |
-| s1, 02/2023 → 04/2024 (14 months) | −44.1 % → −32.1 % relative to 06/2025, i.e. **+21.5 %** | very noisy: −10.8 % … −29.6 % … −14.1 %, swings of 10–15 points between adjacent months, so **not reliable month by month** (volume changes sharply by crawl batch) |
-| Our crawl, 10 → 11/2026 | +1.5 % → −0.9 % (n=381, 1 695; wide confidence interval) | −2.8 % → −2.7 % |
+| tinixai, 06/2025 → 03/2026 (9 months) | **+14.1%** (≈ +1.5%/month, fairly steady rise; peak +15.2% in February) | **+4.9%** (≈ +0.5%/month; peak +10.2% in February, then falling) |
+| s1, 02/2023 → 04/2024 (14 months) | −44.1% → −32.1% relative to 06/2025, i.e. **+21.5%** | very noisy: −10.8% … −29.6% … −14.1%, swings of 10–15 points between adjacent months, so **not reliable month by month** (volume changes sharply by crawl batch) |
+| Our crawl, 10 → 11/2026 | +1.5% → −0.9% (n=381, 1695; wide confidence interval) | −2.8% → −2.7% |
 
 The `HousePricingHCM` series (index, 2017Q1 = 100; unit unclear): median of 9 districts **≈ 212 in 2022Q1** (roughly 2.1× over 5 years), Quận 1 ≈ 249, Quận 7 ≈ 289; fast growth 2017–2019, flat from 2020. Used only to describe the long-term shape.
 
-**Not interpretable:** the jumps between windows (e.g. Hà Nội −32.1 % in 04/2024 → 0 % in 06/2025, or tinixai +14.1 % in 03/2026 → our crawl −0.9 % in 11/2026), because they are *real price change + source differences*, which cannot be separated with the available data.
+**Not interpretable:** the jumps between windows (e.g. Hà Nội −32.1% in 04/2024 → 0% in 06/2025, or tinixai +14.1% in 03/2026 → our crawl −0.9% in 11/2026), because they are *real price change + source differences*, which cannot be separated with the available data.
 
-Source-bias test: Ho Chi Minh City, two independent sources in the same months (s1 and crawl_data, 11/2022–12/2023): the median gap is only **−2.8 %**, but month by month it swings from −11 % to +26 % → the source gap **is not estimated precisely; we conservatively assume at least ±10 %**. This is also consistent with the 1.15–1.46× gap measured between Nhà Tốt and Alonhadat in our crawled data.
+Source-bias test: Ho Chi Minh City, two independent sources in the same months (s1 and crawl_data, 11/2022–12/2023): the median gap is only **−2.8%**, but month by month it swings from −11% to +26% → the source gap **is not estimated precisely; we conservatively assume at least ±10%**. This is also consistent with the 1.15–1.46× gap measured between Nhà Tốt and Alonhadat in our crawled data.
 
-External cross-check (original figures not verified by us): Batdongsan reported asking prices in Hà Nội rising about 39 % in 2024 and 13 % in 2025 ([The Star](https://www.thestar.com.my/business/business-news/2025/10/10/property-market-remains-resilient)). The +14.1 % over 9 months in tinixai is **of the same order** as the 13 % for 2025 and does not contradict it; but the source and method differ, so this counts only as a plausibility check, not a confirmation.
+External cross-check (original figures not verified by us): Batdongsan reported asking prices in Hà Nội rising about 39% in 2024 and 13% in 2025 ([The Star](https://www.thestar.com.my/business/business-news/2025/10/10/property-market-remains-resilient)). The +14.1% over 9 months in tinixai is **of the same order** as the 13% for 2025 and does not contradict it; but the source and method differ, so this counts only as a plausibility check, not a confirmation.
 
 ### 6.2 Forward test (table `qc/time_forward_test.csv`)
 
-| City | Model | Median % error | Share within ±20 % | Median bias (log) |
+| City | Model | Median % error | Share within ±20% | Median bias (log) |
 |---|---|---:|---:|---:|
-| Hà Nội | S0 no time | 18.45 % | 53.4 % | **−7.1 %** (underestimates) |
-| Hà Nội | S1 extrapolated trend | 18.30 % | 53.8 % | **+0.7 %** |
-| Hà Nội | S2 oracle | 18.23 % | 53.9 % | +0.6 % |
-| Ho Chi Minh City | S0 | 17.24 % | 56.2 % | −4.5 % |
-| Ho Chi Minh City | S1 | 17.08 % | 56.4 % | −2.5 % |
-| Ho Chi Minh City | S2 oracle | 17.11 % | 56.4 % | −0.6 % |
+| Hà Nội | S0 no time | 18.45% | 53.4% | **−7.1%** (underestimates) |
+| Hà Nội | S1 extrapolated trend | 18.30% | 53.8% | **+0.7%** |
+| Hà Nội | S2 oracle | 18.23% | 53.9% | +0.6% |
+| Ho Chi Minh City | S0 | 17.24% | 56.2% | −4.5% |
+| Ho Chi Minh City | S1 | 17.08% | 56.4% | −2.5% |
+| Ho Chi Minh City | S2 oracle | 17.11% | 56.4% | −0.6% |
 
-Reading the results: (1) when prices are rising, a model that does not know the time **always underpredicts** (Hà Nội 7 %); the trend adjustment removes the bias almost completely; (2) **per-house accuracy is almost unchanged** (down 0.15 percentage points): the noise between houses (same district, same area, still large differences) is far larger than a price drift of 1–2 %/month; (3) S1 is close to S2 in Hà Nội → a linear trend from the past is good enough for 3 months; in Ho Chi Minh City the real trend is not linear (peak then fall), so S1 is still biased −2.5 %.
+Reading the results: (1) when prices are rising, a model that does not know the time **always underpredicts** (Hà Nội 7%); the trend adjustment removes the bias almost completely; (2) **per-house accuracy is almost unchanged** (down 0.15 percentage points): the noise between houses (same district, same area, still large differences) is far larger than a price drift of 1–2%/month; (3) S1 is close to S2 in Hà Nội → a linear trend from the past is good enough for 3 months; in Ho Chi Minh City the real trend is not linear (peak then fall), so S1 is still biased −2.5%.
 
-Secondary check: train on tinixai, then predict **our crawled listings of 10–11/2026**: median error 21.4 % in Hà Nội and 18.0 % in Ho Chi Minh City, predictions higher than reality by 4.4 % and 2.8 %. This test **mixes two changes** (different source + 8 months apart), so it cannot be used to conclude anything about time alone.
+Secondary check: train on tinixai, then predict **our crawled listings of 10–11/2026**: median error 21.4% in Hà Nội and 18.0% in Ho Chi Minh City, predictions higher than reality by 4.4% and 2.8%. This test **mixes two changes** (different source + 8 months apart), so it cannot be used to conclude anything about time alone.
 
-Note on comparison: the error here (17–18 %) is higher than the experimental model on our crawled data (16.1 %) because tinixai lacks the legal status, direction and description-derived features.
+Note on comparison: the error here (17–18%) is higher than the experimental model on our crawled data (16.1%) because tinixai lacks the legal status, direction and description-derived features.
 
 ### 6.3 Conclusion for the question "should time go into the model?"
-- **Yes, as a price drift adjustment**: the main model predicts "the price at crawl time"; when applied at another time, multiply by the monthly index ratio (e.g. Hà Nội ≈ +1.5 %/month, Ho Chi Minh City ≈ +0.5 %/month based on 2025–2026 data). This is **only reliable within 1–3 months and must come with an uncertainty range**.
+- **Yes, as a price drift adjustment**: the main model predicts "the price at crawl time"; when applied at another time, multiply by the monthly index ratio (e.g. Hà Nội ≈ +1.5%/month, Ho Chi Minh City ≈ +0.5%/month based on 2025–2026 data). This is **only reliable within 1–3 months and must come with an uncertainty range**.
 - **Do not add the month as a raw feature** (trees do not extrapolate; the main data spans only 7 weeks).
 - **Do not promise lower per-house error**: the benefit is removing systematic bias, not accuracy.
 - Macro variables (interest rates, pandemic, supply and demand) **still cannot be used** as features: there are only 3 disjoint windows, one value per window → their effects cannot be separated. Use them at the level of *qualitative explanation* in the report, cross-referenced with market reports.
@@ -200,13 +200,13 @@ Note on comparison: the error here (17–18 %) is higher than the experimental m
 
 1. **Two gaps**, 05/2024–05/2025 and 04–10/2026, with no listing-level data.
 2. **Source differences cannot be separated** from real price movements when comparing across windows; the index is only reliable *within* each window.
-3. **s1** needs price/area extracted from text by rules; only 40 % of rows with unambiguous information are kept; type filtering uses the first 200 characters, so apartments/land may slip through; the monthly index is noisy.
-4. **The spatial key stops at the old district level**: wards are not used across periods; there is no official new ward→old district table (one could be learned from our crawled data, 93 % of wards unambiguous, 27 provinces only).
+3. **s1** needs price/area extracted from text by rules; only 40% of rows with unambiguous information are kept; type filtering uses the first 200 characters, so apartments/land may slip through; the monthly index is noisy.
+4. **The spatial key stops at the old district level**: wards are not used across periods; there is no official new ward→old district table (one could be learned from our crawled data, 93% of wards unambiguous, 27 provinces only).
 5. **Approximate confidence intervals**, narrower than reality; no bootstrap yet.
 6. **Asking prices**, not transaction prices; the first posting's price is used (reposts dropped, so later price cuts are not reflected).
 7. `HousePricingHCM` has an unclear unit and provenance.
 8. The forward-test model has no hyperparameter tuning and a single random seed.
-9. The number of reposts dropped (−25 % of tinixai) depends on the identification key (province, district, ward, street, price, area, floors, bedrooms). Other keys were not tried. We measured the effect of dropping vs. keeping reposts on the 06/2025→03/2026 index: Hà Nội +13.4 % (kept) vs +14.1 % (dropped); Ho Chi Minh City +6.3 % vs +4.9 %. The trend conclusion does not change, but Ho Chi Minh City is more sensitive (1.4 percentage points).
+9. The number of reposts dropped (−25% of tinixai) depends on the identification key (province, district, ward, street, price, area, floors, bedrooms). Other keys were not tried. We measured the effect of dropping vs. keeping reposts on the 06/2025→03/2026 index: Hà Nội +13.4% (kept) vs +14.1% (dropped); Ho Chi Minh City +6.3% vs +4.9%. The trend conclusion does not change, but Ho Chi Minh City is more sensitive (1.4 percentage points).
 
 ---
 
@@ -219,8 +219,8 @@ Note on comparison: the error here (17–18 %) is higher than the experimental m
 | D57 | Old→new province mapping by the 63→34 table (Resolution 202/2025/QH15) | Deterministic, exact |
 | D58 | Merge Quận 2, Quận 9, Thủ Đức → "Thủ Đức" | Merged 01/01/2021; old/new data record it differently |
 | D59 | Drop reposts, keep the first | Avoid counting one house several times; index on the first asking price |
-| D60 | Price index = hedonic monthly dummies per city, not the raw median | Controls for composition (measured: Ho Chi Minh City raw −0.8 % vs adjusted +4.9 %) |
-| D61 | No chaining of indices across windows from different sources; time used as a drift adjustment, not a raw feature | Source gap ≥ ±10 %; trees do not extrapolate |
+| D60 | Price index = hedonic monthly dummies per city, not the raw median | Controls for composition (measured: Ho Chi Minh City raw −0.8% vs adjusted +4.9%) |
+| D61 | No chaining of indices across windows from different sources; time used as a drift adjustment, not a raw feature | Source gap ≥ ±10%; trees do not extrapolate |
 | D62 | Drop `house_data_hcm.csv` and `House_data.xlsx` | Derived columns / suspected synthetic; no dates |
 | D63 | s1: keep only rows with unambiguous price and area | Better to lose rows than to guess |
 
@@ -228,15 +228,15 @@ Note on comparison: the error here (17–18 %) is higher than the experimental m
 
 ## 9. Likely questions
 
-**Q: Why not convert everything to the new address (34 provinces, new wards)?** The old data (2023–2026 from external sources) has no new wards, and the old→new ward table is many-to-many. Doing it requires an official lookup table; guessing would assign wrong locations. New province + old district covers 98.7–100 % and is enough to control for area (area explains ≈70 % of the variance).
+**Q: Why not convert everything to the new address (34 provinces, new wards)?** The old data (2023–2026 from external sources) has no new wards, and the old→new ward table is many-to-many. Doing it requires an official lookup table; guessing would assign wrong locations. New province + old district covers 98.7–100% and is enough to control for area (area explains ≈70% of the variance).
 
 **Q: Do tinixai listings after 01/07/2025 use the new address?** No: the share of numbered (old-style) wards does not fall after 07/2025 and all 63 provinces are still present. Measured, not assumed.
 
-**Q: Why does the s1 index for HCM jump around while Hà Nội is smooth?** s1 volume in Ho Chi Minh City changes sharply from month to month (e.g. 11 979 listings in September and 1 241 in December 2023). The cause has not been verified; most likely the listing mix (property type, writing style) changes by crawl batch, and the approximate confidence interval does not reflect this error. We therefore use s1 only for the overall trend (Hà Nội +21.5 % over 14 months), not month by month.
+**Q: Why does the s1 index for HCM jump around while Hà Nội is smooth?** s1 volume in Ho Chi Minh City changes sharply from month to month (e.g. 11979 listings in September and 1241 in December 2023). The cause has not been verified; most likely the listing mix (property type, writing style) changes by crawl batch, and the approximate confidence interval does not reflect this error. We therefore use s1 only for the overall trend (Hà Nội +21.5% over 14 months), not month by month.
 
 **Q: Why are our crawled prices of 11/2026 lower than tinixai of 03/2026?** Two possibilities that cannot be separated: prices fell from early 2026, or the Nhà Tốt source is lower than tinixai's sources. We have no data from both sources at the same time to tell them apart.
 
-**Q: Does adding time make the model more accurate?** Not noticeably (median error down 0.15 percentage points), but it removes the −7.1 % systematic bias (Hà Nội) when prices are rising.
+**Q: Does adding time make the model more accurate?** Not noticeably (median error down 0.15 percentage points), but it removes the −7.1% systematic bias (Hà Nội) when prices are rising.
 
 **Q: Why not use interest rates or the pandemic as variables?** Only 3 disjoint windows, one macro value per window → the model cannot separate them; in addition, macro variables are correlated with the trend. Used only for qualitative explanation.
 

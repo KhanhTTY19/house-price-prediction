@@ -2,7 +2,7 @@
 
 > Status: **RUN ON 29/11/2026** on rack (tmux `house`). Results: `docs/model_results.md`, decisions D64–D77 (round 1) and D78–D85 (round 2, section 11) in `docs/decision_log.md`, log `data/processed/qc/model_run_log.md`.
 > **Deviations from the plan:** (i) stage 4 was extended with `run_improve.py` following the request "bring medAPE as low as possible": ensemble of 4 GBMs × seeds, street encoding, TF-IDF, target change, two more tuning rounds (round 2 with a wide grid because round 1 hit the boundary); (ii) segment thresholds changed from terciles to 3/10 billion (D71); (iii) holdout uses 5 seeds instead of 3 and adds CQR by price bin; (iv) `report.py` runs on rack because the personal machine lacks pyarrow; (v) everything finished in ≈ 1.5 machine hours instead of the estimated 3 hours.
-> Goal: go from the clean data `data/processed/housing_merged.csv` (23 139 listings × 68 columns) to the official model table, price segments, prediction intervals and error analysis, then update the README / decision handbook. The person running it analyses the results and decides the next step on their own, following the rules in section 7.
+> Goal: go from the clean data `data/processed/housing_merged.csv` (23139 listings × 68 columns) to the official model table, price segments, prediction intervals and error analysis, then update the README / decision handbook. The person running it analyses the results and decides the next step on their own, following the rules in section 7.
 
 ---
 
@@ -74,8 +74,8 @@ The hierarchical TE logic and missing flags are **copied from** `readiness_check
 1. `git checkout -b model-experiments` from `hanh`. Commit this plan file: `docs: model experiment plan`.
 2. Create the conda env on rack, rsync code and data up (commands in section 0). Check that catboost, lightgbm and xgboost import on rack.
 3. Create the code skeleton of section 1.
-4. **Holdout** split: `GroupShuffleSplit(test_size=0.15, random_state=2025)` by `house_group_id` → ~3 470 test listings, ~19 670 dev listings. Save `data/processed/qc/model_split.csv` (listing_uid, split). Check that the province/house type/source distributions on both sides are close (gap < 2 percentage points).
-5. Smoke test: run default HGB on **1 outer fold** of dev and compare with readiness_check (must give medAPE ≈ 16–17 %). Deviation > 1 point → stop and find the bug before the full run.
+4. **Holdout** split: `GroupShuffleSplit(test_size=0.15, random_state=2025)` by `house_group_id` → ~3470 test listings, ~19670 dev listings. Save `data/processed/qc/model_split.csv` (listing_uid, split). Check that the province/house type/source distributions on both sides are close (gap < 2 percentage points).
+5. Smoke test: run default HGB on **1 outer fold** of dev and compare with readiness_check (must give medAPE ≈ 16–17%). Deviation > 1 point → stop and find the bug before the full run.
 
 ---
 
@@ -102,7 +102,7 @@ The hierarchical TE logic and missing flags are **copied from** `readiness_check
 
 **Outputs:** `model_compare_results.csv` (one row = model × seed), `model_compare_best_params.json`, `model_oof_predictions.parquet` (listing_uid, y, prediction per model), figure `model_compare.png`.
 
-**Expectations:** the best GBM reaches 14.5–15.5 % medAPE; the 4 GBMs differ by < 1 point; A3 worsens by ≤ 0.5 points; C1 variants ± 0.5 points.
+**Expectations:** the best GBM reaches 14.5–15.5% medAPE; the 4 GBMs differ by < 1 point; A3 worsens by ≤ 0.5 points; C1 variants ± 0.5 points.
 
 ---
 
@@ -114,18 +114,18 @@ On the winning model of stage 1 (assumed HGB or LightGBM; if CatBoost wins, use 
 
 **B2 quantile loss:**
 - q = 0.5 vs squared loss: medAPE, MAPE, R².
-- q = 0.1 and 0.9 → 80 % prediction interval. Measure actual coverage on OOF, by decile and by province.
-- If coverage < 78 %: simple **conformal** adjustment: on outer-train compute the 0.9 quantile of |log residual| (or of the score normalised by the quantile interval), widen the interval on outer-test. Re-measure coverage and median width.
+- q = 0.1 and 0.9 → 80% prediction interval. Measure actual coverage on OOF, by decile and by province.
+- If coverage < 78%: simple **conformal** adjustment: on outer-train compute the 0.9 quantile of |log residual| (or of the score normalised by the quantile interval), widen the interval on outer-test. Re-measure coverage and median width.
 
 **Outputs:** `model_weights_sweep.csv`, `model_intervals.csv`, figures `model_bias_by_decile.png`, `model_interval_coverage.png`.
 
-**Expectations:** α ≈ 1 brings D1/D10 bias within ±10 % with medAPE worsening by ≤ 0.7 points; conformal brings coverage to 79–81 %.
+**Expectations:** α ≈ 1 brings D1/D10 bias within ±10% with medAPE worsening by ≤ 0.7 points; conformal brings coverage to 79–81%.
 
 ---
 
 ## 5. Stage 3: post-processing on OOF (A2 + B3 + C3 + D1) (≈ 1 hour)
 
-**A2 price segments.** **Fixed thresholds at 3 billion and 10 billion** (settled: terciles depend on the sample mix of 72 % Ho Chi Minh City and mean nothing to users; a 3-component GMM on log price gives centres 2.1 / 5.9 / 15.2 billion with weights 20/58/22, matching these round thresholds). Two approaches:
+**A2 price segments.** **Fixed thresholds at 3 billion and 10 billion** (settled: terciles depend on the sample mix of 72% Ho Chi Minh City and mean nothing to users; a 3-component GMM on log price gives centres 2.1 / 5.9 / 15.2 billion with weights 20/58/22, matching these round thresholds). Two approaches:
 1. Threshold the OOF predicted price of the winning model.
 2. A direct classifier (HGB classifier or CatBoostClassifier) with the same features and the same folds.
 Measure accuracy, macro-F1, per-class F1, confusion matrix, and "accuracy allowing one class off". Also run within-fold terciles for comparison with the progress report. **One extra table:** relative segment by district (predicted price/m² vs the district's price/m² terciles in train); reported only, not optimised.
@@ -142,7 +142,7 @@ Measure accuracy, macro-F1, per-class F1, confusion matrix, and "accuracy allowi
 
 Only done once stages 1–3 are finished with no bugs to fix. Steps:
 1. Mask monetary amounts in title + description with regex (`\d+[.,]?\d*\s*(tỷ|ty|tr|triệu|billion|million)`, `giá\s*[:\-]?\s*\S+`), mask phone numbers (already masked), mask areas (already a column).
-2. TF-IDF word 1–2-grams, min_df = 5, max_features 30 000, fitted **on the fold's train part**.
+2. TF-IDF word 1–2-grams, min_df = 5, max_features 30000, fitted **on the fold's train part**.
 3. Two ways to feed the GBM: (a) TruncatedSVD with 30 components; (b) Ridge on TF-IDF predicting the residual of log(price/m²) after TE, taking the OOF prediction as 1 feature (stacking).
 4. Compare with the winning model without text. **Mandatory leakage check:** print the 30 n-grams with the largest Ridge weights; if monetary amounts or price-related words appear → masking is insufficient, fix and rerun.
 
@@ -154,13 +154,13 @@ Only done once stages 1–3 are finished with no bugs to fix. Steps:
 
 | Situation | Action |
 |---|---|
-| Smoke test deviates > 1 point from 16.25 % | Stop. Compare step by step with readiness_check (same folds, same parameters) until they match. |
+| Smoke test deviates > 1 point from 16.25% | Stop. Compare step by step with readiness_check (same folds, same parameters) until they match. |
 | Random per-listing split beats the group split by > 1 point, or label shuffling gives R² > 0.05 | Leakage. Stop, find the leaking column (print importances), fix, rerun stage 1. |
 | Tuning beats defaults by < 0.3 points | Keep the readiness_check default parameters as the "final model" (simpler), say so explicitly. |
 | One GBM beats the other GBMs by > 1.5 points | Suspicious. Recheck folds, whether early stopping looks at test, whether CatBoost TE uses test labels. Accept only if it repeats on all 3 seeds. |
 | Sample weights worsen medAPE by > 1 point at every α | No weights in the final model; report the trade-off; try the quantile model q=0.5 instead. |
-| Conformal still < 78 % coverage | Check residuals by decile; try conformal **by predicted decile** (wider intervals at the two ends). |
-| A2 accuracy < 60 % | Look at the confusion matrix: if errors are mostly adjacent classes → normal, also report "one class off". If many low↔high errors → bug in the mapping. |
+| Conformal still < 78% coverage | Check residuals by decile; try conformal **by predicted decile** (wider intervals at the two ends). |
+| A2 accuracy < 60% | Look at the confusion matrix: if errors are mostly adjacent classes → normal, also report "one class off". If many low↔high errors → bug in the mapping. |
 | TF-IDF improves by > 2 points | Too good to be true. Recheck price masking, print top n-grams, check that Ridge OOF uses the right folds. |
 | Any run > 4 hours or RAM > 6 GB | Reduce random search to 8 configurations, inner 3 → 2 folds, CatBoost iterations 1000 → 500; record it. |
 | catboost/lightgbm installation fails | Drop that library, keep xgboost + HGB, note it in the log and the report. |
@@ -171,8 +171,8 @@ Every decision is recorded as **D64, D65, …** in `docs/decision_log.md` follow
 
 ## 8. Stage 5: holdout test and writing up (≈ 1 hour)
 
-1. Choose the **final configuration**: the winning model of stage 1, with (or without) B1 weights according to the Pareto curve, with the best A3/C1 feature set, with TF-IDF if it meets the threshold in section 6. Selection principle: lowest OOF medAPE **among configurations with |bias D1|, |bias D10| ≤ 15 %**; ties go to the simpler one.
-2. Fit on all of dev (3 seeds, average the predictions). Score test **once**: medAPE, within20, R², bias by decile, by province, segment accuracy/F1, 80 % interval coverage.
+1. Choose the **final configuration**: the winning model of stage 1, with (or without) B1 weights according to the Pareto curve, with the best A3/C1 feature set, with TF-IDF if it meets the threshold in section 6. Selection principle: lowest OOF medAPE **among configurations with |bias D1|, |bias D10| ≤ 15%**; ties go to the simpler one.
+2. Fit on all of dev (3 seeds, average the predictions). Score test **once**: medAPE, within20, R², bias by decile, by province, segment accuracy/F1, 80% interval coverage.
 3. Save the model `data/processed/model_final.joblib` (with TE tables, flag list, conformal threshold) and `model_holdout_results.csv`.
 4. Update:
    - `README.md` section 3.2 → "Official model", section 4.2 new table, section 6 remove items already done, add segment and prediction interval results.
@@ -219,21 +219,21 @@ Each script writes its own log `data/processed/qc/model_run_<name>.log` and one 
 
 ---
 
-## 11. Round 2 (29/11/2026, after the 14.1 % test result): new sources of information. **RUN**, results D78–D85 in the handbook
+## 11. Round 2 (29/11/2026, after the 14.1% test result): new sources of information. **RUN**, results D78–D85 in the handbook
 
 The user asked to bring medAPE as low as possible, with no constraint on compute cost. The noise floor measured from the same house
-posted several times is 5.9 % (counting same-price copies) to 11.1 % (excluding copies), so the remaining headroom lies in **new
+posted several times is 5.9% (counting same-price copies) to 11.1% (excluding copies), so the remaining headroom lies in **new
 information**, not in algorithms. Section 10 above is relaxed: external data and coordinates are used, but only on the input side; the test set
-of 3 466 listings stays unchanged so results remain comparable with 14.1 %. Code: `src/model/tables/{external_prices,external_model,geocode,osm_streets,external_coords}.py`, `src/model/{extra,run_round2}.py`; the second test scoring uses `run_holdout.py --final model_round2_final.json --tag _r3`.
+of 3466 listings stays unchanged so results remain comparable with 14.1%. Code: `src/model/tables/{external_prices,external_model,geocode,osm_streets,external_coords}.py`, `src/model/{extra,run_round2}.py`; the second test scoring uses `run_holdout.py --final model_round2_final.json --tag _r3`.
 
 | Step | Source | How it enters the model | Expectation |
 |---|---|---|---|
-| `ext` | tinixai, 1.22 million house listings (06/2025–03/2026), key province\|district\|street | median log price/m² by street and by district (shifted to 03/2026 using the price drift slope), listing count, interquartile range, street premium over the district; a lookup table that does not use our own prices → no leakage | 0.3–1.0 points; covers 74 % of listings at street level, median 413 listings per street |
+| `ext` | tinixai, 1.22 million house listings (06/2025–03/2026), key province\|district\|street | median log price/m² by street and by district (shifted to 03/2026 using the price drift slope), listing count, interquartile range, street premium over the district; a lookup table that does not use our own prices → no leakage | 0.3–1.0 points; covers 74% of listings at street level, median 413 listings per street |
 | `geo` | street centroid coordinates: Nominatim (1 request/second, slow at ~5 s per query, so wards go first), OSM Vietnam offline (Geofabrik .pbf, street name matched within a 4 km radius of the ward centroid), street centroids from 17 thousand Ho Chi Minh City listings with lat/lng; fallback to the ward centroid | lat, lon, distance to the centre, coordinate confidence level, k-nearest-neighbour price (OOF within train), external k-nearest-neighbour price (Ho Chi Minh City, 12.7 thousand listings from 11–12/2025) | 0.3–1.0 points |
 | `emb` | PhoBERT-base-v2 and multilingual-e5-base on title + description with prices masked (rack GPU) | OOF ridge on the location residual + 16 PCA components | 0–0.3 points over TF-IDF |
 | `weight` | — | weights 1/n or 1/√n by the number of listings of the house in train | ≤ 0.3 points |
 | combo / tune / final | — | as in stage 4: keep steps ≥ 0.1 points, ablation of each piece, retune hyperparameters (xgb_wide), ensemble of 5 GBMs × 3 seeds, try NNLS stacking scored on a different seed | — |
 
 Rules kept: every comparison on dev with the same GroupKFold(5) × 3 seeds; the test set is scored once more only when dev beats
-the 14.68 % ensemble by at least 0.3 points, and it is stated explicitly that this is the second test scoring. External data must not be used
+the 14.68% ensemble by at least 0.3 points, and it is stated explicitly that this is the second test scoring. External data must not be used
 to select test listings or alter test labels.
