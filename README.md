@@ -9,10 +9,10 @@
 Dự án xây dựng quy trình khoa học dữ liệu để **dự đoán giá rao bán của nhà ở Việt Nam** từ thông tin trong tin đăng. Dữ liệu được thu thập từ hai trang rao vặt bất động sản (Alonhadat, Nhà Tốt), làm sạch và hợp nhất thành bảng **23 139 tin × 68 cột**, sau đó khám phá để trả lời các câu hỏi quyết định cách mô hình hóa, rồi xây dựng **mô hình dự đoán chính thức** (so sánh 5 họ gradient boosting và Ridge, tinh chỉnh lồng trong GroupKFold, đặc trưng văn bản từ mô tả, ensemble) và đánh giá **một lần trên tập test giữ lại**. Các kết quả chính:
 
 1. **Vị trí là yếu tố chi phối giá:** giải thích khoảng 70 % phương sai log(giá/m²) ngoài mẫu; kế đến là quy mô công trình (số tầng, diện tích) và tình trạng pháp lý.
-2. **Mô hình chính thức** (trung bình 4 mô hình gradient boosting × 5 seed, mã hóa vị trí theo tỉnh → quận cũ → phường và đặc trưng văn bản rút từ mô tả) đạt trên **tập test giữ lại** (3 466 tin, 15 % nhóm căn, chưa từng dùng khi chọn mô hình): **sai số phần trăm trung vị 14,1 %**, 65 % tin đoán đúng trong ±20 %, R² = 0,90 trên log giá; so với 26,9 % của mốc "trung vị giá/m² theo quận" và 16,25 % của mô hình thăm dò. Phân khúc thấp / trung bình / cao (dưới 3 tỷ, 3–10 tỷ, trên 10 tỷ) suy từ giá dự đoán đúng 87,9 %. Khoảng dự đoán 80 % sau hiệu chuẩn conformal phủ 81,7 %. Kiểm tra xáo trộn nhãn và chia ngẫu nhiên so với chia theo nhóm không thấy rò rỉ.
+2. **Mô hình chính thức** trên **tập test giữ lại** (3 466 tin, 15 % nhóm căn, chưa từng dùng khi chọn mô hình). Vòng 1 (trung bình 4 mô hình gradient boosting × 5 seed, mã hóa vị trí tỉnh → quận cũ → phường, đặc trưng văn bản từ mô tả): **sai số phần trăm trung vị 14,1 %**, 65 % tin đúng trong ±20 %, R² = 0,90 trên log giá; so với 26,9 % của mốc "trung vị giá/m² theo quận" và 16,25 % của mô hình thăm dò. Vòng 2 thêm hai nguồn thông tin mà mô hình chưa thấy — **mặt bằng giá từng con đường học từ 1,2 triệu tin rao ngoài** (bảng tra + mô hình chuyển giao, không trộn dòng) và **tọa độ tâm đường** (OpenStreetMap) với giá của các tin gần nhất — đưa test xuống **12,5 %**, 68 % đúng trong ±20 %, R² = 0,91 (lần chấm test thứ hai, cấu hình chốt trên dev; D85). Phân khúc thấp / trung bình / cao (dưới 3 tỷ, 3–10 tỷ, trên 10 tỷ) suy từ giá dự đoán đúng 88,7 %. Khoảng dự đoán 80 % sau hiệu chuẩn conformal phủ 82,3 %. Sàn nhiễu của giá rao (cùng một căn đăng nhiều lần với giá khác) đo được 6–11 %, nên 12,5 % đã gần giới hạn của loại dữ liệu này. Kiểm tra xáo trộn nhãn và chia ngẫu nhiên so với chia theo nhóm không thấy rò rỉ.
 3. **Yếu tố thời gian** (khảo sát thăm dò trên thêm khoảng 1,6 triệu tin của các năm 2023–2026): giá đã kiểm soát khu vực tăng rõ ở Hà Nội (+14,1 % trong 9 tháng), yếu hơn ở TP.HCM (+4,9 %). Đưa thời gian vào chỉ giúp **bỏ độ lệch hệ thống** trong kiểm tra theo thời gian, không làm dự đoán từng căn chính xác hơn.
 
-Báo cáo đầy đủ: [`docs/BaoCao_DuDoanGiaNha.docx`](docs/BaoCao_DuDoanGiaNha.docx) (50 trang). Nhật ký 63 quyết định kỹ thuật kèm lý do: [`docs/so_tay_quyet_dinh.md`](docs/so_tay_quyet_dinh.md).
+Báo cáo đầy đủ: [`docs/BaoCao_DuDoanGiaNha.docx`](docs/BaoCao_DuDoanGiaNha.docx) (50 trang, chưa cập nhật phần mô hình). Nhật ký 85 quyết định kỹ thuật kèm lý do: [`docs/so_tay_quyet_dinh.md`](docs/so_tay_quyet_dinh.md).
 
 ---
 
@@ -77,7 +77,7 @@ Dữ liệu tự crawl chỉ trải ~7 tuần, nên để khảo sát yếu tố
 | `crawl_data.csv` (TP.HCM) | 09/2022 – 12/2023 | 5 850 |
 | `HousePricingHCM.csv` | chuỗi ngày 2017 – 06/2022, Quận 1–9 | chỉ dùng làm chỉ số tham khảo |
 
-Dữ liệu ngoài **không trộn vào mô hình chính** vì khác nguồn (năm sẽ lẫn với nguồn và khu vực) và vì cây quyết định không ngoại suy theo thời gian. Hai khoảng **05/2024–05/2025** và **04–10/2026** không có dữ liệu từng tin trong các nguồn công khai đã tìm.
+Dữ liệu ngoài **không trộn thành dòng huấn luyện** của mô hình chính vì khác nguồn, lệch thời gian, thiếu nửa số cột và lớn gấp 53 lần (năm sẽ lẫn với nguồn và khu vực; cây quyết định không ngoại suy theo thời gian). Ở vòng 2 của mô hình, bộ `tinixai` được dùng theo cách khác: **bảng tra mặt bằng giá theo từng con đường** và một mô hình phụ huấn luyện riêng trên dữ liệu ngoài, làm đặc trưng đầu vào cho tin của mình (mục 3.3, D79). Hai khoảng **05/2024–05/2025** và **04–10/2026** không có dữ liệu từng tin trong các nguồn công khai đã tìm.
 
 ### 2.5 Địa chỉ cũ và mới
 Từ 07/2025 Việt Nam sáp nhập 63 tỉnh thành 34 và bỏ cấp huyện (Nghị quyết 202/2025/QH15). Dữ liệu tự crawl có **tỉnh và phường mới** nhưng vẫn giữ **quận cũ**; các nguồn ngoài (kể cả tin sau 07/2025) đều dùng địa chỉ **cũ**. Khóa không gian chung là **tỉnh mới | quận cũ chuẩn hóa**, với bảng ánh xạ 63→34 và việc gộp Quận 2, Quận 9, Thủ Đức thành "Thủ Đức" (hợp nhất từ 2021). Khóa khớp 98,7–100 % giữa các nguồn. **Phường không dùng xuyên thời kỳ** vì ánh xạ phường cũ → mới là nhiều–nhiều. Chi tiết: [`docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md`](docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md).
@@ -98,12 +98,13 @@ Phần này dùng để kiểm tra dữ liệu đã đủ tốt để mô hình 
 - **Cột bị cấm đưa vào đặc trưng:** `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2`, `title`/`description` nguyên văn, các định danh.
 
 ### 3.3 Mô hình chính thức
-Mã: `src/model/` (kế hoạch và sai khác so với kế hoạch: [`docs/plan_thi_nghiem_mo_hinh.md`](docs/plan_thi_nghiem_mo_hinh.md); quyết định D64–D77 trong sổ tay; kết quả đầy đủ: [`docs/model_results.md`](docs/model_results.md)).
+Mã: `src/model/` (kế hoạch và sai khác so với kế hoạch: [`docs/plan_thi_nghiem_mo_hinh.md`](docs/plan_thi_nghiem_mo_hinh.md); quyết định D64–D77 (vòng 1) và D78–D85 (vòng 2) trong sổ tay; kết quả đầy đủ: [`docs/model_results.md`](docs/model_results.md)).
 - **Tập test giữ lại:** 15 % nhóm căn (`GroupShuffleSplit`, seed 2025) tách ra trước mọi lựa chọn; mọi so sánh, tinh chỉnh, chọn đặc trưng, ngưỡng phân khúc và hiệu chuẩn khoảng chỉ dùng 85 % còn lại (dev) với `GroupKFold(5)` theo `house_group_id`, 3 seed.
 - **Tinh chỉnh lồng nhau:** random search (12 cấu hình, 3 fold trong) bên trong từng fold ngoài; kết quả "nested" và "global best" được báo cạnh nhau để thấy việc chọn tham số không làm đẹp số.
 - **Mô hình so sánh:** mốc trung vị giá/m² quận cũ × diện tích; Ridge; HistGradientBoosting, LightGBM, XGBoost, CatBoost (biến phân loại gốc) và CatBoost + target encoding.
 - **Đặc trưng thêm ở giai đoạn cải thiện:** TF-IDF 1–2-gram trên tiêu đề + mô tả **đã che mọi cụm tiền**, Ridge dự đoán phần dư log(giá/m²) sau mã hóa phường, học ngoài-fold trong tập train → một đặc trưng `txt_ridge` + 20 thành phần SVD. Đã thử và bỏ: mã hóa cấp đường, đổi mục tiêu sang giá/m², trọng số mẫu hai đầu giá, chọn lại cờ `txt_*` trong fold (xem D67–D73).
-- **Mô hình cuối:** trung bình log giá của XGBoost (tinh chỉnh lại trên lưới rộng), CatBoost + TE, HistGradientBoosting và CatBoost, mỗi mô hình 5 seed. **Khoảng dự đoán 80 %** từ hai mô hình quantile q10/q90, hiệu chuẩn conformal (CQR) trên dev. **Phân khúc** thấp / trung bình / cao với ngưỡng cố định 3 và 10 tỷ, suy từ giá dự đoán (lý do chọn ngưỡng: D71).
+- **Mô hình cuối vòng 1:** trung bình log giá của XGBoost (tinh chỉnh lại trên lưới rộng), CatBoost + TE, HistGradientBoosting và CatBoost, mỗi mô hình 5 seed. **Khoảng dự đoán 80 %** từ hai mô hình quantile q10/q90, hiệu chuẩn conformal (CQR) trên dev. **Phân khúc** thấp / trung bình / cao với ngưỡng cố định 3 và 10 tỷ, suy từ giá dự đoán (lý do chọn ngưỡng: D71).
+- **Vòng 2 — nguồn thông tin mới** (D78–D85; mã `src/model/ext_prior.py`, `ext_model.py`, `geocode.py`, `osm_streets.py`, `geo_from_external.py`, `extra.py`, `run_round2.py`). Xuất phát từ việc đo **sàn nhiễu của giá rao**: cùng một căn đăng nhiều lần, đoán mỗi tin bằng trung vị các tin còn lại của chính căn đó vẫn sai 5,9 % (tính cả bản sao cùng giá) đến 11,1 % (bỏ bản sao), nên mô hình 14,1 % đã gần sàn và dư địa nằm ở thông tin mới, không ở thuật toán. Hai nguồn được thêm, **chỉ ở phía đầu vào**, test giữ nguyên: (i) **giá ngoài theo đường**: với mỗi tin, tra trong 1,22 triệu tin nhà của `tinixai` (06/2025–03/2026, dịch về cùng tháng theo chỉ số trôi giá) trung vị, tứ phân vị, số tin của giá/m² trên cùng con đường (khóa tỉnh mới | quận cũ | tên đường chuẩn hóa) và cùng quận, cộng một LightGBM huấn luyện riêng trên 1,22 triệu tin ngoài để đoán giá/m² từ diện tích, tầng, phòng, mặt tiền, đường — bảng tra và mô hình phụ chỉ đọc giá của tin ngoài nên không rò rỉ; (ii) **tọa độ tâm đường**: Nominatim cho 655 phường mới và các đường nhiều tin nhất, khớp tên đường trong bản đồ OpenStreetMap Việt Nam offline (bán kính 4 km quanh tâm phường) cho phần còn lại, fallback tâm phường; từ đó có vĩ độ, kinh độ, khoảng cách tới trung tâm thành phố, giá/m² trung vị của 10 và 30 tin train gần nhất (học ngoài-fold) và của các tin ngoài có tọa độ ở TP.HCM. Đã thử và bỏ: embedding PhoBERT và multilingual-e5 của mô tả (không hơn TF-IDF), trọng số chống tin đăng lại, stacking NNLS thay trung bình. **Mô hình cuối vòng 2:** trung bình log giá của XGBoost (tinh chỉnh lại), CatBoost + TE và CatBoost, 5 seed; khoảng dự đoán và phân khúc như vòng 1.
 
 ### 3.4 Phân tích thời gian
 - **Chỉ số giá hedonic theo tháng:** hồi quy `log(giá/m²)` trên hiệu ứng quận, log diện tích, vị trí trong phố, loại nhà và biến giả theo tháng; cố định cơ cấu tin đăng nên tách được xu hướng giá khỏi sự thay đổi loại tin.
@@ -162,20 +163,39 @@ Các kiểm tra tỉnh táo: xáo trộn nhãn cho R² = −0,003; chia ngẫu n
 
 Tinh chỉnh giúp 0,4–0,6 điểm so với tham số đặt tay; bốn thư viện GBM lệch nhau dưới 0,6 điểm; đặc trưng văn bản là bước đơn lẻ hiệu quả nhất (+0,5 điểm); ensemble thêm 0,3–0,5 điểm. Mã hóa cấp đường, đổi mục tiêu sang giá/m², trọng số mẫu hai đầu giá và làm mượt mạnh hơn cho vùng ít dữ liệu đều không giúp (D68, D69, D73, D75).
 
-**Tập test giữ lại** (3 466 tin, chấm một lần, mô hình fit trên toàn bộ dev, 5 seed):
+**Vòng 2 trên dev** (cùng cách đo; XGBoost đơn đã tinh chỉnh, tham chiếu = cấu hình cuối vòng 1 với TF-IDF; hình `docs/figures/model_round2.png`):
 
-| | Kết quả |
-|---|---:|
-| median APE | **14,1 %** |
-| Đúng ±20 % / ±10 % | **65,1 %** / 38,1 % |
-| R² (log giá) | **0,898** |
-| Thiên lệch trung vị | +0,4 % |
-| Phân khúc 3 / 10 tỷ: accuracy, macro-F1 | **87,9 %**, 0,863 |
-| Khoảng dự đoán 80 %: độ phủ thô → sau CQR | 70,2 % → **81,7 %** |
+| Thêm vào tham chiếu 14,87 % | median APE | Thay đổi |
+|---|---:|---:|
+| Trọng số chống tin đăng lại 1/n, 1/√n | 15,04 % / 14,95 % | xấu hơn, loại |
+| Embedding PhoBERT / multilingual-e5 (ridge + PCA) | 14,90 % / 14,90 % | không đổi, loại |
+| Giá ngoài theo đường, 5 cột / đủ cột | 14,43 % / 14,27 % | −0,43 / −0,59 |
+| Giá ngoài đủ cột + mô hình chuyển giao | 14,04 % | −0,83 |
+| Tọa độ + khoảng cách trung tâm | 14,32 % | −0,55 |
+| Tọa độ + giá 10/30 tin gần nhất (+ tin ngoài TP.HCM) | 14,27 % / 14,24 % | −0,60 / −0,63 |
+| **Gộp giá ngoài + tọa độ** (bỏ giá ngoài: 14,23 %; bỏ tọa độ: 14,03 %) | **13,87 %** | −1,00 |
+| Gộp + tinh chỉnh lại (12 cấu hình lưới rộng) | 13,76 % | −1,11 |
+| **Ensemble XGBoost + CatBoost + TE + CatBoost** (mỗi seed / trung bình seed) | **13,59 % / 13,28 %** | so 14,68 % / 14,49 % vòng 1 |
 
-Trên test, bốn mô hình đơn đạt 14,0–14,7 % và ensemble 14,1 %: ensemble không thắng mô hình đơn tốt nhất về median APE (lệch trong nhiễu) nhưng tốt hơn ở đúng ±20 %, R² và RMSE, và ổn định hơn giữa các seed, nên được giữ làm mô hình cuối (D77).
+Mỗi mô hình đơn giảm ≈ 1 điểm khi thêm hai nguồn mới (XGBoost 13,76 %, CatBoost 13,92 %, CatBoost + TE 14,05 %, HGB 14,25 %, LightGBM 14,29 %); HGB và LightGBM không còn giúp ensemble nên bị bỏ; stacking NNLS (13,56 %) không hơn trung bình đơn giản (D83, D84).
 
-**Phân tích sai số trên test.** Thiên lệch theo thập phân vị giá: D1 (rẻ nhất) +11 %, D10 (đắt nhất) −11 %, nhỏ hơn trên dev (+19 / −16 %) nhưng vẫn là hạn chế chính; trọng số mẫu không sửa được điều này mà chỉ làm sai số chung tệ hơn (D69). Độ phủ khoảng dự đoán ở hai đầu giá vẫn thiếu (D1 74 %, D10 71 %) dù đã hiệu chuẩn. Tầm quan trọng theo nhóm đặc trưng (xáo trộn, 5 fold): vị trí chi tiết > diện tích & kích thước > số tầng/phòng > loại nhà > cờ từ mô tả > pháp lý (hình `docs/figures/model_group_importance.png`).
+**Tập test giữ lại** (3 466 tin, mô hình fit trên toàn bộ dev, 5 seed). Vòng 1 là lần chấm thứ nhất; vòng 2 là **lần chấm thứ hai** trên cùng tập test với cấu hình chốt hoàn toàn trên dev — báo cáo cả hai (D77, D85):
+
+| | Vòng 1 | **Vòng 2** |
+|---|---:|---:|
+| median APE | 14,1 % | **12,5 %** |
+| Đúng ±20 % / ±10 % | 65,1 % / 38,1 % | **68,0 %** / 40,5 % |
+| R² (log giá) | 0,898 | **0,912** |
+| Thiên lệch trung vị | +0,4 % | −0,4 % |
+| Mô hình đơn tốt nhất | 14,0 % | 12,9 % |
+| Phân khúc 3 / 10 tỷ: accuracy, macro-F1 | 87,9 %, 0,863 | **88,7 %**, 0,873 |
+| Khoảng dự đoán 80 %: độ phủ thô → sau CQR | 70,2 % → 81,7 % | 60,5 % → **82,3 %** |
+| median APE TP.HCM / Đà Nẵng / Hà Nội / tỉnh khác | ≈ 12 / 14 / 19–24 % | 11,9 / 12,6 / **16,6** / 17,5 % |
+| Thiên lệch D1 (rẻ nhất) / D10 (đắt nhất) | +11 % / −11 % | +12 % / −10 % |
+
+Ở vòng 1 ensemble chỉ hơn mô hình đơn tốt nhất trong nhiễu; ở vòng 2 hơn 0,3 điểm. Hai nguồn thông tin mới giúp **nhiều nhất ở Hà Nội và tỉnh nhỏ**, nơi dữ liệu của mình thưa và bảng giá ngoài bù vào — đúng cơ chế kỳ vọng.
+
+**Phân tích sai số trên test.** Thiên lệch theo thập phân vị giá (D1 +12 %, D10 −10 %) **không đổi giữa hai vòng**: nguồn thông tin mới không chữa hiện tượng co về trung bình; trọng số mẫu cũng không (D69). Độ phủ khoảng dự đoán ở hai đầu giá vẫn thiếu (D1 74 %, D10 73 %) dù đã hiệu chuẩn. Tầm quan trọng theo nhóm đặc trưng (vòng 1, xáo trộn, 5 fold): vị trí chi tiết > diện tích & kích thước > số tầng/phòng > loại nhà > cờ từ mô tả > pháp lý (hình `docs/figures/model_group_importance.png`). **Sàn nhiễu**: đoán mỗi tin bằng trung vị các tin còn lại của *chính căn đó* sai 5,9–11,1 %, nên phần còn lại giữa 12,5 % và sàn chủ yếu là nhiễu của giá rao (người bán tự đặt giá, hai sàn chênh nhau, đăng lại đổi giá) chứ không phải mô hình.
 
 ### 4.4 Yếu tố thời gian (khảo sát thăm dò)
 Chỉ số giá lấy từ dữ liệu ngoài; kiểm tra theo thời gian dùng một mô hình cây đơn giản, chưa tinh chỉnh, trên nguồn `tinixai`.
@@ -208,13 +228,13 @@ Nhận xét: trung vị thô của TP.HCM che mất mức tăng thật vì cơ c
 
 ## 6. Hướng phát triển
 
-1. **Hai đầu giá** vẫn lệch ±11 % trên test và khoảng dự đoán ở đó phủ thiếu; đã thử trọng số mẫu và loss quantile không giúp (D69, D70). Hướng còn lại: thêm dữ liệu nhà rất rẻ / rất đắt, hoặc mô hình riêng theo khoảng diện tích × loại nhà (quan sát được lúc dự đoán, không phải theo giá).
-2. **Hà Nội và tỉnh nhỏ** sai 19–24 % vì thiếu dữ liệu (mô hình riêng và làm mượt mạnh hơn không giúp, D75): cần crawl thêm ở các tỉnh này.
-3. **API dự đoán độc lập** cho demo: `data/processed/model_final.joblib` hiện lưu 20 estimator đã fit cùng cấu hình đặc trưng, nhưng việc dựng lại ma trận đặc trưng cho một tin mới (mã hóa vị trí, TF-IDF) chưa đóng gói thành hàm `predict(tin)`.
-3. **Đặc trưng vị trí chi tiết:** tọa độ và khoảng cách tới trung tâm/tiện ích, thử trên bộ `QuangHoDev` (12 667 tin TP.HCM có `lat/lng`).
-4. **Ứng dụng demo:** nhập thông tin nhà, trả về giá và khoảng giá, tin tương tự; nhận địa chỉ mới qua bảng phường mới → quận cũ (93 % trong 655 phường chỉ ứng với một quận cũ, có thể học từ dữ liệu).
-5. **Giải thích mô hình** (SHAP/PDP) và kiểm tra ổn định theo nguồn, theo vùng.
-6. **Mở rộng theo thời gian:** thu thập định kỳ để có nhiều tháng, thêm ngày đăng đầu từ `orig_list_time`, giữ bản mới nhất khi loại trùng.
+1. **Hai đầu giá** vẫn lệch ±10–12 % trên test ở cả hai vòng và khoảng dự đoán ở đó phủ thiếu; trọng số mẫu, loss quantile và nguồn thông tin mới đều không sửa được (D69, D70, D85). Hướng còn lại: thêm dữ liệu nhà rất rẻ / rất đắt, hoặc mô hình riêng theo khoảng diện tích × loại nhà (quan sát được lúc dự đoán, không phải theo giá).
+2. **Hà Nội và tỉnh nhỏ** đã giảm từ 19–24 % xuống 16,6–17,5 % nhờ bảng giá ngoài, nhưng vẫn cao hơn TP.HCM 5 điểm: cần crawl thêm ở các tỉnh này.
+3. **API dự đoán độc lập** cho demo: `model_final_r3.joblib` lưu các estimator đã fit, bảng tra giá ngoài và tọa độ là CSV, nhưng việc dựng lại ma trận đặc trưng cho một tin mới (mã hóa vị trí, TF-IDF, tra bảng, k láng giềng) chưa đóng gói thành hàm `predict(tin)`. Mọi thành phần đều chạy được trên laptop, không cần GPU hay mạng.
+4. **Tọa độ chính xác hơn:** hiện là tâm đường (84 % tin) hoặc tâm phường; 1 418 tên đường không có trong OpenStreetMap. Số nhà hoặc tọa độ của chính tin (Nhà Tốt có cung cấp nhưng nhóm cố ý không thu, D-ghi chú về quyền riêng tư) sẽ cho vị trí thật.
+5. **Ứng dụng demo:** nhập tỉnh, quận, phường, đường, loại nhà, diện tích, số tầng, mô tả; trả về giá, khoảng giá, phân khúc và tin tương tự; nhận địa chỉ mới qua bảng phường mới → quận cũ (93 % trong 655 phường chỉ ứng với một quận cũ, có thể học từ dữ liệu).
+6. **Giải thích mô hình** (SHAP/PDP) và kiểm tra ổn định theo nguồn, theo vùng.
+7. **Mở rộng theo thời gian:** thu thập định kỳ để có nhiều tháng, thêm ngày đăng đầu từ `orig_list_time`, giữ bản mới nhất khi loại trùng.
 
 ---
 
@@ -236,6 +256,7 @@ Nhận xét: trung vị thô của TP.HCM che mất mức tăng thật vì cơ c
 │   └── model/                mô hình chính thức: data · features · text_model · models · evaluate ·
 │                             run_compare (so sánh, tinh chỉnh) · run_post (trọng số, khoảng, phân khúc, vùng, importance) ·
 │                             run_improve (văn bản, ensemble, tinh chỉnh lại) · run_holdout (test một lần) · report · drift
+│                             vòng 2: ext_prior · ext_model · geocode · osm_streets · geo_from_external · embed_text · extra · run_round2
 └── docs/                     báo cáo Word, sổ tay quyết định, tài liệu dữ liệu ngoài, kế hoạch và kết quả mô hình, hình
 ```
 
@@ -254,7 +275,8 @@ pip install -r requirements.txt
 | Tải dữ liệu ngoài | `python src/external/download_hf.py` | khoảng 2 GB; bỏ qua nếu dùng sẵn `external_listings.parquet` |
 | Dữ liệu ngoài và thời gian | `python src/external/build_external.py` → `time_index.py` → `time_forward_test.py` → `plot_time.py` | |
 | Kiểm tra mức sẵn sàng (thăm dò) | `python src/model_check/readiness_check.py` | khoảng 10 phút |
-| Mô hình chính thức | `python src/model/run_compare.py` → `run_post.py` → `run_improve.py` → `run_improve.py --steps tune,final --space xgb_wide --round r2` → `run_holdout.py --seeds 0 1 2 3 4` → `report.py` | tổng ≈ 1,5 giờ trên máy 40 lõi với `--n-jobs 5 --threads-per-fit 4`; máy 4 lõi dùng `--n-jobs 1` và tính vài giờ. `run_holdout.py` chỉ chạy một lần; tạo `model_final.joblib` (125 MB, không có trên Git) |
+| Mô hình chính thức, vòng 1 | `python src/model/run_compare.py` → `run_post.py` → `run_improve.py` → `run_improve.py --steps tune,final --space xgb_wide --round r2` → `run_holdout.py --seeds 0 1 2 3 4` → `report.py` | tổng ≈ 1,5 giờ trên máy 40 lõi với `--n-jobs 5 --threads-per-fit 4`; máy 4 lõi dùng `--n-jobs 1` và tính vài giờ. Tạo `model_final.joblib` (125 MB, không có trên Git) |
+| Mô hình chính thức, vòng 2 | `python src/model/ext_prior.py` → `ext_model.py` → `geocode.py` (Nominatim, 1 yêu cầu/giây, có thể dừng sớm) → tải `vietnam-latest.osm.pbf` của Geofabrik vào `data/external/osm/` → `osm_streets.py` → `geo_from_external.py` → `run_round2.py` → `run_holdout.py --final data/processed/qc/model_round2_final.json --tag _r3 --seeds 0 1 2 3 4` → `report.py` | cần `data/external/hf/` (download_hf.py); bảng tra đã sinh sẵn (`ext_prior.csv`, `ext_model.csv`, `geocode_*.csv`, `osm_streets.csv`) có trên Git nên có thể chạy thẳng `run_round2.py`; ≈ 6 giờ trên máy 40 lõi đang chia sẻ. `embed_text.py` (GPU) chỉ để tái lập thí nghiệm đã bỏ |
 | Crawl lại | `python src/collect/crawl_nhatot.py --max-pages 1000 --max-items 50000 [--resume]`; `python src/collect/crawl_alonhadat.py --headless --resume` | Alonhadat dùng Selenium + Chrome, có thể yêu cầu xác minh |
 
 Nếu khi chạy lại notebook thấy giá trị tiếng Anh hoặc số có `.0`, hãy khởi động lại kernel rồi chạy từ đầu.

@@ -1,6 +1,6 @@
 # Kế hoạch thí nghiệm mô hình (chạy tự động một lượt)
 
-> Trạng thái: **ĐÃ CHẠY 29/11/2026** trên rack (tmux `house`). Kết quả: `docs/model_results.md`, quyết định D64–D77 trong `docs/so_tay_quyet_dinh.md`, nhật ký `data/processed/qc/model_run_log.md`.
+> Trạng thái: **ĐÃ CHẠY 29/11/2026** trên rack (tmux `house`). Kết quả: `docs/model_results.md`, quyết định D64–D77 (vòng 1) và D78–D85 (vòng 2, mục 11) trong `docs/so_tay_quyet_dinh.md`, nhật ký `data/processed/qc/model_run_log.md`.
 > **Khác với plan:** (i) thêm giai đoạn 4 mở rộng `run_improve.py` theo yêu cầu "hạ medAPE thấp nhất có thể": ensemble 4 GBM × seed, mã hoá đường, TF-IDF, đổi target, tinh chỉnh lại 2 vòng (vòng 2 lưới rộng vì vòng 1 chạm biên); (ii) ngưỡng phân khúc đổi từ tam phân vị sang 3/10 tỷ (D71); (iii) holdout dùng 5 seed thay vì 3 và thêm CQR theo bin giá; (iv) `report.py` chạy trên rack vì máy cá nhân thiếu pyarrow; (v) toàn bộ chạy xong trong ≈ 1,5 giờ máy thay vì 3 giờ ước tính.
 > Mục tiêu: từ dữ liệu sạch `data/processed/housing_merged.csv` (23 139 tin × 68 cột) đi tới bảng mô hình chính thức, phân khúc giá, khoảng dự đoán, và phân tích sai số, rồi cập nhật README / sổ tay quyết định. Người thực hiện tự phân tích kết quả, tự quyết định bước tiếp theo theo các quy tắc ở mục 7.
 
@@ -216,3 +216,25 @@ Mỗi script ghi log riêng `data/processed/qc/model_run_<tên>.log` và một d
 - Không mạng nơ-ron, không k-NN.
 - Không tọa độ (C4) trong lượt này: dữ liệu khác, để hướng phát triển.
 - Không crawl thêm.
+
+---
+
+## 11. Vòng 2 (29/11/2026, sau khi có kết quả test 14,1 %) — nguồn thông tin mới — **ĐÃ CHẠY**, kết quả D78–D85 trong sổ tay
+
+Người dùng yêu cầu hạ medAPE thấp nhất có thể, không ràng buộc chi phí tính toán. Sàn nhiễu đo được từ cùng một căn
+đăng nhiều lần là 5,9 % (tính cả bản sao cùng giá) đến 11,1 % (bỏ bản sao), nên dư địa còn lại nằm ở **thông tin
+mới**, không phải thuật toán. Mục 10 ở trên bị nới: dùng dữ liệu ngoài và tọa độ, nhưng chỉ ở phía đầu vào; tập test
+3 466 tin giữ nguyên để so được với 14,1 %. Code: `src/model/{ext_prior,geocode,osm_streets,geo_from_external,
+embed_text,extra,run_round2}.py`; chấm test lần hai bằng `run_holdout.py --final model_round2_final.json --tag _r3`.
+
+| Bước | Nguồn | Cách đưa vào mô hình | Kỳ vọng |
+|---|---|---|---|
+| `ext` | tinixai 1,22 triệu tin nhà (06/2025–03/2026), khóa tỉnh\|quận\|đường | trung vị log giá/m² theo đường và quận (đã dịch về 03/2026 theo slope trôi giá), số tin, khoảng tứ phân vị, premium đường so với quận; bảng tra, không dùng giá của mình → không rò rỉ | 0,3–1,0 điểm; phủ 74 % tin ở mức đường, trung vị 413 tin/đường |
+| `geo` | tọa độ tâm đường: Nominatim (1 yêu cầu/giây, chậm ~5 s/truy vấn nên chạy phường trước), OSM Vietnam offline (Geofabrik .pbf, khớp tên đường trong bán kính 4 km quanh tâm phường), tâm đường từ 17 nghìn tin TP.HCM có lat/lng; fallback tâm phường | lat, lon, khoảng cách tới trung tâm, mức độ tin cậy tọa độ, giá k láng giềng (OOF trong train), giá k láng giềng ngoài (TP.HCM, 12,7 nghìn tin 11–12/2025) | 0,3–1,0 điểm |
+| `emb` | PhoBERT-base-v2 và multilingual-e5-base trên tiêu đề + mô tả đã che giá (GPU rack) | ridge OOF trên phần dư vị trí + 16 thành phần PCA | 0–0,3 điểm so với TF-IDF |
+| `weight` | — | trọng số 1/n hoặc 1/√n theo số tin của căn trong train | ≤ 0,3 điểm |
+| combo / tune / final | — | như giai đoạn 4: giữ bước ≥ 0,1 điểm, ablation từng mảnh, tìm lại siêu tham số (xgb_wide), ensemble 5 GBM × 3 seed, thử stacking NNLS chấm trên seed khác | — |
+
+Quy tắc giữ nguyên: mọi so sánh trên dev với cùng GroupKFold(5) × 3 seed; chỉ chấm test một lần nữa khi dev tốt
+hơn ensemble 14,68 % ít nhất 0,3 điểm, và ghi rõ đó là lần chấm test thứ hai. Dữ liệu ngoài không được dùng để
+chọn tin test hay sửa nhãn test.
