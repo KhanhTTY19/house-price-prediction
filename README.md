@@ -265,7 +265,7 @@ Remarks: the raw median for Hồ Chí Minh City hides the real increase because 
 │       │   run_improve (text, ensemble, re-tuning) · run_round2 (external price, coordinates) ·
 │       │   run_diagnostics (train/validation, learning curves, hyperparameters, paired tests) · run_holdout (test) · report
 │       ├── predictor.py      prediction for new listings (used by app.py)
-│       └── tables/           one-off construction of lookup tables: external_prices · external_model · geocode · osm_streets · external_coords
+│       └── tables/           one-off construction of lookup tables: external_prices · external_model · geocode · osm_streets · external_coords · embed_text (embedding experiment, dropped)
 └── docs/                     final report (HousePricePrediction_Group3.docx), data-stage report, decision log,
                               external data note, model plan and results, figures
 ```

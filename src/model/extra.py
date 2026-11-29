@@ -5,11 +5,15 @@ ext   external street / district price priors and the transfer-model prediction 
       built from external prices only, so they are a plain row-wise join)
 geo   street-centroid coordinates + distance to the city centre; `knn` adds the median log(price/m2) of the k
       nearest TRAIN listings (out-of-fold inside the train part); `extknn` the same over external listings
+emb   sentence embeddings of title + description (tables/embed_text.py) -> ridge on the location residual (OOF
+      inside train) + PCA components. Measured in round 2 and NOT kept in the final model (D81).
 """
 import os
 
 import numpy as np
 import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.linear_model import Ridge
 from sklearn.neighbors import BallTree
 
 from .data import PROC, ROOT, group_folds
@@ -24,9 +28,9 @@ EXT_COLS_SMALL = ["ext_d_med", "ext_s_shrunk", "ext_s_n", "ext_s_premium", "ext_
 
 
 class Pack2(Pack):
-    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None):
+    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None, emb=None):
         super().__init__(X, keys, native, y, groups, txt, texts)
-        self.ext, self.geo = ext, geo
+        self.ext, self.geo, self.emb = ext, geo, emb or {}
 
 
 # ---- tables ---------------------------------------------------------------------------------------------
@@ -137,6 +141,15 @@ def load_geo(d, centres=None):
     return out
 
 
+def load_emb(d, name):
+    """Precomputed sentence embeddings (tables/embed_text.py) aligned to the rows of d."""
+    E = np.load(os.path.join(PROC, f"text_emb_{name}.npy"))
+    uids = pd.read_csv(os.path.join(PROC, "text_emb_uids.csv")).listing_uid.values
+    pos = pd.Series(np.arange(len(uids)), index=uids).reindex(d.listing_uid.values).values
+    assert not np.isnan(pos).any(), "embeddings do not cover all rows"
+    return E[pos.astype(int)]
+
+
 def haversine(lat1, lon1, lat2, lon2):
     a, b, c, e = map(np.radians, (lat1, lon1, lat2, lon2))
     h = np.sin((c - a) / 2) ** 2 + np.cos(a) * np.cos(c) * np.sin((e - b) / 2) ** 2
@@ -179,6 +192,23 @@ def knn_feature(geo, z, groups, tr, ap, ks=(10, 30), seed=0):
     return ftr, fap
 
 
+def emb_feature(E, resid, groups, tr, ap, n_pca=16, alpha=10.0, seed=0):
+    """Ridge on the location residual (out-of-fold inside train) + PCA components fitted on the train embeddings."""
+    fid = group_folds(groups[tr], 5, seed)
+    oof = np.zeros(len(tr))
+    for f in range(5):
+        m = Ridge(alpha=alpha).fit(E[tr[fid != f]], resid[fid != f])
+        oof[fid == f] = m.predict(E[tr[fid == f]])
+    m = Ridge(alpha=alpha).fit(E[tr], resid)
+    ftr, fap = pd.DataFrame({"emb_ridge": oof}), pd.DataFrame({"emb_ridge": m.predict(E[ap])})
+    if n_pca:
+        pca = PCA(n_components=n_pca, random_state=seed).fit(E[tr])
+        ctr, cap = pca.transform(E[tr]), pca.transform(E[ap])
+        for j in range(n_pca):
+            ftr[f"emb_pc{j}"], fap[f"emb_pc{j}"] = ctr[:, j], cap[:, j]
+    return ftr, fap
+
+
 def build_mats2(pack, cfg, tr, va, seed):
     """run_improve.build_mats + round-2 add-ons. Returns Xtr, Xva, cat_idx, ytr, offset, sample_weight (None), info."""
     Xtr, Xva, ci, ytr, off, info = build_mats(pack, cfg, tr, va, seed)
@@ -205,6 +235,12 @@ def build_mats2(pack, cfg, tr, va, seed):
             ktr, kva = knn_feature(pack.geo, z, pack.groups, tr, va, ks=tuple(cfg["knn"]), seed=seed)
             add_tr.append(ktr)
             add_va.append(kva)
+    if cfg.get("emb"):
+        col = "te_ward" if "te_ward" in Xtr else "te_district"
+        resid = z[tr] - Xtr[col].values  # what the text should explain: log(price/m2) minus the location encoding
+        etr, eva = emb_feature(pack.emb[cfg["emb"]], resid, pack.groups, tr, va, n_pca=cfg.get("emb_pca", 16), seed=seed)
+        add_tr.append(etr)
+        add_va.append(eva)
     if add_tr:
         Xtr = pd.concat([Xtr.reset_index(drop=True)] + add_tr, axis=1)
         Xva = pd.concat([Xva.reset_index(drop=True)] + add_va, axis=1)

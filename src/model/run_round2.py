@@ -6,11 +6,13 @@ steps: ref     reference run (same code path, so later steps are compared like w
        ext     external street / district price priors (tinixai, 1.2 M listings)
        extm    the priors plus the transfer model trained on the external listings
        geo     street-centroid coordinates, distance to centre, k-nearest-neighbour price
+       emb     PhoBERT / multilingual-e5 embeddings of the description (needs tables/embed_text.py first); measured
+               against the TF-IDF reference and not kept (D81)
        combo   all steps that cleared the gain threshold, together (falls back to the best single step)
        tune    random search on the combo features (xgb_wide space)
        final   every GBM on the combo features x seeds, greedy ensemble
-Experiments that were run once and dropped (sample weights against re-posted houses, PhoBERT / e5 embeddings,
-NNLS stacking) are kept only as rows in qc/model_round2_results.csv and in the decision log (D81, D82, D84).
+Sample weights against re-posted houses and an NNLS stacking layer were also measured once (rows w_* in
+qc/model_round2_results.csv, decision log D82, D84) and their code was not kept.
 Outputs: qc/model_round2_results.csv, qc/model_round2_final.json, qc/model_oof_round2.parquet, qc/model_run_round2.log
 """
 import argparse
@@ -26,7 +28,7 @@ from joblib import Parallel, delayed
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_ext, load_geo  # noqa: E402
+from src.model.extra import Pack2, build_mats2, load_emb, load_ext, load_geo  # noqa: E402
 from src.model.features import base_table  # noqa: E402
 from src.model.models import fit_predict, sample_configs  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -58,6 +60,7 @@ def main():
     ap.add_argument("--tune-iter", type=int, default=24)
     ap.add_argument("--space", default="xgb_wide")
     ap.add_argument("--min-gain", type=float, default=0.001)
+    ap.add_argument("--emb-names", nargs="+", default=["phobert", "e5"])
     a = ap.parse_args()
     steps = set(a.steps.split(","))
     LOGF = open(os.path.join(QC, "model_run_round2.log"), "a")
@@ -81,7 +84,14 @@ def main():
     X, keys, native, txt = base_table(d)
     ext = load_ext(d) if os.path.exists(os.path.join(QC, "..", "ext_prior.csv")) else None
     geo = load_geo(d) if "geo" in steps or "combo" in steps or "tune" in steps or "final" in steps else None
-    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo)
+    emb = {}
+    if "emb" in steps:
+        for nm in a.emb_names:
+            try:
+                emb[nm] = load_emb(d, nm)
+            except FileNotFoundError:
+                log(f"  embeddings {nm} not found (run tables/embed_text.py); skipped")
+    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo, emb=emb)
     if ext is not None:
         log(f"ext prior: street prior on {ext.ext_s_med.notna().mean()*100:.1f}% of dev rows")
     if geo is not None:
@@ -147,11 +157,17 @@ def main():
         if "extknn10_z" in geo.columns:
             try_cfg("geo", "geo_knn_extknn", dict(base_cfg, geo=True, knn=[10, 30], extknn=True))
 
+    if "emb" in steps and emb:
+        log("[emb] description embeddings against the TF-IDF reference")
+        for nm in emb:
+            try_cfg("emb", f"emb_{nm}", dict(base_cfg, emb=nm))
+            try_cfg("emb", f"emb_{nm}_nopca", dict(base_cfg, emb=nm, emb_pca=0))
+
     # ---- combination ---------------------------------------------------------------------------------
     # steps measured in an earlier invocation (same results file) take part in the combination as well
     rr = pd.DataFrame(rows)
     if len(rr):
-        for setting, grp in rr[rr.step.isin(["ext", "geo"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
+        for setting, grp in rr[rr.step.isin(["ext", "geo", "emb"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
             if setting not in gains:
                 gains[setting] = ref_mean - float(grp.medAPE.mean())
                 settings[setting] = json.loads(grp.cfg.iloc[0])
@@ -161,7 +177,7 @@ def main():
     def best_of(prefix):
         c = [k for k in gains if k.startswith(prefix)]
         return max(c, key=lambda k: gains[k]) if c else None
-    for prefix in ["ext_", "geo_"]:
+    for prefix in ["ext_", "geo_", "emb_"]:
         b = best_of(prefix)
         if b and gains[b] >= a.min_gain:
             for k, v in settings[b].items():
@@ -175,7 +191,7 @@ def main():
             log(f"  combo ({sc*100:.2f}%) not better than best single step {best_single}; using that")
             combo = dict(settings[best_single])
         # ablation: drop each kept piece once
-        kept = [p for p in ["ext", "geo"] if combo.get(p)]
+        kept = [p for p in ["ext", "geo", "emb"] if combo.get(p)]
         if len(kept) > 1:
             for p in kept:
                 c2 = dict(combo)
@@ -183,6 +199,8 @@ def main():
                 if p == "geo":
                     c2.pop("knn", None)
                     c2.pop("extknn", None)
+                if p == "emb":
+                    c2.pop("emb_pca", None)
                 run_cfg("combo", f"combo_minus_{p}", c2)
     elif "combo" in steps:
         log("[combo] nothing cleared the threshold; combo = reference features")
