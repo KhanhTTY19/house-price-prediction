@@ -12,8 +12,8 @@ QC = os.path.join(ROOT, "data", "processed", "qc"); FIG = os.path.join(ROOT, "do
 os.makedirs(FIG, exist_ok=True)
 COL = {"s1_2023_24": "#2B6CB0", "tinixai_2025_26": "#DD6B20", "ours_2026_11": "#2F855A",
        "hcm_crawl_2022_23": "#805AD5", "kaggle_2024_undated": "#718096"}
-LAB = {"s1_2023_24": "s1 (2023–04/2024)", "tinixai_2025_26": "tinixai (06/2025–03/2026)", "ours_2026_11": "Dữ liệu tự crawl (10–11/2026)",
-       "hcm_crawl_2022_23": "crawl_data (HCM 2022–23)", "kaggle_2024_undated": "Kaggle 2024 (không rõ tháng)"}
+LAB = {"s1_2023_24": "s1 (2023–04/2024)", "tinixai_2025_26": "tinixai (06/2025–03/2026)", "ours_2026_11": "Our own crawl (10–11/2026)",
+       "hcm_crawl_2022_23": "crawl_data (HCM 2022–23)", "kaggle_2024_undated": "Kaggle 2024 (month unknown)"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False, "font.size": 9})
 
 fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=False)
@@ -29,17 +29,17 @@ for ax, (slug, title) in zip(axes, [("hanoi", "Hà Nội"), ("hcm", "TP. Hồ Ch
         ax.plot(x, g.index_pct_vs_ref, "-o", color=COL[w], ms=3.5, lw=1.8, label=LAB[w])
     ax.axhline(0, color="#999", lw=.8, ls=":")
     ax.set_title(f"{title}", loc="left", fontweight="bold")
-    ax.set_ylabel("Giá/m² so với 06/2025 (%), cùng khu vực – diện tích – vị trí")
+    ax.set_ylabel("Price/m² vs 06/2025 (%), same district – area – position")
     ax.grid(axis="y", alpha=.25)
     ax.axvspan(pd.Timestamp("2024-05-01"), pd.Timestamp("2025-05-31"), color="#EEE", alpha=.8, lw=0)
     ax.axvspan(pd.Timestamp("2026-04-01"), pd.Timestamp("2026-09-30"), color="#EEE", alpha=.8, lw=0)
-    ax.text(pd.Timestamp("2024-11-15"), ax.get_ylim()[0] * .92 if ax.get_ylim()[0] < 0 else 0, "chưa có\ndữ liệu", ha="center", fontsize=8, color="#777")
-    ax.text(pd.Timestamp("2026-07-01"), ax.get_ylim()[0] * .92 if ax.get_ylim()[0] < 0 else 0, "chưa có\ndữ liệu", ha="center", fontsize=8, color="#777")
+    ax.text(pd.Timestamp("2024-11-15"), ax.get_ylim()[0] * .92 if ax.get_ylim()[0] < 0 else 0, "no data\nyet", ha="center", fontsize=8, color="#777")
+    ax.text(pd.Timestamp("2026-07-01"), ax.get_ylim()[0] * .92 if ax.get_ylim()[0] < 0 else 0, "no data\nyet", ha="center", fontsize=8, color="#777")
 axes[0].legend(frameon=False, fontsize=8, loc="upper left")
 axes[1].legend(*[[h for h, l in zip(*axes[1].get_legend_handles_labels()) if "crawl_data" in l],
                  [l for l in axes[1].get_legend_handles_labels()[1] if "crawl_data" in l]], frameon=False, fontsize=8, loc="lower right")
-fig.suptitle("Chỉ số giá theo tháng sau khi kiểm soát khu vực, diện tích, vị trí (vùng mờ = khoảng tin cậy 95% xấp xỉ).\n"
-             "Chỉ so sánh đáng tin trong CÙNG một màu (cùng nguồn); bước nhảy giữa các màu lẫn khác biệt nguồn.", fontsize=9.5, y=1.02)
+fig.suptitle("Monthly price index after controlling for district, area and position (shaded band = approx. 95% confidence interval).\n"
+             "Only comparisons within the SAME colour (same source) are reliable; jumps between colours mix in source differences.", fontsize=9.5, y=1.02)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "time_index.png"), dpi=170, bbox_inches="tight"); plt.close(fig)
 
 # raw median vs adjusted within tinixai
@@ -49,11 +49,11 @@ for ax, (slug, city) in zip(axes, [("hanoi", "Hà Nội"), ("hcm", "Hồ Chí Mi
     d = pd.read_csv(os.path.join(QC, f"time_index_{slug}.csv")); d = d[d.window == "tinixai_2025_26"]
     r = raw[(raw.city == city) & raw.period.isin(d.period)].set_index("period").loc[d.period]
     x = pd.to_datetime(d.period + "-01")
-    ax.plot(x, (r.raw_median_mil.values / r.raw_median_mil.values[0] - 1) * 100, "-s", color="#718096", lw=1.6, ms=4, label="Trung vị thô (chưa kiểm soát)")
-    ax.plot(x, d.index_pct_vs_ref.values, "-o", color="#DD6B20", lw=2, ms=4, label="Chỉ số đã kiểm soát khu vực/diện tích/vị trí")
+    ax.plot(x, (r.raw_median_mil.values / r.raw_median_mil.values[0] - 1) * 100, "-s", color="#718096", lw=1.6, ms=4, label="Raw median (uncontrolled)")
+    ax.plot(x, d.index_pct_vs_ref.values, "-o", color="#DD6B20", lw=2, ms=4, label="Index controlled for district/area/position")
     ax.axhline(0, color="#999", lw=.8, ls=":"); ax.set_title(city, loc="left", fontweight="bold"); ax.grid(axis="y", alpha=.25)
-    ax.set_ylabel("% so với 06/2025")
+    ax.set_ylabel("% vs 06/2025")
 axes[0].legend(frameon=False, fontsize=8)
-fig.suptitle("tinixai: trung vị thô bị cơ cấu tin đăng làm lệch; chỉ số đã kiểm soát mới phản ánh giá", fontsize=10, y=1.03)
+fig.suptitle("tinixai: the raw median is distorted by listing composition; only the controlled index reflects prices", fontsize=10, y=1.03)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "time_raw_vs_adjusted.png"), dpi=170, bbox_inches="tight"); plt.close(fig)
 print(raw[raw.period.str.startswith("202")].assign(p=lambda x: x.period).query("p>='2025-06' and p<='2026-03'").pivot(index="period", columns="city", values="raw_median_mil").round(1).to_string())

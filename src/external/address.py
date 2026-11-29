@@ -1,6 +1,6 @@
 """Address harmonisation between OLD (63 provinces, district + ward) and NEW (34 provinces, ward only) formats.
 
-Background (Nghị quyết 202/2025/QH15, effective 12/06/2025; 2-level government from 01/07/2025):
+Background (Resolution 202/2025/QH15, effective 12/06/2025; 2-level government from 01/07/2025):
     * 63 provinces were merged into 34;
     * the district level was abolished;
     * wards/communes were merged (many-to-one, but a few old wards were split).
@@ -24,7 +24,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-# new province -> list of old provinces merged into it (Nghị quyết 202/2025/QH15)
+# new province -> list of old provinces merged into it (Resolution 202/2025/QH15)
 NEW_TO_OLD = {
     # unchanged (11)
     "Hà Nội": ["Hà Nội"], "Huế": ["Thừa Thiên Huế"], "Lai Châu": ["Lai Châu"], "Điện Biên": ["Điện Biên"],

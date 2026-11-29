@@ -30,7 +30,7 @@ from src.model.run_compare import kind_of  # noqa: E402
 
 LOGF = None
 SEG_FIXED = (3e9, 10e9)
-SEG_NAMES = ["thấp", "trung bình", "cao"]
+SEG_NAMES = ["low", "mid", "high"]
 
 
 def log(*s):
@@ -386,18 +386,18 @@ def predict_any(model, mdl, Xva, cat_idx):
 
 def feature_groups(cols):
     g = {
-        "Vị trí chi tiết (TE quận/phường | district_old, ward)": [c for c in cols if c.startswith("te_") or c in ("district_old", "ward")],
-        "Tỉnh + loại đơn vị": [c for c in cols if c in ("province", "ward_type")],
-        "Diện tích & kích thước": [c for c in cols if c in ("log_area", "usable_area_m2", "width_m", "length_m", "ratio_usable_land") or c in ("usable_area_m2_na", "width_m_na", "length_m_na")],
-        "Loại nhà": [c for c in cols if c == "property_type"],
-        "Số tầng/phòng/WC": [c for c in cols if c.startswith(("num_floors", "num_bedrooms", "num_toilets"))],
-        "Đường trước nhà": [c for c in cols if c.startswith("road_width")],
-        "Pháp lý": [c for c in cols if c.startswith("legal")],
-        "Hướng & nội thất": [c for c in cols if c in ("direction", "furnishing_status")],
-        "Nguồn (source)": [c for c in cols if c == "source"],
-        "Thu nhập cho thuê": [c for c in cols if c.startswith("rental_income")],
-        "Cờ từ mô tả (txt_*)": [c for c in cols if c.startswith("txt_")],
-        "Ô cấu trúc (has_*, hẻm xe hơi…)": [c for c in cols if c.startswith(("has_", "alley_", "shape_", "planning_", "no_completion", "dilapidated", "land_not", "other_condition"))],
+        "Detailed location (TE district / ward)": [c for c in cols if c.startswith("te_") or c in ("district_old", "ward")],
+        "Province + ward type": [c for c in cols if c in ("province", "ward_type")],
+        "Area & dimensions": [c for c in cols if c in ("log_area", "usable_area_m2", "width_m", "length_m", "ratio_usable_land") or c in ("usable_area_m2_na", "width_m_na", "length_m_na")],
+        "Property type": [c for c in cols if c == "property_type"],
+        "Floors / bedrooms / toilets": [c for c in cols if c.startswith(("num_floors", "num_bedrooms", "num_toilets"))],
+        "Road width": [c for c in cols if c.startswith("road_width")],
+        "Legal status": [c for c in cols if c.startswith("legal")],
+        "Orientation & furnishing": [c for c in cols if c in ("direction", "furnishing_status")],
+        "Source": [c for c in cols if c == "source"],
+        "Rental income": [c for c in cols if c.startswith("rental_income")],
+        "Flags from the text (txt_*)": [c for c in cols if c.startswith("txt_")],
+        "Tick-boxes (has_*, alley access…)": [c for c in cols if c.startswith(("has_", "alley_", "shape_", "planning_", "no_completion", "dilapidated", "land_not", "other_condition"))],
     }
     return {k: v for k, v in g.items() if v}
 

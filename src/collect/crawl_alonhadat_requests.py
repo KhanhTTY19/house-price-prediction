@@ -1,4 +1,4 @@
-﻿"""Nối tin bán nhà Alonhadat vào CSV bằng requests và BeautifulSoup."""
+"""Append Alonhadat house-for-sale listings to a CSV using requests and BeautifulSoup."""
 import argparse
 import csv
 import re
@@ -35,16 +35,16 @@ class PageLoader:
             self.last_request = time.monotonic()
 
         if not site_url(response.url):
-            raise ValueError(f"URL chuyển hướng ra ngoài Alonhadat: {response.url}")
+            raise ValueError(f"URL redirected outside Alonhadat: {response.url}")
         path = urlsplit(response.url).path.rstrip("/")
         if response.status_code in {401, 403, 429, 503} or path in {
             "/xac-thuc-nguoi-dung.html", "/vui-long-thu-lai.html"
         }:
-            raise ValueError(f"Alonhadat yêu cầu xác thực hoặc giới hạn truy cập (HTTP {response.status_code}): {url}")
+            raise ValueError(f"Alonhadat requires verification or is limiting access (HTTP {response.status_code}): {url}")
         response.raise_for_status()
 
-        # Để BeautifulSoup xác định mã hóa từ HTML thay vì mặc định
-        # ISO-8859-1 của requests khi Content-Type không có charset.
+        # Let BeautifulSoup detect the encoding from the HTML instead of the
+        # requests default ISO-8859-1 when Content-Type has no charset.
         charset = re.search(r"charset\s*=\s*([^;\s]+)", response.headers.get("Content-Type", ""), re.I)
         soup = BeautifulSoup(
             response.content, "html.parser",
@@ -56,7 +56,7 @@ class PageLoader:
             r"|access denied|too many requests|xác thực người dùng|xác minh không phải robot",
             title, re.I,
         ) or "truy cập quá nhiều" in soup.get_text(" ", strip=True).casefold():
-            raise ValueError(f"Alonhadat trả về trang xác thực hoặc giới hạn truy cập: {url}")
+            raise ValueError(f"Alonhadat returned a verification or access-limit page: {url}")
         return str(soup), response.url
 
 
@@ -64,11 +64,11 @@ def known_ids(path):
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source, strict=True)
         if reader.fieldnames != COLUMNS:
-            raise ValueError(f"Header CSV không khớp 22 cột Alonhadat: {path}")
+            raise ValueError(f"CSV header does not match the 22 Alonhadat columns: {path}")
         ids = set()
         for row in reader:
             if None in row or any(value is None for value in row.values()):
-                raise ValueError(f"Dòng CSV thiếu hoặc thừa cột gần dòng {reader.line_num}: {path}")
+                raise ValueError(f"CSV row with missing or extra columns near line {reader.line_num}: {path}")
             ids.update(key for key in (row["ma_tin"].strip(), detail_id(row["url"])) if key)
         return ids
 
@@ -88,8 +88,8 @@ def crawl(args, loader, first, seen):
             visited.add(final_url)
             links, first = parse_listing(html, final_url, page + 1)
             if not links:
-                raise ValueError(f"Không tìm thấy liên kết tin trong HTML của trang {page}: {final_url}")
-            print(f"Trang {page}: {len(links)} liên kết", flush=True)
+                raise ValueError(f"No listing links found in the HTML of page {page}: {final_url}")
+            print(f"Page {page}: {len(links)} links", flush=True)
         for url in links:
             listing_id = detail_id(url)
             if listing_id in seen:
@@ -99,17 +99,17 @@ def crawl(args, loader, first, seen):
             except requests.HTTPError as error:
                 if error.response.status_code not in {404, 410}:
                     raise
-                print(f"Tin đã gỡ (HTTP {error.response.status_code}): {url}", flush=True)
+                print(f"Listing removed (HTTP {error.response.status_code}): {url}", flush=True)
                 seen.add(listing_id)
                 continue
             if detail_id(final_url) != listing_id:
-                raise ValueError(f"URL chi tiết chuyển sang trang khác: {url} → {final_url}")
+                raise ValueError(f"Detail URL redirected to another page: {url} → {final_url}")
             record = parse_detail(html, final_url)
             if record is not None:
                 required = ("tieu_de", "ngay_dang", "mo_ta", "gia", "dien_tich", "dia_chi")
                 missing = [field for field in required if not record[field]]
                 if missing:
-                    raise ValueError(f"HTML thiếu trường {', '.join(missing)}: {url}")
+                    raise ValueError(f"HTML is missing fields {', '.join(missing)}: {url}")
             seen.add(listing_id)
             if record is not None:
                 yield record
@@ -121,17 +121,17 @@ def main():
     source.add_argument("--list-url", default=f"{HOME}/can-ban-nha")
     source.add_argument("--detail-url")
     parser.add_argument("--pages", type=int, default=5)
-    parser.add_argument("--max-items", type=int, default=50, help="Số tin mới tối đa mỗi lần chạy")
-    parser.add_argument("--delay", type=float, default=20, help="Số giây nghỉ giữa các yêu cầu")
+    parser.add_argument("--max-items", type=int, default=50, help="Maximum number of new listings per run")
+    parser.add_argument("--delay", type=float, default=20, help="Seconds to wait between requests")
     parser.add_argument("--out", type=Path, default=PROJECT_ROOT / "data" / "raw" / "alonhadat_raw.csv")
-    parser.add_argument("--dry-run", action="store_true", help="Kiểm tra HTML và trùng mã, không ghi CSV")
+    parser.add_argument("--dry-run", action="store_true", help="Check the HTML and duplicate IDs without writing the CSV")
     args = parser.parse_args()
 
     first = site_url(args.detail_url or args.list_url)
     if not first or (args.detail_url and not detail_id(first)):
-        parser.error("Cần URL Alonhadat hợp lệ; URL chi tiết phải kết thúc bằng -MA_TIN.html")
+        parser.error("A valid Alonhadat URL is required; a detail URL must end in -LISTING_ID.html")
     if args.pages < 1 or args.max_items < 1 or not 1 <= args.delay < float("inf"):
-        parser.error("pages và max-items phải dương; delay từ 1 giây")
+        parser.error("pages and max-items must be positive; delay at least 1 second")
 
     path = args.out.resolve()
     count = 0
@@ -142,16 +142,16 @@ def main():
                 seen = known_ids(path) if path.exists() and path.stat().st_size else set()
                 for record in crawl(args, loader, first, seen):
                     count += 1
-                    print(f"[Kiểm tra] {record['ma_tin']} | {record['gia']} | {record['dien_tich']}", flush=True)
+                    print(f"[Dry run] {record['ma_tin']} | {record['gia']} | {record['dien_tich']}", flush=True)
                     if count >= args.max_items:
                         break
             else:
                 count = append_records(path, args, loader, first)
     except (OSError, ValueError, csv.Error, requests.RequestException) as error:
-        raise SystemExit(f"Dừng crawler: {error}") from None
+        raise SystemExit(f"Crawler stopped: {error}") from None
     except KeyboardInterrupt:
-        raise SystemExit("Đã dừng crawler. Các dòng đã ghi được giữ lại.") from None
-    print(f"{'Số tin mới tìm thấy' if args.dry_run else 'Số tin mới đã thêm'}: {count}")
+        raise SystemExit("Crawler interrupted. Rows already written are kept.") from None
+    print(f"{'New listings found' if args.dry_run else 'New listings added'}: {count}")
 
 
 def append_records(path, args, loader, first):
@@ -160,7 +160,7 @@ def append_records(path, args, loader, first):
     try:
         lock.touch(exist_ok=False)
     except FileExistsError:
-        raise ValueError(f"CSV đang có khóa {lock}. Chỉ xóa khóa nếu crawler đã dừng.") from None
+        raise ValueError(f"CSV is locked by {lock}. Only remove the lock if the crawler has stopped.") from None
     try:
         has_data = path.exists() and path.stat().st_size > 0
         seen = known_ids(path) if has_data else set()

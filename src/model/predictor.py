@@ -38,7 +38,7 @@ from src.model.text_model import TextFeature, prepare  # noqa: E402
 BUNDLE = os.path.join(PROC, "predictor_bundle.joblib")
 MODELS = os.path.join(PROC, "model_final_r3.joblib")
 SEG = (3e9, 10e9)
-SEG_NAMES = ["thấp", "trung bình", "cao"]
+SEG_NAMES = ["low", "mid", "high"]
 LEGAL_LEVEL = {"Sổ hồng/ Sổ đỏ": 3, "Giấy tờ hợp lệ": 2, "Đang chờ sổ": 2, "Sổ chung / công chứng vi bằng": 1,
                "Giấy tờ viết tay": 1, "Không có sổ": 0}
 FRONT = {"Nhà mặt phố, mặt tiền": "mt", "Nhà ngõ, hẻm": "hem"}
@@ -166,7 +166,9 @@ class Predictor:
         nat = r[NATIVE_CATS].astype("string").fillna("NA").astype(str)
         fb = FeatureBuilder(X, keys, nat, np.zeros(len(r)), np.arange(len(r)), [], te_levels=self.b["cfg"]["te_levels"],
                             te_smooth=self.b["cfg"]["te_smooth"])
-        return fb.te_apply(self.b["te_tables"], np.arange(len(r))), nat
+        te = fb.te_apply(self.b["te_tables"], np.arange(len(r)))
+        te.index = r.index
+        return te, nat
 
     def _text(self, r):
         t = prepare(r)
@@ -332,9 +334,9 @@ def main():
         ])
         out = P.predict(ex)
         for i, o in out.iterrows():
-            print(f"\n{ex.loc[i, 'title']}\n  giá {o.pred_price_vnd/1e9:.2f} tỷ (80 %: {o.lo80_vnd/1e9:.2f}-{o.hi80_vnd/1e9:.2f}), "
-                  f"{o.pred_ppm2_vnd/1e6:.0f} tr/m², phân khúc {o.segment}, tọa độ mức {o.geo_level}, {o.ext_street_n:.0f} tin ngoài cùng đường")
-            print(o.similar.to_string(index=False)[:600] if len(o.similar) else "  (không có tin tương tự)")
+            print(f"\n{ex.loc[i, 'title']}\n  price {o.pred_price_vnd/1e9:.2f} bn VND (80 %: {o.lo80_vnd/1e9:.2f}-{o.hi80_vnd/1e9:.2f}), "
+                  f"{o.pred_ppm2_vnd/1e6:.0f} M VND/m², segment {o.segment}, coordinate level {o.geo_level}, {o.ext_street_n:.0f} external listings on the street")
+            print(o.similar.to_string(index=False)[:600] if len(o.similar) else "  (no similar listing)")
 
 
 if __name__ == "__main__":

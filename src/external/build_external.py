@@ -8,7 +8,7 @@ Unified columns
     frontage_m, road_width_m
 
 Run:  python src/external/build_external.py
-Every rule below is documented in docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md (section 4).
+Every rule below is documented in docs/external_data_and_time.md (section 4).
 """
 import glob
 import os
@@ -186,7 +186,7 @@ def load_kaggle2024():
 
 # --------------------------------------------------------------------------- crawl_data.csv (HCM 2022-23)
 def parse_mixed_price(v):
-    """crawl_data 'Price' mixes units: 5.8 (tỷ), 2950 (triệu), 680000000 (VND), 'TT' (thỏa thuận)."""
+    """crawl_data 'Price' mixes units: 5.8 (tỷ = billion), 2950 (triệu = million), 680000000 (VND), 'TT' (thỏa thuận = negotiable)."""
     try:
         x = float(v)
     except (TypeError, ValueError):

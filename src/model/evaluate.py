@@ -27,7 +27,7 @@ def price_deciles(y_log, k=10):
 
 def province_group(s):
     s = pd.Series(np.asarray(s))
-    return np.where(s.isin(["Hồ Chí Minh", "Hà Nội", "Đà Nẵng"]), s, "Tỉnh khác")
+    return np.where(s.isin(["Hồ Chí Minh", "Hà Nội", "Đà Nẵng"]), s, "Other provinces")
 
 
 def breakdown(y_log, p_log, labels, name):

@@ -1,4 +1,4 @@
-"""Thu thập tin bán nhà công khai từ Alonhadat bằng Chrome/Selenium."""
+"""Collect public house-for-sale listings from Alonhadat with Chrome/Selenium."""
 import argparse
 import csv
 import re
@@ -36,7 +36,7 @@ SUMMARY = re.compile(r"(?<!\w)(Giá|Diện tích|Địa chỉ tài sản)\s*:\s*
 
 
 def split_description(text):
-    """Tách khối tóm tắt cuối mô tả, kể cả các nhãn nằm cùng dòng."""
+    """Split off the summary block at the end of the description, including labels on the same line."""
     result = dict.fromkeys(["gia", "dien_tich", "dia_chi", "dia_chi_cu"], "")
     result["mo_ta"] = text
     matches = list(SUMMARY.finditer(text))
@@ -140,7 +140,7 @@ def parse_detail(html, url, fetched_at=None):
     intro = marker(soup, "Thông tin chi tiết")
     other = marker(soup, "Các thông tin khác")
     if not all((title, intro, other)):
-        raise ValueError("Thiếu tiêu đề hoặc mục thông tin trên trang chi tiết")
+        raise ValueError("Missing title or information section on the detail page")
 
     table = next(
         (t for t in other.find_all_next("table")
@@ -149,7 +149,7 @@ def parse_detail(html, url, fetched_at=None):
         None,
     )
     if table is None:
-        raise ValueError("Không tìm thấy bảng có trường Mã tin")
+        raise ValueError("No table with a 'Mã tin' (listing ID) field found")
 
     listing_type = ""
     record = dict.fromkeys(COLUMNS, "")
@@ -169,7 +169,7 @@ def parse_detail(html, url, fetched_at=None):
 
     record["ma_tin"] = record["ma_tin"] or detail_id(url)
     if detail_id(url) and record["ma_tin"] != detail_id(url):
-        raise ValueError("Mã tin trong bảng khác mã trên URL")
+        raise ValueError("Listing ID in the table differs from the ID in the URL")
 
     before = text_lines(title, intro)
     date = re.search(r"Ngày đăng\s*:\s*([^\n]+)", "\n".join(before), re.I)
@@ -226,7 +226,7 @@ def main():
     parser.add_argument("--exclude-csv", action="append", default=None,
                         help="CSV containing previously crawled IDs; may be repeated")
     parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--resume", action="store_true", help="Nối CSV, bỏ qua mã tin đã lưu")
+    parser.add_argument("--resume", action="store_true", help="Append to the CSV, skipping listing IDs already saved")
     parser.add_argument("--retries", type=int, default=0)
     parser.add_argument("--verification-wait", type=int, default=1800)
     parser.add_argument("--profile-dir", default=PROJECT_ROOT / ".runtime" / "alonhadat-chrome")
@@ -235,9 +235,9 @@ def main():
     start_match = re.search(r"/trang-(\d+)/?$", urlsplit(first or "").path)
     start_page = int(start_match[1]) if start_match else 1
     if args.retries < 0 or not first or args.pages < 1 or args.max_items < 1 or not 1 <= args.delay < float("inf"):
-        parser.error("URL phải thuộc Alonhadat. pages và max-items phải dương, delay từ 1 giây.")
+        parser.error("URL must belong to Alonhadat. pages and max-items must be positive, delay at least 1 second.")
     if args.detail_url and not detail_id(first):
-        parser.error("--detail-url cần URL tin kết thúc bằng -MA_TIN.html")
+        parser.error("--detail-url needs a listing URL ending in -LISTING_ID.html")
 
     output_path = Path(args.out)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -245,14 +245,14 @@ def main():
     existing = 0
     if output_path.exists():
         if not args.resume:
-            parser.error("File đã tồn tại. Dùng --resume hoặc tên --out mới.")
+            parser.error("File already exists. Use --resume or a new --out name.")
         with output_path.open(encoding="utf-8-sig", newline="") as saved:
             reader = csv.DictReader(saved)
             if reader.fieldnames != COLUMNS:
-                parser.error("CSV khác bộ cột hiện tại. Dùng --out với tên mới.")
+                parser.error("CSV columns differ from the current column set. Use --out with a new name.")
             for row in reader:
                 if not row.get("ma_tin") or not row.get("url") or None in row or any(v is None for v in row.values()):
-                    parser.error("CSV có dòng không hợp lệ. Kiểm tra trước khi chạy tiếp.")
+                    parser.error("CSV contains an invalid row. Check it before continuing.")
                 saved_ids.add(row["ma_tin"])
                 existing += 1
     excluded_ids = set()
@@ -274,7 +274,7 @@ def main():
     saved_ids.update(excluded_ids)
     print(f"Skipping {len(saved_ids)} previously saved IDs; output: {output_path}", flush=True)
     if existing >= args.max_items:
-        print(f"CSV đã có {existing} tin, đạt --max-items.")
+        print(f"CSV already has {existing} listings; --max-items reached.")
         return
 
     options = webdriver.ChromeOptions()
@@ -344,7 +344,7 @@ def main():
             except WebDriverException:
                 if attempt == args.retries:
                     raise
-                print(f"Thử lại {attempt + 1}/{args.retries}: {url}")
+                print(f"Retry {attempt + 1}/{args.retries}: {url}")
                 time.sleep(max(60, args.delay * 2 ** (attempt + 1)))
 
     try:
@@ -363,9 +363,9 @@ def main():
                         break
                     page_html, _ = load(pending, False)
                     links, pending = parse_listing(page_html, driver.current_url, start_page + page)
-                    print(f"Trang {start_page + page - 1}: {len(links)} URL, đã lưu {count} tin")
+                    print(f"Page {start_page + page - 1}: {len(links)} URLs, {count} listings saved")
                     if not links:
-                        raise SystemExit("Không thấy URL chi tiết trên trang danh sách.")
+                        raise SystemExit("No detail URLs found on the listing page.")
                 for url in links:
                     listing_id = detail_id(url)
                     if listing_id in seen_ids:
@@ -376,9 +376,9 @@ def main():
                     except (ValueError, WebDriverException) as error:
                         failed += 1
                         consecutive_failed += 1
-                        print(f"Bỏ qua {url}: {str(error).splitlines()[0]}")
+                        print(f"Skipping {url}: {str(error).splitlines()[0]}")
                         if consecutive_failed >= 10:
-                            raise SystemExit("10 tin liên tiếp lỗi. Dừng để kiểm tra; dùng --resume để chạy tiếp.")
+                            raise SystemExit("10 consecutive listings failed. Stopping for inspection; use --resume to continue.")
                         continue
                     consecutive_failed = 0
                     if record is None:
@@ -393,18 +393,18 @@ def main():
                 if count >= args.max_items:
                     break
                 if not args.detail_url and not pending and page < args.pages:
-                    print("Không tìm thấy liên kết sang trang tiếp theo.")
+                    print("No link to the next page found.")
                     break
     except KeyboardInterrupt:
-        print("Đã dừng. Dùng --resume để tiếp tục với CSV đã lưu.")
+        print("Stopped. Use --resume to continue with the saved CSV.")
     except FileExistsError:
-        raise SystemExit(f"File đã tồn tại: {args.out}. Dùng --out với tên khác.")
+        raise SystemExit(f"File already exists: {args.out}. Use --out with a different name.")
     except (ValueError, WebDriverException) as error:
-        raise SystemExit(f"Lỗi tải trang: {str(error).splitlines()[0]}")
+        raise SystemExit(f"Page load error: {str(error).splitlines()[0]}")
     finally:
         driver.quit()
 
-    print(f"Đã lưu {count} tin vào {args.out}. Tin lỗi: {failed}.")
+    print(f"Saved {count} listings to {args.out}. Failed listings: {failed}.")
     if not count:
         raise SystemExit(1)
 

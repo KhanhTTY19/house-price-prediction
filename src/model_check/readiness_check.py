@@ -102,11 +102,11 @@ def run(model, cols, tr, te, seed, quant=None):
 
 SEEDS = [0, 1, 2]
 CONFIGS = {
-    "B0 trung vị giá/m² quận cũ × diện tích": ("base", FEAT_BASE),
-    "R  Ridge (+TE vị trí)": ("ridge", FEAT_BASE),
-    "G0 GBM không TE vị trí (chỉ tỉnh)": ("gbm_noTE", [c for c in FEAT_BASE]),
-    "G1 GBM + TE vị trí": ("gbm", FEAT_BASE),
-    "G2 G1 bỏ cờ từ mô tả (txt_*)": ("gbm", [c for c in FEAT_BASE if c not in TXTCOLS]),
+    "B0 district median price/m² × area": ("base", FEAT_BASE),
+    "R  Ridge (+ location TE)": ("ridge", FEAT_BASE),
+    "G0 GBM without location TE (province only)": ("gbm_noTE", [c for c in FEAT_BASE]),
+    "G1 GBM + location TE": ("gbm", FEAT_BASE),
+    "G2 G1 without text flags (txt_*)": ("gbm", [c for c in FEAT_BASE if c not in TXTCOLS]),
 }
 rows = []; preds = {}
 for name, (model, cols) in CONFIGS.items():
@@ -124,17 +124,17 @@ for name, (model, cols) in CONFIGS.items():
         r = metrics(y, pr); r.update(model=name, seed=s); rows.append(r); preds[(name, s)] = pr
 res = pd.DataFrame(rows)
 summ = res.groupby("model", sort=False)[["medAPE", "within20", "within10", "R2", "bias"]].agg(["mean", "std"]).round(4)
-print("\n=== GroupKFold(5) theo house_group_id, 3 hạt giống (pooled out-of-fold) ==="); print(summ.to_string())
+print("\n=== GroupKFold(5) by house_group_id, 3 seeds (pooled out-of-fold) ==="); print(summ.to_string())
 res.to_csv(os.path.join(ROOT, "data", "processed", "qc", "model_check_results.csv"), index=False)
 
-best = "G1 GBM + TE vị trí"; pb = np.mean([preds[(best, s)] for s in SEEDS], axis=0)
+best = "G1 GBM + location TE"; pb = np.mean([preds[(best, s)] for s in SEEDS], axis=0)
 ape = np.abs(np.exp(pb) - np.exp(y)) / np.exp(y)
 d2 = df.assign(ape=ape, err=pb - y)
-print("\n=== Sai số theo phân khúc (G1, TB 3 seed) ===")
+print("\n=== Error by segment (G1, mean of 3 seeds) ===")
 def seg(col, bins=None, labels=None):
     k = pd.cut(d2[col], bins, labels=labels) if bins is not None else d2[col]
     return d2.groupby(k).agg(n=("ape", "size"), medAPE=("ape", "median"), within20=("ape", lambda s: (s <= .2).mean()), bias=("err", "median")).round(3)
-print(seg("source")); d2["prov_grp"] = np.where(d2.province.eq("Hồ Chí Minh"), "HCM", np.where(d2.province.eq("Hà Nội"), "Hà Nội", "tỉnh khác")); print(seg("prov_grp"))
+print(seg("source")); d2["prov_grp"] = np.where(d2.province.eq("Hồ Chí Minh"), "HCM", np.where(d2.province.eq("Hà Nội"), "Hà Nội", "other provinces")); print(seg("prov_grp"))
 d2["price_ty"] = df.price_vnd / 1e9; print(seg("price_ty", [0, 2, 4, 6, 10, 20, 1000], ["<2", "2-4", "4-6", "6-10", "10-20", ">20"]))
 print(seg("property_type").sort_values("n", ascending=False).head(6))
 
@@ -144,21 +144,21 @@ sz = g.size(); multi = df[df.house_group_id.isin(sz[sz > 1].index)].assign(lp=y[
 def spread(sub):
     gg = sub.groupby("house_group_id").lp.agg(lambda s: s.max() - s.min()); return gg
 cross = multi.groupby("house_group_id").source.nunique(); cs = spread(multi[multi.house_group_id.isin(cross[cross > 1].index)])
-print(f"\n=== Trần nhiễu: cùng một căn nhiều tin ===\nnhóm ≥2 tin: {len(sz[sz>1])}; cùng căn khác nguồn: {len(cs)}; chênh log giá trung vị giữa các tin cùng nhóm = {spread(multi).median():.3f} (≈{(np.exp(spread(multi).median())-1)*100:.1f} %), khác nguồn = {cs.median():.3f}")
+print(f"\n=== Noise ceiling: one house, several listings ===\ngroups with ≥2 listings: {len(sz[sz>1])}; same house across sources: {len(cs)}; median log-price spread inside a group = {spread(multi).median():.3f} (≈{(np.exp(spread(multi).median())-1)*100:.1f} %), khác nguồn = {cs.median():.3f}")
 
 # --- leakage / sanity checks
 sh = []
 fid = folds(df.house_group_id.values, 0); pr = np.zeros(len(df)); yy = np.random.RandomState(0).permutation(y)
 for f in range(5):
     te = np.where(fid == f)[0]; tr = np.where(fid != f)[0]; m = HistGradientBoostingRegressor(max_iter=200, random_state=0).fit(X.iloc[tr][FEAT_BASE], yy[tr]); pr[te] = m.predict(X.iloc[te][FEAT_BASE])
-print("\n=== Kiểm tra tỉnh táo ===\nnhãn xáo trộn → R² log:", round(metrics(yy, pr)["R2"], 3), "(phải ≈ 0)")
+print("\n=== Sanity checks ===\nshuffled labels → R² log:", round(metrics(yy, pr)["R2"], 3), "(must be ≈ 0)")
 kf = KFold(5, shuffle=True, random_state=0); pr = np.zeros(len(df))
 for tr, te in kf.split(df):
     pr[te] = run("gbm", FEAT_BASE, tr, te, 0)
-print("chia ngẫu nhiên theo từng tin (KHÔNG theo nhóm):", {k: round(v, 4) for k, v in metrics(y, pr).items()}, "← so với GroupKFold để thấy mức rò rỉ do một căn nhiều tin")
+print("random split by listing (NOT by group):", {k: round(v, 4) for k, v in metrics(y, pr).items()}, "← compare with GroupKFold to see the leakage through re-posted houses")
 
 # --- learning curve
-print("\n=== Đường cong học (G1): sai số khi dùng 25/50/75/100 % dữ liệu huấn luyện ===")
+print("\n=== Learning curve (G1): error with 25/50/75/100 % of the training data ===")
 fid = folds(df.house_group_id.values, 0); lc = {}
 for frac in [0.25, 0.5, 0.75, 1.0]:
     pr = np.zeros(len(df)); rng = np.random.RandomState(1)
@@ -175,4 +175,4 @@ for f in range(5):
     te = np.where(fid == f)[0]; tr = np.where(fid != f)[0]
     lo[te] = run("gbm", FEAT_BASE, tr, te, 0, quant=0.1); hi[te] = run("gbm", FEAT_BASE, tr, te, 0, quant=0.9)
 cov = ((y >= lo) & (y <= hi)).mean(); wid = np.median(np.exp(hi - lo))
-print(f"\n=== Khoảng dự đoán 80 % (phân vị 10–90): độ phủ thực {cov:.3f} (mục tiêu 0.80); bề rộng trung vị = ×{wid:.2f} (cận trên/cận dưới)")
+print(f"\n=== 80 % prediction interval (quantiles 10–90): actual coverage {cov:.3f} (target 0.80); median width = ×{wid:.2f} (upper / lower)")

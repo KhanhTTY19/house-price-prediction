@@ -19,8 +19,14 @@ BLUE, ORANGE, AQUA, GRAY, INK, MUTED = "#257de0", "#f47230", "#00b894", "#9c9c9c
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRAY, "axes.linewidth": 0.6, "xtick.color": MUTED, "ytick.color": MUTED,
                      "axes.labelcolor": INK, "axes.titlecolor": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "grid.color": "#e6e6e6", "grid.linewidth": 0.5, "figure.dpi": 160})
-NAMES = {"base": "Mốc: trung vị giá/m² quận × DT", "ridge": "Ridge + TE vị trí", "hgb": "HistGradientBoosting", "lgbm": "LightGBM",
-         "xgb": "XGBoost", "cat": "CatBoost (cat gốc)", "cat_te": "CatBoost + TE"}
+NAMES = {"base": "Baseline: district median price/m² × area", "ridge": "Ridge + location TE", "ols": "Linear regression (OLS)", "lasso": "LASSO",
+         "dtree": "Decision tree", "rf": "Random forest", "hgb": "HistGradientBoosting", "lgbm": "LightGBM",
+         "xgb": "XGBoost", "cat": "CatBoost (native categoricals)", "cat_te": "CatBoost + TE"}
+# group names written by run_post.py before the code base was switched to English
+GROUP_EN = {"Vị trí chi tiết (TE quận/phường | district_old, ward)": "Detailed location (TE district / ward)", "Tỉnh + loại đơn vị": "Province + ward type",
+            "Diện tích & kích thước": "Area & dimensions", "Loại nhà": "Property type", "Số tầng/phòng/WC": "Floors / bedrooms / toilets",
+            "Đường trước nhà": "Road width", "Pháp lý": "Legal status", "Hướng & nội thất": "Orientation & furnishing", "Nguồn (source)": "Source",
+            "Thu nhập cho thuê": "Rental income", "Cờ từ mô tả (txt_*)": "Flags from the text (txt_*)", "Ô cấu trúc (has_*, hẻm xe hơi…)": "Tick-boxes (has_*, alley access…)"}
 
 
 def rd(name):
@@ -62,22 +68,22 @@ def fig_compare(res, out):
             ax[0].plot([dflt[m] * 100], [y_], marker="|", color=ORANGE, ms=12, mew=1.6)
     ax[0].set_yticks(yy)
     ax[0].set_yticklabels(labels)
-    ax[0].set_xlabel("median APE trên tập dev, GroupKFold(5), 3 seed (thấp hơn = tốt)")
+    ax[0].set_xlabel("median APE on the dev set, GroupKFold(5), 3 seeds (lower is better)")
     ax[0].set_xlim(0, max(s.m * 100) * 1.25)
     ax[0].grid(axis="x")
     ax[0].set_axisbelow(True)
-    ax[0].set_title("Sai số phần trăm trung vị", loc="left")
+    ax[0].set_title("Median absolute percentage error", loc="left")
     ax[1].barh(yy, s.w * 100, color=cols, height=0.55)
     for y_, v in zip(yy, s.w * 100):
         ax[1].text(v + 0.5, y_, f"{v:.1f}%", va="center", fontsize=8.5, color=INK)
     ax[1].set_yticks(yy)
     ax[1].set_yticklabels([])
     ax[1].set_xlim(0, 100)
-    ax[1].set_xlabel("tỷ lệ tin đoán đúng trong ±20 %")
+    ax[1].set_xlabel("share of listings predicted within ±20 %")
     ax[1].grid(axis="x")
     ax[1].set_axisbelow(True)
-    ax[1].set_title("Đúng ±20 %", loc="left")
-    fig.text(0.01, 0.005, "Thanh = tham số tốt nhất sau random search lồng trong GroupKFold; râu = độ lệch chuẩn 3 seed; vạch cam = tham số đặt tay của giai đoạn thăm dò.",
+    ax[1].set_title("Within ±20 %", loc="left")
+    fig.text(0.01, 0.005, "Bars: best configuration of the nested random search; whiskers: sd over 3 seeds; orange ticks: hand-set parameters of the pilot.",
              fontsize=7.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(out)
@@ -102,10 +108,10 @@ def fig_decile(oof, y, cols, labels, out):
         a_.grid(axis="y")
         a_.set_axisbelow(True)
     ax[0].set_ylabel("median APE (%)")
-    ax[0].set_title("Sai số theo thập phân vị giá (D1 rẻ nhất → D10 đắt nhất)", loc="left")
+    ax[0].set_title("Error by price decile (D1 cheapest, D10 most expensive)", loc="left")
     ax[1].axhline(0, color=INK, lw=0.6)
-    ax[1].set_ylabel("thiên lệch trung vị (%) — dương = đoán cao")
-    ax[1].set_title("Thiên lệch theo thập phân vị", loc="left")
+    ax[1].set_ylabel("median bias (%), positive = over-predicted")
+    ax[1].set_title("Bias by price decile", loc="left")
     ax[1].legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out)
@@ -116,15 +122,15 @@ def fig_coverage(cov, out):
     d = cov[cov.dimension == "decile"]
     fig, ax = plt.subplots(figsize=(7, 3.4))
     x = np.arange(10)
-    for name, col, lab in [("raw", GRAY, "q10/q90 thô"), ("cqr", BLUE, "sau hiệu chuẩn CQR")]:
+    for name, col, lab in [("raw", GRAY, "raw q10/q90"), ("cqr", BLUE, "after CQR calibration")]:
         s = d[d.interval == name].set_index("group").reindex([f"D{i}" for i in range(1, 11)])
         ax.plot(x, s.coverage * 100, marker="o", ms=4, lw=2, color=col, label=lab)
     ax.axhline(80, color=ORANGE, lw=1, ls="--")
-    ax.text(9.5, 80.8, "mục tiêu 80 %", color=ORANGE, fontsize=8, ha="right")
+    ax.text(9.5, 80.8, "nominal 80 %", color=ORANGE, fontsize=8, ha="right")
     ax.set_xticks(x)
     ax.set_xticklabels([f"D{i}" for i in range(1, 11)])
-    ax.set_ylabel("độ phủ khoảng dự đoán 80 % (%)")
-    ax.set_title("Độ phủ khoảng dự đoán theo thập phân vị giá", loc="left")
+    ax.set_ylabel("coverage of the 80 % interval (%)")
+    ax.set_title("Interval coverage by price decile", loc="left")
     ax.legend(frameon=False, fontsize=8)
     ax.grid(axis="y")
     ax.set_axisbelow(True)
@@ -136,8 +142,8 @@ def fig_coverage(cov, out):
 def fig_importance(imp, out):
     g = imp.groupby("group").rmse_increase.agg(["mean", "std"]).sort_values("mean")
     fig, ax = plt.subplots(figsize=(8, 4.2))
-    hbar(ax, list(g.index), g["mean"].values, g["std"].values, fmt="{:.3f}", xlabel="tăng RMSE(log) khi xáo trộn cả nhóm (trung bình 5 fold)")
-    ax.set_title("Nhóm đặc trưng nào quan trọng nhất", loc="left")
+    hbar(ax, [GROUP_EN.get(k, k) for k in g.index], g["mean"].values, g["std"].values, fmt="{:.3f}", xlabel="increase of RMSE(log) when the whole group is permuted (mean of 5 folds)")
+    ax.set_title("Which feature groups matter", loc="left")
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
@@ -146,29 +152,29 @@ def fig_importance(imp, out):
 def fig_improve(imp, out):
     s = imp.groupby("setting").agg(m=("medAPE", "mean"), sd=("medAPE", "std"), step=("step", "first")).sort_values("m", ascending=False)
     fig, ax = plt.subplots(figsize=(8, 0.28 * len(s) + 1.5))
-    hbar(ax, list(s.index), s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE trên dev (%)")
+    hbar(ax, list(s.index), s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE on the dev set (%)")
     ax.set_xlim(min(s.m * 100) * 0.9, max(s.m * 100) * 1.05)
-    ax.set_title("Các bước cải thiện (giai đoạn 4)", loc="left")
+    ax.set_title("Improvement steps (stage 4)", loc="left")
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
 
 
-R2_NAMES = {"ref_stage4": "tham chiếu giai đoạn 4 (TF-IDF)", "w_inv_group": "trọng số 1/n đăng lại", "w_sqrt_inv_group": "trọng số 1/√n đăng lại",
-            "ext_small": "giá ngoài theo đường (5 cột)", "ext_all": "giá ngoài theo đường (đủ cột)", "ext_all_model": "giá ngoài + mô hình chuyển giao",
-            "geo_coords": "tọa độ + khoảng cách trung tâm", "geo_knn": "tọa độ + k láng giềng", "geo_knn_extknn": "tọa độ + láng giềng + láng giềng ngoài",
+R2_NAMES = {"ref_stage4": "reference: stage-4 features (TF-IDF)", "w_inv_group": "re-post weights 1/n", "w_sqrt_inv_group": "re-post weights 1/√n",
+            "ext_small": "external street prices (5 columns)", "ext_all": "external street prices (all columns)", "ext_all_model": "external prices + transfer model",
+            "geo_coords": "coordinates + distance to centre", "geo_knn": "coordinates + k-NN price", "geo_knn_extknn": "coordinates + k-NN + external k-NN",
             "emb_phobert": "PhoBERT (ridge + PCA)", "emb_phobert_nopca": "PhoBERT (ridge)", "emb_e5": "multilingual-e5 (ridge + PCA)",
-            "combo": "gộp giá ngoài + tọa độ", "combo_minus_ext": "gộp, bỏ giá ngoài", "combo_minus_geo": "gộp, bỏ tọa độ",
-            "tuned_combo": "gộp + tinh chỉnh lại", "stage4params_combo": "gộp + tham số giai đoạn 4"}
+            "combo": "external prices + coordinates", "combo_minus_ext": "combination without external prices", "combo_minus_geo": "combination without coordinates",
+            "tuned_combo": "combination, re-tuned", "stage4params_combo": "combination, stage-4 parameters"}
 
 
 def fig_round2(r2, out):
     s = r2[~r2.setting.str.startswith(("final_", "ens_"))].groupby("setting").agg(m=("medAPE", "mean"), sd=("medAPE", "std")).sort_values("m", ascending=False)
     labels = [R2_NAMES.get(k, k) for k in s.index]
     fig, ax = plt.subplots(figsize=(8, 0.28 * len(s) + 1.5))
-    hbar(ax, labels, s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE trên dev (%), XGBoost đơn, 3 seed")
+    hbar(ax, labels, s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE on the dev set (%), single XGBoost, 3 seeds")
     ax.set_xlim(min(s.m * 100) * 0.9, max(s.m * 100) * 1.05)
-    ax.set_title("Vòng 2 - nguồn thông tin mới", loc="left")
+    ax.set_title("Round 2: new information sources", loc="left")
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
@@ -176,20 +182,20 @@ def fig_round2(r2, out):
 
 def main():
     os.makedirs(FIG, exist_ok=True)
-    parts = ["# Kết quả mô hình hóa\n", f"Sinh tự động bởi `src/model/report.py` từ `data/processed/qc/model_*.csv`.\n"]
+    parts = ["# Modelling results\n", f"Generated by `src/model/report.py` from `data/processed/qc/model_*.csv`.\n"]
     res = rd("model_compare_results.csv")
     if res is not None:
         fig_compare(res, os.path.join(FIG, "model_compare.png"))
         s = res[res.variant.isin(["gbest", "fixed", "default", "nested"])].groupby(["model", "variant"]).agg(
             medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), bias=("bias_med_pct", "mean")).reset_index().sort_values("medAPE")
         s["model"] = s.model.map(lambda m: NAMES.get(m, m))
-        parts += ["\n## Giai đoạn 1 - so sánh mô hình (dev, GroupKFold(5), 3 seed)\n", "![](figures/model_compare.png)\n", md(s)]
+        parts += ["\n## Stage 1: model comparison (dev set, GroupKFold(5), 3 seeds)\n", "![](figures/model_compare.png)\n", md(s)]
         v = res[res.variant.str.startswith(("A3", "C1"))].groupby(["model", "variant"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), note=("note", "first")).reset_index()
         if not v.empty:
-            parts += ["\n### Biến thể đặc trưng (A3 chọn cờ trên train, C1 cấp mã hoá vị trí)\n", md(v)]
+            parts += ["\n### Feature variants (A3 flag selection on train, C1 location encoding levels)\n", md(v)]
         sn = res[res.variant.str.startswith("sanity")][["model", "variant", "medAPE", "R2", "note"]]
         if not sn.empty:
-            parts += ["\n### Kiểm tra tỉnh táo\n", md(sn)]
+            parts += ["\n### Sanity checks\n", md(sn)]
     try:
         oof = pd.read_parquet(os.path.join(QC, "model_oof_predictions.parquet"))
     except Exception:
@@ -197,81 +203,81 @@ def main():
     sw = rd("model_weights_sweep.csv")
     if sw is not None:
         a = sw.groupby("alpha")[["medAPE", "within20", "bias_D1", "bias_D10", "medAPE_D1", "medAPE_D10"]].mean().reset_index()
-        parts += ["\n## Giai đoạn 2 - trọng số mẫu hai đầu giá (B1)\n", md(a)]
+        parts += ["\n## Stage 2: sample weights on the price tails (B1)\n", md(a)]
         post = os.path.join(QC, "model_oof_post.parquet")
         if oof is not None and os.path.exists(post):
             oof = oof.merge(pd.read_parquet(post).drop(columns=["y_log"]), on="listing_uid")
             w1 = [c for c in oof.columns if "__w1.0_s0" in c]
             base = [c for c in oof.columns if w1 and c == w1[0].split("__")[0] + "__gbest_s0"]
             if base and w1:
-                fig_decile(oof, oof.y_log.values, [base[0], w1[0]], ["không trọng số", "trọng số α=1"], os.path.join(FIG, "model_bias_by_decile.png"))
+                fig_decile(oof, oof.y_log.values, [base[0], w1[0]], ["no weights", "weights α=1"], os.path.join(FIG, "model_bias_by_decile.png"))
                 parts += ["![](figures/model_bias_by_decile.png)\n"]
     iv = rd("model_intervals.csv")
     if iv is not None:
-        parts += ["\n## Giai đoạn 2 - loss quantile và khoảng dự đoán 80 % (B2)\n", md(iv)]
+        parts += ["\n## Stage 2: quantile loss and 80 % prediction intervals (B2)\n", md(iv)]
         cov = rd("model_intervals_coverage.csv")
         if cov is not None:
             fig_coverage(cov, os.path.join(FIG, "model_interval_coverage.png"))
             parts += ["![](figures/model_interval_coverage.png)\n"]
     sg = rd("model_segments.csv")
     if sg is not None:
-        parts += ["\n## Giai đoạn 3 - phân khúc giá (A2)\n", md(sg[["method", "cuts", "seed", "accuracy", "macro_f1", "f1_low", "f1_mid", "f1_high", "adjacent_acc"]])]
+        parts += ["\n## Stage 3: price segments (A2)\n", md(sg[["method", "cuts", "seed", "accuracy", "macro_f1", "f1_low", "f1_mid", "f1_high", "adjacent_acc"]])]
         cm = rd("model_segments_confusion.csv")
         if cm is not None:
-            parts += ["\nMa trận nhầm lẫn (hàng = thật, cột = dự đoán):\n", md(cm, floatfmt=".0f")]
+            parts += ["\nConfusion matrix (rows = true, columns = predicted):\n", md(cm, floatfmt=".0f")]
     rg = rd("model_regions.csv")
     if rg is not None:
-        parts += ["\n## Giai đoạn 3 - Hà Nội, tỉnh nhỏ, mô hình riêng TP.HCM (B3)\n", md(rg.groupby(["setting", "group"]).agg(n=("n", "first"), medAPE=("medAPE", "mean"), within20=("within20", "mean")).reset_index())]
+        parts += ["\n## Stage 3: Hà Nội, small provinces, a separate Hồ Chí Minh City model (B3)\n", md(rg.groupby(["setting", "group"]).agg(n=("n", "first"), medAPE=("medAPE", "mean"), within20=("within20", "mean")).reset_index())]
     im = rd("model_group_importance.csv")
     if im is not None:
         fig_importance(im, os.path.join(FIG, "model_group_importance.png"))
-        parts += ["\n## Giai đoạn 3 - tầm quan trọng theo nhóm đặc trưng (C3)\n", "![](figures/model_group_importance.png)\n",
+        parts += ["\n## Stage 3: importance by feature group (C3)\n", "![](figures/model_group_importance.png)\n",
                   md(im.groupby("group").rmse_increase.agg(["mean", "std"]).sort_values("mean", ascending=False).reset_index())]
     dr = rd("model_drift_example.csv")
     if dr is not None:
-        parts += ["\n## Giai đoạn 3 - hiệu chỉnh trôi giá (D1), ví dụ căn trung vị 5,85 tỷ\n", md(dr, floatfmt=".3f")]
+        parts += ["\n## Stage 3: drift adjustment (D1), example of a median 5.85 billion VND house\n", md(dr, floatfmt=".3f")]
     ip = rd("model_improve_results.csv")
     if ip is not None:
         fig_improve(ip, os.path.join(FIG, "model_improve.png"))
         s = ip.groupby(["step", "setting"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), note=("note", "first")).reset_index().sort_values("medAPE")
-        parts += ["\n## Giai đoạn 4 - hạ medAPE (ensemble, mã hoá đường, văn bản, target, tinh chỉnh)\n", "![](figures/model_improve.png)\n", md(s)]
+        parts += ["\n## Stage 4: lowering medAPE (ensemble, street encoding, text, target, re-tuning)\n", "![](figures/model_improve.png)\n", md(s)]
         fj = os.path.join(QC, "model_improve_final.json")
         if os.path.exists(fj):
-            parts += ["\nCấu hình cuối:\n```json\n" + open(fj).read() + "\n```\n"]
+            parts += ["\nFinal configuration:\n```json\n" + open(fj).read() + "\n```\n"]
     ho = rd("model_holdout_results.csv")
     if ho is not None:
-        parts += ["\n## Giai đoạn 5 - tập test giữ lại (15 % nhóm căn, chấm một lần)\n", md(ho)]
+        parts += ["\n## Stage 5: held-out test set (15 % of house groups, first scoring)\n", md(ho)]
         hb = rd("model_holdout_breakdown.csv")
         if hb is not None:
-            parts += ["\nPhân rã sai số trên test:\n", md(hb)]
+            parts += ["\nError breakdown on the test set:\n", md(hb)]
         hs = rd("model_holdout_segments.csv")
         if hs is not None:
-            parts += ["\nPhân khúc trên test:\n", md(hs)]
+            parts += ["\nSegments on the test set:\n", md(hs)]
     r2 = rd("model_round2_results.csv")
     if r2 is not None:
         fig_round2(r2, os.path.join(FIG, "model_round2.png"))
         s = r2.groupby(["step", "setting"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), note=("note", "first")).reset_index().sort_values("medAPE")
         s["setting"] = s.setting.map(lambda k: R2_NAMES.get(k, k))
-        parts += ["\n## Vòng 2 - nguồn thông tin mới (giá ngoài theo đường, tọa độ, embedding, trọng số đăng lại)\n",
-                  "Tham chiếu = cấu hình cuối giai đoạn 4 (TF-IDF) với XGBoost đã tinh chỉnh, cùng GroupKFold(5) × 3 seed trên dev. "
-                  "Giá ngoài: tinixai 1,22 triệu tin nhà 06/2025-03/2026 (bảng tra theo tỉnh|quận|đường, không dùng giá của mình). "
-                  "Tọa độ: tâm đường từ Nominatim + OSM Vietnam, fallback tâm phường; láng giềng ngoài: 12,7 nghìn tin TP.HCM có lat/lng.\n",
+        parts += ["\n## Round 2: new information sources (external street prices, coordinates, embeddings, re-post weights)\n",
+                  "Reference = the final stage-4 configuration (TF-IDF) with the tuned XGBoost, same GroupKFold(5) × 3 seeds on the dev set. "
+                  "External prices: tinixai, 1.22 M house listings 06/2025-03/2026 (look-up by province|district|street, never our own prices). "
+                  "Coordinates: street centroids from Nominatim + the OSM Vietnam extract, ward centroid as fallback; external k-NN: 12.7 k Hồ Chí Minh City listings with lat/lng.\n",
                   "![](figures/model_round2.png)\n", md(s)]
         fj = os.path.join(QC, "model_round2_final.json")
         if os.path.exists(fj):
-            parts += ["\nCấu hình cuối vòng 2:\n```json\n" + open(fj).read() + "\n```\n"]
+            parts += ["\nFinal configuration of round 2:\n```json\n" + open(fj).read() + "\n```\n"]
     ho3 = rd("model_holdout_results_r3.csv")
     if ho3 is not None:
-        parts += ["\n## Vòng 2 - tập test giữ lại, **lần chấm thứ hai** (cùng 3 466 tin; lần một ở trên)\n", md(ho3)]
+        parts += ["\n## Round 2: held-out test set, **second scoring** (same 3 466 listings; the first scoring is above)\n", md(ho3)]
         hb = rd("model_holdout_breakdown_r3.csv")
         if hb is not None:
-            parts += ["\nPhân rã sai số trên test (vòng 2):\n", md(hb)]
+            parts += ["\nError breakdown on the test set (round 2):\n", md(hb)]
         hs = rd("model_holdout_segments_r3.csv")
         if hs is not None:
-            parts += ["\nPhân khúc trên test (vòng 2):\n", md(hs)]
+            parts += ["\nSegments on the test set (round 2):\n", md(hs)]
         cd = os.path.join(QC, "model_holdout_interval_by_decile_r3.csv")
         if os.path.exists(cd):
-            parts += ["\nĐộ phủ khoảng 80 % theo thập phân vị giá (vòng 2):\n", md(pd.read_csv(cd), floatfmt=".3f")]
+            parts += ["\nCoverage of the 80 % interval by price decile (round 2):\n", md(pd.read_csv(cd), floatfmt=".3f")]
     with open(os.path.join(ROOT, "docs", "model_results.md"), "w") as fh:
         fh.write("\n".join(parts))
     print("wrote docs/model_results.md and figures")

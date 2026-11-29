@@ -33,7 +33,7 @@ from src.model.text_model import prepare  # noqa: E402
 
 LOGF = None
 SEG_FIXED = (3e9, 10e9)
-SEG_NAMES = ["thấp", "trung bình", "cao"]
+SEG_NAMES = ["low", "mid", "high"]
 
 
 def log(*s):

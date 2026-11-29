@@ -77,7 +77,7 @@ if __name__ == "__main__":
     a["posted_date"] = pd.to_datetime(a.posted_date)
     # period label: month for dated windows; kaggle_2024 undated stays one block labelled by source
     a["period"] = a.posted_date.dt.to_period("M").astype("string")
-    a.loc[a.window == "kaggle_2024_undated", "period"] = "2024 (Kaggle, không rõ tháng)"
+    a.loc[a.window == "kaggle_2024_undated", "period"] = "2024 (Kaggle, month unknown)"
     a = a[~((a.window == "ours_2026_11") & (a.posted_date < "2026-10-01"))]  # 43+156 old tail posts of our crawl
     summary = {}
     for city in ["Hà Nội", "Hồ Chí Minh"]:

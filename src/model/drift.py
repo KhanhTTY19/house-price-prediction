@@ -3,7 +3,7 @@
 The model is trained on listings from Oct-Nov 2026. The hedonic index estimated on the external `tinixai`
 source (time_forward_test.py, "train trend") gives a monthly log-price slope per city. Applying it is an
 extrapolation; it removes the systematic bias a static model has when the market moves, it does not make
-individual predictions sharper (see docs/tai_lieu_du_lieu_ngoai_va_thoi_gian.md, section 6.2).
+individual predictions sharper (see docs/external_data_and_time.md, section 6.2).
 """
 import os
 import re

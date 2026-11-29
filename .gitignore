@@ -32,3 +32,11 @@ __pycache__/
 # --- OSM extract and text embeddings (rebuilt by osm_streets.py / embed_text.py) ---
 /data/external/osm/
 /data/processed/text_emb_*
+
+# --- internal reading notes (Vietnamese), not part of the deliverable ---
+/docs/giai_thich_day_du.md
+
+# --- fitted model files for the demo (rebuilt by run_holdout.py, predictor.py --build, tables/external_model.py) ---
+/data/processed/predictor_bundle.joblib
+/data/processed/ext_model.txt
+/data/processed/ext_model_refit.csv

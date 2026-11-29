@@ -78,7 +78,7 @@ if __name__ == "__main__":
         p0 = fit_predict(tr, te)
         p1 = fit_predict(tr, te, offset_tr=trend(tr.period), offset_te=trend(te.period))
         p2 = fit_predict(tr, te, offset_tr=tr.period.map(true_map).values.astype(float), offset_te=te.period.map(true_map).values.astype(float))
-        for name, p in [("S0 không dùng thời gian", p0), ("S1 xu hướng ngoại suy từ train", p1), ("S2 chỉ số thật (oracle)", p2)]:
+        for name, p in [("S0 no time information", p0), ("S1 trend extrapolated from train", p1), ("S2 true index (oracle)", p2)]:
             r = metrics(te.ppm2_vnd.values, p); r.update(city=city, model=name, month="all test", n_test=len(te)); rows.append(r)
             for m_ in test_m:
                 k = (te.period == m_).values
@@ -88,7 +88,7 @@ if __name__ == "__main__":
         ours = a[(a.window == "ours_2026_11") & (a.province_new == city) & (a.posted_date >= "2026-10-01") & a.district_key.notna()]
         full = c.sample(min(len(c), 300_000), random_state=1)
         pr = fit_predict(full, ours)
-        r = metrics(ours.ppm2_vnd.values, pr); r.update(city=city, model="S0 tinixai -> our crawl 2026-11 (nguồn+thời gian)", month="2026-10/11", n_test=len(ours)); rows.append(r)
+        r = metrics(ours.ppm2_vnd.values, pr); r.update(city=city, model="S0 tinixai -> our crawl 2026-11 (source+time)", month="2026-10/11", n_test=len(ours)); rows.append(r)
     res = pd.DataFrame(rows)
     res.to_csv(os.path.join(QC, "time_forward_test.csv"), index=False, encoding="utf-8-sig")
     pd.set_option("display.width", 220)
