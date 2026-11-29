@@ -90,7 +90,7 @@ def main():
     groups = d.house_group_id.values
     n, K = len(d), 5
     X, keys, native, txt = base_table(d)
-    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=load_ext(d), geo=load_geo(d), emb={}, posted=d.posted_date.values)
+    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=load_ext(d), geo=load_geo(d))
     fid = group_folds(groups, K, a.seed)
     o_tr = {f: np.where(fid != f)[0] for f in range(K)}
     o_va = {f: np.where(fid == f)[0] for f in range(K)}

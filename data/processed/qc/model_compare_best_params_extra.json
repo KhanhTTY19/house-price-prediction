@@ -1,0 +1,118 @@
+{
+ "ols": {
+  "global_best": {
+   "fit_intercept": true
+  },
+  "per_fold_best": [
+   {
+    "fit_intercept": true
+   },
+   {
+    "fit_intercept": true
+   },
+   {
+    "fit_intercept": true
+   },
+   {
+    "fit_intercept": true
+   },
+   {
+    "fit_intercept": true
+   }
+  ],
+  "inner_medAPE_global_best": 0.19732177567017872
+ },
+ "lasso": {
+  "global_best": {
+   "alpha": 0.003
+  },
+  "per_fold_best": [
+   {
+    "alpha": 0.003
+   },
+   {
+    "alpha": 0.003
+   },
+   {
+    "alpha": 0.003
+   },
+   {
+    "alpha": 0.001
+   },
+   {
+    "alpha": 0.001
+   }
+  ],
+  "inner_medAPE_global_best": 0.19744846734677868
+ },
+ "dtree": {
+  "global_best": {
+   "min_samples_leaf": 20,
+   "max_depth": 12
+  },
+  "per_fold_best": [
+   {
+    "min_samples_leaf": 20,
+    "max_depth": 12
+   },
+   {
+    "min_samples_leaf": 20,
+    "max_depth": 16
+   },
+   {
+    "min_samples_leaf": 20,
+    "max_depth": 12
+   },
+   {
+    "min_samples_leaf": 5,
+    "max_depth": 12
+   },
+   {
+    "min_samples_leaf": 5,
+    "max_depth": 12
+   }
+  ],
+  "inner_medAPE_global_best": 0.21493769604327767
+ },
+ "rf": {
+  "global_best": {
+   "n_estimators": 300,
+   "min_samples_leaf": 1,
+   "max_features": 0.5,
+   "max_depth": 20
+  },
+  "per_fold_best": [
+   {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": 20
+   },
+   {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": 20
+   },
+   {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": 20
+   },
+   {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": 20
+   },
+   {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.8,
+    "max_depth": 20
+   }
+  ],
+  "inner_medAPE_global_best": 0.16781084519797693
+ }
+}
