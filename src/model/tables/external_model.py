@@ -82,7 +82,13 @@ def main():
                        "prov": o.province.map(provs).fillna(-1), "te_d": te_d2, "te_s": te_s2, "n_s": n_s2})
     z = m.predict(Xo)
     out = pd.DataFrame({"listing_uid": o.listing_uid, "ext_model_z": z, "ext_model_price_log": z + Xo.log_area.values})
-    out.to_csv(OUT, index=False)
+    if os.path.exists(OUT):  # keep the table the reported results were computed with; report how far a refit drifts
+        old = pd.read_csv(OUT).set_index("listing_uid").reindex(o.listing_uid.values)
+        print(f"ext_model.csv exists: kept; refit differs by max {np.abs(old.ext_model_z.values - z).max():.4f}, "
+              f"mean {np.abs(old.ext_model_z.values - z).mean():.4f} (log ppm2)")
+        out.to_csv(OUT.replace(".csv", "_refit.csv"), index=False)
+    else:
+        out.to_csv(OUT, index=False)
     # the fitted booster and its encodings, for scoring new listings (predictor.py); not on Git (size)
     m.booster_.save_model(os.path.join(PROC, "ext_model.txt"))
     g, td, ts, ns = te_tables(d)

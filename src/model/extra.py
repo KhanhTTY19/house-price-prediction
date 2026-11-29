@@ -43,8 +43,9 @@ def _combo_key(df):
             + "|" + df.street.fillna("").astype(str))
 
 
-def load_geo(d):
-    """Coordinates per listing from several sources, best available first:
+def load_geo(d, centres=None):
+    """Coordinates per listing from several sources, best available first (`centres`: province -> (lat, lon)
+    used for the distance feature; computed from the rows when not given):
     0 street (Nominatim or OSM extract within 4 km of the ward centroid), 1 street, less sure (OSM segment within
     12 km, or external-listing street centroid), 2 ward centroid, 3 district, 4 province, 5 none."""
     n = len(d)
@@ -107,10 +108,12 @@ def load_geo(d):
     out["geo_level"] = out.geo_level.astype(int)
     out.attrs["sources"] = log
     cen = pd.DataFrame({"lat": out.lat, "lon": out.lon, "p": d.province.values}).groupby("p")[["lat", "lon"]].median()
-    clat = d.province.map(lambda p: CENTRES.get(p, (np.nan, np.nan))[0]).values.astype(float)
-    clon = d.province.map(lambda p: CENTRES.get(p, (np.nan, np.nan))[1]).values.astype(float)
-    clat = np.where(np.isnan(clat), d.province.map(cen.lat).values, clat)
-    clon = np.where(np.isnan(clon), d.province.map(cen.lon).values, clon)
+    if centres is None:
+        centres = dict(CENTRES)
+        centres.update({p: (float(r.lat), float(r.lon)) for p, r in cen.iterrows() if p not in centres})
+    out.attrs["centres"] = centres
+    clat = d.province.map(lambda p: centres.get(p, (np.nan, np.nan))[0]).values.astype(float)
+    clon = d.province.map(lambda p: centres.get(p, (np.nan, np.nan))[1]).values.astype(float)
     out["dist_centre_km"] = haversine(out.lat.values, out.lon.values, clat, clon)
     out["rot45_a"] = out.lat + out.lon
     out["rot45_b"] = out.lat - out.lon
