@@ -7,7 +7,7 @@
 ## Table of contents
 1. [The big picture](#1-the-big-picture)
 2. [Reading and critiquing the post-lab-2 feedback](#2-reading-and-critiquing-the-post-lab-2-feedback)
-3. [Decision log D01–D54](#3-decision-log)
+3. [Decision log D01-D54](#3-decision-log)
 4. [Rules against label leakage when modelling](#4-rules-against-label-leakage-when-modelling)
 5. [Mapping to the lectures](#5-mapping-to-the-lectures)
 6. [Things we got wrong at first and fixed](#6-things-we-got-wrong-at-first-and-fixed)
@@ -79,7 +79,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 
 ### 2.3 Remarks on the lab itself (to know what to "learn" and what "not to copy as is")
 
-* The lab uses `LabelEncoder` on feature columns (`BP`, `Cholesterol`). `LabelEncoder` sorts **alphabetically** (the lab notes this too): `HIGH=0, LOW=1, NORMAL=2`, which contradicts the meaningful order LOW < NORMAL < HIGH. Applied to house prices this would be wrong: `legal_status` encoded alphabetically would give "Đang chờ sổ" < "Giấy tờ" < "Không có sổ" < "Sổ hồng…", which is meaningless. So we **define the order ourselves** (`legal_level` 0–3) instead of a blind `LabelEncoder`.
+* The lab uses `LabelEncoder` on feature columns (`BP`, `Cholesterol`). `LabelEncoder` sorts **alphabetically** (the lab notes this too): `HIGH=0, LOW=1, NORMAL=2`, which contradicts the meaningful order LOW < NORMAL < HIGH. Applied to house prices this would be wrong: `legal_status` encoded alphabetically would give "Đang chờ sổ" < "Giấy tờ" < "Không có sổ" < "Sổ hồng…", which is meaningless. So we **define the order ourselves** (`legal_level` 0-3) instead of a blind `LabelEncoder`.
 * The lab z-scores on the **whole** column (no train/test) for illustration; as the feedback says, a real project must `fit` on train and `transform` test.
 * The lab has clean data; the missing/duplicate parts are toy examples. The house-price problem differs in that **the noise is semantic** (an empty cell is not 0; "tỷ/m²" is a typo; rental listings mixed in with sale listings), so it needs checking against the description text, not only `describe()`.
 
@@ -100,7 +100,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 *Why:* the principle "raw is immutable, every transformation is reproducible and checkable"; a wrong decode at crawl time could not be fixed without crawling again. *Evidence:* `crawl_nhatot.py` (note at the top of the file), notebook 02 section 2.2.
 
 **D03 · Alonhadat: split the summary block (price, area, address) at the end of the description**
-✅ `split_description` in `crawl_alonhadat.py`; added a `requests` version alongside the Selenium version. *Why:* Alonhadat puts these key fields in a text block at the end of the description, not in separate tags. *Consequence:* price/area/address are **strings**, so the cleaning step must parse them (D15–D16, D34).
+✅ `split_description` in `crawl_alonhadat.py`; added a `requests` version alongside the Selenium version. *Why:* Alonhadat puts these key fields in a text block at the end of the description, not in separate tags. *Consequence:* price/area/address are **strings**, so the cleaning step must parse them (D15-D16, D34).
 
 **D04 · Never edit `data/raw`; all outputs go to `data/processed`**
 ✅ Raw = staging table. ❌ Overwrite raw. *Why:* traceability; rerunning the notebooks gives the same result; before/after comparison.
@@ -132,7 +132,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ Drop. *Why:* it is in fact not fully empty but has **14/2149** rows with `check` (0.7%), too few to carry signal. If "chính chủ" (sold directly by the owner) is needed, take it from the description (tried; the `txt_owner_direct` flag had no price signal so it was dropped too, D41).
 
 **D12 · `feature_params` (JSON): unpack to verify and build the decode table, then drop**
-✅ Unpacked 8 columns, compared each key with the existing column (97–100% agreement), used the text labels to build the code → label table. ❌ Keep the JSON; ❌ type the code table by hand; ❌ treat the JSON as new information.
+✅ Unpacked 8 columns, compared each key with the existing column (97-100% agreement), used the text labels to build the code → label table. ❌ Keep the JSON; ❌ type the code table by hand; ❌ treat the JSON as new information.
 *Why:* the JSON is just a repackaging; building the code table **from the data** avoids typos and lets us check uniqueness (each code ↔ exactly one label, 100% purity). *Evidence:* notebook 02 section 2.2.
 
 **D13 · Keep `price_string` as `price_raw` (original price string)**
@@ -153,14 +153,14 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ Drop 2 listings. ❌ Fill with the area mean/median. *Why:* this is the **target variable**; imputing the price means inventing labels and then letting the model "learn back" our own imputation. The L3 slides name "drop the record when the label is missing" as the standard approach for missing labels.
 
 **D18 · Price < 100 million → drop**
-✅ Drop 1 + 4 listings. ❌ Keep because "it might be real". *Why:* every listing below this level that we looked at was a typo or a rent (Nhà Tốt min 2.29 million; "50 triệu" (50 million) for 140 m² of beachfront is a rent or a typo). *Risk:* may drop 1–2 genuinely very cheap houses; a small number, logged.
+✅ Drop 1 + 4 listings. ❌ Keep because "it might be real". *Why:* every listing below this level that we looked at was a typo or a rent (Nhà Tốt min 2.29 million; "50 triệu" (50 million) for 140 m² of beachfront is a rent or a typo). *Risk:* may drop 1-2 genuinely very cheap houses; a small number, logged.
 
 **D19 · Drop Nhà Tốt listings with `is_price_not_valid = True` (205 listings)**
 ✅ Drop. ❌ Keep and flag. *Why:* the platform itself marks the price as invalid; this is the target variable, so we choose **only listings with trustworthy prices**. We looked at 12 flagged listings: most prices look *reasonable* (for example "Ngộp 8.5 tỷ giảm về 6.8 tỷ", a distressed sale cut from 8.5 to 6.8 billion, price just changed); so this flag is **not fully synonymous with a wrong price**. We still drop them because a label the platform judges unreliable is unreliable, and the cost is low (0.9% of the data). *Trade-off:* may lose some genuine listings; they could be kept and flagged if wanted.
 
 **D20 · Hard thresholds on price per m² ∈ [1 million; 2 billion] instead of IQR alone**
 ✅ Hard thresholds for **obvious errors**, IQR only to **flag** (D48). ❌ Drop every point outside the IQR.
-*Why:* we **opened every dropped listing**: > 2 billion/m² includes "599,999 tỷ" (actually 59.9 billion), "830 tỷ" for a 19.5 m² unit ("nhà nhỏ nhắn", a tiny house), "560 tỷ" for a single-storey house in Huế → input errors; < 1 million/m² is garden land of 1000–3300 m². The listings at 1.5–2 billion/m² (Phan Chu Trinh, Nguyễn Huệ, Pasteur) are **real** → kept. *Evidence:* `qc/D3_threshold_audit.csv`, `qc/D2_ppm2_tails_sample.csv`.
+*Why:* we **opened every dropped listing**: > 2 billion/m² includes "599,999 tỷ" (actually 59.9 billion), "830 tỷ" for a 19.5 m² unit ("nhà nhỏ nhắn", a tiny house), "560 tỷ" for a single-storey house in Huế → input errors; < 1 million/m² is garden land of 1000-3300 m². The listings at 1.5-2 billion/m² (Phan Chu Trinh, Nguyễn Huệ, Pasteur) are **real** → kept. *Evidence:* `qc/D3_threshold_audit.csv`, `qc/D2_ppm2_tails_sample.csv`.
 
 **D21 · No price transformation in the cleaning step; recommend predicting log(price)**
 ✅ Keep `price_vnd` as is. *Why:* skewness 15 → 0.3 after log (`fig_price_distribution.png`); transforming the target is a **modelling** decision (and the inverse transform must be remembered when reporting errors). Cleaning should not apply transformations that lose the original value.
@@ -184,11 +184,11 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 **D26 · Cross-check width × length against land area; ratio outside [0.5; 1.8] → empty both**
 ✅ (40 Alonhadat listings, 295 Nhà Tốt listings). ❌ Range-check each dimension separately. *Why:* each value alone can look reasonable but the pair does not match the area → at least one of the three numbers is wrong; we do not know which, so the pair is treated as noise. Up to 1.8× is allowed because irregular (trapezoid) lots have width×length > area.
 
-**D27 · Floors ∉ [1; 20] → empty; bedrooms > 20 → empty; 11–20 collapsed to 11**
-✅. *Why:* 612 floors, 246 floors, 345 bedrooms are typos; Nhà Tốt encodes "more than 10 bedrooms" as 11, so Alonhadat 11–20 is collapsed to 11 for the **same convention**. *Note:* 11 is a **censored** value; when modelling it should not be read as exactly 11.
+**D27 · Floors ∉ [1; 20] → empty; bedrooms > 20 → empty; 11-20 collapsed to 11**
+✅. *Why:* 612 floors, 246 floors, 345 bedrooms are typos; Nhà Tốt encodes "more than 10 bedrooms" as 11, so Alonhadat 11-20 is collapsed to 11 for the **same convention**. *Note:* 11 is a **censored** value; when modelling it should not be read as exactly 11.
 
 **D28 · Implausible values → set to empty (NaN), do NOT delete the row**
-✅ Applied to floors, floor area, dimensions, road width. ❌ Delete the whole row. *Why:* the row still has a good price, area and location; only one field is noisy. Deleting the row loses useful information. *Contrast with D17–D24:* those are errors in the **target variable/land area** (which cannot be missing), hence the row is dropped there.
+✅ Applied to floors, floor area, dimensions, road width. ❌ Delete the whole row. *Why:* the row still has a good price, area and location; only one field is noisy. Deleting the row loses useful information. *Contrast with D17-D24:* those are errors in the **target variable/land area** (which cannot be missing), hence the row is dropped there.
 
 ### E. Categorical variables
 
@@ -198,15 +198,15 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 
 **D30 · Drop apartments, land, offices, hotels, boarding houses (64 Alonhadat listings)**
 ✅ Drop. ❌ Keep as separate types; ❌ keep everything and filter in EDA.
-*Why:* the target is **housing** prices. Evidence: these types have very high missingness in floors/bedrooms (land 65–100%, offices 22%, apartments 18% vs townhouses 5%); they do not share the same attribute set and pricing mechanism (land has no floors). Keeping them together adds noise to `num_floors` and to the price–area relation. *Evidence:* `qc/B1_alonhadat_raw_missing_by_type.csv`.
+*Why:* the target is **housing** prices. Evidence: these types have very high missingness in floors/bedrooms (land 65-100%, offices 22%, apartments 18% vs townhouses 5%); they do not share the same attribute set and pricing mechanism (land has no floors). Keeping them together adds noise to `num_floors` and to the price-area relation. *Evidence:* `qc/B1_alonhadat_raw_missing_by_type.csv`.
 
-**D31 · Empty legal status stays empty (not 0); add ordinal `legal_level` 0–3**
-✅ `legal_status` with Vietnamese labels, empty = `NaN`; `legal_level`: 3 = Sổ hồng/đỏ (full title certificate); 2 = Giấy tờ hợp lệ/Đang chờ sổ (valid papers/title pending); 1 = Sổ chung–vi bằng/Giấy viết tay (shared title or notarised record/handwritten papers); 0 = Không sổ (no title). ❌ Empty = 0 (you once asked); ❌ `LabelEncoder` (alphabetical order).
+**D31 · Empty legal status stays empty (not 0); add ordinal `legal_level` 0-3**
+✅ `legal_status` with Vietnamese labels, empty = `NaN`; `legal_level`: 3 = Sổ hồng/đỏ (full title certificate); 2 = Giấy tờ hợp lệ/Đang chờ sổ (valid papers/title pending); 1 = Sổ chung-vi bằng/Giấy viết tay (shared title or notarised record/handwritten papers); 0 = Không sổ (no title). ❌ Empty = 0 (you once asked); ❌ `LabelEncoder` (alphabetical order).
 *Why:* empty means **not declared**, not **no title**. Check: among listings with empty legal status, 26% (Alonhadat) and 32% (Nhà Tốt) of descriptions still mention "sổ hồng/đỏ". Assigning 0 merges "unknown" with "no title" and pulls the "no title" signal the wrong way. `legal_level` is self-defined because `LabelEncoder` sorts alphabetically (see 2.3). Level 2 for "Giấy tờ hợp lệ" is a small guess (20 listings). *Evidence:* `qc/C2_legal_missing_vs_text.csv`.
 
 **D32 · Checkboxes: `check` → 1, unticked → empty (not 0)**
 ✅ `has_*` (Alonhadat) and the 8 Nhà Tốt feature checkboxes. ❌ 0 for unticked boxes (our first version).
-*Why:* 7–18% of **unticked** listings still mention a garage/kitchen/rooftop in the description (16–24% among ticked ones). So unticked ≠ absent. Nhà Tốt: 37% of listings mentioning "hẻm xe hơi" (car-accessible alley) have the box unticked. Assigning 0 would wrongly assert "absent". *Consequence:* these columns are 51–100% empty; tree models (for example `HistGradientBoosting`) can take NaN directly; linear models need a 0 fill *plus a missing-indicator column*. *Evidence:* `qc/C1_checkbox_vs_text.csv`.
+*Why:* 7-18% of **unticked** listings still mention a garage/kitchen/rooftop in the description (16-24% among ticked ones). So unticked ≠ absent. Nhà Tốt: 37% of listings mentioning "hẻm xe hơi" (car-accessible alley) have the box unticked. Assigning 0 would wrongly assert "absent". *Consequence:* these columns are 51-100% empty; tree models (for example `HistGradientBoosting`) can take NaN directly; linear models need a 0 fill *plus a missing-indicator column*. *Evidence:* `qc/C1_checkbox_vs_text.csv`.
 
 **D33 · `pty_characteristics` (multi-label) → 8 separate binary columns**
 ✅ One column per characteristic (car-accessible alley, widening at the back, …). ❌ Keep the list `[2, 3]`; ❌ one-hot a single multi-valued column. *Why:* a listing can have several characteristics at once, so it is not a single categorical variable; each characteristic is its own flag.
@@ -270,7 +270,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 
 **D48 · Statistical outliers only flagged; per province, on log scale, 3 × IQR**
 ✅ `outlier_price_per_m2` (118 listings), `outlier_land_area` (71 listings). ❌ Delete everything outside the IQR; ❌ z-score; ❌ one nationwide threshold.
-*Why:* (i) the distribution is right-skewed → only on **log** scale is it symmetric; z-score on raw prices is pulled by the tail; (ii) price per m² in Hồ Chí Minh City–Hà Nội differs completely from small provinces → computed **per province** (provinces with < 200 listings pooled as "Other"); (iii) k = 3 (extreme outliers) instead of 1.5 because the upper tail is real frontage houses; (iv) only **flag**, so EDA/modelling decides whether to keep or drop. *Note:* this flag is computed from the price → **must not be used as a feature** (section 4).
+*Why:* (i) the distribution is right-skewed → only on **log** scale is it symmetric; z-score on raw prices is pulled by the tail; (ii) price per m² in Hồ Chí Minh City-Hà Nội differs completely from small provinces → computed **per province** (provinces with < 200 listings pooled as "Other"); (iii) k = 3 (extreme outliers) instead of 1.5 because the upper tail is real frontage houses; (iv) only **flag**, so EDA/modelling decides whether to keep or drop. *Note:* this flag is computed from the price → **must not be used as a feature** (section 4).
 
 ### I. Merging
 
@@ -285,7 +285,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 
 **D53 · Do NOT put the time factor (posting date) into the model for now**
 ✅ Drop `posted_date` from the features; handle time risk with time-based checks and periodic retraining. ❌ Add posting date / listing age as a feature.
-*Why (measured, notebook 05 sections Q8–Q9b):* (i) no price drift within the window: Spearman(posting date, price residual) = 0.008; (ii) training on older listings and testing on the newest 20% (19–25/11/2026): median APE 16.5% vs 16.2% with a random group split, bias only +0.45%; **adding the posting-date variable does not help** (16.6%); (iii) tree models **do not extrapolate**: a date after the last training date is treated like the last date → the variable only "memorises" the 2-month snapshot; (iv) posting date is confounded with source (Alonhadat mostly November). *Trade-offs/limits:* the test window is only 7 days, data ~2 months → no conclusion about long-term trends or seasonality; with ≥ 12 months, consider a monthly price index (market information) instead of raw dates. *Time features forbidden when pricing a new listing:* listing age, "price reduced" flag, `original_price`/`price_diff` (post-listing information).
+*Why (measured, notebook 05 sections Q8-Q9b):* (i) no price drift within the window: Spearman(posting date, price residual) = 0.008; (ii) training on older listings and testing on the newest 20% (19-25/11/2026): median APE 16.5% vs 16.2% with a random group split, bias only +0.45%; **adding the posting-date variable does not help** (16.6%); (iii) tree models **do not extrapolate**: a date after the last training date is treated like the last date → the variable only "memorises" the 2-month snapshot; (iv) posting date is confounded with source (Alonhadat mostly November). *Trade-offs/limits:* the test window is only 7 days, data ~2 months → no conclusion about long-term trends or seasonality; with ≥ 12 months, consider a monthly price index (market information) instead of raw dates. *Time features forbidden when pricing a new listing:* listing age, "price reduced" flag, `original_price`/`price_diff` (post-listing information).
 
 **D54 · Listings suspected to be the same house but with a different date/price: keep as separate rows + `house_group_id`, delete only exact duplicates**
 ✅ Delete only when price + area + ward + description match (or the 5-field cross-source match); listings with the same street + area but a different price/date are kept and grouped. ❌ Delete every listing in a group except the newest/oldest; ❌ treat different prices as one house changing its price.
@@ -297,7 +297,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ Use external data to measure the time trend separately; the main model still trains on our own homogeneous crawled data. ❌ Pool everything into one table and add a year variable. *Why:* different sources, so the year variable is confounded with source and region (the measured source gap is ≥ ±10%); decision trees do not extrapolate in time; macro variables are constant within each window so they carry no information.
 
 **D56 · Shared spatial key = new province | normalised old district; no ward across periods**
-✅ Key new province + old district (98.7–100% matched). ❌ Convert everything to new addresses; ❌ convert everything to old addresses; ❌ province only. *Why:* our crawled data has new wards but old districts, the external data has only old addresses (even listings after 07/2025, measured); old→new ward is many-to-many and there is no official lookup table in the project; province alone is too coarse (region explains ≈ 70% of the variance).
+✅ Key new province + old district (98.7-100% matched). ❌ Convert everything to new addresses; ❌ convert everything to old addresses; ❌ province only. *Why:* our crawled data has new wards but old districts, the external data has only old addresses (even listings after 07/2025, measured); old→new ward is many-to-many and there is no official lookup table in the project; province alone is too coarse (region explains ≈ 70% of the variance).
 
 **D57 · Map old province → new province with the 63→34 table**
 ✅ Table per Resolution 202/2025/QH15 in `src/external/address.py` (checked for exactly 34 provinces, 63 old provinces). ❌ Guess by name. *Why:* each old province belongs to exactly one new province, so the mapping is exact.
@@ -328,7 +328,7 @@ All numbers below are **median APE on the dev set** (85% of house groups), `Grou
 ✅ `GroupShuffleSplit(test_size=0.15, random_state=2025)` → 3466 test listings, 19673 dev listings; province/house type/source composition differs by ≤ 0.8 percentage points between the two. ❌ Use all 23139 listings for CV as in the exploratory phase. *Why:* every choice (model, parameters, features, segment thresholds, interval calibration) is learned on dev; the final reported number needs a set never looked at. *Evidence:* `model_split.csv`, `model_split_balance.csv`.
 
 **D65 · Tune with random search nested inside GroupKFold (12 configurations × 3 inner folds × 5 outer folds)**
-✅ Select parameters within the fold; report both "nested" (per-fold parameters) and "global best" (one set for all 3 seeds). ❌ Grid search on the whole dev set and report that same number. *Why:* nested ≈ global best (XGBoost 15.73% vs 15.70%) → parameter selection does not make the result optimistic. Tuning gains 0.4–0.6 points over the hand-set parameters of the exploratory phase (XGBoost 16.32 → 15.70; HGB 16.38 → 15.97; CatBoost 16.57 → 15.92). *Evidence:* `model_compare_results.csv`, `model_compare_inner_scores.csv`.
+✅ Select parameters within the fold; report both "nested" (per-fold parameters) and "global best" (one set for all 3 seeds). ❌ Grid search on the whole dev set and report that same number. *Why:* nested ≈ global best (XGBoost 15.73% vs 15.70%) → parameter selection does not make the result optimistic. Tuning gains 0.4-0.6 points over the hand-set parameters of the exploratory phase (XGBoost 16.32 → 15.70; HGB 16.38 → 15.97; CatBoost 16.57 → 15.92). *Evidence:* `model_compare_results.csv`, `model_compare_inner_scores.csv`.
 
 **D66 · Compare 5 GBMs + Ridge + baseline; XGBoost is the main tuned model, CatBoost + TE is on par**
 Results: XGBoost 15.70% · CatBoost + TE 15.71% · CatBoost (native categoricals) 15.92% · HistGradientBoosting 15.97% · LightGBM 16.21% · Ridge 19.48% · baseline district median price per m² × area 26.87%. The four GBMs differ by < 0.6 points → **the library matters less than the features**; all four kept for the ensemble (D74). Sanity checks on XGBoost: shuffled labels R² = −0.08; random per-listing split 15.47% vs group split 15.68% (0.2 points apart, no leakage through reposts).
@@ -337,7 +337,7 @@ Results: XGBoost 15.70% · CatBoost + TE 15.71% · CatBoost (native categoricals
 ✅ Use all 23 flags. ❌ Reselect by |t| ≥ 4 within the train fold (A3). *Why:* selecting within the fold is **0.15 points worse** (15.85% vs 15.70%) because it drops weak-signal flags that trees still use; the leakage from selecting flags on the whole dataset (the concern in D41) measures ≤ 0.15 points → noted, accepted.
 
 **D68 · Location encoding keeps 3 levels province → old district → ward; no ward × house type, no street encoding**
-C1a adding ward × house type 15.75%; C1c adding district × house type 15.73% (≈ 15.70%); C1b dropping ward 16.50% (clearly worse). Street encoding (smoothing m = 10 or 30, within ward or within district) only +0.01–0.02 points → not worth 1–2 extra columns.
+C1a adding ward × house type 15.75%; C1c adding district × house type 15.73% (≈ 15.70%); C1b dropping ward 16.50% (clearly worse). Street encoding (smoothing m = 10 or 30, within ward or within district) only +0.01-0.02 points → not worth 1-2 extra columns.
 
 **D69 · No sample weights to fix the two price extremes**
 ✅ Report the bias at the extremes as a limitation. ❌ Weights `1 + α·|log price − median|`. *Why (B1):* α = 0.5 / 1 / 2 worsens medAPE by 0.2 / 0.5 / 0.6 points while the D1 bias only drops 19.2 → 16.6%, D10 from −15.7 → −14.5%. Shrinkage to the mean at the extremes comes from label noise (very cheap/very expensive houses are few and asking prices are arbitrary), not from the model lacking incentive. *Evidence:* `model_weights_sweep.csv`.
@@ -349,7 +349,7 @@ q = 0.5 gives 15.8% vs 15.7% (no better). Raw q10/q90 intervals cover only **68.
 ✅ Thresholds 3 / 10 billion (low 20% · mid 59% · high 22%). ❌ Tertiles as in the progress report. *Why:* (i) tertiles depend on sample composition (72% Hồ Chí Minh City): applied to Hà Nội, 67% of listings are "high", in Tây Ninh 85% are "low"; (ii) log price has a single peak, a 3-component GMM gives centres 2.1 / 5.9 / 15.2 billion (weights 20/58/22) → natural boundaries near 3 and 10 billion; (iii) round numbers mean something to buyers. Result (A2): derived from the predicted price, **accuracy 85.5%, macro-F1 0.84**, low↔high confusion 0.1%; a direct HGB classifier 85.7% (≈) → no second model needed. Tertiles (computed within fold) 81.0%. Relative segments by district (price per m² vs district tertiles) 63.7%: harder, reported for reference only. *Evidence:* `model_segments.csv`, `model_segments_confusion.csv`.
 
 **D72 · Bring the description in via TF-IDF + Ridge predicting the residual (OOF within fold) + 20-dimensional SVD, with prices masked**
-✅ `src/model/text_model.py`: mask every money phrase (`5,2 tỷ`, `950 triệu`, `9tr5`, `3.500.000.000 đ`, "giá: …") with `[MONEY]`, TF-IDF 1–2-grams (min_df 5, 30000 terms) fitted on the train fold, Ridge predicts `log(price per m²) − ward TE`, the OOF prediction becomes 1 feature `txt_ridge` + 20 SVD components. ❌ Feed raw TF-IDF to the trees (too sparse) or leave prices unmasked. *Result:* **15.70 → 15.22%** (+0.47 points), the single most effective step of phase 4. *Leakage check:* the 25 highest-weighted terms are "nhà mặt", "tầng", "lầu", "sân thượng", "hầm", "thang máy", "khách sạn", "vinhomes", "góc" (+) and "nhà vườn", "đất", "trọ", "nhà cấp", "vi bằng", "sổ chung", "xã" (−): all physical/legal descriptions, no money tokens. *Evidence:* `model_improve_results.csv`, `model_improve_text_terms.json`.
+✅ `src/model/text_model.py`: mask every money phrase (`5,2 tỷ`, `950 triệu`, `9tr5`, `3.500.000.000 đ`, "giá: …") with `[MONEY]`, TF-IDF 1-2-grams (min_df 5, 30000 terms) fitted on the train fold, Ridge predicts `log(price per m²) − ward TE`, the OOF prediction becomes 1 feature `txt_ridge` + 20 SVD components. ❌ Feed raw TF-IDF to the trees (too sparse) or leave prices unmasked. *Result:* **15.70 → 15.22%** (+0.47 points), the single most effective step of phase 4. *Leakage check:* the 25 highest-weighted terms are "nhà mặt", "tầng", "lầu", "sân thượng", "hầm", "thang máy", "khách sạn", "vinhomes", "góc" (+) and "nhà vườn", "đất", "trọ", "nhà cấp", "vi bằng", "sổ chung", "xã" (−): all physical/legal descriptions, no money tokens. *Evidence:* `model_improve_results.csv`, `model_improve_text_terms.json`.
 
 **D73 · Do not switch the target to log(price per m²)**
 Predicting log(price per m²) and adding log area gives 15.73% vs 15.70%: no difference. Keep log(price) for easier explanation.
@@ -364,7 +364,7 @@ A Hồ Chí Minh City-only model 14.36% = the global model scored on Hồ Chí M
 `src/model/drift.py::adjust_for_month` adds `k months × city slope` (Hà Nội 0.0157, Hồ Chí Minh City 0.0042 log/month from the tinixai index) to the log prediction; for example a 5.85 billion house used in 03/2027: Hà Nội +6.5%, Hồ Chí Minh City +1.7%. It is extrapolation, stated clearly when used (D61).
 
 **D77 · Final reported numbers come from the hold-out test set (3466 listings, scored once, 5 seeds)**
-Ensemble D74 on test: **median APE 14.08%**, within ±20% **65.1%**, within ±10% 38.1%, R² (log) **0.898**, median bias +0.4%. Single models (mean of 5 seeds): XGBoost 14.03%, CatBoost 14.02%, CatBoost + TE 14.06%, HGB 14.67% → on test, the ensemble does not beat the best single model on medAPE (0.05 points apart, within noise) but is better on within ±20% (65.1 vs 64.4–64.7%), R² (0.898 vs 0.894–0.895) and log RMSE; the ensemble is kept because it is more stable across seeds and sets. Bias by decile on test is smaller than on dev: D1 +11%, D10 −11% (dev +19 / −16%). 3/10 billion segments: accuracy **87.9%**, macro-F1 0.863, no low↔high confusion beyond 1 listing. 80% intervals: raw 70.2% → CQR **81.7%** (median relative width 86%), binned CQR 81.6%, by decile D1 74% and D10 71% still short. *Reading:* test is about 0.4–0.6 points better than dev, possibly because of fitting on more data (the whole dev set) and averaging 5 seeds; the gap to the district × area baseline (26.9%) and to the exploratory phase (16.25%) is clear. *Evidence:* `model_holdout_results.csv`, `model_holdout_breakdown.csv`, `model_holdout_segments.csv`, `model_holdout_interval_by_decile.csv`, `model_holdout_predictions.csv`.
+Ensemble D74 on test: **median APE 14.08%**, within ±20% **65.1%**, within ±10% 38.1%, R² (log) **0.898**, median bias +0.4%. Single models (mean of 5 seeds): XGBoost 14.03%, CatBoost 14.02%, CatBoost + TE 14.06%, HGB 14.67% → on test, the ensemble does not beat the best single model on medAPE (0.05 points apart, within noise) but is better on within ±20% (65.1 vs 64.4-64.7%), R² (0.898 vs 0.894-0.895) and log RMSE; the ensemble is kept because it is more stable across seeds and sets. Bias by decile on test is smaller than on dev: D1 +11%, D10 −11% (dev +19 / −16%). 3/10 billion segments: accuracy **87.9%**, macro-F1 0.863, no low↔high confusion beyond 1 listing. 80% intervals: raw 70.2% → CQR **81.7%** (median relative width 86%), binned CQR 81.6%, by decile D1 74% and D10 71% still short. *Reading:* test is about 0.4-0.6 points better than dev, possibly because of fitting on more data (the whole dev set) and averaging 5 seeds; the gap to the district × area baseline (26.9%) and to the exploratory phase (16.25%) is clear. *Evidence:* `model_holdout_results.csv`, `model_holdout_breakdown.csv`, `model_holdout_segments.csv`, `model_holdout_interval_by_decile.csv`, `model_holdout_predictions.csv`.
 
 ### J. Verification
 
@@ -381,12 +381,12 @@ All numbers below are **median APE on dev**, same `GroupKFold(5)` by `house_grou
 ✅ External data and coordinates as *features* for both dev and test; the 3466-listing test set stays unchanged so it can be compared with 14.1%. ❌ Mix external data into test; ❌ change the split.
 *Why:* the noise floor of asking prices measured directly from the 2409 houses listed ≥ 2 times: predicting each listing by the median of the *other listings of the same house* gives medAPE **5.9%** (including the 22.6% same-price copies) and **11.1%** without copies, within ±20% 65.3%, equal to the model (65.1%). The group key is street + area, so 11.1% is an upper bound on the noise. The model at 14.1% is already near the floor; the remaining headroom lies in **information the model has not seen**, not in algorithms (every round-1 algorithm experiment was < 0.5 points). *Evidence:* computed in the 29/11 session on `housing_merged.csv`; price per m² within the same street + house type still varies 1.28× (P75/P25), predicting by the street median errs 14.4%.
 
-**D79 · External data (tinixai, 1.22 million house listings 06/2025–03/2026) enters the model as a street-level lookup table and a transfer model, not as rows pooled into train**
-✅ `tables/external_prices.py`: key new province | old district | street name (normalised as in D37); median, quartiles, listing count of log(price per m²) shifted to 03/2026 by the D76 slope, per street and per district, plus by frontage/alley position from the title, median area/floors/frontage/road width of the street; `tables/external_model.py`: LightGBM trained on 1.22 million external listings (area, floors, rooms, frontage, road, street/district encodings learned on the external data itself) then predicting our listings → `ext_model_z`. ❌ Pool 1.2 million rows into train: 8–17 months offset (Hà Nội +1.5%/month), no descriptions, no text flags, no new wards, no platform source, and 53 times our own data so it would dominate (unlike Alonhadat: same window, same schema after reconciliation, only 8%). ❌ Match by ward: tinixai uses old wards, we use new wards, no conversion table (D55).
+**D79 · External data (tinixai, 1.22 million house listings 06/2025-03/2026) enters the model as a street-level lookup table and a transfer model, not as rows pooled into train**
+✅ `tables/external_prices.py`: key new province | old district | street name (normalised as in D37); median, quartiles, listing count of log(price per m²) shifted to 03/2026 by the D76 slope, per street and per district, plus by frontage/alley position from the title, median area/floors/frontage/road width of the street; `tables/external_model.py`: LightGBM trained on 1.22 million external listings (area, floors, rooms, frontage, road, street/district encodings learned on the external data itself) then predicting our listings → `ext_model_z`. ❌ Pool 1.2 million rows into train: 8-17 months offset (Hà Nội +1.5%/month), no descriptions, no text flags, no new wards, no platform source, and 53 times our own data so it would dominate (unlike Alonhadat: same window, same schema after reconciliation, only 8%). ❌ Match by ward: tinixai uses old wards, we use new wards, no conversion table (D55).
 *Measurements:* coverage 99.6% of listings at district level, 74% at street level (median 413 external listings per street, vs < 3 of ours); correlation with our log(price per m²): district median 0.819, street 0.831, smoothed street 0.840, **transfer model 0.900** (on its own it predicts our listings with 18.7% error without having seen any of them). In the model: 5 compact columns **+0.43**, full columns **+0.59**, full columns + transfer model **+0.83** (14.87 → 14.04%). *No leakage:* the table and the model read only external listings' prices. *Note:* the external dataset's licence has not been checked; used for study only (noted in the README).
 
 **D80 · Coordinates = street centroid, three sources in priority order, fallback to the ward centroid; no house-number geocoding**
-✅ (1) Public Nominatim/OSM for 655 new wards (649 with coordinates) and the ward–street combinations with the most listings (≈ 300, 95% street-level hits); (2) offline OSM Vietnam (Geofabrik .pbf, 249 thousand named road segments): match the normalised street name within 4 km of the ward centroid (12 km = low confidence) → 5354 / 7097 combinations; (3) street centroids from the 17 thousand Hồ Chí Minh City listings with lat/lng in the `QuangHoDev` dataset; the rest get the ward centroid. Result: 99.9% of listings have coordinates, 84% at street level, 13% ward centroid. Features: lat, lon, two axes rotated 45°, distance to the city centre, coordinate confidence level, median log(price per m²) of the 10 and 30 nearest **train** listings (OOF within train, D47) and of the 10/30 nearest **external** listings (12.7 thousand Hồ Chí Minh City listings 11–12/2025, only when within 3 km). ❌ Nominatim for all 7097 combinations: ~5 s per query at the 1 request/second limit → 10+ hours; ❌ house numbers: not in the data and private information.
+✅ (1) Public Nominatim/OSM for 655 new wards (649 with coordinates) and the ward-street combinations with the most listings (≈ 300, 95% street-level hits); (2) offline OSM Vietnam (Geofabrik .pbf, 249 thousand named road segments): match the normalised street name within 4 km of the ward centroid (12 km = low confidence) → 5354 / 7097 combinations; (3) street centroids from the 17 thousand Hồ Chí Minh City listings with lat/lng in the `QuangHoDev` dataset; the rest get the ward centroid. Result: 99.9% of listings have coordinates, 84% at street level, 13% ward centroid. Features: lat, lon, two axes rotated 45°, distance to the city centre, coordinate confidence level, median log(price per m²) of the 10 and 30 nearest **train** listings (OOF within train, D47) and of the 10/30 nearest **external** listings (12.7 thousand Hồ Chí Minh City listings 11-12/2025, only when within 3 km). ❌ Nominatim for all 7097 combinations: ~5 s per query at the 1 request/second limit → 10+ hours; ❌ house numbers: not in the data and private information.
 *Why worth trying:* ward encoding is a step function (two houses 200 m apart in different wards = two different worlds); street encoding (D68) failed because 4394 streets are too sparse; coordinates let streets with few listings borrow their neighbours' prices. *Measurements:* coordinates + distance **+0.55**; + k nearest neighbours **+0.60**; + external neighbours **+0.63** (14.87 → 14.24%). OSM lacks 1418 of our street names (abbreviations, alleys with their own names).
 
 **D81 · Pre-trained embeddings (PhoBERT-base-v2, multilingual-e5-base) cannot replace TF-IDF → dropped**
@@ -396,13 +396,13 @@ Ridge OOF on the location residual + 16 PCA components: PhoBERT **−0.03**, Pho
 −0.17 and −0.08 points. GroupKFold already blocks the leakage (D47); the weights only reduce the effective amount of data. Reposts with different prices continue to be kept as separate rows (D54).
 
 **D83 · Combine external prices + coordinates, then retune: 13.87% → 13.76%**
-Combining D79 + D80: **13.87%** (+1.00 over the reference). Ablation: without external prices 14.23% (external prices still worth 0.36 once coordinates are present), without coordinates 14.03% (coordinates still worth 0.16 once external prices are present) → the two sources overlap partly, keep both. Random search over 12 `xgb_wide` configurations (inner GroupKFold(3)): best 2500 trees, lr 0.02, depth 10, colsample 0.5, min_child 10, λ 3 → on the outer folds **13.76%** vs 13.87% with the old parameters → kept. No grid search: 8 hyperparameters × 3–5 levels is tens of thousands of configurations; random search with the same budget covers better (Bergstra & Bengio 2012); the wide 30-configuration grid in D74 beat the 12-configuration grid by only 0.15 points.
+Combining D79 + D80: **13.87%** (+1.00 over the reference). Ablation: without external prices 14.23% (external prices still worth 0.36 once coordinates are present), without coordinates 14.03% (coordinates still worth 0.16 once external prices are present) → the two sources overlap partly, keep both. Random search over 12 `xgb_wide` configurations (inner GroupKFold(3)): best 2500 trees, lr 0.02, depth 10, colsample 0.5, min_child 10, λ 3 → on the outer folds **13.76%** vs 13.87% with the old parameters → kept. No grid search: 8 hyperparameters × 3-5 levels is tens of thousands of configurations; random search with the same budget covers better (Bergstra & Bengio 2012); the wide 30-configuration grid in D74 beat the 12-configuration grid by only 0.15 points.
 
 **D84 · Round-2 ensemble = mean log price of XGBoost + CatBoost + TE + native CatBoost (3 models), no stacking**
 Each model on the combined feature set: XGBoost 13.76%, native CatBoost 13.92%, CatBoost + TE 14.05%, HGB 14.25%, LightGBM 14.29% (each model improves ≈ 1 point over D74, consistently). Added in rank order: top-3 **13.59%** (per seed) is best; adding HGB gives 13.52% on seed 0 but the 3-seed mean is no better, adding LightGBM worsens it → both dropped. 3-seed average: **13.28%**. NNLS stacking (weights xgb 0.43 / cat 0.26 / cat_te 0.25, scored on a different seed) 13.56%, not ≥ 0.1 better → keep the simple mean. Versus round 1: 14.68% → 13.59% (**−1.09 points** on dev). *Evidence:* `model_round2_results.csv`, `model_round2_final.json`, `model_run_round2.log`.
 
 **D85 · Second test scoring (same 3466 listings, 5 seeds): the round-2 ensemble reaches median APE 12.54%**
-Stated clearly: this is the **second scoring** on the same test set (the first, D77, = 14.08%); the configuration was fully fixed on dev (D78–D84) before scoring and the test set took part in no choice, but in principle every extra scoring makes the test number slightly more optimistic, so both are reported. Results: medAPE **12.54%** (−1.54 points vs the first scoring; dev predicted −1.09), within ±20% **68.0%** (65.1%), within ±10% 40.5% (38.1%), R² **0.912** (0.898), median bias −0.4%. Single models 12.86–12.97%, the ensemble beats the best single model by 0.3 points (in round 1 only within noise). By region: Hồ Chí Minh City 11.9% (round 1 ≈ 12%), Đà Nẵng 12.6%, **Hà Nội 16.6%** and other provinces 17.5% (round 1: 19–24%) → external data helps most where we have few listings, exactly the mechanism expected in D79. Price extremes: D1 +12%, D10 −10% (round 1 +11 / −11%), **unchanged**: new information sources do not cure the shrinkage to the mean. 3/10 billion segments: accuracy **88.7%**, macro-F1 0.873 (87.9% / 0.863), still no low↔high confusion. 80% intervals: raw 60.5% → CQR **82.3%** (median relative width 81%), binned CQR 82.2%; D1 74%, D10 73% still short. The raw quantile models cover worse than in round 1 (70%) because the new parameters are deeper, but after calibration they are equal. *Evidence:* `model_holdout_results_r3.csv`, `model_holdout_breakdown_r3.csv`, `model_holdout_segments_r3.csv`, `model_holdout_interval_by_decile_r3.csv`, `model_holdout_predictions_r3.csv`; `data/processed/model_final_r3.joblib` (on the run machine, not in Git).
+Stated clearly: this is the **second scoring** on the same test set (the first, D77, = 14.08%); the configuration was fully fixed on dev (D78-D84) before scoring and the test set took part in no choice, but in principle every extra scoring makes the test number slightly more optimistic, so both are reported. Results: medAPE **12.54%** (−1.54 points vs the first scoring; dev predicted −1.09), within ±20% **68.0%** (65.1%), within ±10% 40.5% (38.1%), R² **0.912** (0.898), median bias −0.4%. Single models 12.86-12.97%, the ensemble beats the best single model by 0.3 points (in round 1 only within noise). By region: Hồ Chí Minh City 11.9% (round 1 ≈ 12%), Đà Nẵng 12.6%, **Hà Nội 16.6%** and other provinces 17.5% (round 1: 19-24%) → external data helps most where we have few listings, exactly the mechanism expected in D79. Price extremes: D1 +12%, D10 −10% (round 1 +11 / −11%), **unchanged**: new information sources do not cure the shrinkage to the mean. 3/10 billion segments: accuracy **88.7%**, macro-F1 0.873 (87.9% / 0.863), still no low↔high confusion. 80% intervals: raw 60.5% → CQR **82.3%** (median relative width 81%), binned CQR 82.2%; D1 74%, D10 73% still short. The raw quantile models cover worse than in round 1 (70%) because the new parameters are deeper, but after calibration they are equal. *Evidence:* `model_holdout_results_r3.csv`, `model_holdout_breakdown_r3.csv`, `model_holdout_segments_r3.csv`, `model_holdout_interval_by_decile_r3.csv`, `model_holdout_predictions_r3.csv`; `data/processed/model_final_r3.joblib` (on the run machine, not in Git).
 
 ## 4. Rules against label leakage when modelling
 
@@ -428,16 +428,16 @@ Stated clearly: this is the **second scoring** on the same test set (the first, 
 
 | Lecture (slides) | Content | Where we applied it |
 |---|---|---|
-| L3 · *Recall: insight-driven DS methodology* | Loop cleaning/integration ↔ exploration ↔ collection | The whole 01–04 structure; section 6 (decisions changed after verification) |
+| L3 · *Recall: insight-driven DS methodology* | Loop cleaning/integration ↔ exploration ↔ collection | The whole 01-04 structure; section 6 (decisions changed after verification) |
 | L3 · *Data quality problems / taxonomy* (value-level, value-set, record, relation, multi-table) | Classifying data errors | Value-level: typos `10,m`, `tỷ/m²`; value-set: synonyms `Nhà mặt tiền`/`Nhà mặt phố, mặt tiền`; record: duplicates, rental listings; multi-table: two sources with different schemas/units/representations |
-| L3 · *What is data cleaning* (missing, noisy, inconsistent) | Three task groups | D17–D28 (missing/noisy), D29–D38 (consistency) |
-| L3 · *Manage missing data* | Drop record / fill by hand / constant / mean / class mean / most probable value | D17, D23 drop; D31–D32 deliberately empty; D40 take from another source within the same listing; **no** statistical imputation yet (left to the modelling step, learned on train) |
+| L3 · *What is data cleaning* (missing, noisy, inconsistent) | Three task groups | D17-D28 (missing/noisy), D29-D38 (consistency) |
+| L3 · *Manage missing data* | Drop record / fill by hand / constant / mean / class mean / most probable value | D17, D23 drop; D31-D32 deliberately empty; D40 take from another source within the same listing; **no** statistical imputation yet (left to the modelling step, learned on train) |
 | L3 · *Manage noisy data* | Binning, clustering, regression, outlier detection | D20, D48 (outliers by grouped IQR, no blind deletion) |
 | L3 · *Manage inconsistent data* | Fix with external references/functional constraints | D26 (constraint width×length≈area), D38 (look up the unit type from the reference source) |
 | L3 · *Methodology for data cleaning* | Extract fields → normalise → fix at value level → fix at relation level | Structure of notebooks 01/02 |
 | L3 · *Data integration* (heterogeneity, mediated schema, wrappers, ETL) | Many sources with different schemas, units, representations | 03: common schema, reconciled representations, cross-source dedup; the shared module ≈ a unifying "wrapper" |
 | L3 · *Data normalization* (min-max, z-score) | Scaling | Deliberately **not** done in cleaning (D21; section 4) |
-| L4 · *EDA is an iterative process / strategy* | Each variable first, then relations; charts before numbers; recognise attribute types | Notebook 04 (A0–E); the "two ends of the distribution" part |
+| L4 · *EDA is an iterative process / strategy* | Each variable first, then relations; charts before numbers; recognise attribute types | Notebook 04 (A0-E); the "two ends of the distribution" part |
 | L4 · Box plot, histogram, skewness | Descriptive charts | `fig_ppm2_by_source.png`, `fig_price_distribution.png`, skewness 15 → 0.3 |
 | Lab 2 | `info/describe/unique`, encoding, scaling, X/y | Table A0; D31 (no blind `LabelEncoder`); section 4 (X/y, train/test) |
 
@@ -447,7 +447,7 @@ Stated clearly: this is the **second scoring** on the same test set (the first, 
 
 | # | Initial mistake | Found thanks to | Fix |
 |---|---|---|---|
-| 1 | Unticked box = 0 | Descriptions still mention the amenity in 7–18% of unticked listings (04, section C) | Empty |
+| 1 | Unticked box = 0 | Descriptions still mention the amenity in 7-18% of unticked listings (04, section C) | Empty |
 | 2 | Dropped every listing with "cho thuê" (for rent) in the title and no "bán" (sale) → **wrongly dropped 10 house sales** ("…đang cho thuê 20tr/tháng", currently rented out at 20 million/month) | Reading the dropped listings | Only drop titles that **start with** "cho thuê" or contain "sang nhượng" (business transfer); 2 listings dropped |
 | 3 | Values translated to English | Your request | Keep Vietnamese |
 | 4 | Conclusion "Alonhadat prices are higher because of more frontage houses" | Compared within province × house type: still 1.46×; within ward × house type: 1.15× | Correct conclusion: Alonhadat concentrates in more expensive wards |
@@ -462,13 +462,13 @@ Stated clearly: this is the **second scoring** on the same test set (the first, 
 ## 7. Defence questions and short answers
 
 **Why not fill empty cells with 0 or the mean?**
-Because an empty cell here means "not declared", not "absent" (D31–D32; 7–18% of unticked listings still mention the item in the description). Filling with 0/mean creates false information. Imputation (if needed) is left to the modelling step, learned on train.
+Because an empty cell here means "not declared", not "absent" (D31-D32; 7-18% of unticked listings still mention the item in the description). Filling with 0/mean creates false information. Imputation (if needed) is left to the modelling step, learned on train.
 
 **Why drop apartments, land, offices?**
-The target is housing prices; those types have inherently high missingness in floors/bedrooms (land 65–100%) and a different pricing mechanism (D30).
+The target is housing prices; those types have inherently high missingness in floors/bedrooms (land 65-100%) and a different pricing mechanism (D30).
 
 **Why not delete price per m² outliers by IQR?**
-The upper tail is real central frontage houses (Phan Chu Trinh, Nguyễn Huệ, Pasteur at 1.5–2 billion/m²). Only obvious errors were deleted after opening each case ("599,999 tỷ", "830 tỷ" for 19.5 m²); the rest are flagged (D20, D48).
+The upper tail is real central frontage houses (Phan Chu Trinh, Nguyễn Huệ, Pasteur at 1.5-2 billion/m²). Only obvious errors were deleted after opening each case ("599,999 tỷ", "830 tỷ" for 19.5 m²); the rest are flagged (D20, D48).
 
 **Why keep Vietnamese values?**
 They are the data as in the source and can be compared directly with the website; only synonyms between the two sites are merged so the same meaning is not split in two (D29).
@@ -504,7 +504,7 @@ Do not use `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2`; split with `
 Raw price skewness 15 → 0.3 after log; percentage errors suit a market with many price tiers better (D21).
 
 **Why encode legal status as a self-defined `legal_level` instead of `LabelEncoder`?**
-`LabelEncoder` sorts alphabetically, not by legal level (as the lab noted); `legal_level` keeps a meaningful 0–3 order and empty stays empty (D31).
+`LabelEncoder` sorts alphabetically, not by legal level (as the lab noted); `legal_level` keeps a meaningful 0-3 order and empty stays empty (D31).
 
 **Why keep `district_old` when only the new address is needed?**
 An intermediate level between province and ≈ 600 new wards, useful for grouping/encoding; the column is named "old" so there is no confusion; can be dropped if not needed (D35).
@@ -516,7 +516,7 @@ The source does not have this field; kept empty by design (A.B2: 100% missing = 
 Carefully: in same-house pairs they agree only 77% (the two sites count ground/mezzanine floors differently); use `source` or check separately when analysing floors.
 
 **Why not convert all addresses to the new ones?**
-The external data (2023–03/2026) has only old addresses, even listings after 01/07/2025 (measured: numbered wards do not decrease, still all 63 provinces); old→new ward is many-to-many. The key new province + old district covers 98.7–100% and is enough to control for region (D56).
+The external data (2023-03/2026) has only old addresses, even listings after 01/07/2025 (measured: numbered wards do not decrease, still all 63 provinces); old→new ward is many-to-many. The key new province + old district covers 98.7-100% and is enough to control for region (D56).
 
 **Which boundary changes were handled?**
 Two: 63→34 provinces (deterministic table, D57) and Quận 2/9/Thủ Đức → Thủ Đức City in 2021 (D58). Ward mergers are not converted.
@@ -525,7 +525,7 @@ Two: 63→34 provinces (deterministic table, D57) and Quận 2/9/Thủ Đức �
 Yes, but as a drift adjustment, not as a raw feature (D61). In tinixai, region-controlled prices rose 14.1% (Hà Nội) and 4.9% (Hồ Chí Minh City) over 9 months; a model without time is biased −7.1% in Hà Nội; the adjustment brings it to +0.7% but per-house error barely changes (18.45% → 18.30%).
 
 **Can prices be compared between 2023, 2025 and 2026?**
-Not directly: three windows from different sources, the jump is confounded with the source gap (≥ ±10% in the Hồ Chí Minh City test). Only interpret trends within each window; the two gaps 05/2024–05/2025 and 04–10/2026 have no data.
+Not directly: three windows from different sources, the jump is confounded with the source gap (≥ ±10% in the Hồ Chí Minh City test). Only interpret trends within each window; the two gaps 05/2024-05/2025 and 04-10/2026 have no data.
 
 **Why not use interest rates, the pandemic, supply and demand as variables?**
 Only three disjoint windows, each with a single value of the macro variable, so the model cannot separate its effect; these variables also coincide with the general trend. Used at the level of qualitative explanation.
@@ -548,7 +548,7 @@ Only three disjoint windows, each with a single value of the macro variable, so 
 | `src/collect/*.py` | Crawl code |
 | `src/clean/common.py`, `text_features.py` | Shared parse/normalisation/extraction functions |
 | `src/external/*.py` | External data: old/new addresses, shared table, monthly price index, time-based checks |
-| `docs/external_data_and_time.md` | External data, address and time documentation (D55–D63) |
-| `notebooks/01–04_*.ipynb` | Runnable notebooks with step-by-step explanations |
+| `docs/external_data_and_time.md` | External data, address and time documentation (D55-D63) |
+| `notebooks/01-04_*.ipynb` | Runnable notebooks with step-by-step explanations |
 
 **Rerun order:** 01 → 02 → 03 → 04 (if you see English values or `.0`, restart the kernel and rerun in order).

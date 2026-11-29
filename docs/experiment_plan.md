@@ -1,6 +1,6 @@
 # Modelling experiment plan (one automated run)
 
-> Status: **RUN ON 29/11/2026** on rack (tmux `house`). Results: `docs/model_results.md`, decisions D64–D77 (round 1) and D78–D85 (round 2, section 11) in `docs/decision_log.md`, log `data/processed/qc/model_run_log.md`.
+> Status: **RUN ON 29/11/2026** on rack (tmux `house`). Results: `docs/model_results.md`, decisions D64-D77 (round 1) and D78-D85 (round 2, section 11) in `docs/decision_log.md`, log `data/processed/qc/model_run_log.md`.
 > **Deviations from the plan:** (i) stage 4 was extended with `run_improve.py` following the request "bring medAPE as low as possible": ensemble of 4 GBMs × seeds, street encoding, TF-IDF, target change, two more tuning rounds (round 2 with a wide grid because round 1 hit the boundary); (ii) segment thresholds changed from terciles to 3/10 billion (D71); (iii) holdout uses 5 seeds instead of 3 and adds CQR by price bin; (iv) `report.py` runs on rack because the personal machine lacks pyarrow; (v) everything finished in ≈ 1.5 machine hours instead of the estimated 3 hours.
 > Goal: go from the clean data `data/processed/housing_merged.csv` (23139 listings × 68 columns) to the official model table, price segments, prediction intervals and error analysis, then update the README / decision handbook. The person running it analyses the results and decides the next step on their own, following the rules in section 7.
 
@@ -43,7 +43,7 @@ Results (`data/processed/qc/model_*`, `docs/figures/model_*`, `data/processed/mo
 - Split by `house_group_id` at every level (holdout, outer, inner).
 - The holdout test set is touched **exactly once**, in stage 5.
 
-**Do not touch:** notebooks 01–05, `src/model_check/readiness_check.py` (kept as evidence of the exploratory stage), the data in `data/processed/*.csv`. New code goes in `src/model/`. New results go to `data/processed/qc/model_*.csv` and `docs/figures/model_*.png`. No git commits unless told to.
+**Do not touch:** notebooks 01-05, `src/model_check/readiness_check.py` (kept as evidence of the exploratory stage), the data in `data/processed/*.csv`. New code goes in `src/model/`. New results go to `data/processed/qc/model_*.csv` and `docs/figures/model_*.png`. No git commits unless told to.
 
 **Logging:** every run is recorded in `data/processed/qc/model_run_log.md` (start/end time, configuration, result summary, decisions drawn). This is the fastest place to catch up.
 
@@ -59,7 +59,7 @@ src/model/
 │                  txt_* flag selection on train (A3), optional TE levels (C1), optional TF-IDF (C2)
 ├── models.py      factory: baseline, ridge, hgb, lightgbm, xgboost, catboost + parameter grids
 ├── evaluate.py    metrics (medAPE, within10/20, R² log, bias), by decile/province/source/house type
-├── run_compare.py Stages 1–2: nested CV, comparison, save OOF
+├── run_compare.py Stages 1-2: nested CV, comparison, save OOF
 ├── run_post.py    Stage 3: segments, prediction intervals, group importance, HN/small provinces
 ├── run_holdout.py Stage 5: fit on all of dev with the winning configuration, score test once
 └── report.py      plots + markdown tables to paste into README/report
@@ -75,11 +75,11 @@ The hierarchical TE logic and missing flags are **copied from** `readiness_check
 2. Create the conda env on rack, rsync code and data up (commands in section 0). Check that catboost, lightgbm and xgboost import on rack.
 3. Create the code skeleton of section 1.
 4. **Holdout** split: `GroupShuffleSplit(test_size=0.15, random_state=2025)` by `house_group_id` → ~3470 test listings, ~19670 dev listings. Save `data/processed/qc/model_split.csv` (listing_uid, split). Check that the province/house type/source distributions on both sides are close (gap < 2 percentage points).
-5. Smoke test: run default HGB on **1 outer fold** of dev and compare with readiness_check (must give medAPE ≈ 16–17%). Deviation > 1 point → stop and find the bug before the full run.
+5. Smoke test: run default HGB on **1 outer fold** of dev and compare with readiness_check (must give medAPE ≈ 16-17%). Deviation > 1 point → stop and find the bug before the full run.
 
 ---
 
-## 3. Stage 1: model comparison with tuning (A1 + A3 + C1) (≈ 2–3 hours)
+## 3. Stage 1: model comparison with tuning (A1 + A3 + C1) (≈ 2-3 hours)
 
 **Framework:** dev → `GroupKFold(5)` outer. Within each outer-train, tune with `GroupKFold(3)` inner using **random search over 12 configurations** (no full grid, weak machine). Select by inner medAPE. Refit on outer-train with the winning configuration, predict outer-test. Save OOF. Tuning uses seed 0; afterwards **rerun each model's winning configuration with seeds 1 and 2** (no retuning) to get a standard deviation.
 
@@ -102,7 +102,7 @@ The hierarchical TE logic and missing flags are **copied from** `readiness_check
 
 **Outputs:** `model_compare_results.csv` (one row = model × seed), `model_compare_best_params.json`, `model_oof_predictions.parquet` (listing_uid, y, prediction per model), figure `model_compare.png`.
 
-**Expectations:** the best GBM reaches 14.5–15.5% medAPE; the 4 GBMs differ by < 1 point; A3 worsens by ≤ 0.5 points; C1 variants ± 0.5 points.
+**Expectations:** the best GBM reaches 14.5-15.5% medAPE; the 4 GBMs differ by < 1 point; A3 worsens by ≤ 0.5 points; C1 variants ± 0.5 points.
 
 ---
 
@@ -119,7 +119,7 @@ On the winning model of stage 1 (assumed HGB or LightGBM; if CatBoost wins, use 
 
 **Outputs:** `model_weights_sweep.csv`, `model_intervals.csv`, figures `model_bias_by_decile.png`, `model_interval_coverage.png`.
 
-**Expectations:** α ≈ 1 brings D1/D10 bias within ±10% with medAPE worsening by ≤ 0.7 points; conformal brings coverage to 79–81%.
+**Expectations:** α ≈ 1 brings D1/D10 bias within ±10% with medAPE worsening by ≤ 0.7 points; conformal brings coverage to 79-81%.
 
 ---
 
@@ -140,13 +140,13 @@ Measure accuracy, macro-F1, per-class F1, confusion matrix, and "accuracy allowi
 
 ## 6. Stage 4: TF-IDF on descriptions (C2) (≈ 1.5 hours, **depending on results**)
 
-Only done once stages 1–3 are finished with no bugs to fix. Steps:
+Only done once stages 1-3 are finished with no bugs to fix. Steps:
 1. Mask monetary amounts in title + description with regex (`\d+[.,]?\d*\s*(tỷ|ty|tr|triệu|billion|million)`, `giá\s*[:\-]?\s*\S+`), mask phone numbers (already masked), mask areas (already a column).
-2. TF-IDF word 1–2-grams, min_df = 5, max_features 30000, fitted **on the fold's train part**.
+2. TF-IDF word 1-2-grams, min_df = 5, max_features 30000, fitted **on the fold's train part**.
 3. Two ways to feed the GBM: (a) TruncatedSVD with 30 components; (b) Ridge on TF-IDF predicting the residual of log(price/m²) after TE, taking the OOF prediction as 1 feature (stacking).
 4. Compare with the winning model without text. **Mandatory leakage check:** print the 30 n-grams with the largest Ridge weights; if monetary amounts or price-related words appear → masking is insufficient, fix and rerun.
 
-**Expectations:** improvement of 0.3–1 point. If < 0.2 points → not included in the final model (costly, hard to explain), only the result is recorded.
+**Expectations:** improvement of 0.3-1 point. If < 0.2 points → not included in the final model (costly, hard to explain), only the result is recorded.
 
 ---
 
@@ -189,12 +189,12 @@ Estimates with the parallelisation of section 0 (20 cores on rack); the "sequent
 | Stage | Parallel (rack) | Sequential | Can be skipped if short of time? |
 |---|---|---|---|
 | 0 Branch, rack env, rsync, smoke test | 30 minutes | 30 minutes | No |
-| 1 Comparison + tuning (5 workers × 4 threads) | 40–60 minutes | 2–3 hours | No (grid can be shrunk) |
+| 1 Comparison + tuning (5 workers × 4 threads) | 40-60 minutes | 2-3 hours | No (grid can be shrunk) |
 | 2 Weights, quantile, conformal | 20 minutes | 1 hour | No |
 | 3 Post-processing A2, B3, C3, D1 (together with 2) | 20 minutes | 1 hour | B3 can be skipped |
 | 4 TF-IDF (together with 3) | 40 minutes | 1.5 hours | Yes |
 | 5 Holdout + writing | 1 hour (mostly writing) | 1 hour | No |
-| **Total** | **≈ 3 hours**, of which ≈ 2 hours machine time | ≈ 6–8 hours | |
+| **Total** | **≈ 3 hours**, of which ≈ 2 hours machine time | ≈ 6-8 hours | |
 
 Run order on rack (tmux session `house`):
 ```
@@ -210,7 +210,7 @@ Each script writes its own log `data/processed/qc/model_run_<name>.log` and one 
 
 ## 10. What is NOT done in this run (considered; reasons in the conversation of 29/11/2026)
 
-- No mixing of external 2023–2026 data into the main model (different sources, different addresses, year confounded with source, D55).
+- No mixing of external 2023-2026 data into the main model (different sources, different addresses, year confounded with source, D55).
 - No macro variables (interest rates, CPI): 7 weeks of data, the variable is constant.
 - No separate model per price segment (chicken-and-egg loop at prediction time; B1/B2 address the same problem).
 - No neural networks, no k-NN.
@@ -219,7 +219,7 @@ Each script writes its own log `data/processed/qc/model_run_<name>.log` and one 
 
 ---
 
-## 11. Round 2 (29/11/2026, after the 14.1% test result): new sources of information. **RUN**, results D78–D85 in the handbook
+## 11. Round 2 (29/11/2026, after the 14.1% test result): new sources of information. **RUN**, results D78-D85 in the handbook
 
 The user asked to bring medAPE as low as possible, with no constraint on compute cost. The noise floor measured from the same house
 posted several times is 5.9% (counting same-price copies) to 11.1% (excluding copies), so the remaining headroom lies in **new
@@ -228,11 +228,11 @@ of 3466 listings stays unchanged so results remain comparable with 14.1%. Code: 
 
 | Step | Source | How it enters the model | Expectation |
 |---|---|---|---|
-| `ext` | tinixai, 1.22 million house listings (06/2025–03/2026), key province\|district\|street | median log price/m² by street and by district (shifted to 03/2026 using the price drift slope), listing count, interquartile range, street premium over the district; a lookup table that does not use our own prices → no leakage | 0.3–1.0 points; covers 74% of listings at street level, median 413 listings per street |
-| `geo` | street centroid coordinates: Nominatim (1 request/second, slow at ~5 s per query, so wards go first), OSM Vietnam offline (Geofabrik .pbf, street name matched within a 4 km radius of the ward centroid), street centroids from 17 thousand Ho Chi Minh City listings with lat/lng; fallback to the ward centroid | lat, lon, distance to the centre, coordinate confidence level, k-nearest-neighbour price (OOF within train), external k-nearest-neighbour price (Ho Chi Minh City, 12.7 thousand listings from 11–12/2025) | 0.3–1.0 points |
-| `emb` | PhoBERT-base-v2 and multilingual-e5-base on title + description with prices masked (rack GPU) | OOF ridge on the location residual + 16 PCA components | 0–0.3 points over TF-IDF |
-| `weight` | — | weights 1/n or 1/√n by the number of listings of the house in train | ≤ 0.3 points |
-| combo / tune / final | — | as in stage 4: keep steps ≥ 0.1 points, ablation of each piece, retune hyperparameters (xgb_wide), ensemble of 5 GBMs × 3 seeds, try NNLS stacking scored on a different seed | — |
+| `ext` | tinixai, 1.22 million house listings (06/2025-03/2026), key province\|district\|street | median log price/m² by street and by district (shifted to 03/2026 using the price drift slope), listing count, interquartile range, street premium over the district; a lookup table that does not use our own prices → no leakage | 0.3-1.0 points; covers 74% of listings at street level, median 413 listings per street |
+| `geo` | street centroid coordinates: Nominatim (1 request/second, slow at ~5 s per query, so wards go first), OSM Vietnam offline (Geofabrik .pbf, street name matched within a 4 km radius of the ward centroid), street centroids from 17 thousand Ho Chi Minh City listings with lat/lng; fallback to the ward centroid | lat, lon, distance to the centre, coordinate confidence level, k-nearest-neighbour price (OOF within train), external k-nearest-neighbour price (Ho Chi Minh City, 12.7 thousand listings from 11-12/2025) | 0.3-1.0 points |
+| `emb` | PhoBERT-base-v2 and multilingual-e5-base on title + description with prices masked (rack GPU) | OOF ridge on the location residual + 16 PCA components | 0-0.3 points over TF-IDF |
+| `weight` | - | weights 1/n or 1/√n by the number of listings of the house in train | ≤ 0.3 points |
+| combo / tune / final | - | as in stage 4: keep steps ≥ 0.1 points, ablation of each piece, retune hyperparameters (xgb_wide), ensemble of 5 GBMs × 3 seeds, try NNLS stacking scored on a different seed | - |
 
 Rules kept: every comparison on dev with the same GroupKFold(5) × 3 seeds; the test set is scored once more only when dev beats
 the 14.68% ensemble by at least 0.3 points, and it is stated explicitly that this is the second test scoring. External data must not be used

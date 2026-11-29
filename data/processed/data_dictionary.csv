@@ -21,7 +21,7 @@ rental_income_vnd_month,float64,Monthly rental income stated in the description 
 property_type,object,"Property type: Nhà mặt phố, mặt tiền (street-front) / Nhà ngõ, hẻm (alley) / Biệt thự, nhà liền kề (villa, townhouse)",0.0,0.0,3
 direction,object,House orientation,78.9,72.6,8
 legal_status,object,Legal status (Vietnamese labels),19.9,28.6,6
-legal_level,Int64,Legal status as an ordinal 0–3 (3 = full title certificate),19.9,28.6,4
+legal_level,Int64,Legal status as an ordinal 0-3 (3 = full title certificate),19.9,28.6,4
 furnishing_status,object,"Furnishing (Bàn giao thô < Hoàn thiện cơ bản < Nội thất đầy đủ < Nội thất cao cấp), Nhà Tốt only",100.0,51.3,4
 province,object,Province / city (new address),0.0,0.0,27
 district_old,object,OLD district (before the 2025 merger),0.0,0.0,261
