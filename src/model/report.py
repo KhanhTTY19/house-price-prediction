@@ -154,6 +154,26 @@ def fig_improve(imp, out):
     plt.close(fig)
 
 
+R2_NAMES = {"ref_stage4": "tham chiếu giai đoạn 4 (TF-IDF)", "w_inv_group": "trọng số 1/n đăng lại", "w_sqrt_inv_group": "trọng số 1/√n đăng lại",
+            "ext_small": "giá ngoài theo đường (5 cột)", "ext_all": "giá ngoài theo đường (đủ cột)", "ext_all_model": "giá ngoài + mô hình chuyển giao",
+            "geo_coords": "tọa độ + khoảng cách trung tâm", "geo_knn": "tọa độ + k láng giềng", "geo_knn_extknn": "tọa độ + láng giềng + láng giềng ngoài",
+            "emb_phobert": "PhoBERT (ridge + PCA)", "emb_phobert_nopca": "PhoBERT (ridge)", "emb_e5": "multilingual-e5 (ridge + PCA)",
+            "combo": "gộp giá ngoài + tọa độ", "combo_minus_ext": "gộp, bỏ giá ngoài", "combo_minus_geo": "gộp, bỏ tọa độ",
+            "tuned_combo": "gộp + tinh chỉnh lại", "stage4params_combo": "gộp + tham số giai đoạn 4"}
+
+
+def fig_round2(r2, out):
+    s = r2[~r2.setting.str.startswith(("final_", "ens_"))].groupby("setting").agg(m=("medAPE", "mean"), sd=("medAPE", "std")).sort_values("m", ascending=False)
+    labels = [R2_NAMES.get(k, k) for k in s.index]
+    fig, ax = plt.subplots(figsize=(8, 0.28 * len(s) + 1.5))
+    hbar(ax, labels, s.m.values * 100, s.sd.fillna(0).values * 100, fmt="{:.2f}%", xlabel="median APE trên dev (%), XGBoost đơn, 3 seed")
+    ax.set_xlim(min(s.m * 100) * 0.9, max(s.m * 100) * 1.05)
+    ax.set_title("Vòng 2 - nguồn thông tin mới", loc="left")
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(FIG, exist_ok=True)
     parts = ["# Kết quả mô hình hóa\n", f"Sinh tự động bởi `src/model/report.py` từ `data/processed/qc/model_*.csv`.\n"]
@@ -227,6 +247,31 @@ def main():
         hs = rd("model_holdout_segments.csv")
         if hs is not None:
             parts += ["\nPhân khúc trên test:\n", md(hs)]
+    r2 = rd("model_round2_results.csv")
+    if r2 is not None:
+        fig_round2(r2, os.path.join(FIG, "model_round2.png"))
+        s = r2.groupby(["step", "setting"]).agg(medAPE=("medAPE", "mean"), sd=("medAPE", "std"), within20=("within20", "mean"), R2=("R2", "mean"), note=("note", "first")).reset_index().sort_values("medAPE")
+        s["setting"] = s.setting.map(lambda k: R2_NAMES.get(k, k))
+        parts += ["\n## Vòng 2 - nguồn thông tin mới (giá ngoài theo đường, tọa độ, embedding, trọng số đăng lại)\n",
+                  "Tham chiếu = cấu hình cuối giai đoạn 4 (TF-IDF) với XGBoost đã tinh chỉnh, cùng GroupKFold(5) × 3 seed trên dev. "
+                  "Giá ngoài: tinixai 1,22 triệu tin nhà 06/2025-03/2026 (bảng tra theo tỉnh|quận|đường, không dùng giá của mình). "
+                  "Tọa độ: tâm đường từ Nominatim + OSM Vietnam, fallback tâm phường; láng giềng ngoài: 12,7 nghìn tin TP.HCM có lat/lng.\n",
+                  "![](figures/model_round2.png)\n", md(s)]
+        fj = os.path.join(QC, "model_round2_final.json")
+        if os.path.exists(fj):
+            parts += ["\nCấu hình cuối vòng 2:\n```json\n" + open(fj).read() + "\n```\n"]
+    ho3 = rd("model_holdout_results_r3.csv")
+    if ho3 is not None:
+        parts += ["\n## Vòng 2 - tập test giữ lại, **lần chấm thứ hai** (cùng 3 466 tin; lần một ở trên)\n", md(ho3)]
+        hb = rd("model_holdout_breakdown_r3.csv")
+        if hb is not None:
+            parts += ["\nPhân rã sai số trên test (vòng 2):\n", md(hb)]
+        hs = rd("model_holdout_segments_r3.csv")
+        if hs is not None:
+            parts += ["\nPhân khúc trên test (vòng 2):\n", md(hs)]
+        cd = os.path.join(QC, "model_holdout_interval_by_decile_r3.csv")
+        if os.path.exists(cd):
+            parts += ["\nĐộ phủ khoảng 80 % theo thập phân vị giá (vòng 2):\n", md(pd.read_csv(cd), floatfmt=".3f")]
     with open(os.path.join(ROOT, "docs", "model_results.md"), "w") as fh:
         fh.write("\n".join(parts))
     print("wrote docs/model_results.md and figures")

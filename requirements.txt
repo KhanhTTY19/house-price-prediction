@@ -12,6 +12,9 @@ catboost==1.2.10
 lightgbm==4.7.0
 joblib==1.4.2
 tabulate==0.9.0
+# round 2 (src/model/osm_streets.py reads the OSM extract; embeddings were tested and dropped, torch/transformers optional)
+osmium==4.3.2
+# torch==2.4.1 (cu121), transformers==4.46.3  -- only for src/model/embed_text.py
 # crawling (src/collect)
 requests==2.31.0
 beautifulsoup4==4.13.4

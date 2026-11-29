@@ -24,6 +24,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import PROC, QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import coverage, error_breakdown, metrics  # noqa: E402
+from src.model.extra import Pack2, build_mats2, load_emb, load_ext, load_geo  # noqa: E402
 from src.model.features import DEFAULT_TE, base_table  # noqa: E402
 from src.model.models import fit_predict  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -55,7 +56,10 @@ def main():
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--n-jobs", type=int, default=5)
     ap.add_argument("--threads-per-fit", type=int, default=4)
+    ap.add_argument("--final", default=os.path.join(QC, "model_improve_final.json"), help="final config json")
+    ap.add_argument("--tag", default="", help="suffix for the output files, e.g. _r3 (second test evaluation)")
     a = ap.parse_args()
+    tag = a.tag
     LOGF = open(os.path.join(QC, "model_run_holdout.log"), "a")
     log("=" * 80)
     log("run_holdout start", vars(a))
@@ -63,7 +67,7 @@ def main():
     # ---- configuration decided on dev ------------------------------------------------------------
     with open(os.path.join(QC, "model_compare_best_params.json")) as fh:
         bp = json.load(fh)
-    fpath = os.path.join(QC, "model_improve_final.json")
+    fpath = a.final
     if os.path.exists(fpath):
         with open(fpath) as fh:
             final = json.load(fh)
@@ -87,7 +91,22 @@ def main():
     dev, test = holdout(df)
     y = np.log(df.price_vnd.values.astype(float))
     X, keys, native, txt = base_table(df)
-    pack = Pack(X, keys, native, y, df.house_group_id.values, txt, prepare(df) if cfg.get("text") else np.array([""] * len(df), dtype=object))
+    texts = prepare(df) if cfg.get("text") else np.array([""] * len(df), dtype=object)
+    r2 = any(cfg.get(k) for k in ("ext", "geo", "emb", "weight"))
+    if r2:
+        pack = Pack2(X, keys, native, y, df.house_group_id.values, txt, texts,
+                     ext=load_ext(df) if cfg.get("ext") else None, geo=load_geo(df) if cfg.get("geo") else None,
+                     emb={cfg["emb"]: load_emb(df, cfg["emb"])} if cfg.get("emb") else {})
+        if cfg.get("geo"):
+            log(f"geo sources on all rows: {pack.geo.attrs.get('sources')}; levels {pack.geo.geo_level.value_counts().sort_index().to_dict()}")
+
+        def bm(pk, c, tr, ap_, seed):
+            Xtr_, Xap_, ci_, ytr_, off_, w_, info_ = build_mats2(pk, c, tr, ap_, seed)
+            info_["sample_weight"] = w_
+            return Xtr_, Xap_, ci_, ytr_, off_, info_
+    else:
+        pack = Pack(X, keys, native, y, df.house_group_id.values, txt, texts)
+        bm = build_mats
     yte = y[test]
     dte = df.iloc[test].reset_index(drop=True)
     par = Parallel(n_jobs=a.n_jobs)
@@ -97,30 +116,33 @@ def main():
     for mdl in models:
         k = kind_of(mdl)
         if k not in mats:
-            mats[k] = build_mats(pack, dict(cfg, native=(k == "native")), dev, test, 0)
+            mats[k] = bm(pack, dict(cfg, native=(k == "native")), dev, test, 0)
     log("feature matrices built: " + ", ".join(f"{k}: {v[0].shape[1]} cols" for k, v in mats.items()))
 
     tasks, meta = [], []
     for mdl in models:
-        Xtr, Xte, ci, ytr, off, _ = mats[kind_of(mdl)]
+        Xtr, Xte, ci, ytr, off, info = mats[kind_of(mdl)]
+        sw0 = info.get("sample_weight")
         for s in a.seeds:
-            tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off))
+            tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off, sw0))
             meta.append(("point", mdl, s))
             if alpha > 0:
-                tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off, 1 + alpha * np.abs(ytr - np.median(ytr))))
+                tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off,
+                                           (1 + alpha * np.abs(ytr - np.median(ytr))) * (sw0 if sw0 is not None else 1.0)))
                 meta.append(("weighted", mdl, s))
     # quantile models for the interval (tuned model, 3 seeds)
-    Xtr, Xte, ci, ytr, off, _ = mats[kind_of(tuned_model)]
+    Xtr, Xte, ci, ytr, off, info = mats[kind_of(tuned_model)]
+    sw0 = info.get("sample_weight")
     for s in a.seeds:
         for q in (0.1, 0.9):
-            tasks.append(delayed(_fit)(tuned_model, params[tuned_model], Xtr, ytr, Xte, ci, s, thr, off, None, q))
+            tasks.append(delayed(_fit)(tuned_model, params[tuned_model], Xtr, ytr, Xte, ci, s, thr, off, sw0, q))
             meta.append((f"q{q}", tuned_model, s))
     # CQR calibration scores from grouped 5-fold OOF on dev (quantile models, seed 0)
     fid = group_folds(pack.groups[dev], 5, 500)
-    cal_mats = par(delayed(build_mats)(pack, dict(cfg, native=(kind_of(tuned_model) == "native")), dev[fid != f], dev[fid == f], 0) for f in range(5))
-    for f, (Xa, Xb, cia, ya, offb, _) in enumerate(cal_mats):
+    cal_mats = par(delayed(bm)(pack, dict(cfg, native=(kind_of(tuned_model) == "native")), dev[fid != f], dev[fid == f], 0) for f in range(5))
+    for f, (Xa, Xb, cia, ya, offb, infoa) in enumerate(cal_mats):
         for q in (0.1, 0.9):
-            tasks.append(delayed(_fit)(tuned_model, params[tuned_model], Xa, ya, Xb, cia, 0, thr, offb, None, q))
+            tasks.append(delayed(_fit)(tuned_model, params[tuned_model], Xa, ya, Xb, cia, 0, thr, offb, infoa.get("sample_weight"), q))
             meta.append((f"cal{q}", f, 0))
     log(f"fitting {len(tasks)} models")
     out = par(tasks)
@@ -153,6 +175,10 @@ def main():
     for m in models:
         pm = np.mean([preds[("point", m, s)] for s in a.seeds], 0)
         rows.append(dict(setting=f"single {m} (seed avg)", n_test=len(test), **metrics(yte, pm)))
+    stk = final.get("stacking") if os.path.exists(fpath) else None
+    if stk and all(m in models for m in stk["order"]):
+        pst = sum(w * np.mean([preds[("point", m, s)] for s in a.seeds], 0) for m, w in zip(stk["order"], stk["weights"]) if m in models)
+        rows.append(dict(setting="SECONDARY NNLS-stacked (weights from dev)", n_test=len(test), **metrics(yte, pst)))
     if alpha > 0:
         ensw = np.mean([preds[("weighted", m, s)] for m in models for s in a.seeds], 0)
         rows.append(dict(setting=f"SECONDARY tail-weighted alpha={alpha}", n_test=len(test), **metrics(yte, ensw)))
@@ -168,10 +194,10 @@ def main():
     dec_te = pd.qcut(np.exp(yte), 10, labels=[f"D{i}" for i in range(1, 11)])
     cov_dec = pd.DataFrame({"decile": dec_te, "raw": (yte >= lo) & (yte <= hi), "cqr": (yte >= lo - qhat) & (yte <= hi + qhat),
                             "cqr_binned": (yte >= lo - qb) & (yte <= hi + qb)}).groupby("decile", observed=True).mean()
-    cov_dec.to_csv(os.path.join(QC, "model_holdout_interval_by_decile.csv"))
+    cov_dec.to_csv(os.path.join(QC, f"model_holdout_interval_by_decile{tag}.csv"))
     log("interval coverage by decile:\n" + cov_dec.round(3).to_string())
     rt = pd.DataFrame(rows)
-    rt.to_csv(os.path.join(QC, "model_holdout_results.csv"), index=False)
+    rt.to_csv(os.path.join(QC, f"model_holdout_results{tag}.csv"), index=False)
     log("holdout results:\n" + rt.round(4).to_string(index=False))
 
     eb = error_breakdown(dte, yte, ens)
@@ -180,7 +206,7 @@ def main():
         ebw.insert(0, "setting", "secondary_weighted")
         eb.insert(0, "setting", "primary")
         eb = pd.concat([eb, ebw])
-    eb.to_csv(os.path.join(QC, "model_holdout_breakdown.csv"), index=False)
+    eb.to_csv(os.path.join(QC, f"model_holdout_breakdown{tag}.csv"), index=False)
     log("bias by decile (primary): " + " ".join(f"{r.group}:{r.bias_med_pct:+.0f}%" for r in eb[(eb.dimension == "price_decile") & (eb.get("setting", "primary") == "primary")].itertuples()))
 
     true = np.digitize(np.exp(yte), SEG_FIXED)
@@ -189,21 +215,21 @@ def main():
     f1 = f1_score(true, pred, average=None, labels=[0, 1, 2])
     seg = pd.DataFrame([dict(method="from_predicted_price", cuts="3/10 ty", accuracy=accuracy_score(true, pred), macro_f1=f1.mean(),
                              f1_low=f1[0], f1_mid=f1[1], f1_high=f1[2], adjacent_acc=1 - (cm[0, 2] + cm[2, 0]) / cm.sum())])
-    seg.to_csv(os.path.join(QC, "model_holdout_segments.csv"), index=False)
+    seg.to_csv(os.path.join(QC, f"model_holdout_segments{tag}.csv"), index=False)
     log(f"segments: accuracy {seg.accuracy[0]:.3f} macro-F1 {seg.macro_f1[0]:.3f}; confusion rows=true [low, mid, high]: {cm.tolist()}")
 
     pd.DataFrame({"listing_uid": dte.listing_uid, "y_log": yte, "pred_log": ens, "lo_log": lo - qhat, "hi_log": hi + qhat,
                   "price_vnd": np.exp(yte), "pred_vnd": np.exp(ens), "segment_true": true, "segment_pred": pred}).to_csv(
-        os.path.join(QC, "model_holdout_predictions.csv"), index=False)
+        os.path.join(QC, f"model_holdout_predictions{tag}.csv"), index=False)
 
     joblib.dump(dict(models=models, params=params, feature_cfg=cfg, seeds=a.seeds, alpha_secondary=alpha, qhat_cqr=qhat,
                      estimators={f"{k}_{m}_s{s}": est for (k, m, s), est in fitted.items()},
                      feature_columns={k: list(v[0].columns) for k, v in mats.items()},
-                     note="estimators expect the feature matrix produced by src/model/run_improve.build_mats on dev+new rows; "
-                          "a stand-alone predictor API is future work"),
-                os.path.join(PROC, "model_final.joblib"), compress=3)
+                     note="estimators expect the feature matrix produced by src/model/run_improve.build_mats "
+                          "(or src/model/extra.build_mats2 for round-2 configs) on dev+new rows; a stand-alone predictor API is future work"),
+                os.path.join(PROC, f"model_final{tag}.joblib"), compress=3)
     with open(os.path.join(QC, "model_run_log.md"), "a") as fh:
-        fh.write(f"\n## run_holdout {time.strftime('%Y-%m-%d %H:%M')}\n\n```\n{rt.round(4).to_string(index=False)}\n```\n")
+        fh.write(f"\n## run_holdout{tag} {time.strftime('%Y-%m-%d %H:%M')} config={os.path.basename(fpath)}\n\n```\n{rt.round(4).to_string(index=False)}\n```\n")
     log("run_holdout done")
 
 
