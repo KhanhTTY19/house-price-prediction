@@ -1,1035 +1,1045 @@
 {
- "n": 23139,
- "pct_hcm": 72.37132114611694,
- "n_wards": 655,
- "n_streets": 7275,
- "n_districts_old": 265,
- "skew_price": 15.035511438929815,
- "skew_logprice": 0.3046809347412913,
- "price_mean": 9332777731.483686,
- "price_median": 5850000000.0,
+ "n": 26282,
+ "pct_hcm": 74.28277908834944,
+ "n_wards": 646,
+ "n_streets": 7719,
+ "n_districts_old": 255,
+ "skew_price": 15.31194727995029,
+ "skew_logprice": 0.3411325963176395,
+ "price_mean": 9327299365.168861,
+ "price_median": 5900000000.0,
  "price_max": 630000000000.0,
- "skew_area": 13.557878118953461,
- "skew_logarea": 0.6971943677340321,
+ "skew_area": 13.547714629094216,
+ "skew_logarea": 0.6482822677777945,
  "gmm3_means_bn": [
-  2.1253883947058014,
-  5.927066190946489,
-  15.228898270425825
+  2.2557548529015135,
+  6.056193823864635,
+  16.481240654240715
  ],
  "gmm3_switch_bn": [
-  2.774801688313261,
-  13.165226875261373
+  2.8710989850644815,
+  13.800706105617317
  ],
- "elasticity_all": 0.5209017308640255,
+ "elasticity_all": 0.5349236007792014,
  "elasticity_by_type": {
-  "All": 0.5209017308640255,
-  "Biệt thự, nhà liền kề": 0.7975429858744157,
-  "Nhà mặt phố, mặt tiền": 0.405331444489672,
-  "Nhà ngõ, hẻm": 0.3776376416097322
+  "All": 0.5349236007792014,
+  "Biệt thự, nhà liền kề": 0.7904038122204877,
+  "Nhà mặt phố, mặt tiền": 0.4396450229946459,
+  "Nhà ngõ, hẻm": 0.38840034960074726
  },
- "spearman_price_area": 0.3727774016868048,
+ "spearman_price_area": 0.37995909133224637,
  "loc_levels": [
   {
    "location level": "No location (global mean)",
    "groups": 1,
-   "R² out-of-sample (GroupKFold)": -5.9754304612136266e-05,
+   "R² out-of-sample (GroupKFold)": -0.00013009294471810762,
    "R² in-sample": 0.0,
-   "gap (overfit)": 5.9754304612136266e-05
+   "gap (overfit)": 0.00013009294471810762
   },
   {
    "location level": "Province",
    "groups": 27,
-   "R² out-of-sample (GroupKFold)": 0.32473181556552644,
-   "R² in-sample": 0.32612094306657324,
-   "gap (overfit)": 0.0013891275010468052
+   "R² out-of-sample (GroupKFold)": 0.3033588906583857,
+   "R² in-sample": 0.30584135616324826,
+   "gap (overfit)": 0.00248246550486253
   },
   {
    "location level": "Province × house type",
    "groups": 73,
-   "R² out-of-sample (GroupKFold)": 0.33555315040427813,
-   "R² in-sample": 0.3400295078274108,
-   "gap (overfit)": 0.004476357423132682
+   "R² out-of-sample (GroupKFold)": 0.31340204202676303,
+   "R² in-sample": 0.3186544859572522,
+   "gap (overfit)": 0.005252443930489181
   },
   {
    "location level": "Old district",
-   "groups": 265,
-   "R² out-of-sample (GroupKFold)": 0.675609813871729,
-   "R² in-sample": 0.6888258885859198,
-   "gap (overfit)": 0.013216074714190729
+   "groups": 255,
+   "R² out-of-sample (GroupKFold)": 0.6630703166835954,
+   "R² in-sample": 0.6775469220301049,
+   "gap (overfit)": 0.014476605346509519
   },
   {
    "location level": "Old district × house type",
-   "groups": 552,
-   "R² out-of-sample (GroupKFold)": 0.7062327914008352,
-   "R² in-sample": 0.7280527475515008,
-   "gap (overfit)": 0.021819956150665676
+   "groups": 538,
+   "R² out-of-sample (GroupKFold)": 0.6973200042966758,
+   "R² in-sample": 0.7202628812615124,
+   "gap (overfit)": 0.022942876964836545
   },
   {
    "location level": "New ward/commune",
-   "groups": 655,
-   "R² out-of-sample (GroupKFold)": 0.6770675404483572,
-   "R² in-sample": 0.703363968939023,
-   "gap (overfit)": 0.026296428490665824
+   "groups": 646,
+   "R² out-of-sample (GroupKFold)": 0.670769711722034,
+   "R² in-sample": 0.7001989894908908,
+   "gap (overfit)": 0.029429277768856732
   },
   {
    "location level": "Ward/commune × house type",
-   "groups": 1313,
-   "R² out-of-sample (GroupKFold)": 0.7037786174666368,
-   "R² in-sample": 0.7419079569475231,
-   "gap (overfit)": 0.03812933948088626
+   "groups": 1299,
+   "R² out-of-sample (GroupKFold)": 0.7015852401521996,
+   "R² in-sample": 0.7416656257530136,
+   "gap (overfit)": 0.04008038560081406
   },
   {
    "location level": "Street (within ward)",
-   "groups": 7275,
-   "R² out-of-sample (GroupKFold)": 0.6828512980970767,
-   "R² in-sample": 0.7449700706217648,
-   "gap (overfit)": 0.062118772524688115
+   "groups": 7719,
+   "R² out-of-sample (GroupKFold)": 0.6746600890163679,
+   "R² in-sample": 0.7432743340083319,
+   "gap (overfit)": 0.068614244991964
   }
  ],
  "province_ppm2": [
   {
    "province": "Vĩnh Long",
-   "n": 112,
-   "median_M": 17.8437425,
-   "q1": 11.60359125,
-   "q3": 26.63820675
+   "n": 103,
+   "median_M": 18.936842,
+   "q1": 11.6515155,
+   "q3": 26.339252
   },
   {
    "province": "Tây Ninh",
-   "n": 564,
-   "median_M": 21.875,
-   "q1": 14.0058365,
-   "q3": 31.711101
+   "n": 591,
+   "median_M": 21.818182,
+   "q1": 14.342857,
+   "q3": 31.7403845
   },
   {
    "province": "Đồng Nai",
-   "n": 655,
-   "median_M": 22.676991,
-   "q1": 15.2506265,
-   "q3": 40.9359905
-  },
-  {
-   "province": "Lâm Đồng",
-   "n": 165,
-   "median_M": 35.175879,
-   "q1": 11.764706,
-   "q3": 73.770492
+   "n": 682,
+   "median_M": 24.337719,
+   "q1": 15.3223685,
+   "q3": 42.92016775
   },
   {
    "province": "Đắk Lắk",
-   "n": 163,
-   "median_M": 48.0,
-   "q1": 23.377193,
-   "q3": 79.3833335
+   "n": 151,
+   "median_M": 44.171779,
+   "q1": 22.187111,
+   "q3": 78.4545455
+  },
+  {
+   "province": "Lâm Đồng",
+   "n": 153,
+   "median_M": 47.142857,
+   "q1": 17.857143,
+   "q3": 88.942308
   },
   {
    "province": "Cần Thơ",
-   "n": 411,
-   "median_M": 54.0,
-   "q1": 32.891428,
-   "q3": 72.440476
+   "n": 423,
+   "median_M": 54.464286,
+   "q1": 32.554348,
+   "q3": 71.0535715
   },
   {
    "province": "Hải Phòng",
-   "n": 150,
-   "median_M": 78.823529,
-   "q1": 55.326087,
-   "q3": 110.675
+   "n": 162,
+   "median_M": 72.9438775,
+   "q1": 50.0,
+   "q3": 111.9086735
   },
   {
    "province": "Đà Nẵng",
-   "n": 1561,
-   "median_M": 82.758621,
+   "n": 1616,
+   "median_M": 83.333333,
    "q1": 61.111111,
-   "q3": 118.461538
+   "q3": 116.73387125
   },
   {
    "province": "Khánh Hòa",
-   "n": 142,
-   "median_M": 83.419244,
-   "q1": 33.74594125,
-   "q3": 119.33673475
+   "n": 156,
+   "median_M": 85.5925925,
+   "q1": 39.2504725,
+   "q3": 128.47341375
   },
   {
    "province": "Hồ Chí Minh",
-   "n": 16746,
-   "median_M": 105.0,
-   "q1": 69.52567,
-   "q3": 145.8485775
+   "n": 19523,
+   "median_M": 106.25,
+   "q1": 71.428571,
+   "q3": 148.333333
   },
   {
    "province": "Hà Nội",
-   "n": 2078,
-   "median_M": 227.272727,
-   "q1": 166.87500025,
-   "q3": 301.3392855
+   "n": 2355,
+   "median_M": 220.0,
+   "q1": 161.764706,
+   "q3": 297.7924335
   }
  ],
  "ward_extremes": [
   {
-   "name": "Xã Tân An Hội (Hồ Chí Minh)",
-   "n": 44,
-   "median_M": 7.6194445
-  },
-  {
    "name": "Xã Củ Chi (Hồ Chí Minh)",
    "n": 104,
-   "median_M": 8.602624
+   "median_M": 8.479977
   },
   {
-   "name": "Phường Bến Cát (Hồ Chí Minh)",
-   "n": 34,
-   "median_M": 17.9242425
-  },
-  {
-   "name": "Phường Thới Hòa (Hồ Chí Minh)",
-   "n": 33,
-   "median_M": 18.1
-  },
-  {
-   "name": "Phường Hòa Lợi (Hồ Chí Minh)",
-   "n": 58,
-   "median_M": 18.392857
+   "name": "Xã Tân An Hội (Hồ Chí Minh)",
+   "n": 41,
+   "median_M": 8.737864
   },
   {
    "name": "Phường Trảng Dài (Đồng Nai)",
-   "n": 61,
-   "median_M": 18.8
+   "n": 64,
+   "median_M": 16.9
   },
   {
    "name": "Phường Tân Triều (Đồng Nai)",
-   "n": 131,
-   "median_M": 19.444444
+   "n": 121,
+   "median_M": 19.222222
   },
   {
-   "name": "Xã Mỹ Hạnh (Tây Ninh)",
-   "n": 95,
-   "median_M": 20.625
+   "name": "Xã Mỹ Lộc (Tây Ninh)",
+   "n": 38,
+   "median_M": 19.6179645
   },
   {
-   "name": "Xã Bình Chánh (Hồ Chí Minh)",
-   "n": 30,
-   "median_M": 21.190476
+   "name": "Xã Bình Mỹ (Hồ Chí Minh)",
+   "n": 36,
+   "median_M": 20.5128205
+  },
+  {
+   "name": "Phường Hòa Lợi (Hồ Chí Minh)",
+   "n": 52,
+   "median_M": 20.55
   },
   {
    "name": "Xã Hưng Long (Hồ Chí Minh)",
-   "n": 30,
-   "median_M": 21.6025645
+   "n": 34,
+   "median_M": 20.8333335
   },
   {
-   "name": "Phường Phú Diễn (Hà Nội)",
-   "n": 32,
-   "median_M": 262.962963
+   "name": "Phường Thới Hòa (Hồ Chí Minh)",
+   "n": 38,
+   "median_M": 20.8764665
   },
   {
-   "name": "Phường Đống Đa (Hà Nội)",
-   "n": 33,
-   "median_M": 272.727273
+   "name": "Xã Bình Chánh (Hồ Chí Minh)",
+   "n": 35,
+   "median_M": 21.0
+  },
+  {
+   "name": "Phường Giảng Võ (Hà Nội)",
+   "n": 37,
+   "median_M": 276.190476
+  },
+  {
+   "name": "Phường Khương Đình (Hà Nội)",
+   "n": 81,
+   "median_M": 276.315789
   },
   {
    "name": "Phường Nghĩa Đô (Hà Nội)",
-   "n": 62,
-   "median_M": 277.974828
+   "n": 72,
+   "median_M": 276.480263
   },
   {
    "name": "Phường Ngọc Hà (Hà Nội)",
-   "n": 49,
-   "median_M": 279.166667
-  },
-  {
-   "name": "Phường Cầu Giấy (Hà Nội)",
-   "n": 80,
-   "median_M": 295.5409835
-  },
-  {
-   "name": "Phường Thanh Xuân (Hà Nội)",
-   "n": 35,
-   "median_M": 296.363636
+   "n": 56,
+   "median_M": 278.4722225
   },
   {
    "name": "Phường Tân Định (Hồ Chí Minh)",
-   "n": 77,
-   "median_M": 322.38806
+   "n": 115,
+   "median_M": 291.666667
   },
   {
-   "name": "Phường Yên Hòa (Hà Nội)",
-   "n": 57,
-   "median_M": 333.333333
+   "name": "Phường Cầu Giấy (Hà Nội)",
+   "n": 103,
+   "median_M": 296.875
+  },
+  {
+   "name": "Phường Thanh Xuân (Hà Nội)",
+   "n": 34,
+   "median_M": 299.090909
   },
   {
    "name": "Phường Tây Hồ (Hà Nội)",
-   "n": 71,
+   "n": 73,
    "median_M": 340.0
   },
   {
+   "name": "Phường Yên Hòa (Hà Nội)",
+   "n": 58,
+   "median_M": 366.025641
+  },
+  {
    "name": "Phường Bến Thành (Hồ Chí Minh)",
-   "n": 42,
-   "median_M": 431.25
+   "n": 51,
+   "median_M": 399.714286
   }
  ],
- "ward_ratio_max_min": 56.59861424280996,
- "r2_base_logprice": 0.45253464538670995,
+ "ward_ratio_max_min": 47.136246478027005,
+ "r2_base_logprice": 0.44965213721362896,
  "feature_effects": {
   "Floors": {
-   "1": -31.67540986469203,
-   "2": -10.919561619254313,
-   "3": 15.06832857931768,
-   "4": 35.19080630830895,
-   "5": 38.14655931583471,
-   "6+": 70.43706855253956
+   "1": -31.852511990399947,
+   "2": -12.496783418512614,
+   "3": 14.91994264789911,
+   "4": 33.73392278471066,
+   "5": 39.03596308015398,
+   "6+": 68.04320953384779
   },
   "Bedrooms": {
-   "1": -25.936416640997884,
-   "2": -23.60474580989861,
-   "3": -7.5492577973840564,
-   "4": 19.540297950932086,
-   "5": 32.52587041478539,
-   "6": 46.39537462176786,
-   "7+": 71.32914379850564
+   "1": -25.647136262234294,
+   "2": -23.462216340864217,
+   "3": -7.453552489308968,
+   "4": 18.76312819257613,
+   "5": 33.16432618987959,
+   "6": 45.17707492340759,
+   "7+": 67.90580958224122
   },
   "Road width in front": {
-   "≤3 m": -13.636780099297152,
-   "3–5 m": -9.398176976907891,
-   "5–8 m": -2.4033138414043087,
-   "8–12 m": 13.993579771805265,
-   ">12 m": 30.864595303204425
+   "≤3 m": -11.770229953719058,
+   "3–5 m": -9.511521014244462,
+   "5–8 m": -3.1462953676611782,
+   "8–12 m": 14.316946818436094,
+   ">12 m": 29.49511158715201
   },
   "Legal status": {
-   "Giấy tờ viết tay": -56.39756903513978,
-   "Sổ chung / công chứng vi bằng": -62.72077209754935,
-   "Sổ hồng/ Sổ đỏ": 5.521662760312518,
-   "Đang chờ sổ": -9.338252779358147
+   "Giấy tờ viết tay": -58.16849194377814,
+   "Sổ chung / công chứng vi bằng": -63.66651299641977,
+   "Sổ hồng/ Sổ đỏ": 5.562223498558105,
+   "Đang chờ sổ": -18.84946099292354
   },
   "Direction": {
-   "Bắc": -0.1983011552102676,
-   "Nam": -3.3359181418467276,
-   "Tây": -3.7181820610216354,
-   "Tây Bắc": 6.513078584085119,
-   "Tây Nam": 3.4218343183820332,
-   "Đông": -7.14183910140973,
-   "Đông Bắc": 0.4501788730737033,
-   "Đông Nam": 1.01068609027668
+   "Bắc": -1.3007739974146726,
+   "Nam": -1.3140408176238516,
+   "Tây": -5.228061080256163,
+   "Tây Bắc": 2.825188467763695,
+   "Tây Nam": 1.2009171320846113,
+   "Đông": -9.388539150758223,
+   "Đông Bắc": -1.1555091227712366,
+   "Đông Nam": -1.5454740097882724
   },
   "Furnishing (Nhà Tốt)": {
-   "Bàn giao thô": -7.524991631202282,
-   "Hoàn thiện cơ bản": -11.924577138062343,
-   "Nội thất đầy đủ": -3.103916582381483,
-   "Nội thất cao cấp": 23.459767182951797
+   "Bàn giao thô": -13.376752519846812,
+   "Hoàn thiện cơ bản": -11.092559055994899,
+   "Nội thất đầy đủ": -3.3674889596926327,
+   "Nội thất cao cấp": 22.63781139565497
   }
  },
  "flag_effects": [
   {
    "flag": "txt_near_industrial_zone",
    "kind": "from description",
-   "n with flag": 453,
-   "% with flag": 1.9577336963568,
-   "price difference (%)": -58.24954966206727,
-   "CI95 ±": 3.2536958453860163,
-   "t": -21.967633709144188
+   "n with flag": 462,
+   "% with flag": 1.757857088501636,
+   "price difference (%)": -56.99731405773573,
+   "CI95 ±": 3.319828423200025,
+   "t": -21.425497610558896
   },
   {
    "flag": "no_completion_permit",
    "kind": "structured box (Nhà Tốt)",
-   "n with flag": 289,
-   "% with flag": 1.3635934698499574,
-   "price difference (%)": -45.446260144170644,
-   "CI95 ±": 5.956123721771913,
-   "t": -10.878724734054424
-  },
-  {
-   "flag": "txt_near_market",
-   "kind": "from description",
-   "n with flag": 5872,
-   "% with flag": 25.377069017675787,
-   "price difference (%)": -15.57729485135777,
-   "CI95 ±": 1.5998286001185602,
-   "t": -17.514007815639374
-  },
-  {
-   "flag": "txt_urgent_sale",
-   "kind": "from description",
-   "n with flag": 3972,
-   "% with flag": 17.165823933618565,
-   "price difference (%)": -15.190350053400126,
-   "CI95 ±": 2.109771856991704,
-   "t": -12.981350592426663
-  },
-  {
-   "flag": "txt_bank_support",
-   "kind": "from description",
-   "n with flag": 1895,
-   "% with flag": 8.189636544362331,
-   "price difference (%)": -14.83977564043213,
-   "CI95 ±": 2.3958056206948206,
-   "t": -11.191373492754396
+   "n with flag": 298,
+   "% with flag": 1.2293222226805824,
+   "price difference (%)": -47.04617959623625,
+   "CI95 ±": 5.666836322922765,
+   "t": -11.643915517920094
   },
   {
    "flag": "planning_affected",
    "kind": "structured box (Nhà Tốt)",
-   "n with flag": 192,
-   "% with flag": 0.9059167688968577,
-   "price difference (%)": -13.194393379013336,
-   "CI95 ±": 7.797938450467558,
-   "t": -3.08728935610364
-  },
-  {
-   "flag": "txt_near_highway",
-   "kind": "from description",
-   "n with flag": 1637,
-   "% with flag": 7.074635896106141,
-   "price difference (%)": -11.665575067072886,
-   "CI95 ±": 3.0856106258731177,
-   "t": -6.959975526260956
-  },
-  {
-   "flag": "txt_near_school",
-   "kind": "from description",
-   "n with flag": 5438,
-   "% with flag": 23.50144777215956,
-   "price difference (%)": -9.598556147118153,
-   "CI95 ±": 1.7164849167489453,
-   "t": -10.416586493827227
+   "n with flag": 190,
+   "% with flag": 0.7837960480178211,
+   "price difference (%)": -16.75898294723992,
+   "CI95 ±": 8.187982178602041,
+   "t": -3.6549954996876806
   },
   {
    "flag": "dilapidated",
    "kind": "structured box (Nhà Tốt)",
-   "n with flag": 280,
-   "% with flag": 1.3211286213079174,
-   "price difference (%)": -8.230272856040855,
-   "CI95 ±": 7.059431723714049,
-   "t": -2.1883501101917546
+   "n with flag": 330,
+   "% with flag": 1.3613299781362154,
+   "price difference (%)": -14.949912407552324,
+   "CI95 ±": 6.1982671012029895,
+   "t": -4.35499267295225
+  },
+  {
+   "flag": "txt_bank_support",
+   "kind": "from description",
+   "n with flag": 2087,
+   "% with flag": 7.940795982040941,
+   "price difference (%)": -14.061295785008632,
+   "CI95 ±": 2.278124613982463,
+   "t": -11.204252492857378
+  },
+  {
+   "flag": "txt_near_market",
+   "kind": "from description",
+   "n with flag": 6627,
+   "% with flag": 25.21497602922152,
+   "price difference (%)": -13.887527387089849,
+   "CI95 ±": 1.5009229143581908,
+   "t": -16.813231374368392
+  },
+  {
+   "flag": "txt_urgent_sale",
+   "kind": "from description",
+   "n with flag": 4448,
+   "% with flag": 16.92413058366943,
+   "price difference (%)": -13.651360270718083,
+   "CI95 ±": 1.9623406996546477,
+   "t": -12.658888227011202
+  },
+  {
+   "flag": "txt_near_highway",
+   "kind": "from description",
+   "n with flag": 1841,
+   "% with flag": 7.0047941556959135,
+   "price difference (%)": -12.191768048606399,
+   "CI95 ±": 2.850587690024014,
+   "t": -7.849647073140602
+  },
+  {
+   "flag": "txt_near_school",
+   "kind": "from description",
+   "n with flag": 6113,
+   "% with flag": 23.259264896126627,
+   "price difference (%)": -10.218841738502638,
+   "CI95 ±": 1.5852667780133958,
+   "t": -11.965689848693568
   },
   {
    "flag": "alley_car_accessible",
    "kind": "structured box (Nhà Tốt)",
-   "n with flag": 8473,
-   "% with flag": 39.978295744078515,
-   "price difference (%)": -0.7611900347969769,
-   "CI95 ±": 1.7284758884560407,
-   "t": -0.8598556653616329
+   "n with flag": 9565,
+   "% with flag": 39.457943154160304,
+   "price difference (%)": -1.2726449926512395,
+   "CI95 ±": 1.5742621655877629,
+   "t": -1.574352828587066
   },
   {
    "flag": "shape_wide_back",
    "kind": "structured box (Nhà Tốt)",
-   "n with flag": 3690,
-   "% with flag": 17.410587902236482,
-   "price difference (%)": 4.751675652981824,
-   "CI95 ±": 2.236334428656078,
-   "t": 4.26194266741667
+   "n with flag": 4149,
+   "% with flag": 17.11563054329442,
+   "price difference (%)": 4.886181006118218,
+   "CI95 ±": 2.0472657347445558,
+   "t": 4.79037331674166
   },
   {
    "flag": "txt_car_access",
    "kind": "from description",
-   "n with flag": 5913,
-   "% with flag": 25.55425904317386,
-   "price difference (%)": 7.1963226771087685,
-   "CI95 ±": 1.8243729859929818,
-   "t": 8.003051813038157
-  },
-  {
-   "flag": "txt_alley_through",
-   "kind": "from description",
-   "n with flag": 1778,
-   "% with flag": 7.683996715501966,
-   "price difference (%)": 7.442454764004625,
-   "CI95 ±": 2.6202354450708785,
-   "t": 5.76934717967742
+   "n with flag": 6914,
+   "% with flag": 26.306978159957385,
+   "price difference (%)": 6.7050567752341195,
+   "CI95 ±": 1.6882953886744814,
+   "t": 8.039450859501189
   },
   {
    "flag": "txt_negotiable",
    "kind": "from description",
-   "n with flag": 10638,
-   "% with flag": 45.97432905484247,
-   "price difference (%)": 8.191280067591089,
-   "CI95 ±": 1.7816376665301306,
-   "t": 9.370708546726064
+   "n with flag": 12113,
+   "% with flag": 46.08857773381021,
+   "price difference (%)": 6.875916581907093,
+   "CI95 ±": 1.62595934688792,
+   "t": 8.567160388141241
+  },
+  {
+   "flag": "txt_alley_through",
+   "kind": "from description",
+   "n with flag": 2073,
+   "% with flag": 7.887527585419679,
+   "price difference (%)": 7.125823846960211,
+   "CI95 ±": 2.444733976375359,
+   "t": 5.911815846185525
   },
   {
    "flag": "txt_near_supermarket_mall",
    "kind": "from description",
-   "n with flag": 2599,
-   "% with flag": 11.23211893340248,
-   "price difference (%)": 10.677426540886836,
-   "CI95 ±": 2.3290387790938265,
-   "t": 9.449073893979735
+   "n with flag": 3050,
+   "% with flag": 11.604900692489156,
+   "price difference (%)": 9.213942512458463,
+   "CI95 ±": 2.034569032979733,
+   "t": 9.273157096175387
   },
   {
    "flag": "txt_furnished",
    "kind": "from description",
-   "n with flag": 3837,
-   "% with flag": 16.582393361856607,
-   "price difference (%)": 12.246583504260332,
-   "CI95 ±": 2.14204987106359,
-   "t": 11.865512946068867
+   "n with flag": 4358,
+   "% with flag": 16.581690891104177,
+   "price difference (%)": 11.629462859121563,
+   "CI95 ±": 1.9554531471508705,
+   "t": 12.309452489571134
   },
   {
    "flag": "txt_near_water",
    "kind": "from description",
-   "n with flag": 1098,
-   "% with flag": 4.745235316997277,
-   "price difference (%)": 12.524072554665477,
-   "CI95 ±": 4.351377452001053,
-   "t": 5.980612844472771
+   "n with flag": 1192,
+   "% with flag": 4.5354234837531395,
+   "price difference (%)": 12.89399503551012,
+   "CI95 ±": 4.119998557272235,
+   "t": 6.513520709362654
   },
   {
    "flag": "txt_near_center",
    "kind": "from description",
-   "n with flag": 1904,
-   "% with flag": 8.228531915813129,
-   "price difference (%)": 14.061202268399754,
-   "CI95 ±": 3.6399728326473437,
-   "t": 8.080461758754124
+   "n with flag": 2080,
+   "% with flag": 7.91416178373031,
+   "price difference (%)": 13.605676778221465,
+   "CI95 ±": 3.3376606305513423,
+   "t": 8.510197568586399
   },
   {
    "flag": "txt_wide_back",
    "kind": "from description",
-   "n with flag": 2027,
-   "% with flag": 8.760101992307359,
-   "price difference (%)": 17.119641874756475,
-   "CI95 ±": 2.9639591826041083,
-   "t": 12.238877949783578
+   "n with flag": 2332,
+   "% with flag": 8.87299292291302,
+   "price difference (%)": 18.24889925751483,
+   "CI95 ±": 2.6432763687444183,
+   "t": 14.697396558930508
   },
   {
    "flag": "txt_near_park",
    "kind": "from description",
-   "n with flag": 1584,
-   "% with flag": 6.845585375340335,
-   "price difference (%)": 19.077278661072718,
-   "CI95 ±": 3.5727709797622738,
-   "t": 11.405917975892478
-  },
-  {
-   "flag": "txt_pool",
-   "kind": "from description",
-   "n with flag": 271,
-   "% with flag": 1.1711828514628981,
-   "price difference (%)": 20.86092748786237,
-   "CI95 ±": 10.209189229504897,
-   "t": 4.396347090551951
+   "n with flag": 1740,
+   "% with flag": 6.62050072292824,
+   "price difference (%)": 18.981873557683883,
+   "CI95 ±": 3.406538937734489,
+   "t": 11.898048074708342
   },
   {
    "flag": "txt_corner_lot",
    "kind": "from description",
-   "n with flag": 2184,
-   "% with flag": 9.438610138726824,
-   "price difference (%)": 23.269543792143523,
-   "CI95 ±": 3.464952517209851,
-   "t": 14.587567008661168
+   "n with flag": 2411,
+   "% with flag": 9.173578875275854,
+   "price difference (%)": 21.278217485980843,
+   "CI95 ±": 3.204419550907771,
+   "t": 14.31067403718229
   },
   {
    "flag": "txt_completed_permit",
    "kind": "from description",
-   "n with flag": 4761,
-   "% with flag": 20.5756514974718,
-   "price difference (%)": 24.842262827906758,
-   "CI95 ±": 2.0232939174257134,
-   "t": 26.83357655165614
+   "n with flag": 5610,
+   "% with flag": 21.345407503234153,
+   "price difference (%)": 22.02645869516553,
+   "CI95 ±": 1.7929354903476882,
+   "t": 26.554995692913618
   },
   {
    "flag": "txt_rented_out",
    "kind": "from description",
-   "n with flag": 3000,
-   "% with flag": 12.965123816932453,
-   "price difference (%)": 27.39444192985645,
-   "CI95 ±": 3.342704139769853,
-   "t": 18.08571004046091
-  },
-  {
-   "flag": "txt_business",
-   "kind": "from description",
-   "n with flag": 5232,
-   "% with flag": 22.611175936730195,
-   "price difference (%)": 28.885598230657394,
-   "CI95 ±": 2.5385862002918196,
-   "t": 25.251264934112424
+   "n with flag": 3387,
+   "% with flag": 12.887147096872384,
+   "price difference (%)": 25.543690363031125,
+   "CI95 ±": 3.114884658731538,
+   "t": 17.970458818954306
   },
   {
    "flag": "txt_service_apartment",
    "kind": "from description",
-   "n with flag": 1873,
-   "% with flag": 8.094558969704828,
-   "price difference (%)": 28.979331233120842,
-   "CI95 ±": 4.524563250341072,
-   "t": 14.218591196735733
+   "n with flag": 2038,
+   "% with flag": 7.754356593866525,
+   "price difference (%)": 27.45346926108565,
+   "CI95 ±": 4.1892627738547175,
+   "t": 14.465292093040658
+  },
+  {
+   "flag": "txt_pool",
+   "kind": "from description",
+   "n with flag": 302,
+   "% with flag": 1.149075412830074,
+   "price difference (%)": 28.885266508019747,
+   "CI95 ±": 10.008177138956647,
+   "t": 6.404932351877034
+  },
+  {
+   "flag": "txt_business",
+   "kind": "from description",
+   "n with flag": 5873,
+   "% with flag": 22.346092382619283,
+   "price difference (%)": 29.09524581430192,
+   "CI95 ±": 2.3774809176206535,
+   "t": 27.179198696273236
   },
   {
    "flag": "txt_rooftop",
    "kind": "from description",
-   "n with flag": 3810,
-   "% with flag": 16.465707247504213,
-   "price difference (%)": 46.73559270750081,
-   "CI95 ±": 2.4038941220342176,
-   "t": 45.87738379866253
+   "n with flag": 4516,
+   "% with flag": 17.182862795829845,
+   "price difference (%)": 43.04149912451712,
+   "CI95 ±": 2.173697110470658,
+   "t": 46.169926558704105
   },
   {
    "flag": "txt_elevator",
    "kind": "from description",
-   "n with flag": 1410,
-   "% with flag": 6.093608193958253,
-   "price difference (%)": 64.78243297391764,
-   "CI95 ±": 4.586131564926497,
-   "t": 35.17365985487584
+   "n with flag": 1662,
+   "% with flag": 6.323719656038353,
+   "price difference (%)": 65.82001312039962,
+   "CI95 ±": 4.235933789178436,
+   "t": 38.802967209750136
   }
  ],
  "corr_price": {
   "log price": 1.0,
-  "log land area": 0.3727774016868048,
-  "usable area": 0.5553957768482954,
-  "width": 0.283822473033096,
-  "length": 0.3454066307513755,
-  "floors": 0.5452112625191519,
-  "bedrooms": 0.5666066580329164,
-  "toilets": 0.6373357078602255,
-  "road": 0.43865815759447374,
-  "legal (0–3)": 0.3063522641747037
+  "log land area": 0.37995909133224637,
+  "usable area": 0.5651766998371451,
+  "width": 0.2879786982294997,
+  "length": 0.35753619268020276,
+  "floors": 0.5397056212020097,
+  "bedrooms": 0.5656485079985378,
+  "toilets": 0.640111810042939,
+  "road": 0.4332325354005172,
+  "legal (0–3)": 0.3013311848055083
  },
  "missing_informative": [
   {
    "source": "nhatot",
    "field": "street",
-   "% missing": 4.133245258091913,
-   "price difference when MISSING (%)": -38.055900317153636,
-   "t": -18.472968790359396,
+   "% missing": 4.463512231343591,
+   "price difference when MISSING (%)": -38.09291939670187,
+   "t": -20.977859955417603,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "nhatot",
    "field": "num_floors",
-   "% missing": 28.942153439652728,
-   "price difference when MISSING (%)": -17.170129911304986,
-   "t": -17.933000005902752,
-   "missing informative? (|t| > 3)": "YES"
-  },
-  {
-   "source": "nhatot",
-   "field": "rental_income_vnd_month",
-   "% missing": 91.0116070586015,
-   "price difference when MISSING (%)": -17.20258702299924,
-   "t": -10.92910465922451,
+   "% missing": 28.9220741718576,
+   "price difference when MISSING (%)": -16.273863726482098,
+   "t": -18.6704068720749,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "alonhadat",
    "field": "rental_income_vnd_month",
-   "% missing": 82.26221079691517,
-   "price difference when MISSING (%)": -31.5375531609811,
-   "t": -10.843320883753506,
+   "% missing": 82.36158745712886,
+   "price difference when MISSING (%)": -32.109351882408134,
+   "t": -11.188702198083742,
+   "missing informative? (|t| > 3)": "YES"
+  },
+  {
+   "source": "nhatot",
+   "field": "rental_income_vnd_month",
+   "% missing": 91.31223959407615,
+   "price difference when MISSING (%)": -16.696545800585806,
+   "t": -10.977484066190446,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "alonhadat",
    "field": "num_toilets",
-   "% missing": 75.06426735218508,
-   "price difference when MISSING (%)": 26.207314239349387,
-   "t": 7.833949003308447,
+   "% missing": 74.52229299363057,
+   "price difference when MISSING (%)": 30.073205137542146,
+   "t": 9.291325121658232,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "nhatot",
    "field": "num_bedrooms",
-   "% missing": 3.2981032367651224,
-   "price difference when MISSING (%)": -18.469218310805203,
-   "t": -7.635760481727252,
-   "missing informative? (|t| > 3)": "YES"
-  },
-  {
-   "source": "alonhadat",
-   "field": "num_floors",
-   "% missing": 5.3984575835475574,
-   "price difference when MISSING (%)": -34.51348450497276,
-   "t": -6.496423664553031,
+   "% missing": 3.7704715152015176,
+   "price difference when MISSING (%)": -16.540231433988183,
+   "t": -7.569063262079723,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "nhatot",
    "field": "width_m",
-   "% missing": 18.708124941021044,
-   "price difference when MISSING (%)": -6.566633846706105,
-   "t": -5.888808138058676,
+   "% missing": 19.57427498865558,
+   "price difference when MISSING (%)": -6.421845341112798,
+   "t": -6.338259866447934,
+   "missing informative? (|t| > 3)": "YES"
+  },
+  {
+   "source": "alonhadat",
+   "field": "num_floors",
+   "% missing": 5.438510534051935,
+   "price difference when MISSING (%)": -34.80520236247702,
+   "t": -6.133975669768422,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "alonhadat",
    "field": "num_bedrooms",
-   "% missing": 4.832904884318766,
-   "price difference when MISSING (%)": 32.60067517510636,
-   "t": 3.9918017884936243,
+   "% missing": 4.850563449289564,
+   "price difference when MISSING (%)": 39.24832100907412,
+   "t": 4.766491360787353,
    "missing informative? (|t| > 3)": "YES"
   },
   {
    "source": "nhatot",
    "field": "usable_area_m2",
-   "% missing": 51.73162215721431,
-   "price difference when MISSING (%)": 3.0362864445157234,
-   "t": 3.3756644051709728,
+   "% missing": 53.648776865640855,
+   "price difference when MISSING (%)": 3.2197510485282077,
+   "t": 3.90065232724464,
    "missing informative? (|t| > 3)": "YES"
-  },
-  {
-   "source": "alonhadat",
-   "field": "direction",
-   "% missing": 78.9203084832905,
-   "price difference when MISSING (%)": 11.050751045048578,
-   "t": 2.9867944788686804,
-   "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "nhatot",
    "field": "length_m",
-   "% missing": 23.81806171557988,
-   "price difference when MISSING (%)": -2.7963939259507464,
-   "t": -2.6546095794965883,
+   "% missing": 24.83808423744895,
+   "price difference when MISSING (%)": -2.8057219058695515,
+   "t": -2.9503249431980447,
+   "missing informative? (|t| > 3)": "no"
+  },
+  {
+   "source": "alonhadat",
+   "field": "direction",
+   "% missing": 78.53993140617345,
+   "price difference when MISSING (%)": 9.981928030864996,
+   "t": 2.831424309723924,
+   "missing informative? (|t| > 3)": "no"
+  },
+  {
+   "source": "nhatot",
+   "field": "direction",
+   "% missing": 74.5307536817788,
+   "price difference when MISSING (%)": 2.269617176143268,
+   "t": 2.398773322611243,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "alonhadat",
    "field": "legal_status",
-   "% missing": 19.897172236503856,
-   "price difference when MISSING (%)": 8.845806315548653,
-   "t": 2.185556845215051,
-   "missing informative? (|t| > 3)": "no"
-  },
-  {
-   "source": "alonhadat",
-   "field": "length_m",
-   "% missing": 27.81491002570694,
-   "price difference when MISSING (%)": -3.8392064653637203,
-   "t": -1.3096898371633405,
+   "% missing": 19.941205291523765,
+   "price difference when MISSING (%)": 8.855790557352172,
+   "t": 2.2528104720215145,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "alonhadat",
    "field": "width_m",
-   "% missing": 10.899742930591259,
-   "price difference when MISSING (%)": -5.374857975068414,
-   "t": -1.2867642459918731,
-   "missing informative? (|t| > 3)": "no"
-  },
-  {
-   "source": "nhatot",
-   "field": "furnishing_status",
-   "% missing": 51.29281872227989,
-   "price difference when MISSING (%)": -1.1034009727785676,
-   "t": -1.2529824368209048,
+   "% missing": 11.56295933365997,
+   "price difference when MISSING (%)": -9.262106469361397,
+   "t": -2.0973979442467763,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "nhatot",
    "field": "num_toilets",
-   "% missing": 24.332358214589036,
-   "price difference when MISSING (%)": 1.0181022365613357,
-   "t": 0.9459553235926076,
+   "% missing": 25.745637556206425,
+   "price difference when MISSING (%)": 2.0361505465942953,
+   "t": 2.082566262355064,
+   "missing informative? (|t| > 3)": "no"
+  },
+  {
+   "source": "alonhadat",
+   "field": "length_m",
+   "% missing": 28.662420382165603,
+   "price difference when MISSING (%)": -4.460788245344416,
+   "t": -1.5063940979393984,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "alonhadat",
    "field": "street",
-   "% missing": 1.9537275064267352,
-   "price difference when MISSING (%)": -9.790510696063981,
-   "t": -0.8793186629497985,
+   "% missing": 1.910828025477707,
+   "price difference when MISSING (%)": -8.200064183326583,
+   "t": -0.7550215935301479,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "nhatot",
-   "field": "road_width_m",
-   "% missing": 72.15721430593564,
-   "price difference when MISSING (%)": -0.4367382006370546,
-   "t": -0.46910313642959267,
-   "missing informative? (|t| > 3)": "no"
-  },
-  {
-   "source": "nhatot",
-   "field": "direction",
-   "% missing": 72.62432763989808,
-   "price difference when MISSING (%)": -0.31220399996733095,
-   "t": -0.31467272860674406,
+   "field": "furnishing_status",
+   "% missing": 51.912049832927686,
+   "price difference when MISSING (%)": -0.6030050859973324,
+   "t": -0.7453122780740894,
    "missing informative? (|t| > 3)": "no"
   },
   {
    "source": "nhatot",
    "field": "legal_status",
-   "% missing": 28.649617816363122,
-   "price difference when MISSING (%)": 0.022553985307749436,
-   "t": 0.022578916805350617,
+   "% missing": 30.29577987706778,
+   "price difference when MISSING (%)": -0.45719477070362835,
+   "t": -0.5108909336883071,
+   "missing informative? (|t| > 3)": "no"
+  },
+  {
+   "source": "nhatot",
+   "field": "road_width_m",
+   "% missing": 72.27424611195907,
+   "price difference when MISSING (%)": -0.07451891938292654,
+   "t": -0.08708146185605699,
    "missing informative? (|t| > 3)": "no"
   }
  ],
- "time_rho": 0.0077564783316894275,
- "time_p": 0.25883420406994334,
- "time_span_days": 60,
+ "time_rho": 0.005026145958013011,
+ "time_p": 0.4339140503724458,
+ "time_span_days": 59,
  "pilot": [
   {
    "model": "M0",
-   "R² (log price)": 0.33888234722884325,
-   "RMSE (log)": 0.7075300662057469,
-   "median APE": 0.33946667999999736,
-   "MAPE": 0.8298592656534404,
-   "within ±20%": 0.3126323523056312
+   "R² (log price)": 0.33000144585950886,
+   "RMSE (log)": 0.6974814169572803,
+   "median APE": 0.3358837030879429,
+   "MAPE": 0.814609909003337,
+   "within ±20%": 0.31241914618369987
   },
   {
    "model": "M1",
-   "R² (log price)": 0.6561839188261895,
-   "RMSE (log)": 0.5102330847790574,
-   "median APE": 0.26644872865217667,
-   "MAPE": 0.43672672513034183,
-   "within ±20%": 0.3865335580621462
+   "R² (log price)": 0.6512684796586358,
+   "RMSE (log)": 0.5032007850626041,
+   "median APE": 0.2664616104613844,
+   "MAPE": 0.431251106147801,
+   "within ±20%": 0.3882885625142683
   },
   {
    "model": "M2",
-   "R² (log price)": 0.7930300193216087,
-   "RMSE (log)": 0.3958760265226379,
-   "median APE": 0.20421866253878487,
-   "MAPE": 0.3110523586079795,
-   "within ±20%": 0.4900384632006569
+   "R² (log price)": 0.7913351842771867,
+   "RMSE (log)": 0.38924256115597494,
+   "median APE": 0.20100681716648305,
+   "MAPE": 0.3092493797833501,
+   "within ±20%": 0.4977931664256906
   },
   {
    "model": "M3",
-   "R² (log price)": 0.7549742915589404,
-   "RMSE (log)": 0.43073617757710925,
-   "median APE": 0.2194324860299714,
-   "MAPE": 0.342733327315392,
-   "within ±20%": 0.46315743982021695
+   "R² (log price)": 0.7470213479813217,
+   "RMSE (log)": 0.4285856694206378,
+   "median APE": 0.22134198572541902,
+   "MAPE": 0.34468060594692435,
+   "within ±20%": 0.4562818659158359
   },
   {
    "model": "M4",
-   "R² (log price)": 0.8555899018174555,
-   "RMSE (log)": 0.3306772403531412,
-   "median APE": 0.16105239817199057,
-   "MAPE": 0.24659582636934077,
-   "within ±20%": 0.5890055750032412
+   "R² (log price)": 0.8553901805667681,
+   "RMSE (log)": 0.32403699821141674,
+   "median APE": 0.15824360899861042,
+   "MAPE": 0.24331436600015835,
+   "within ±20%": 0.5982801917662278
   },
   {
    "model": "M5",
-   "R² (log price)": 0.843563883104217,
-   "RMSE (log)": 0.34417081209230904,
-   "median APE": 0.16683036624705436,
-   "MAPE": 0.258134542898682,
-   "within ±20%": 0.5760836682656986
+   "R² (log price)": 0.8451509496080201,
+   "RMSE (log)": 0.3353126837345164,
+   "median APE": 0.16344942924822475,
+   "MAPE": 0.25282123539579665,
+   "within ±20%": 0.5834411384217335
   }
  ],
  "err_by_decile": [
   {
    "decile": "D1",
-   "median_APE": 0.24911215609437273,
-   "bias_log": 0.24278735663317524,
-   "price_med_ty": 1.45
+   "median_APE": 0.2507343806507494,
+   "bias_log": 0.2373198901517049,
+   "price_med_ty": 1.5
   },
   {
    "decile": "D2",
-   "median_APE": 0.1885917621617501,
-   "bias_log": 0.07255818153015593,
-   "price_med_ty": 2.65
+   "median_APE": 0.17939158388974458,
+   "bias_log": 0.07190466966185655,
+   "price_med_ty": 2.75
   },
   {
    "decile": "D3",
-   "median_APE": 0.1550789198028871,
-   "bias_log": 0.05133608202617157,
-   "price_med_ty": 3.68
+   "median_APE": 0.14908472663449643,
+   "bias_log": 0.04828459732035246,
+   "price_med_ty": 3.7888
   },
   {
    "decile": "D4",
-   "median_APE": 0.13280478593076106,
-   "bias_log": 0.01670040015404155,
-   "price_med_ty": 4.55
+   "median_APE": 0.1262793673043948,
+   "bias_log": 0.01520846856264077,
+   "price_med_ty": 4.6
   },
   {
    "decile": "D5",
-   "median_APE": 0.12388312807976849,
-   "bias_log": 0.013506239555114827,
-   "price_med_ty": 5.4
+   "median_APE": 0.12459504626633489,
+   "bias_log": 0.01707436604643642,
+   "price_med_ty": 5.5
   },
   {
    "decile": "D6",
-   "median_APE": 0.11938414604265857,
-   "bias_log": -0.004995871593033411,
-   "price_med_ty": 6.35
+   "median_APE": 0.11624288708504645,
+   "bias_log": -0.0001663920321615975,
+   "price_med_ty": 6.4
   },
   {
    "decile": "D7",
-   "median_APE": 0.1314984389697561,
-   "bias_log": -0.016529497476611626,
+   "median_APE": 0.12903740036366274,
+   "bias_log": -0.018005748073147896,
    "price_med_ty": 7.5
   },
   {
    "decile": "D8",
-   "median_APE": 0.15058985617681503,
-   "bias_log": -0.042536608037183295,
-   "price_med_ty": 9.2
+   "median_APE": 0.15070301074209816,
+   "bias_log": -0.052183977523563366,
+   "price_med_ty": 9.1
   },
   {
    "decile": "D9",
-   "median_APE": 0.18794483569585776,
-   "bias_log": -0.11867122882151503,
-   "price_med_ty": 13.3
+   "median_APE": 0.18133905317326818,
+   "bias_log": -0.10923283346852979,
+   "price_med_ty": 13.0
   },
   {
    "decile": "D10",
-   "median_APE": 0.24057902878871193,
-   "bias_log": -0.20242261494172453,
-   "price_med_ty": 25.8
+   "median_APE": 0.24873734981245155,
+   "bias_log": -0.20882278161377327,
+   "price_med_ty": 26.0
   }
  ],
  "err_by_prov": [
   {
    "province group": "Hà Nội",
-   "n": 2078,
-   "median_APE": 0.20059076576678986,
-   "đúng_20": 0.4971126082771896
+   "n": 2355,
+   "median_APE": 0.19702781742325698,
+   "đúng_20": 0.505307855626327
   },
   {
    "province group": "Hồ Chí Minh",
-   "n": 16746,
-   "median_APE": 0.1481443151095284,
-   "đúng_20": 0.6281500059715753
+   "n": 19523,
+   "median_APE": 0.1469715365286641,
+   "đúng_20": 0.6319725452030938
   },
   {
    "province group": "Other provinces",
-   "n": 2754,
-   "median_APE": 0.23732081119067217,
-   "đúng_20": 0.4411764705882353
+   "n": 2788,
+   "median_APE": 0.22513042866097888,
+   "đúng_20": 0.4537302725968436
   },
   {
    "province group": "Đà Nẵng",
-   "n": 1561,
-   "median_APE": 0.17415238351400783,
-   "đúng_20": 0.5522101217168481
+   "n": 1616,
+   "median_APE": 0.16680463320531885,
+   "đúng_20": 0.5761138613861386
   }
  ],
  "err_by_type": [
   {
    "property_type": "Biệt thự, nhà liền kề",
-   "n": 1701,
-   "median_APE": 0.1937320435017792,
-   "đúng_20": 0.5132275132275133
+   "n": 1868,
+   "median_APE": 0.18995138755970048,
+   "đúng_20": 0.5198072805139187
   },
   {
    "property_type": "Nhà mặt phố, mặt tiền",
-   "n": 7842,
-   "median_APE": 0.19671895609209367,
-   "đúng_20": 0.5057383320581484
+   "n": 8871,
+   "median_APE": 0.19394262055442726,
+   "đúng_20": 0.5092999661819412
   },
   {
    "property_type": "Nhà ngõ, hẻm",
-   "n": 13596,
-   "median_APE": 0.14183711217713352,
-   "đúng_20": 0.646513680494263
+   "n": 15543,
+   "median_APE": 0.1392686573841891,
+   "đúng_20": 0.6584957858843209
   }
  ],
  "err_by_src": [
   {
    "source": "alonhadat",
-   "n": 1945,
-   "median_APE": 0.18167790518453167,
-   "đúng_20": 0.5403598971722365
+   "n": 2041,
+   "median_APE": 0.18601583796821455,
+   "đúng_20": 0.5276825085742283
   },
   {
    "source": "nhatot",
-   "n": 21194,
-   "median_APE": 0.1591433487688702,
-   "đúng_20": 0.5934698499575352
+   "n": 24241,
+   "median_APE": 0.15582175003821602,
+   "đúng_20": 0.6042242481745802
   }
  ],
  "group_importance": [
   {
    "feature group": "Area & dimensions",
-   "RMSE (log) increase when permuted": 0.4046657712536504,
-   "sd": 0.005801683468489451
+   "RMSE (log) increase when permuted": 0.40112176746133177,
+   "sd": 0.0038023083384646056
   },
   {
    "feature group": "Detailed location (TE old district, ward)",
-   "RMSE (log) increase when permuted": 0.39954274471115264,
-   "sd": 0.002313406284629504
+   "RMSE (log) increase when permuted": 0.38548147329906757,
+   "sd": 0.003872042234569322
   },
   {
    "feature group": "Floors/rooms/toilets",
-   "RMSE (log) increase when permuted": 0.11954088148476627,
-   "sd": 0.0035017908922258204
+   "RMSE (log) increase when permuted": 0.1181682033734738,
+   "sd": 0.002438745960473334
   },
   {
    "feature group": "Province/city + unit type",
-   "RMSE (log) increase when permuted": 0.05754395003279114,
-   "sd": 0.0016782581125677843
+   "RMSE (log) increase when permuted": 0.052788958105894075,
+   "sd": 0.0013175986307294866
   },
   {
    "feature group": "House type",
-   "RMSE (log) increase when permuted": 0.04368398404750974,
-   "sd": 0.0019069792390532102
+   "RMSE (log) increase when permuted": 0.04513584392924999,
+   "sd": 0.0011505190416552036
   },
   {
    "feature group": "Text flags (txt_*)",
-   "RMSE (log) increase when permuted": 0.039573991861170325,
-   "sd": 0.001407324023778025
+   "RMSE (log) increase when permuted": 0.0326325005451276,
+   "sd": 0.0017081818420710251
   },
   {
    "feature group": "Legal status",
-   "RMSE (log) increase when permuted": 0.02846680321957277,
-   "sd": 0.0013748940957308152
+   "RMSE (log) increase when permuted": 0.025634946542319632,
+   "sd": 0.0012364422073368603
   },
   {
    "feature group": "Road in front",
-   "RMSE (log) increase when permuted": 0.008185720501239155,
-   "sd": 0.001061712531223489
+   "RMSE (log) increase when permuted": 0.007839175101307203,
+   "sd": 0.0006409575302359213
   },
   {
    "feature group": "Rental income",
-   "RMSE (log) increase when permuted": 0.006747538154045961,
-   "sd": 0.0007042023481048317
+   "RMSE (log) increase when permuted": 0.004537764155985911,
+   "sd": 0.0004020788262744592
   },
   {
    "feature group": "Structured boxes (has_*, car alley…)",
-   "RMSE (log) increase when permuted": 0.005549584849535341,
-   "sd": 0.0007133143537590845
-  },
-  {
-   "feature group": "Direction & furnishing",
-   "RMSE (log) increase when permuted": 0.00419288570741444,
-   "sd": 0.0008937912737394419
+   "RMSE (log) increase when permuted": 0.0042584655403803545,
+   "sd": 0.0005904601562990906
   },
   {
    "feature group": "Source",
-   "RMSE (log) increase when permuted": 0.0014399714684691853,
-   "sd": 0.00018472454607316392
+   "RMSE (log) increase when permuted": 0.003473981087679455,
+   "sd": 0.0004903242098425681
+  },
+  {
+   "feature group": "Direction & furnishing",
+   "RMSE (log) increase when permuted": 0.003286840162395166,
+   "sd": 0.00048180337861232465
   }
  ],
- "base_rmse_fold": 0.33092474533230265,
+ "base_rmse_fold": 0.3278741784828525,
+ "q9b_age": {
+  "orig_list_time_share": 0.8328273628820076,
+  "gap_median": 0.0,
+  "gap_p90": 15.0,
+  "refreshed_gt7": 0.17317132442284325,
+  "le1": 0.637910085054678,
+  "changed": 0.18190649666059502,
+  "reduction_share": 0.8008455718736093,
+  "reduction_median": -0.056179775280898875
+ },
  "q9b_group": {
-  "groups": 2409,
-  "diff_dates": 2235,
-  "consistent": 1704,
-  "same_price": 0.27582159624413144,
-  "later_higher": 0.3333333333333333,
-  "later_lower": 0.3908450704225352,
-  "chg_median": -0.006751290436526447,
-  "chg_p10": -0.2614823460752845,
-  "chg_p90": 0.43501724713475026,
-  "gap_days_median": 7.0
+  "groups": 2892,
+  "diff_dates": 2707,
+  "consistent": 2036,
+  "same_price": 0.2725933202357564,
+  "later_higher": 0.32220039292730845,
+  "later_lower": 0.40520628683693516,
+  "chg_median": -0.01055408970976257,
+  "chg_p10": -0.3125,
+  "chg_p90": 0.3827655310621243,
+  "gap_days_median": 9.0
  },
  "q9b_time_forward": [
   {
    "setting": "Random grouped split (GroupKFold) – same test rows",
-   "R² (log price)": 0.8770198012165433,
-   "median APE": 0.16177757746527066,
-   "within ±20%": 0.5916162489196197,
-   "mean bias (%; + = predicted above actual)": 0.6934343379850105
+   "R² (log price)": 0.8550674638187568,
+   "median APE": 0.14744537410368233,
+   "within ±20%": 0.6241202206581701,
+   "mean bias (%; + = predicted above actual)": 2.482654531553119
   },
   {
    "setting": "TIME-FORWARD split, no time variable",
-   "R² (log price)": 0.8673797238216678,
-   "median APE": 0.16493190678197453,
-   "within ±20%": 0.5732497839239412,
-   "mean bias (%; + = predicted above actual)": 0.4461396692523323
+   "R² (log price)": 0.840820663121807,
+   "median APE": 0.15388915142605106,
+   "within ±20%": 0.607761080464143,
+   "mean bias (%; + = predicted above actual)": 3.4108735538163737
   },
   {
    "setting": "TIME-FORWARD split, plus posting-date variable",
-   "R² (log price)": 0.8661088514817685,
-   "median APE": 0.16571474115302942,
-   "within ±20%": 0.5764909248055315,
-   "mean bias (%; + = predicted above actual)": -0.07907064377190576
+   "R² (log price)": 0.8420458006941021,
+   "median APE": 0.15306071777236743,
+   "within ±20%": 0.6102339737492867,
+   "mean bias (%; + = predicted above actual)": 2.2314985193022663
   }
  ],
  "q9b_window": {
-  "cut": "2026-11-19",
-  "end": "2026-11-25",
-  "n_train": 16748,
-  "n_test": 4628
+  "cut": "2026-12-03",
+  "end": "2026-12-05",
+  "n_train": 18728,
+  "n_test": 5257
  }
 }

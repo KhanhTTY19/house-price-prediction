@@ -1,5 +1,6 @@
 # Decision log: why we did it way A and not way B
 
+> **Data version 2 (5 December 2026).** The headline figures of this document were refreshed for the extended data (Nhà Tốt re-crawled with coordinates, Alonhadat topped up): **26282 listings × 76 columns**, see the appendix at the end and `README.md` section 2.6. Any other figure that is not mentioned in that appendix may still be a version-1 value (23139 listings × 68 columns); `data/processed/qc/*.csv` and the executed notebooks are authoritative.
 > Purpose: so that you **know the whole process and can answer "why did you do it that way?"**. Every decision follows the same template:
 > **Context (what the data shows) → Chosen (A) → Not chosen (B, C) → Why → Trade-offs/risks → Where the evidence is → If asked, the short answer.**
 > Companion documents: `cleaning_integration_report.md` (progress and results report), `data/processed/data_dictionary.csv` (column dictionary), `data/processed/qc/*.csv` (evidence tables), `notebooks/01…04` (runnable code).
@@ -27,7 +28,8 @@ crawl (src/collect)           →  data/raw/*.csv            (NEVER edited, trea
         │             → data/processed/{alonhadat,nhatot}_clean.csv  + *_cleaning_log.csv
         ▼
 03_merge  (reconcile administrative-unit names, remove cross-source duplicates, attach groups and outlier flags)
-        │             → housing_merged.csv (23139 × 68) + data_dictionary.csv + merge_log.csv
+        │             → housing_merged.csv (26282 × 76) + data_dictionary.csv + merge_log.csv
+        │             → src/clean/add_extra_fields.py adds the 8 columns of coordinates and poster type (D86-D91)
         ▼
 04_quality_checks   (EDA in service of cleaning: evidence for every decision)
                       → qc/*.csv  +  docs/figures/*.png
@@ -37,7 +39,7 @@ crawl (src/collect)           →  data/raw/*.csv            (NEVER edited, trea
 
 **The relation between the steps is a loop, not a straight line** (matching the *insight-driven DS methodology* diagram in the L3 slides: the arrow goes back from *exploration* to *cleaning/collection*). This happened many times in practice: the checks in notebook 04 made us **change decisions we had already made** (section 6).
 
-**Numbers to remember:** 23822 raw listings → 23139 listings after merging (Alonhadat 1945, Nhà Tốt 21194); 68 columns; 72% Hồ Chí Minh City; 92% Nhà Tốt; median price 5.85 billion VND; price skewness 15 → 0.3 after log.
+**Numbers to remember (data version 2):** 26916 raw listings → 26282 listings after merging (Alonhadat 2041, Nhà Tốt 24241); 76 columns; 74% Hồ Chí Minh City; 92% Nhà Tốt; median price 5.9 billion VND; price skewness 15 → 0.3 after log. (Version 1: 23822 raw → 23139, 68 columns.)
 
 ---
 
@@ -93,7 +95,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 
 **D01 · Nhà Tốt: use the public listing API, do not scrape HTML page by page**
 ✅ Call `gateway.chotot.com/v1/public/ad-listing` (≤ 50 listings per call, ≥ 3 seconds between calls, sqlite checkpoint). ❌ Scrape detail pages; ❌ call endpoints that are not permitted.
-*Why:* the API returns structured data (fast, stable, few parse errors), stays within the rate limit so there is little risk of being blocked or of hurting the server; seller-identifying fields are dropped up front. *Trade-off:* only the fields the API provides (no coordinates, no photos because deliberately dropped); categories come as numeric codes. *If asked:* "we used the proper public source, respected the limits, and avoided personal data."
+*Why:* the API returns structured data (fast, stable, few parse errors), stays within the rate limit so there is little risk of being blocked or of hurting the server; seller-identifying fields are dropped up front. *Trade-off:* only the fields the API provides (photos deliberately dropped; coordinates were left out in the first crawl and are collected since data version 2, D86); categories come as numeric codes. *If asked:* "we used the proper public source, respected the limits, and avoided personal data."
 
 **D02 · Keep the original API values in the raw file (codes), decode in the cleaning step**
 ✅ Raw keeps `house_type = 1…4`, `direction = 1…8`…; cleaning decodes. ❌ Decode at crawl time.
@@ -129,7 +131,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ Drop. *Why:* 84% missing, and some cells contain **phone numbers** (`0372003968-0969988703`): useless and personal data at the same time.
 
 **D11 · Drop Alonhadat's `chinh_chu`**
-✅ Drop. *Why:* it is in fact not fully empty but has **14/2149** rows with `check` (0.7%), too few to carry signal. If "chính chủ" (sold directly by the owner) is needed, take it from the description (tried; the `txt_owner_direct` flag had no price signal so it was dropped too, D41).
+✅ Drop. *Why:* it is in fact not fully empty but has **14/2149** rows with `check` (0.7%), too few to carry signal. If "chính chủ" (sold directly by the owner) is needed, take it from the description (tried; the `txt_owner_direct` flag had no price signal so it was dropped too, D41). *Revised in data version 2:* the mark is restored as `is_owner_listing` and combined with Nhà Tốt's `company_ad`, because the team wanted it tested in EDA (D91).
 
 **D12 · `feature_params` (JSON): unpack to verify and build the decode table, then drop**
 ✅ Unpacked 8 columns, compared each key with the existing column (97-100% agreement), used the text labels to build the code → label table. ❌ Keep the JSON; ❌ type the code table by hand; ❌ treat the JSON as new information.
@@ -196,9 +198,9 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ `Nhà mặt tiền` (A) = `Nhà mặt phố, mặt tiền` (N); `Nhà trong hẻm` = `Nhà ngõ, hẻm`; `Biệt thự, nhà liền kề` (A) = `Nhà biệt thự` + `Nhà phố liền kề` (N); `Hướng Đông Nam` = `Đông Nam`; `Đã có sổ` = `Sổ hồng/ Sổ đỏ`. ❌ Keep each source's wording literally; ❌ translate to English.
 *Why:* keeping the literal wording turns the same meaning ("house in an alley") into two groups, every `groupby` and chart gets split in two, and the model learns two variables. Merging synonyms is **schema integration** (L3 slides). *Trade-off:* Nhà Tốt separates villas and terraced houses (1.7 thousand listings) while Alonhadat has only 1 group (10 listings) → we had to merge to match. *If you want to keep them separate* in Nhà Tốt, it is possible, but the Alonhadat group becomes a 5th group.
 
-**D30 · Drop apartments, land, offices, hotels, boarding houses (64 Alonhadat listings)**
-✅ Drop. ❌ Keep as separate types; ❌ keep everything and filter in EDA.
-*Why:* the target is **housing** prices. Evidence: these types have very high missingness in floors/bedrooms (land 65-100%, offices 22%, apartments 18% vs townhouses 5%); they do not share the same attribute set and pricing mechanism (land has no floors). Keeping them together adds noise to `num_floors` and to the price-area relation. *Evidence:* `qc/B1_alonhadat_raw_missing_by_type.csv`.
+**D30 · Collect houses only: the Alonhadat crawler skips apartments, land, offices, hotels, boarding houses**
+✅ Filter at crawl time by the site's `Loại BDS` field (`HOUSE_TYPES`), shared by both crawlers; the cleaning step stays as a safety check (0 rows removed). The 64 non-house listings of the first crawl were removed from the raw file. ❌ Crawl everything and drop later (what the first crawl did); ❌ keep as separate types; ❌ keep everything and filter in EDA.
+*Why:* the target is **housing** prices, and every wasted request counts because Alonhadat rate-limits (HTTP 429 after about 26 detail pages at one request per 20 s). Evidence: these types have very high missingness in floors/bedrooms (land 65-100%, offices 22%, apartments 18% vs townhouses 5%); they do not share the same attribute set and pricing mechanism (land has no floors). Keeping them together adds noise to `num_floors` and to the price-area relation. *Evidence:* `qc/B1_alonhadat_raw_missing_by_type.csv`.
 
 **D31 · Empty legal status stays empty (not 0); add ordinal `legal_level` 0-3**
 ✅ `legal_status` with Vietnamese labels, empty = `NaN`; `legal_level`: 3 = Sổ hồng/đỏ (full title certificate); 2 = Giấy tờ hợp lệ/Đang chờ sổ (valid papers/title pending); 1 = Sổ chung-vi bằng/Giấy viết tay (shared title or notarised record/handwritten papers); 0 = Không sổ (no title). ❌ Empty = 0 (you once asked); ❌ `LabelEncoder` (alphabetical order).
@@ -265,7 +267,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ (101 Alonhadat listings). ❌ Keep both; ❌ match by description. *Why:* two copies of one house would be counted twice and fall on different train/test sides (leakage). The description is not used because the two sides write differently (median Jaccard 0.27). The 5-field key is strict; **precision measured** by width/length (95.5%/92.1% agreement) → ≈ 5% may be wrong, accepted. Nhà Tốt is kept because it has more structured attributes. *Evidence:* notebook 04 section E2.
 
 **D47 · Attach `house_group_id` instead of deleting every listing "suspected to be the same house"**
-✅ Group = province + ward + street + land area (19016 groups; 2409 groups with ≥ 2 listings = 6532 listings; largest 21). ❌ Delete; ❌ ignore.
+✅ Group = province + ward + street + land area (21276 groups; 2892 groups with ≥ 2 listings = 7898 listings; largest 21 — data version 2). ❌ Delete; ❌ ignore.
 *Why:* these listings may be the same house but may also be genuinely different houses; not certain enough to delete. But when **splitting train/test** the whole group must stay on one side (`GroupKFold`), otherwise the score is inflated. This is a point the feedback did not mention.
 
 **D48 · Statistical outliers only flagged; per province, on log scale, 3 × IQR**
@@ -297,7 +299,7 @@ We found more: `price_raw` (original price string), `outlier_price_per_m2` (comp
 ✅ Use external data to measure the time trend separately; the main model still trains on our own homogeneous crawled data. ❌ Pool everything into one table and add a year variable. *Why:* different sources, so the year variable is confounded with source and region (the measured source gap is ≥ ±10%); decision trees do not extrapolate in time; macro variables are constant within each window so they carry no information.
 
 **D56 · Shared spatial key = new province | normalised old district; no ward across periods**
-✅ Key new province + old district (98.7-100% matched). ❌ Convert everything to new addresses; ❌ convert everything to old addresses; ❌ province only. *Why:* our crawled data has new wards but old districts, the external data has only old addresses (even listings after 07/2025, measured); old→new ward is many-to-many and there is no official lookup table in the project; province alone is too coarse (region explains ≈ 70% of the variance).
+✅ Key new province + old district (98.7-100% matched). ❌ Convert everything to new addresses; ❌ convert everything to old addresses; ❌ province only. *Why:* our crawled data has new wards but old districts, the external data has only old addresses (even listings after 07/2025, measured); no official old→new ward table is used (in the Nhà Tốt data the old→new relation is many-to-one, D94); province alone is too coarse (region explains ≈ 70% of the variance).
 
 **D57 · Map old province → new province with the 63→34 table**
 ✅ Table per Resolution 202/2025/QH15 in `src/external/address.py` (checked for exactly 34 provinces, 63 old provinces). ❌ Guess by name. *Why:* each old province belongs to exactly one new province, so the mapping is exact.
@@ -404,6 +406,41 @@ Each model on the combined feature set: XGBoost 13.76%, native CatBoost 13.92%, 
 **D85 · Second test scoring (same 3466 listings, 5 seeds): the round-2 ensemble reaches median APE 12.54%**
 Stated clearly: this is the **second scoring** on the same test set (the first, D77, = 14.08%); the configuration was fully fixed on dev (D78-D84) before scoring and the test set took part in no choice, but in principle every extra scoring makes the test number slightly more optimistic, so both are reported. Results: medAPE **12.54%** (−1.54 points vs the first scoring; dev predicted −1.09), within ±20% **68.0%** (65.1%), within ±10% 40.5% (38.1%), R² **0.912** (0.898), median bias −0.4%. Single models 12.86-12.97%, the ensemble beats the best single model by 0.3 points (in round 1 only within noise). By region: Hồ Chí Minh City 11.9% (round 1 ≈ 12%), Đà Nẵng 12.6%, **Hà Nội 16.6%** and other provinces 17.5% (round 1: 19-24%) → external data helps most where we have few listings, exactly the mechanism expected in D79. Price extremes: D1 +12%, D10 −10% (round 1 +11 / −11%), **unchanged**: new information sources do not cure the shrinkage to the mean. 3/10 billion segments: accuracy **88.7%**, macro-F1 0.873 (87.9% / 0.863), still no low↔high confusion. 80% intervals: raw 60.5% → CQR **82.3%** (median relative width 81%), binned CQR 82.2%; D1 74%, D10 73% still short. The raw quantile models cover worse than in round 1 (70%) because the new parameters are deeper, but after calibration they are equal. *Evidence:* `model_holdout_results_r3.csv`, `model_holdout_breakdown_r3.csv`, `model_holdout_segments_r3.csv`, `model_holdout_interval_by_decile_r3.csv`, `model_holdout_predictions_r3.csv`; `data/processed/model_final_r3.joblib` (on the run machine, not in Git).
 
+### M. Data version 2 (December 2026): coordinates, more data, who posted the listing (D86-D94; code `src/collect/`, `src/clean/add_extra_fields.py`, `src/external/geocode_alonhadat.py`, `src/model_check/extra_fields_check.py`)
+
+**D86 · Collect the property's coordinates and a few non-personal codes from the Nhà Tốt API (revises D01)**
+✅ Keep `latitude`, `longitude`, `location` (the same point with more decimals), `location_id` (OpenStreetMap object), Chợ Tốt's own codes `region_v2` / `area_v2` / `ward`, `unique_street_id`, `pty_project_name`, `contain_videos`, `company_ad`. ❌ `number_of_images` (the crawler's image filter removes every key containing "image", so it is always empty; the column was removed); ❌ seller, account, contact and advertising fields.
+*Why:* location is the number-one price factor (≈ 70% of the variance) and the API returns the coordinates **of the house**, not of the seller. The first crawl left them out (D01, following the limits of the supplied example); the team decided to collect them in December 2026. The endpoint, the rate limit (≥ 3 s between calls, ≤ 50 listings per call) and the no-seller-data rule are unchanged. *Caveat:* a decision of the team; state it in the report.
+
+**D87 · Replace the Nhà Tốt raw data with a fresh crawl instead of recovering coordinates for the old listings**
+✅ Crawl again and keep every old listing that is still online (it is inside the fresh crawl with all its fields). ❌ Fill missing coordinates from neighbouring listings; ❌ keep the old listings without coordinates; ❌ geocode them one by one.
+*Why (measured):* only **8007 of the 21673** old listings (37%) were still online two weeks later, so coordinates cannot be recovered for the other 13666 (sold or withdrawn). Fresh listings have coordinates in 99.99% of cases. *Trade-off:* the 13666 old listings are gone from the data and every number of version 1 changes; a copy of the old file is kept outside the project.
+
+**D88 · Slice the Nhà Tốt crawl by district to pass the API cap**
+✅ `crawl_nhatot.py --area-v2 CODE …` for the 257 districts present in the data (largest first), then `append_new_nhatot.py` appends only listings whose `list_id` is not yet in `nhatot_raw.csv` (one raw file; existing rows are never modified). ❌ Rely on the national and per-province queries: one query only serves its first 20000 results and the reported total of Hồ Chí Minh City is capped at 10000; ❌ wait for new listings.
+*Why (measured):* the biggest Hồ Chí Minh City district has 2095 listings and the province-level crawl had 1824 of them (13% missing). Slicing added 4768 listings → 24705 raw listings.
+
+**D89 · Alonhadat crawler: in visible Chrome it waits for a human on a limit or CAPTCHA page, it never bypasses a limit**
+✅ When the site shows an access limit or a verification page, the visible-Chrome crawler only **waits** (no reload, no extra request) for up to `--verification-wait` seconds, then gives up; `--headless` stops at once. House types are filtered at crawl time (D30). ❌ Change the browser identity, retry in a loop or rotate addresses.
+*Why:* the site answered HTTP 429 after about 26 detail pages at one request per 20 seconds. The limit is on the server side and hits both crawlers (D93); respecting it avoids harming the site and a longer ban. 100 listings were added after waiting. *Not checked:* `robots.txt` and the terms of use of Alonhadat; mention it in the report.
+
+**D90 · Alonhadat coordinates by OpenStreetMap geocoding, kept only when verified with Nhà Tốt coordinates**
+✅ Nominatim query "street, district, province" (fallback "street, district"), 1 request per second, one query per unique street (1260 queries, 83.6% matched in the first 1212). A point is kept as `street_verified` if it is ≤ 2 km from the Nhà Tốt median of the same street + district (≥ 3 Nhà Tốt listings), as `district_plausible` if there is no Nhà Tốt point on that street and it is ≤ 10 km from the district median (≥ 10 listings); otherwise blank. ❌ Leave all Alonhadat coordinates blank; ❌ query with the ward (the data has the new ward names, OpenStreetMap still has the old ones: 1 of 12 matched); ❌ keep unverified points (several hits were the wrong object: a stone workshop, a bus stop).
+*Why:* Nhà Tốt coordinates come from OpenStreetMap too (`location_id = osm:…`), so geocoding with the same map gives a point of the same nature (street level) and both sources share the columns. *Evidence:* `qc/geo_alonhadat_check.csv`, `qc/geo_coverage.csv`: 972 listings can be compared with a Nhà Tốt street, median distance 0.78 km, 90th percentile 4.7 km, 74.6% within 2 km. Result: 1376 of 2041 Alonhadat listings have a point (667 `street_verified`, 709 `district_plausible`), 665 stay blank. *Limits:* 2 km and 10 km are our choice; the check cannot find errors on streets without Nhà Tốt listings.
+
+**D91 · Who posted the listing: restore `chinh_chu`, add `company_ad`, one harmonised column (revises D11)**
+✅ `is_company_ad` (Nhà Tốt: 1 = the API flags a business account, 0 = no flag, blank = listing not found), `is_owner_listing` (Alonhadat: 1 = the 'chính chủ' mark, else blank), `poster_is_business` (1 = Nhà Tốt business listing; 0 = Nhà Tốt not flagged or Alonhadat 'chính chủ'; blank = unknown). ❌ Alonhadat unticked = 0: an unmarked listing is not proof of a broker (37.6% of unmarked listings call themselves owner-posted in the text, against 78.6% of the marked ones); ❌ drop both.
+*Evidence (EDA, ward fixed effects, 24240 Nhà Tốt listings):* 82% of the listings carry the business flag; within the same ward they are **6.0% cheaper per m²** (CI −7.5% to −4.5%), but **20% dearer** without fixing the ward, because business listings sit in expensive wards. For Alonhadat only 11 of 2041 listings carry the mark (+45%, CI −18% to +156%): no conclusion. *Caveat:* "0" for Nhà Tốt is inferred from a sample of 100 listings (78 flagged, 22 without the key, never `false`). Whether the model uses these columns is left to the modelling stage.
+
+**D92 · Raw coordinates are an extra column, not a replacement of the district key (EDA)**
+✅ Keep `latitude`/`longitude` in the table; do not treat them as a substitute for the old district. *Evidence (out-of-sample R² of log(price/m²), 24236 listings, `qc/extra_fields_location_r2.csv`):* province 0.389 → + old district 0.680 → + ward 0.705; province + cubic polynomial of (lat, lon) 0.433; old district + polynomial 0.681. A smooth function of the coordinates does not beat the old district; other uses (prices of neighbouring listings, distances to landmarks) are left to the modelling stage. The other new fields: project name +14.7% (CI +10.1% to +19.4%, 2.6% of the listings); `contain_videos` (code 1 or 2, meaning not documented) +0.4% (CI −1.0% to +1.9%): no effect.
+
+**D93 · Two Alonhadat crawlers, one parser**
+✅ `crawl_alonhadat.py` (Selenium + Chrome) and `crawl_alonhadat_requests.py` (requests + BeautifulSoup) share `parse_detail`, `parse_listing` and `COLUMNS`, so both give the same 22 columns and the same house-type filter; both append to the same CSV and skip listings by `ma_tin`. ❌ Only one. *Why:* `requests` is light, fast and can run unattended, but cannot answer a CAPTCHA; Selenium uses a real browser with a persistent profile and lets a person solve the CAPTCHA, but needs Chrome and someone at the keyboard. Both stop at HTTP 403/429/503 because the limit is on the server side (observed). The team also had two people crawling and the course invites trying several approaches. Nhà Tốt is the third approach: a public JSON API, which needs no HTML parsing.
+
+**D94 · In the Nhà Tốt data the old → new ward relation is many-to-one (corrects the reason given in D56)**
+Nhà Tốt returns the old (`ward_name`) and the new (`ward_name_v3`) ward of every listing: all **1383 old wards** map to exactly one new ward; of 645 new wards, 273 (42%) come from one old ward, the median is 2 and the maximum 9. So "many-to-many" in D56 and in `external_data_and_time.md` was an overstatement for the observed wards. D56 stays (wards are not used across periods) because no official table is used, the table covers only wards that have listings in 27 provinces, and the assignment is the site's own; building it from the data and applying it to the external sources is possible and not done.
+
 ## 4. Rules against label leakage when modelling
 
 **Must not go into X** (contains or is derived from the price):
@@ -464,8 +501,8 @@ Stated clearly: this is the **second scoring** on the same test set (the first, 
 **Why not fill empty cells with 0 or the mean?**
 Because an empty cell here means "not declared", not "absent" (D31-D32; 7-18% of unticked listings still mention the item in the description). Filling with 0/mean creates false information. Imputation (if needed) is left to the modelling step, learned on train.
 
-**Why drop apartments, land, offices?**
-The target is housing prices; those types have inherently high missingness in floors/bedrooms (land 65-100%) and a different pricing mechanism (D30).
+**Why not collect apartments, land, offices?**
+The target is housing prices; those types have inherently high missingness in floors/bedrooms (land 65-100%) and a different pricing mechanism (D30). The crawler therefore filters by the site's property-type field and never saves them.
 
 **Why not delete price per m² outliers by IQR?**
 The upper tail is real central frontage houses (Phan Chu Trinh, Nguyễn Huệ, Pasteur at 1.5-2 billion/m²). Only obvious errors were deleted after opening each case ("599,999 tỷ", "830 tỷ" for 19.5 m²); the rest are flagged (D20, D48).
@@ -516,7 +553,7 @@ The source does not have this field; kept empty by design (A.B2: 100% missing = 
 Carefully: in same-house pairs they agree only 77% (the two sites count ground/mezzanine floors differently); use `source` or check separately when analysing floors.
 
 **Why not convert all addresses to the new ones?**
-The external data (2023-03/2026) has only old addresses, even listings after 01/07/2025 (measured: numbered wards do not decrease, still all 63 provinces); old→new ward is many-to-many. The key new province + old district covers 98.7-100% and is enough to control for region (D56).
+The external data (2023-03/2026) has only old addresses, even listings after 01/07/2025 (measured: numbered wards do not decrease, still all 63 provinces); no official old→new ward table is used (D94). The key new province + old district covers 98.7-100% and is enough to control for region (D56).
 
 **Which boundary changes were handled?**
 Two: 63→34 provinces (deterministic table, D57) and Quận 2/9/Thủ Đức → Thủ Đức City in 2021 (D58). Ward mergers are not converted.
@@ -530,6 +567,21 @@ Not directly: three windows from different sources, the jump is confounded with 
 **Why not use interest rates, the pandemic, supply and demand as variables?**
 Only three disjoint windows, each with a single value of the macro variable, so the model cannot separate its effect; these variables also coincide with the general trend. Used at the level of qualitative explanation.
 
+**What changed between data version 1 and 2?**
+Nhà Tốt was crawled again with coordinates and sliced by district (24705 raw listings), Alonhadat got 100 listings and the house-type filter at crawl time, and 8 columns were added (coordinates, who posted). Merged table 23139 × 68 → 26282 × 76. The model results of D64-D85 belong to version 1 and have to be recomputed (README, note at the top).
+
+**Why were coordinates not collected the first time, and why now?**
+The first crawl followed the limits of the supplied example (D01). Location explains ≈ 70% of the price variance and the API gives the coordinates of the house itself, so the team decided to collect them (D86). The rate limit and the rule of not collecting seller data are unchanged.
+
+**Why do only 67% of the Alonhadat listings have coordinates?**
+Alonhadat has only a text address. We geocode the street + district with OpenStreetMap and keep a point only if it agrees with Nhà Tốt coordinates on the same street (≤ 2 km) or the same district (≤ 10 km); 24% of the comparable points were more than 2 km away and were rejected (D90).
+
+**Is `company_ad` useful?**
+It is informative but confounded by location: raw median price/m² is 20% higher for business listings, within the same ward it is 6% lower (D91). Whether it helps a model is a modelling question; the EDA only shows that it is not zero.
+
+**Why two crawlers for Alonhadat?**
+They are complementary and share one parser (D93): `requests` for light unattended top-ups, Selenium in visible Chrome when a person has to answer a verification. Both stop at the site's access limit.
+
 ---
 
 ## 8. File map
@@ -538,15 +590,18 @@ Only three disjoint windows, each with a single value of the macro variable, so 
 |---|---|
 | `data/raw/alonhadat_raw.csv`, `nhatot_raw.csv` | Crawled data (never edited) |
 | `data/processed/alonhadat_clean.csv`, `nhatot_clean.csv` | Cleaned data per source |
-| `data/processed/housing_merged.csv` | **Merged table (23139 × 68)** |
+| `data/processed/housing_merged.csv` | **Merged table (26282 × 76)** |
 | `data/processed/data_dictionary.csv` | Column descriptions, types, % missing per source |
 | `data/processed/*_cleaning_log.csv`, `merge_log.csv` | Rows dropped at each step |
 | `data/processed/qc/A0_…E2_*.csv` | Evidence tables from notebook 04 |
 | `docs/cleaning_integration_report.md` | Progress and results report |
 | `docs/decision_log.md` | **This document** |
 | `docs/figures/*.png` | Charts used in the report |
-| `src/collect/*.py` | Crawl code |
+| `src/collect/*.py` | Crawl code (`crawl_nhatot.py` with `--area-v2`, `append_new_nhatot.py`, two Alonhadat crawlers) |
 | `src/clean/common.py`, `text_features.py` | Shared parse/normalisation/extraction functions |
+| `src/clean/add_extra_fields.py` | Coordinates and poster-type columns for the three cleaned tables (D86-D91) |
+| `src/external/geocode_alonhadat.py`, `data/external/alonhadat_geocode_osm.csv` | OpenStreetMap geocode of Alonhadat streets (cache, D90) |
+| `src/model_check/extra_fields_check.py` | EDA of the new fields (`qc/extra_fields_*.csv`) |
 | `src/external/*.py` | External data: old/new addresses, shared table, monthly price index, time-based checks |
 | `docs/external_data_and_time.md` | External data, address and time documentation (D55-D63) |
 | `notebooks/01-04_*.ipynb` | Runnable notebooks with step-by-step explanations |

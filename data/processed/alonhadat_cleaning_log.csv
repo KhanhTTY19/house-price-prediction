@@ -1,8 +1,8 @@
 ﻿step,rows_before,rows_after,removed,note
-keep house types only,2149,2085,64,"drop apartments, land, office, hotel, boarding house, other"
-drop rental / business-transfer listings,2085,2083,2,title says cho thuê/sang nhượng and not bán
-drop duplicate listings,2083,2066,17,same price+area+ward+description
-drop missing price/area,2066,2064,2,Thỏa thuận / unparsable
-drop price < 100M VND,2064,2063,1,typo or rent
-"drop area outside [10, 5000] m2",2063,2046,17,
-"drop price/m2 outside [1M, 2B]",2046,2046,0,
+keep house types only,2211,2211,0,"drop apartments, land, office, hotel, boarding house, other"
+drop rental / business-transfer listings,2211,2209,2,title says cho thuê/sang nhượng and not bán
+drop duplicate listings,2209,2192,17,same price+area+ward+description
+drop missing price/area,2192,2189,3,Thỏa thuận / unparsable
+drop price < 100M VND,2189,2188,1,typo or rent
+"drop area outside [10, 5000] m2",2188,2170,18,
+"drop price/m2 outside [1M, 2B]",2170,2170,0,

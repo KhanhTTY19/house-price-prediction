@@ -1,0 +1,7 @@
+﻿field,share_of_rows
+latitude/longitude,0.9998
+osm_id,0.502
+company_ad = True,0.8203
+contain_videos present,1.0
+pty_project_name non-empty,0.0262
+unique_street_id present,0.5022

@@ -1,0 +1,6 @@
+﻿model,r2
+tỉnh + log diện tích,0.3892
+tỉnh + quận cũ + log diện tích,0.6798
+tỉnh + quận cũ + phường + log diện tích,0.7045
+"tỉnh + đa thức bậc 3 của (lat, lon) + log diện tích",0.433
+"tỉnh + quận cũ + đa thức bậc 3 của (lat, lon) + log diện tích",0.6811

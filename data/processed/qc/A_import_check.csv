@@ -1,16 +1,16 @@
 ﻿,alonhadat,nhatot
-Số dòng,2149,21673
-Mã tin (ma_tin) duy nhất,2149,21673
-Mã tin bị trùng,0,0
-URL bị trùng,0,0
-Giá đọc được thành số,2147,21673
-   trong đó giá theo m² (nhân diện tích),6,–
-   trong đó 'x tỷ / m²' (typo → giá tổng),1,–
-Giá 'Thỏa thuận' (không có giá),2,0
-Giá không đọc được (khác Thỏa thuận),0,0
-Diện tích không đọc được,0,182
-Mô tả rỗng,0,0
-Ngày đăng sớm nhất,2025-12-03,2026-09-22
-Ngày đăng muộn nhất,2026-11-25,2026-11-20
-Tin bị nền tảng gắn is_price_not_valid,–,205
-Tin có nhiều hơn 1 mô tả giống hệt (mô tả trùng),24,62
+Rows,2211,24705
+Unique listing ids,2211,24705
+Duplicate listing ids,0,0
+Duplicate URLs,0,0
+Price parsed as a number,2208,24705
+   of which price per m² (× area),4,–
+   of which 'x tỷ / m²' (typo → total price),3,–
+Price 'Thỏa thuận' (no price),3,0
+Unparseable price (other than Thỏa thuận),0,0
+Unparseable area,0,136
+Empty description,0,0
+Earliest posting date,2025-12-03,2026-10-07
+Latest posting date,2026-12-05,2026-12-05
+Listings flagged is_price_not_valid by the platform,–,220
+Listings sharing an identical description (duplicate description),22,56

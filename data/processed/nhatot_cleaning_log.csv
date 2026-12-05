@@ -1,7 +1,7 @@
 ﻿step,rows_before,rows_after,removed,note
-drop is_price_not_valid (flagged by platform),21673,21468,205,
-drop missing land area,21468,21286,182,
-drop duplicate listings,21286,21219,67,same price+area+ward+description
-drop price < 100M VND,21219,21215,4,
-"drop area outside [10, 5000] m2",21215,21207,8,
-"drop price/m2 outside [1M, 2B]",21207,21194,13,
+drop is_price_not_valid (flagged by platform),24705,24485,220,
+drop missing land area,24485,24349,136,
+drop duplicate listings,24349,24277,72,same price+area+ward+description
+drop price < 100M VND,24277,24273,4,
+"drop area outside [10, 5000] m2",24273,24261,12,
+"drop price/m2 outside [1M, 2B]",24261,24241,20,

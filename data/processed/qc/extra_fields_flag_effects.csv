@@ -1,0 +1,4 @@
+﻿field,n,effect_log_points,approx_pct,se,ci95_lo_pct,ci95_hi_pct
+company_ad = True (tin doanh nghiệp/môi giới),17229,-0.0623,-6.0,0.0081,-7.5,-4.5
+có tên dự án,17229,0.1368,14.7,0.0206,10.1,19.4
+contain_videos = 1 (mã chưa rõ nghĩa) so với 2,17229,0.0044,0.4,0.0072,-1.0,1.9

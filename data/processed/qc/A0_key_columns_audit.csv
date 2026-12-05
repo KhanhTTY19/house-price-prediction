@@ -1,12 +1,12 @@
-﻿nguồn,cột,dtype,ví dụ (3 giá trị),% thiếu,n khác nhau,vấn đề phát hiện,hành động
-alonhadat,gia,object,"7,8 tỷ | 6,6 tỷ | 8,2 tỷ",0.0,552,"chuỗi 4 dạng: 'x tỷ', 'x triệu', 'x triệu / m²' (giá theo m²), 'Thỏa thuận'; 1 dòng 'tỷ / m²' là typo",parse theo dạng; theo m² × diện tích; thỏa thuận → loại
-nhatot,price,int64,17900000000 | 12000000000 | 3890000000,0.0,1468,"đã là số nguyên; min 2,29 triệu, max 830 tỷ; 205 tin bị nền tảng gắn giá không hợp lệ",loại tin bị gắn cờ; ngưỡng ≥ 100 triệu; kiểm tra giá/m²
-nhatot,price_string,object,"17,9 tỷ | 12 tỷ | 3,89 tỷ",0.0,1419,"chuỗi giá gốc ('2,25 tỷ') — dư thừa nhưng dùng để truy vết",giữ thành price_raw
-alonhadat,dien_tich,object,112 m² | 72 m² | 40 m²,0.0,320,chuỗi '125 m²' (đơn vị nằm trong ô); có diện tích 1 m² và > 5 000 m²,bóc số; giữ [10; 5 000] m²
-nhatot,size,float64,150.0 | 73.0 | 50.7,0.8,1839,"số thực (diện tích ĐẤT, không phải sàn); thiếu 182 tin; max 14 500 m²",loại tin thiếu; giữ [10; 5 000] m²
-nhatot,living_size,float64,400.0 | 286.0 | 600.0,52.2,1368,diện tích sàn; thiếu ≈ 52 %; có giá trị 0 và gấp 3 636 lần diện tích đất,giá trị vô lý → rỗng (không xóa dòng)
-alonhadat,dia_chi,object,"Đường Nguyễn Trãi, Phường Thanh Xu | Đường Phạm Văn Đồng, Phường Dương  | Đường Giải Phóng, Phường Hoàng Liệ",0.0,1448,"một chuỗi 'số nhà, Đường X, Phường Y, Tỉnh' (địa chỉ MỚI); dấu thanh kiểu cũ ('Hoà')",tách đường/phường/tỉnh; chuẩn hóa dấu
-alonhadat,dia_chi_cu,object,"Đường Nguyễn Trãi, Phường Thanh Xu | Đường Phạm Văn Đồng, Phường Dương  | Đường Giải Phóng, Phường Hoàng Liệ",0.0,1608,địa chỉ CŨ có quận/huyện,lấy quận/huyện cũ → district_old
-nhatot,region_name_v3,object,TP Hồ Chí Minh | TP Hồ Chí Minh | TP Hồ Chí Minh,0.0,27,tỉnh theo địa chỉ MỚI ('TP Hồ Chí Minh'); khác region_name ở 12 % tin,bỏ 'TP'; dùng bản v3
-nhatot,ward_name_v3,object,Phường Sài Gòn | Phường Vườn Lài | Phường Phước Long,0.0,624,phường/xã MỚI (Phường/Xã/Đặc khu),giữ; hòa giải loại đơn vị với Alonhadat
-nhatot,street_name,object,Đường Đồng Khởi | Đường Nguyễn Văn Thương | Đường Số 6,3.1,6288,"người dùng tự gõ: chữ thường, thừa khoảng trắng, 'Ðiện Biên Phủ' (ký tự Ð ≠ Đ), 'Hẻm 284 Đường …', 'Gh'","chuẩn hóa Unicode, bỏ tiền tố, Title Case"
+﻿source,column,dtype,examples (3 values),% missing,n distinct,problem found,action
+alonhadat,gia,object,"7,2 tỷ | 6,75 tỷ | 7,89 tỷ",0.0,558,"string in 4 forms: 'x tỷ', 'x triệu', 'x triệu / m²' (price per m²), 'Thỏa thuận'; 1 row 'tỷ / m²' is a typo",parse by form; per m² × area; 'Thỏa thuận' → drop
+nhatot,price,int64,9000000000 | 40000000000 | 4000000555,0.0,1555,"already integer; min 2.29 million, max 830 billion; 205 listings flagged by the platform as invalid price",drop flagged listings; threshold ≥ 100 million; check price/m²
+nhatot,price_string,object,9 tỷ | 40 tỷ | 4 tỷ,0.0,1489,"original price string ('2,25 tỷ') — redundant but used for traceability",keep as price_raw
+alonhadat,dien_tich,object,71 m² | 55 m² | 63 m²,0.0,330,string '125 m²' (unit inside the cell); areas of 1 m² and > 5000 m² exist,extract the number; keep [10; 5000] m²
+nhatot,size,float64,90.7 | 41.0 | 51.0,0.6,1911,"float (LAND area, not floor area); missing in 182 listings; max 14500 m²",drop missing; keep [10; 5000] m²
+nhatot,living_size,float64,20.0 | 156.0 | 103.0,53.8,1467,floor area; ≈ 52% missing; values of 0 and 3636× the land area exist,implausible value → empty (do not drop the row)
+alonhadat,dia_chi,object,"Đường Đa Mặn 3, Phường Ngũ Hành Sơ | Đường Xô Viết Nghệ Tĩnh, Phường Th | Đường Chu Văn An, Phường Bình Thạn",0.0,1472,"one string 'house no., Đường X, Phường Y, Province' (NEW address); old-style tone marks ('Hoà')",split street/ward/province; normalize tone marks
+alonhadat,dia_chi_cu,object,"Đường Đa Mặn 3, Phường Khuê Mỹ, Qu | Đường Xô Viết Nghệ Tĩnh, Phường 19 | Đường Chu Văn An, Phường Bình Thạn",0.0,1641,OLD address with district,take the old district → district_old
+nhatot,region_name_v3,object,TP Hồ Chí Minh | TP Hà Nội | TP Hồ Chí Minh,0.0,27,province of the NEW address ('TP Hồ Chí Minh'); differs from region_name in 12% of listings,drop 'TP'; use the v3 version
+nhatot,ward_name_v3,object,Phường Tân Hưng | Phường Phúc Lợi | Phường Tân Sơn Nhì,0.0,621,NEW ward/commune (Phường/Xã/Đặc khu),keep; reconcile the unit type with Alonhadat
+nhatot,street_name,object,Nguyễn Văn Trỗi | Phố Nguyễn Thị Định | Hẻm 141 Tám Danh,3.4,6692,"typed by users: lower case, extra spaces, 'Ðiện Biên Phủ' (character Ð ≠ Đ), 'Hẻm 284 Đường …', 'Gh'","normalize Unicode, drop prefixes, Title Case"

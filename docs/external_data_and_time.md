@@ -1,6 +1,7 @@
 # External data, old/new address handling and analysis of the time factor
 
 > This document records **everything we did, why we chose that way instead of another, the measured results and the limitations**, so that we can answer the question "why A and not B?".
+> **Data version 2 (5 December 2026):** the "our own window" figures were refreshed (26282 listings × 76 columns), see section 9; the figures about external sources are unchanged.
 > Source code: `src/external/` (4 files). Data: `data/external/` (input), `data/processed/external_listings.parquet` (combined table), `data/processed/qc/time_*.csv` (results).
 > Decision ids continue `decision_log.md` (D01-D54): here they are **D55-D63**.
 
@@ -9,7 +10,7 @@
 ## 0. Summary
 
 1. **Our instructor allowed us to use additional existing data as support.** We gathered 5 external sources (≈ 1.6 million house listings in total after cleaning) plus our own crawled data, and assembled them into three time windows: **2023-04/2024**, **06/2025-03/2026**, **10-11/2026**. The gaps **05/2024-05/2025** and **04-10/2026** have no listing-level data anywhere (we searched Hugging Face, Kaggle, GitHub).
-2. **Addresses:** the old data (and `tinixai` even after 01/07/2025) uses *old province/district/ward*; our crawled data has *new wards* but still keeps the *old district* (`district_old`). The shared spatial key is **new province | normalised old district**; wards are **not** used across periods because the old→new ward mapping is many-to-many. Key coverage after processing: 98.7-100%.
+2. **Addresses:** the old data (and `tinixai` even after 01/07/2025) uses *old province/district/ward*; our crawled data has *new wards* but still keeps the *old district* (`district_old`). The shared spatial key is **new province | normalised old district**; wards are **not** used across periods because no official old→new ward table is used (in the Nhà Tốt data the relation is many-to-one, section 9). Key coverage after processing: 98.7-100%.
 3. **Time does affect prices, but it should be used as a "price drift adjustment", not as a raw feature.** Within a single source (`tinixai`, 10 continuous months), prices controlled for area, size and position **rose +14.1% in Hà Nội and +4.9% in Ho Chi Minh City** (06/2025→03/2026). Forward test: without time the model is **biased −7.1% (Hà Nội)**; the trend adjustment brings the bias to **+0.7%**, while the median error only drops from 18.45% to 18.30% (accuracy almost unchanged, because the noise between houses is far larger than the price drift).
 4. **Price indices cannot be chained across windows from different sources:** the jump between windows mixes real price change with source differences (not separable). Trends are interpreted *within each window* only.
 
@@ -21,7 +22,7 @@ Message from our instructor (Thân Quang Khoát): the team should pay attention 
 
 Our understanding and decision: use **both**. External data to *measure* the time trend, while the main model is still trained on our own homogeneous data. The reason is in D55.
 
-Why not "pool everything into one training table and add a time variable": (i) the sources differ, so the `year` column would be confounded with `source` and `region`; (ii) decision trees cannot extrapolate in time; (iii) macro variables (interest rates, pandemic) are constant within each month, so with ~7 weeks of data they carry no information.
+Why not "pool everything into one training table and add a time variable": (i) the sources differ, so the `year` column would be confounded with `source` and `region`; (ii) decision trees cannot extrapolate in time; (iii) macro variables (interest rates, pandemic) are constant within each month, so with ~8 weeks of data they carry no information.
 
 ---
 
@@ -37,7 +38,7 @@ Why not "pool everything into one training table and add a time variable": (i) t
 | **QuangHoDev/removed_outliers_data** and **go-vap-data** | 12667 and 4359 | 11-12/2025, Ho Chi Minh City | **Not used for time yet**; kept for the coordinate experiment | Has `lat/lng` and distances to the centre/airport. |
 | **house_data_hcm.csv** | 40000 | no date | **Dropped** | `Land_Value = Area × Land_Price/1000` holds for 99.9% → derived column; `Frontage` repeats values (4.0 appears 5077 times), mixed with apartments; source cannot be verified → suspected synthetic/augmented data. |
 | **House_data.xlsx** | 4386 | no date | **Dropped** | Ho Chi Minh City only, no date, few rows, adds nothing to the time axis. |
-| **Our own crawled data** (Nhà Tốt + Alonhadat) | 23139 | 10-11/2026 (99% of listings between 29/09 and 20/11/2026) | Latest window | Decision already made in D53: no time variable in the main model. |
+| **Our own crawled data** (Nhà Tốt + Alonhadat) | 26282 | 11-12/2026 (99% of Nhà Tốt listings between 02/11 and 05/12/2026) | Latest window | Decision already made in D53: no time variable in the main model. |
 
 Final time coverage:
 
@@ -71,13 +72,13 @@ spatial_key = NEW PROVINCE | normalised OLD DISTRICT
 ```
 - **Province:** the old→new mapping is a *deterministic function* (each old province belongs to exactly one new province) → applied exactly with the 63→34 table (`NEW_TO_OLD` in `address.py`, with an `assert` for exactly 34 provinces and 63 old provinces). Examples: Bình Dương and Bà Rịa - Vũng Tàu → Hồ Chí Minh; Hà Nam, Nam Định → Ninh Bình.
 - **District:** district names **do not change** in the data (even our crawled data keeps the old district) → only text normalisation is needed: drop the prefixes (Quận/Huyện/Thị xã/Thành phố/Q./H./TP.), strip diacritics for matching, "Quận 12"/"12"/"Q.12" → `12`.
-- **Ward:** **not used across periods** (D56). Reason: the old→new ward mapping is many-to-many (mergers and splits), and there is no official machine-readable lookup table in the project; guessing would assign wrong locations. Wards are used only *within one period* (e.g. our crawled data).
+- **Ward:** **not used across periods** (D56). Reason: there is no official machine-readable old→new ward table in the project and guessing would assign wrong locations (in the Nhà Tốt data the relation is many-to-one, section 9; a table could be built from it, which was not done). Wards are used only *within one period* (e.g. our crawled data).
 
 ### 3.4 Why this key and not another option
 
 | Option | Problem | Conclusion |
 |---|---|---|
-| Convert everything to the **new** address (province + new ward) | Needs a complete old→new ward table (many-to-many); old data has no new wards → random assignment or lost rows | No |
+| Convert everything to the **new** address (province + new ward) | Needs a complete old→new ward table (not available as an official table); old data has no new wards → random assignment or lost rows | No |
 | Convert everything to the **old** address (province + district + old ward) | Our crawled data only has *new* wards; old wards cannot be recovered | No |
 | Use **province** only | Too coarse: within the same city, the area explains ≈70% of the variance in price/m² (EDA result) | No |
 | **New province + old district** (chosen) | Both groups of data have it; 98.7-100% match | **Chosen** |
@@ -93,7 +94,7 @@ Discovered through the match-rate check: s1 and crawl_data still record "Quận 
 Share of rows whose key matches a district present in our crawled data: crawl_data 100%, s1 99.2%, Kaggle 2024 98.7%, tinixai 97.6% (the unmatched part is mainly districts with no listing in our crawled data, or wrongly written prefixes such as "Tx.Sa Pa"). This is **coverage**, not accuracy: there is no ground truth to measure the accuracy of district assignment.
 
 ### 3.8 When a user enters a *new* address in the demo app
-Our crawled data has both the *new ward* and the *old district*, so a **new ward → old district table can be learned** from the data itself: of 655 new wards, **610 (93.1%)** correspond to **one** old district only; by listing count, 85.8% of listings lie in unambiguous wards, and 97.4% of listings belong to wards where one district accounts for ≥ 90%. Ambiguous wards are usually new wards assembled from several old districts (e.g. Phường Gia Định: 3 districts). → This table only covers the 27 provinces present in the data. Not done yet; added to the to-do list.
+Our crawled data has both the *new ward* and the *old district*, so a **new ward → old district table can be learned** from the data itself: of 645 new wards, **603 (93.5%)** correspond to **one** old district only; by listing count, 85.8% of listings lie in unambiguous wards. Ambiguous wards are usually new wards assembled from several old districts (e.g. Phường Gia Định: 3 districts). → This table only covers the 27 provinces present in the data. Not done yet; added to the to-do list.
 
 ---
 
@@ -119,7 +120,7 @@ Common thresholds (kept identical to the main table's cleaning so results are co
 | crawl_data | keep house-like titles | 9988 → 7430 | File mixed with door/service advertisements |
 | crawl_data | drop reposts → thresholds | → 6954 → 5850 | |
 | Kaggle 2024 | thresholds | 30229 → 30223 | |
-| Our crawl | - | 23139 | Already cleaned in notebooks 01-03 |
+| Our crawl | - | 26282 | Already cleaned in notebooks 01-03 |
 
 Why **crawl_data prices** use a magnitude rule: the column mixes units. 0.3-500 → billions; 500-500000 → millions; ≥ 1 e8 → VND; the rest (including "TT" = negotiable) → dropped. Risk: some prices in "500-1000" could be millions or billions; accepted because the price/m² threshold later removes most implausible cases.
 
@@ -161,7 +162,7 @@ Within **the same source** (reliable):
 |---|---|---|
 | tinixai, 06/2025 → 03/2026 (9 months) | **+14.1%** (≈ +1.5%/month, fairly steady rise; peak +15.2% in February) | **+4.9%** (≈ +0.5%/month; peak +10.2% in February, then falling) |
 | s1, 02/2023 → 04/2024 (14 months) | −44.1% → −32.1% relative to 06/2025, i.e. **+21.5%** | very noisy: −10.8% … −29.6% … −14.1%, swings of 10-15 points between adjacent months, so **not reliable month by month** (volume changes sharply by crawl batch) |
-| Our crawl, 10 → 11/2026 | +1.5% → −0.9% (n=381, 1695; wide confidence interval) | −2.8% → −2.7% |
+| Our crawl, 11 → 12/2026 (version 2) | −2.5% → −12.8% (n=1962, 380; wide confidence interval) | −0.9% → −4.4% |
 
 The `HousePricingHCM` series (index, 2017Q1 = 100; unit unclear): median of 9 districts **≈ 212 in 2022Q1** (roughly 2.1× over 5 years), Quận 1 ≈ 249, Quận 7 ≈ 289; fast growth 2017-2019, flat from 2020. Used only to describe the long-term shape.
 
@@ -184,13 +185,13 @@ External cross-check (original figures not verified by us): Batdongsan reported 
 
 Reading the results: (1) when prices are rising, a model that does not know the time **always underpredicts** (Hà Nội 7%); the trend adjustment removes the bias almost completely; (2) **per-house accuracy is almost unchanged** (down 0.15 percentage points): the noise between houses (same district, same area, still large differences) is far larger than a price drift of 1-2%/month; (3) S1 is close to S2 in Hà Nội → a linear trend from the past is good enough for 3 months; in Ho Chi Minh City the real trend is not linear (peak then fall), so S1 is still biased −2.5%.
 
-Secondary check: train on tinixai, then predict **our crawled listings of 10-11/2026**: median error 21.4% in Hà Nội and 18.0% in Ho Chi Minh City, predictions higher than reality by 4.4% and 2.8%. This test **mixes two changes** (different source + 8 months apart), so it cannot be used to conclude anything about time alone.
+Secondary check: train on tinixai, then predict **our crawled listings of 11-12/2026**: median error 22.4% in Hà Nội and 18.0% in Ho Chi Minh City, predictions higher than reality by 6.8% and 3.0% (data version 2). This test **mixes two changes** (different source + 8 months apart), so it cannot be used to conclude anything about time alone.
 
 Note on comparison: the error here (17-18%) is higher than the experimental model on our crawled data (16.1%) because tinixai lacks the legal status, direction and description-derived features.
 
 ### 6.3 Conclusion for the question "should time go into the model?"
 - **Yes, as a price drift adjustment**: the main model predicts "the price at crawl time"; when applied at another time, multiply by the monthly index ratio (e.g. Hà Nội ≈ +1.5%/month, Ho Chi Minh City ≈ +0.5%/month based on 2025-2026 data). This is **only reliable within 1-3 months and must come with an uncertainty range**.
-- **Do not add the month as a raw feature** (trees do not extrapolate; the main data spans only 7 weeks).
+- **Do not add the month as a raw feature** (trees do not extrapolate; the main data spans only 8 weeks).
 - **Do not promise lower per-house error**: the benefit is removing systematic bias, not accuracy.
 - Macro variables (interest rates, pandemic, supply and demand) **still cannot be used** as features: there are only 3 disjoint windows, one value per window → their effects cannot be separated. Use them at the level of *qualitative explanation* in the report, cross-referenced with market reports.
 
@@ -215,7 +216,7 @@ Note on comparison: the error here (17-18%) is higher than the experimental mode
 | Id | Decision | Short reason |
 |---|---|---|
 | D55 | External data is **not** mixed into the main model's training rows; used for a separate time analysis | Different sources → year confounded with source; trees do not extrapolate |
-| D56 | Shared spatial key = new province \| normalised old district; wards not used across periods | Both groups of data have it; wards are many-to-many |
+| D56 | Shared spatial key = new province \| normalised old district; wards not used across periods | Both groups of data have it; no official ward table (relation is many-to-one in the Nhà Tốt data, D94) |
 | D57 | Old→new province mapping by the 63→34 table (Resolution 202/2025/QH15) | Deterministic, exact |
 | D58 | Merge Quận 2, Quận 9, Thủ Đức → "Thủ Đức" | Merged 01/01/2021; old/new data record it differently |
 | D59 | Drop reposts, keep the first | Avoid counting one house several times; index on the first asking price |
@@ -228,7 +229,7 @@ Note on comparison: the error here (17-18%) is higher than the experimental mode
 
 ## 9. Likely questions
 
-**Q: Why not convert everything to the new address (34 provinces, new wards)?** The old data (2023-2026 from external sources) has no new wards, and the old→new ward table is many-to-many. Doing it requires an official lookup table; guessing would assign wrong locations. New province + old district covers 98.7-100% and is enough to control for area (area explains ≈70% of the variance).
+**Q: Why not convert everything to the new address (34 provinces, new wards)?** The old data (2023-2026 from external sources) has no new wards, and no official old→new ward table is available. Doing it requires a lookup table; guessing would assign wrong locations. New province + old district covers 98.7-100% and is enough to control for area (area explains ≈70% of the variance).
 
 **Q: Do tinixai listings after 01/07/2025 use the new address?** No: the share of numbered (old-style) wards does not fall after 07/2025 and all 63 provinces are still present. Measured, not assumed.
 
@@ -255,3 +256,21 @@ data/processed/qc/time_index_hanoi.csv, time_index_hcm.csv, time_raw_vs_adjusted
                   time_source_bias.csv, time_hcm_official_series.csv, time_forward_test.csv
 ```
 Run in order: `build_external.py` → `time_index.py` → `time_forward_test.py` → `plot_time.py`. Requires the data in `data/external/hf/` (downloaded with the Hugging Face parquet API). Libraries reused: pandas, numpy, scipy (lsqr), scikit-learn (HistGradientBoostingRegressor), matplotlib, pyarrow.
+
+## 9. Data version 2 (December 2026): our own window and the coordinates
+
+**Our own window.** "Our crawl" is now 26282 listings (Nhà Tốt 24241, Alonhadat 2041): `posted_date` of Nhà Tốt runs from 07/10 to 05/12/2026 (99% between 02/11 and 05/12), Alonhadat from 03/12/2025 to 05/12/2026 (99.5% in 11-12/2026), about 8 weeks (59 days) in the EDA. The window key in the tables is still called `ours_2026_11` although it now contains December 2026. Recomputed with the new data (`src/external/build_external.py`, `time_index.py`, `time_forward_test.py`):
+
+| Window | Hà Nội | Ho Chi Minh City |
+|---|---|---|
+| tinixai, 06/2025 → 03/2026 | **+14.1%** (unchanged) | **+4.9%** (unchanged) |
+| Our crawl, 11/2026 vs 06/2025 | −2.5% (n=1962) | −0.9% (n=12554) |
+| Our crawl, 12/2026 vs 06/2025 | −12.8% (n=380; wide interval) | −4.4% (n=6808) |
+
+These last rows compare **two different sources** (our crawl vs tinixai), so they mix the source gap (at least ±10%, section 6.1) with real price movements and must not be read as a price fall. The forward-in-time test on tinixai is unchanged (Hà Nội: no time information 18.45% → trend-adjusted 18.30%, bias −7.1% → +0.7%; Ho Chi Minh City 17.24% → 17.08%). The secondary check "train on tinixai, predict our listings" now gives median errors of **22.4%** (Hà Nội, predictions 6.8% too high) and **18.0%** (Ho Chi Minh City, 3.0% too high); it still mixes the source and the time change.
+
+The EDA time test on our own data (notebook 05, Q8-Q9b), re-run on the new table: Spearman(posting date, price residual) = 0.005 (p = 0.43), still no drift. Training on the older listings and testing on the newest 20% (03-05/12/2026, 5257 listings): median APE 15.4% against 14.7% for a random grouped split, bias +3.4%; adding the posting date as a variable gives 15.3% (no real gain). 17.3% of the listings that have a first posting date were refreshed more than 7 days after it; 18.2% of the Nhà Tốt listings changed price, 80% of those are reductions (median −5.6%).
+
+**Coordinates.** Nhà Tốt coordinates come from the API (99.98% of the listings); Alonhadat coordinates are an OpenStreetMap geocode of street + district, verified against Nhà Tốt coordinates (D86-D92; `README.md` section 2.6). The tinixai, s1 and Kaggle data have no coordinates; the file `data/external/alonhadat_geocode_osm.csv` is the geocode cache (© OpenStreetMap contributors, ODbL).
+
+**Ward correspondence.** Nhà Tốt gives both the old and the new ward of every listing, which allows a measurement that was missing when D56 was written: all 1383 old wards map to exactly one new ward, and 42% of the 645 new wards come from a single old ward (median 2, maximum 9). The relation is many-to-one in the observed data, not many-to-many (D94). A new-ward → old-district table can also be learned from our data: 603 of 645 new wards (93.5%) correspond to a single old district (85.8% of the listings lie in such wards).
