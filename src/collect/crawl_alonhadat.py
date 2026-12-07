@@ -1,4 +1,8 @@
-"""Collect public house-for-sale listings from Alonhadat with Chrome/Selenium."""
+"""Collect public house-for-sale listings from Alonhadat with Chrome/Selenium.
+
+Only residential houses are saved (HOUSE_TYPES, by the site's "Loại BDS" field); parse_detail() is shared with
+crawl_alonhadat_requests.py, so both crawlers apply the same filter.
+"""
 import argparse
 import csv
 import re
@@ -10,6 +14,8 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 VIETNAM_TIME = timezone(timedelta(hours=7))
+# values of "Loại BDS" that are residential houses (compared after label() normalisation)
+HOUSE_TYPES = {"nhà", "nhà mặt tiền", "nhà trong hẻm", "biệt thự, nhà liền kề"}
 HOME = "https://alonhadat.com.vn"
 DETAIL = re.compile(r"-(\d+)\.html$")
 FIELDS = {
@@ -179,6 +185,10 @@ def parse_detail(html, url, fetched_at=None):
 
     if listing_type != "cần bán":
         return None
+    # Houses only: the site's own property-type field decides. Apartments, land, offices, hotels, boarding houses
+    # and other types are never saved (decision D30). An empty type is kept and checked later in cleaning.
+    if record["loai_bds"] and label(record["loai_bds"]) not in HOUSE_TYPES:
+        return None
     record.update(split_description("\n".join(lines)))
     record.update(url=url, tieu_de=title.get_text(" ", strip=True),
                   ngay_dang=normalize_posted_date(date[1], fetched_at) if date else "")
@@ -312,13 +322,24 @@ def main():
             status = driver.execute_script(
                 "return performance.getEntriesByType('navigation')[0]?.responseStatus"
             )
-            if (
+            limited = (
                 status in {403, 429, 503}
                 or path == "/vui-long-thu-lai.html"
-                or re.search(r"too many requests|access denied|temporarily blocked", title, re.I)
+                or bool(re.search(r"too many requests|access denied|temporarily blocked", title, re.I))
                 or "truy c\u1eadp qu\u00e1 nhi\u1ec1u" in soup.get_text(" ", strip=True).lower()
-            ):
-                raise SystemExit(f"Access limited or unavailable; stopping at {url}. Resume later.")
+            )
+            if limited:
+                # Headless runs cannot be helped by a person: stop at once. In a visible Chrome the person at the
+                # keyboard may solve a CAPTCHA or wait out the limit; the crawler then only WAITS (no reloads, no extra
+                # requests) for up to --verification-wait seconds and gives up if the page is still limited.
+                if args.headless or time.monotonic() - started >= args.verification_wait:
+                    raise SystemExit(f"Access limited or unavailable; stopping at {url}. Resume later.")
+                if not announced:
+                    print(f"WAITING: the site shows an access limit or a verification page. Look at the Chrome window: solve "
+                          f"any CAPTCHA there. No automatic reloads for up to {args.verification_wait} seconds.", flush=True)
+                    announced = True
+                time.sleep(5)
+                continue
             challenge = path == "/xac-thuc-nguoi-dung.html" or bool(re.search(
                 r"just a moment|security verification|verify you are human|checking your browser"
                 r"|x\u00e1c minh kh\u00f4ng ph\u1ea3i robot", title, re.I))

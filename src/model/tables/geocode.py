@@ -118,7 +118,7 @@ class Cache:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true", help="run three test queries and print the raw answers")
-    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0, help="street queries for the N most-listed combos only (wards: all)")
     a = ap.parse_args()
     if a.probe:
         for q in ["Lê Văn Sỹ, Phường Phú Nhuận, Hồ Chí Minh", "Đường Lê Văn Sỹ, Phường Phú Nhuận, Hồ Chí Minh",
@@ -134,8 +134,6 @@ def main():
               .rename("n").reset_index().sort_values("n", ascending=False).reset_index(drop=True))
     combos["ward"] = combos.ward.replace("", np.nan)
     combos["street"] = combos.street.replace("", np.nan)
-    if a.limit:
-        combos = combos.head(a.limit)
     cache = Cache()
     t0 = time.time()
     # wards first (702 queries): ward centroids are the fallback for every street and the anchor for osm_streets.py
@@ -151,6 +149,8 @@ def main():
             wrows.append(dict(province=P, ward=W, lat=h["lat"], lon=h["lon"], display_name=h["display_name"]))
     pd.DataFrame(wrows).to_csv(os.path.join(EXT, "geocode_wards.csv"), index=False)
     print(f"ward centroids: {len(wrows)}/{len(wards)}", flush=True)
+    if a.limit:  # the limit applies to the street queries only: ward centroids are needed for every listing
+        combos = combos.head(a.limit)
     rows = []
     for i, r in combos.iterrows():
         P, D, W, S = r.province, r.district_old, r.ward if isinstance(r.ward, str) else "", r.street if isinstance(r.street, str) else ""

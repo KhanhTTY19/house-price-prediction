@@ -114,7 +114,7 @@ def main():
     d = df.iloc[dev].reset_index(drop=True)
     assert (oofp.listing_uid.values == d.listing_uid.values).all()
     y = np.log(d.price_vnd.values.astype(float))
-    groups = d.house_group_id.values
+    groups = d.split_group.values
     n, K = len(d), 5
     X, keys, native, txt = base_table(d)
     texts = prepare(d)

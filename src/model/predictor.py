@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Score new listings with the final model (round 2: 3 GBMs x 5 seeds, external price priors, coordinates).
+"""Score new listings with the final model (GBM ensemble x 5 seeds, external price priors, coordinates).
 
 Two steps:
     python src/model/predictor.py --build      # once: re-fit every transformation on the dev set exactly as
@@ -9,6 +9,10 @@ Two steps:
 The estimators themselves come from data/processed/model_final_r3.joblib (written by run_holdout.py). The bundle
 only holds the fitted transformations: category lists, target-encoding tables, TF-IDF + ridge + SVD, the dev
 coordinates for the k-nearest-neighbour price, the external price tables and the transfer model's encodings.
+
+Coordinates of a new listing: `latitude` / `longitude` when the caller gives them; otherwise they are derived from
+the address with the rule chosen on the dev set (run_diagnostics.py, part demo_geo). `--demo-eval` scores the test
+rows under the demo's own conditions (only the form's fields, coordinates from the address).
 """
 import argparse
 import json
@@ -28,7 +32,9 @@ from src.clean.text_features import extract_bedrooms, extract_dims, extract_flag
 from src.external.address import spatial_key  # noqa: E402
 from src.model.data import PROC, QC, holdout, load  # noqa: E402
 from src.model.drift import adjust_for_month  # noqa: E402
-from src.model.extra import EARTH_KM, Pack2, build_mats2, load_ext, load_geo  # noqa: E402
+from src.model.evaluate import metrics  # noqa: E402
+from src.model.extra import (EARTH_KM, GEO_COLS, Pack2, build_mats2, finish_geo, geo_for_cfg, geo_source_of, load_aux,  # noqa: E402
+                              load_ext, load_geo)
 from src.model.features import CATS, LOC, NATIVE_CATS, NUMS, TICKS, FeatureBuilder, base_table  # noqa: E402
 from src.model.models import _as_category, _cat_strings  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -46,6 +52,15 @@ FRONT = {"Nhà mặt phố, mặt tiền": "mt", "Nhà ngõ, hẻm": "hem"}
 FIELDS = ["province", "district_old", "ward", "street", "property_type", "land_area_m2", "usable_area_m2", "width_m",
           "length_m", "num_floors", "num_bedrooms", "num_toilets", "road_width_m", "direction", "legal_status",
           "furnishing_status", "source", "title", "description"] + TICKS
+# what the demo form asks for (app.py); everything else is unknown for a listing typed in by hand
+FORM = ["province", "district_old", "ward", "street", "property_type", "land_area_m2", "num_floors", "width_m",
+        "num_bedrooms", "num_toilets", "road_width_m", "legal_status", "title", "description"]
+
+
+def _addr_keys(r):
+    p, d_, w, st = (r.province.astype(str), r.district_old.astype(str), r.ward.fillna("").astype(str), r.street.fillna("").astype(str))
+    return {"ws": (p + "|" + d_ + "|" + w + "|" + st).values, "ds": (p + "|" + d_ + "|" + st).values,
+            "w": (p + "|" + d_ + "|" + w).values, "d": (p + "|" + d_).values}
 
 
 # ---------------------------------------------------------------------------------------------------------- build
@@ -53,14 +68,15 @@ def build(verbose=True):
     t0 = time.time()
     final = json.load(open(os.path.join(QC, "model_round2_final.json")))
     cfg = dict(final["feature_cfg"])
+    src = geo_source_of(cfg)
     df = load()
     dev, test = holdout(df)
     y = np.log(df.price_vnd.values.astype(float))
-    groups = df.house_group_id.values
+    groups = df.split_group.values
     X, keys, native, txt = base_table(df)
     texts = prepare(df)
-    geo = load_geo(df)
-    pack = Pack2(X, keys, native, y, groups, txt, texts, ext=load_ext(df), geo=geo)
+    geo = geo_for_cfg(df, cfg) or {}
+    pack = Pack2(X, keys, native, y, groups, txt, texts, ext=load_ext(df) if cfg.get("ext") else None, geo=geo or None, aux=load_aux(df))
     # the exact holdout matrices -> column order per model kind and the XGBoost category lists
     cols, cat_idx, xgb_cats = {}, {}, {}
     for kind in ["te", "native"]:
@@ -83,8 +99,30 @@ def build(verbose=True):
     ridge = Ridge(alpha=tf.alpha).fit(A, resid)
     svd = TruncatedSVD(20, random_state=0).fit(A)
     categories = {c: list(pd.Categorical(df[c].astype("string")).categories) for c in CATS}
-    ok = dev[~np.isnan(geo.lat.values[dev])]
-    knn = dict(lat=geo.lat.values[ok], lon=geo.lon.values[ok], z=z[ok])
+    knn, centres = {}, {}
+    for nm, g in geo.items():
+        ok = dev[~np.isnan(g.lat.values[dev])]
+        knn[nm] = dict(lat=g.lat.values[ok], lon=g.lon.values[ok], z=z[ok])
+        centres[nm] = g.attrs["centres"]
+    # address -> coordinate tables for listings without coordinates (median own coordinate of the dev listings)
+    addr = {}
+    own = [nm for nm in geo if nm != "old"]
+    if own:
+        ref = geo["new_fb"] if "new_fb" in geo else geo[own[0]]
+        k = _addr_keys(df.iloc[dev])
+        okr = np.isfinite(ref.lat.values[dev])
+        has_st = df.street.notna().values[dev]
+        for lvl in ["ws", "ds", "w", "d"]:
+            m = okr & (has_st if lvl in ("ws", "ds") else True)
+            addr[lvl] = (pd.DataFrame({"k": k[lvl][m], "lat": ref.lat.values[dev][m], "lon": ref.lon.values[dev][m]})
+                         .groupby("k")[["lat", "lon"]].median())
+    rule_path = os.path.join(QC, "model_diag_demo_geo.csv")
+    rule = "dev_median"
+    if os.path.exists(rule_path):
+        rd = pd.read_csv(rule_path)
+        rd = rd[rd.rule.isin(["dev_median", "old"])]
+        if len(rd):
+            rule = rd.groupby("rule").medAPE.mean().idxmin()
     ext_tabs = {k: pd.read_csv(os.path.join(PROC, f"ext_prior_{k}.csv")) for k in ["district", "street", "district_front", "street_front"]}
     meta = json.load(open(os.path.join(PROC, "ext_model_meta.json")))
     ext_model = dict(te_d=pd.read_csv(os.path.join(PROC, "ext_model_te_district.csv")).set_index("key").te_d.to_dict(),
@@ -93,9 +131,12 @@ def build(verbose=True):
     sim_cols = ["listing_uid", "source", "province", "district_old", "ward", "street", "property_type", "land_area_m2",
                 "num_floors", "price_vnd", "title"]
     sim = df.iloc[dev][sim_cols].reset_index(drop=True)
-    sim["lat"], sim["lon"] = geo.lat.values[dev], geo.lon.values[dev]
-    bundle = dict(cfg=cfg, models=final["models"], cols=cols, cat_idx=cat_idx, xgb_cats=xgb_cats, te_tables=te_tables,
-                  text=dict(vec=vec, ridge=ridge, svd=svd), categories=categories, knn=knn, centres=geo.attrs["centres"],
+    gsim = geo.get("new_fb", geo.get(src)) if geo else None
+    sim["lat"] = gsim.lat.values[dev] if gsim is not None else np.nan
+    sim["lon"] = gsim.lon.values[dev] if gsim is not None else np.nan
+    bundle = dict(cfg=cfg, models=final["models"], tuned_model=final.get("tuned_model", "xgb"), cols=cols, cat_idx=cat_idx,
+                  xgb_cats=xgb_cats, te_tables=te_tables, text=dict(vec=vec, ridge=ridge, svd=svd), categories=categories,
+                  geo_src=src, knn=knn, centres=centres, addr=addr, address_rule=rule,
                   ext_tabs=ext_tabs, ext_model=ext_model, similar=sim, built=time.strftime("%Y-%m-%d %H:%M"))
     joblib.dump(bundle, BUNDLE, compress=3)
     if verbose:
@@ -116,8 +157,7 @@ class Predictor:
         if not os.path.exists(booster):
             booster = bundle["ext_model"]["booster_path"]
         self.ext_booster = lgb.Booster(model_file=booster)
-        k = bundle["knn"]
-        self.tree = BallTree(np.radians(np.c_[k["lat"], k["lon"]]), metric="haversine")
+        self.trees = {nm: BallTree(np.radians(np.c_[k["lat"], k["lon"]]), metric="haversine") for nm, k in bundle["knn"].items()}
 
     @classmethod
     def load(cls, bundle_path=BUNDLE, models_path=MODELS):
@@ -212,26 +252,71 @@ class Predictor:
         o["ext_model_price_log"] = o.ext_model_z + X.log_area.values
         return o
 
+    def _own_coords(self, r, old):
+        """Own-coordinate table for new rows: typed coordinates, else the address rule chosen on the dev set."""
+        n = len(r)
+        lat = pd.to_numeric(r["latitude"], errors="coerce").values if "latitude" in r else np.full(n, np.nan)
+        lon = pd.to_numeric(r["longitude"], errors="coerce").values if "longitude" in r else np.full(n, np.nan)
+        level = np.where(np.isfinite(lat), 0, 5)
+        src = np.where(np.isfinite(lat), "typed", "none").astype(object)
+        todo = ~np.isfinite(lat)
+        if todo.any():
+            if self.b["address_rule"] == "old":
+                steps = [("old", 0)]
+            else:
+                steps = [("ws", 0), ("ds", 0), ("old_street", 1), ("w", 2), ("d", 3)]
+            k = _addr_keys(r)
+            for name, lv in steps:
+                t = ~np.isfinite(lat)
+                if not t.any():
+                    break
+                if name.startswith("old"):
+                    ok = t & np.isfinite(old.lat.values) & ((old.geo_level.values <= 1) if name == "old_street" else True)
+                    lat[ok], lon[ok] = old.lat.values[ok], old.lon.values[ok]
+                    level[ok] = old.geo_level.values[ok] if name == "old" else lv
+                else:
+                    hit = self.b["addr"][name].reindex(k[name])
+                    ok = t & hit.lat.notna().values & (r.street.notna().values if name in ("ws", "ds") else True)
+                    lat[ok], lon[ok], level[ok] = hit.lat.values[ok], hit.lon.values[ok], lv
+                src[ok] = "address_" + name
+        return pd.DataFrame({"lat": lat, "lon": lon, "geo_level": level.astype(int), "geo_src": src})
+
     def _geo(self, r, X):
-        g = load_geo(r.reset_index(drop=True), centres=self.b["centres"])
-        g.index = r.index
-        out = g[["lat", "lon", "dist_centre_km", "geo_level", "rot45_a", "rot45_b"] + [c for c in g.columns if c.startswith("extknn")]].copy()
-        k = self.b["knn"]
-        ok = g.lat.notna().values
-        for kk in (10, 30):
-            v, dk = np.full(len(r), np.nan), np.full(len(r), np.nan)
-            if ok.any():
-                dist, ind = self.tree.query(np.radians(g.loc[ok, ["lat", "lon"]].values), k=kk)
-                v[ok] = np.median(k["z"][ind], 1)
-                dk[ok] = dist.mean(1) * EARTH_KM
-            out[f"knn{kk}_z"], out[f"knn{kk}_km"] = v, dk
-        return out
+        src = self.b["geo_src"]
+        if src is None:
+            return pd.DataFrame(index=r.index)
+        rr = r.reset_index(drop=True)
+        old = load_geo(rr, centres=self.b["centres"].get("old"), source="old")
+        parts = [("new_fb", ""), ("old", "_old")] if src == "both" else [(src, "")]
+        outs = []
+        for nm, suf in parts:
+            g = old if nm == "old" else finish_geo(self._own_coords(rr, old), rr, self.b["centres"][nm])
+            cols = ["lat", "lon", "dist_centre_km", "rot45_a", "rot45_b", "geo_level"] + [c for c in g.columns if c.startswith("extknn")]
+            out = g[cols].copy()
+            if self.b["cfg"].get("knn"):
+                k = self.b["knn"][nm]
+                ok = g.lat.notna().values
+                for kk in self.b["cfg"]["knn"]:
+                    v, dk = np.full(len(rr), np.nan), np.full(len(rr), np.nan)
+                    if ok.any():
+                        dist, ind = self.trees[nm].query(np.radians(g.loc[ok, ["lat", "lon"]].values), k=kk)
+                        v[ok] = np.median(k["z"][ind], 1)
+                        dk[ok] = dist.mean(1) * EARTH_KM
+                    out[f"knn{kk}_z"], out[f"knn{kk}_km"] = v, dk
+            outs.append(out.add_suffix(suf))
+        res = pd.concat(outs, axis=1)
+        res.index = r.index
+        return res
+
+    def _aux(self, r):
+        return pd.DataFrame({c: pd.to_numeric(r[c], errors="coerce").astype(float) if c in r else np.nan
+                             for c in ["is_company_ad", "poster_is_business"]}, index=r.index)
 
     def features(self, rows):
         r = self.complete(rows)
         X = self._base(r)
         te, nat = self._te(r, X)
-        parts = [X, te, self._text(r), self._ext(r, X), self._geo(r, X)]
+        parts = [X, te, self._text(r), self._ext(r, X), self._geo(r, X), self._aux(r)]
         F = pd.concat(parts, axis=1)
         F = F.loc[:, ~F.columns.duplicated()]
         out = {}
@@ -266,10 +351,11 @@ class Predictor:
             Xc = self._predict_kind(m, frames[kind_of(m)])
             for s in self.seeds:
                 point.append(self.est[f"point_{m}_s{s}"].predict(Xc))
-        xq = self._predict_kind("xgb", frames["te"])
+        tm = self.b.get("tuned_model", "xgb")
+        xq = self._predict_kind(tm, frames[kind_of(tm)])
         for s in self.seeds:
-            lo.append(self.est[f"q0.1_xgb_s{s}"].predict(xq))
-            hi.append(self.est[f"q0.9_xgb_s{s}"].predict(xq))
+            lo.append(self.est[f"q0.1_{tm}_s{s}"].predict(xq))
+            hi.append(self.est[f"q0.9_{tm}_s{s}"].predict(xq))
         p = np.mean(point, 0)
         lo, hi = np.mean(lo, 0) - self.qhat, np.mean(hi, 0) + self.qhat
         if target_month:
@@ -279,8 +365,9 @@ class Predictor:
         seg = np.digitize(np.exp(p), SEG)
         out = pd.DataFrame({"pred_price_vnd": np.exp(p), "lo80_vnd": np.exp(lo), "hi80_vnd": np.exp(hi),
                             "segment": [SEG_NAMES[i] for i in seg], "pred_ppm2_vnd": np.exp(p) / pd.to_numeric(r.land_area_m2).values,
-                            "geo_level": frames["te"]["geo_level"].values, "ext_street_n": frames["te"]["ext_s_n"].values})
-        out["similar"] = [self.similar(r.iloc[i], frames["te"].iloc[i], n_similar) for i in range(len(r))]
+                            "geo_level": frames["te"]["geo_level"].values if "geo_level" in frames["te"] else np.nan,
+                            "ext_street_n": frames["te"]["ext_s_n"].values if "ext_s_n" in frames["te"] else np.nan})
+        out["similar"] = [self.similar(r.iloc[i], frames["te"].iloc[i], n_similar) for i in range(len(r))] if n_similar else None
         return out
 
     def similar(self, row, feats, n=5):
@@ -292,7 +379,7 @@ class Predictor:
         if cand.empty:
             return cand
         cand = cand.copy()
-        if pd.notna(feats["lat"]) and cand.lat.notna().any():
+        if "lat" in feats and pd.notna(feats["lat"]) and cand.lat.notna().any():
             from src.model.extra import haversine
             cand["km"] = haversine(cand.lat.values, cand.lon.values, feats["lat"], feats["lon"])
         else:
@@ -307,17 +394,36 @@ def main():
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--demo", action="store_true", help="score three example listings")
     ap.add_argument("--check", type=int, default=0, help="score N held-out test rows and compare with run_holdout's predictions")
+    ap.add_argument("--demo-eval", action="store_true", help="score all test rows under the demo's conditions")
     a = ap.parse_args()
     if a.build:
         build()
-    if a.demo or a.check:
+    if a.demo or a.check or a.demo_eval:
         P = Predictor.load()
+    if a.demo_eval:
+        df = load()
+        _, test = holdout(df)
+        rows = df.iloc[test].reset_index(drop=True)
+        y = np.log(rows.price_vnd.values.astype(float))
+        geo_cols = ["latitude", "longitude"]
+        conds = {"all fields, listing's own coordinates (test condition)": FIELDS + ["rental_income_vnd_month"] + geo_cols,
+                 "all fields, coordinates from the address only": FIELDS + ["rental_income_vnd_month"],
+                 "demo form fields, coordinates typed in": FORM + geo_cols,
+                 "demo form fields, coordinates from the address only (default demo use)": FORM}
+        res = []
+        for name, cols in conds.items():
+            out = P.predict(rows[[c for c in cols if c in rows]], n_similar=0)
+            m = metrics(y, np.log(out.pred_price_vnd.values))
+            cov = float(np.mean((y >= np.log(out.lo80_vnd.values)) & (y <= np.log(out.hi80_vnd.values))))
+            res.append(dict(condition=name, n_test=len(rows), interval80_coverage=cov, **m))
+            print(f"{name}: medAPE {m['medAPE']*100:.2f}% | within 20% {m['within20']*100:.1f}% | R2 {m['R2']:.4f} | 80% coverage {cov*100:.1f}%", flush=True)
+        pd.DataFrame(res).to_csv(os.path.join(QC, "model_demo_eval.csv"), index=False)
     if a.check:
         df = load()
         _, test = holdout(df)
         rows = df.iloc[test[:a.check]]
         ref = pd.read_csv(os.path.join(QC, "model_holdout_predictions_r3.csv")).set_index("listing_uid").reindex(rows.listing_uid.values)
-        out = P.predict(rows[FIELDS + ["rental_income_vnd_month"]])
+        out = P.predict(rows[FIELDS + ["rental_income_vnd_month", "latitude", "longitude"]], n_similar=0)
         d = np.log(out.pred_price_vnd.values) - ref.pred_log.values
         print(f"check on {len(rows)} test rows: max |log diff| vs run_holdout = {np.abs(d).max():.5f}, mean {np.abs(d).mean():.5f}")
         print(pd.DataFrame({"true": rows.price_vnd.values / 1e9, "holdout": np.exp(ref.pred_log.values) / 1e9,

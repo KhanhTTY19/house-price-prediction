@@ -1,5 +1,5 @@
 ﻿source,step,rows_before,rows_after,note
-ours,valid price/area/ppm2 thresholds,23139,23139,
+ours,valid price/area/ppm2 thresholds,26282,26282,
 tinixai,has publication date,1905178,1894780,
 tinixai,re-posts removed (keep first posting),1894780,1417118,"key=province,district,ward,street,price,area,floors,bedrooms"
 tinixai,valid price/area/ppm2 thresholds,1417118,1330800,

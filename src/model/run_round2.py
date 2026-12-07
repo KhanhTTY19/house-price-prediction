@@ -5,10 +5,15 @@
 steps: ref     reference run (same code path, so later steps are compared like with like)
        ext     external street / district price priors (tinixai, 1.2 M listings)
        extm    the priors plus the transfer model trained on the external listings
-       geo     street-centroid coordinates, distance to centre, k-nearest-neighbour price
+       geo     coordinates, distance to centre, k-nearest-neighbour price, for every coordinate source in
+               --geo-sources (old = address-based street centroids of round 2, new = the listing's own coordinates,
+               new_strict, new_fb = own with the old method filling the gaps, both); each source alone and with k-NN
+       poster  who posted the ad (is_company_ad, poster_is_business; data version 2)
        emb     PhoBERT / multilingual-e5 embeddings of the description (needs tables/embed_text.py first); measured
                against the TF-IDF reference and not kept (D81)
-       combo   all steps that cleared the gain threshold, together (falls back to the best single step)
+       combo   all non-coordinate steps that cleared the gain threshold, then the same set with each coordinate
+               source (and with none), so the sources are compared where they will be used; the best is kept only
+               if it beats "no coordinates" by the threshold; ablation of every kept piece
        tune    random search on the combo features (xgb_wide space)
        final   every GBM on the combo features x seeds, greedy ensemble
 Sample weights against re-posted houses and an NNLS stacking layer were also measured once (rows w_* in
@@ -28,7 +33,7 @@ from joblib import Parallel, delayed
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_emb, load_ext, load_geo  # noqa: E402
+from src.model.extra import GEO_SOURCES, Pack2, build_mats2, load_aux, load_emb, load_ext, load_geo_sources  # noqa: E402
 from src.model.features import base_table  # noqa: E402
 from src.model.models import fit_predict, sample_configs  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -61,6 +66,7 @@ def main():
     ap.add_argument("--space", default="xgb_wide")
     ap.add_argument("--min-gain", type=float, default=0.001)
     ap.add_argument("--emb-names", nargs="+", default=["phobert", "e5"])
+    ap.add_argument("--geo-sources", nargs="+", default=GEO_SOURCES)
     a = ap.parse_args()
     steps = set(a.steps.split(","))
     LOGF = open(os.path.join(QC, "model_run_round2.log"), "a")
@@ -79,11 +85,11 @@ def main():
     dev, _ = holdout(df)
     d = df.iloc[dev].reset_index(drop=True)
     y = np.log(d.price_vnd.values.astype(float))
-    groups = d.house_group_id.values
+    groups = d.split_group.values
     n, K = len(d), 5
     X, keys, native, txt = base_table(d)
     ext = load_ext(d) if os.path.exists(os.path.join(QC, "..", "ext_prior.csv")) else None
-    geo = load_geo(d) if "geo" in steps or "combo" in steps or "tune" in steps or "final" in steps else None
+    geo = load_geo_sources(d, a.geo_sources) if steps & {"geo", "combo", "tune", "final"} else None
     emb = {}
     if "emb" in steps:
         for nm in a.emb_names:
@@ -91,11 +97,12 @@ def main():
                 emb[nm] = load_emb(d, nm)
             except FileNotFoundError:
                 log(f"  embeddings {nm} not found (run tables/embed_text.py); skipped")
-    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo, emb=emb)
+    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=ext, geo=geo, emb=emb, aux=load_aux(d))
     if ext is not None:
         log(f"ext prior: street prior on {ext.ext_s_med.notna().mean()*100:.1f}% of dev rows")
     if geo is not None:
-        log(f"geo: coordinates on {geo.lat.notna().mean()*100:.1f}% of dev rows; levels {geo.geo_level.value_counts().sort_index().to_dict()}; sources {geo.attrs.get('sources')}")
+        for nm, g in geo.items():
+            log(f"geo[{nm}]: coordinates on {g.lat.notna().mean()*100:.1f}% of dev rows; levels {g.geo_level.value_counts().sort_index().to_dict()}; sources {g.attrs.get('sources')}")
     o_tr = {(s, f): np.where(group_folds(groups, K, s) != f)[0] for s in a.seeds for f in range(K)}
     o_va = {(s, f): np.where(group_folds(groups, K, s) == f)[0] for s in a.seeds for f in range(K)}
     par = Parallel(n_jobs=a.n_jobs)
@@ -103,6 +110,8 @@ def main():
     rpath = os.path.join(QC, "model_round2_results.csv")
     rows = pd.read_csv(rpath).to_dict("records") if os.path.exists(rpath) else []
     oofp = pd.DataFrame({"listing_uid": d.listing_uid, "y_log": y})
+    for s_ in a.seeds:  # fold of every row per seed, for paired comparisons afterwards
+        oofp[f"fold_s{s_}"] = group_folds(groups, K, s_)
 
     def record(step, setting, seed, pred, note="", cfg=None):
         m = metrics(y, pred)
@@ -151,11 +160,13 @@ def main():
         log("[extm] external priors + transfer model trained on the external listings")
         try_cfg("ext", "ext_all_model", dict(base_cfg, ext="all_model"))
     if "geo" in steps and geo is not None:
-        log("[geo] coordinates / distance / knn price")
-        try_cfg("geo", "geo_coords", dict(base_cfg, geo=True))
-        try_cfg("geo", "geo_knn", dict(base_cfg, geo=True, knn=[10, 30]))
-        if "extknn10_z" in geo.columns:
-            try_cfg("geo", "geo_knn_extknn", dict(base_cfg, geo=True, knn=[10, 30], extknn=True))
+        log("[geo] coordinates / distance / knn price, per coordinate source")
+        for src in a.geo_sources:
+            try_cfg("geo", f"geo_{src}", dict(base_cfg, geo=src))
+            try_cfg("geo", f"geo_{src}_knn", dict(base_cfg, geo=src, knn=[10, 30], extknn=True))
+    if "poster" in steps and pack.aux is not None:
+        log("[poster] who posted the ad")
+        try_cfg("poster", "poster_flags", dict(base_cfg, poster=True))
 
     if "emb" in steps and emb:
         log("[emb] description embeddings against the TF-IDF reference")
@@ -167,7 +178,7 @@ def main():
     # steps measured in an earlier invocation (same results file) take part in the combination as well
     rr = pd.DataFrame(rows)
     if len(rr):
-        for setting, grp in rr[rr.step.isin(["ext", "geo", "emb"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
+        for setting, grp in rr[rr.step.isin(["ext", "geo", "emb", "poster"]) & (rr.cfg.fillna("") != "")].groupby("setting"):
             if setting not in gains:
                 gains[setting] = ref_mean - float(grp.medAPE.mean())
                 settings[setting] = json.loads(grp.cfg.iloc[0])
@@ -177,21 +188,43 @@ def main():
     def best_of(prefix):
         c = [k for k in gains if k.startswith(prefix)]
         return max(c, key=lambda k: gains[k]) if c else None
-    for prefix in ["ext_", "geo_", "emb_"]:
+    for prefix in ["ext_", "emb_", "poster_"]:
         b = best_of(prefix)
         if b and gains[b] >= a.min_gain:
             for k, v in settings[b].items():
                 if k not in base_cfg or base_cfg[k] != v:
                     combo[k] = v
-    if "combo" in steps and combo != base_cfg:
-        log(f"[combo] {combo}")
-        sc, _, _ = run_cfg("combo", "combo", combo)
-        best_single = max(gains, key=lambda k: gains[k])
-        if sc > ref_mean - gains[best_single]:
+    if "combo" in steps:
+        # coordinate sources compared on top of the other kept pieces (they overlap with the external prices)
+        log(f"[combo] without coordinates: {combo}")
+        sc_none, _, _ = run_cfg("combo", "combo_geo_none", combo)
+        cand = {}
+        for src in a.geo_sources:
+            opts = [k for k in (f"geo_{src}", f"geo_{src}_knn") if k in gains]
+            if not opts:
+                continue
+            best_v = max(opts, key=lambda k: gains[k])
+            c2 = dict(combo, **{k: v for k, v in settings[best_v].items() if k in ("geo", "knn", "extknn")})
+            sc2, _, _ = run_cfg("combo", f"combo_geo_{src}", c2)
+            cand[src] = (sc2, c2)
+            log(f"  combo + {best_v}: {sc2*100:.2f}% ({(sc_none - sc2)*100:+.2f} pts vs no coordinates)")
+        if cand:
+            src = min(cand, key=lambda k: cand[k][0])
+            if sc_none - cand[src][0] >= a.min_gain:
+                log(f"  coordinate source kept: {src}")
+                combo = cand[src][1]
+                sc = cand[src][0]
+            else:
+                log("  no coordinate source beats 'no coordinates' by the threshold; coordinates not used")
+                sc = sc_none
+        else:
+            sc = sc_none
+        best_single = max(gains, key=lambda k: gains[k]) if gains else None
+        if best_single and sc > ref_mean - gains[best_single]:
             log(f"  combo ({sc*100:.2f}%) not better than best single step {best_single}; using that")
             combo = dict(settings[best_single])
         # ablation: drop each kept piece once
-        kept = [p for p in ["ext", "geo", "emb"] if combo.get(p)]
+        kept = [p for p in ["ext", "geo", "emb", "poster"] if combo.get(p)]
         if len(kept) > 1:
             for p in kept:
                 c2 = dict(combo)
@@ -202,8 +235,6 @@ def main():
                 if p == "emb":
                     c2.pop("emb_pca", None)
                 run_cfg("combo", f"combo_minus_{p}", c2)
-    elif "combo" in steps:
-        log("[combo] nothing cleared the threshold; combo = reference features")
 
     # ---- tune -----------------------------------------------------------------------------------------
     tuned = params

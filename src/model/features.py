@@ -62,7 +62,7 @@ class FeatureBuilder:
     """Builds train / apply matrices for one fold.
 
     X, keys, native: outputs of base_table (all rows). y_log: log price for all rows (only train rows are read).
-    groups: house_group_id for all rows (for out-of-fold encodings inside the train part).
+    groups: split_group for all rows (data.split_groups; out-of-fold encodings inside the train part).
     """
 
     def __init__(self, X, keys, native, y_log, groups, txt_cols, te_levels=None, te_smooth=10.0,

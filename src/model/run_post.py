@@ -90,7 +90,7 @@ def main():
     assert (oofp.listing_uid.values == d.listing_uid.values).all(), "OOF file does not match dev rows"
     y = np.log(d.price_vnd.values.astype(float))
     price = d.price_vnd.values.astype(float)
-    groups = d.house_group_id.values
+    groups = d.split_group.values
     n, K = len(d), 5
     X, keys, native, txt = base_table(d)
     fb = FeatureBuilder(X, keys, native, y, groups, txt, native_cats=(kind == "native"))

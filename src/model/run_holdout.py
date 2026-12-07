@@ -8,6 +8,12 @@ predictions are averaged. Reported: point metrics, breakdowns, price segments (3
 dev by run_post (B1).
 Outputs: qc/model_holdout_results.csv, qc/model_holdout_breakdown.csv, qc/model_holdout_segments.csv,
 qc/model_holdout_predictions.csv, data/processed/model_final.joblib.
+
+Demo condition (round 3): when the final features use the listing's OWN coordinates, a listing typed into the demo
+has none, so the test rows are also scored with coordinates derived from the address only, from tables the demo can
+ship: (a) the median own coordinate of the dev listings on the same street (else the old street centroid, else the
+ward / district median of the dev listings), (b) the round-2 address-based coordinate, (c) no coordinates.
+The same fitted models score every variant (dev features do not change). Output: qc/model_holdout_demo_geo{tag}.csv
 """
 import argparse
 import json
@@ -24,7 +30,8 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import PROC, QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import coverage, error_breakdown, metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_ext, load_geo  # noqa: E402
+from src.model.extra import (Pack2, address_coords, build_mats2, geo_for_cfg, geo_source_of, load_aux, load_ext,  # noqa: E402
+                              load_geo_sources, with_coords)
 from src.model.features import DEFAULT_TE, base_table  # noqa: E402
 from src.model.models import fit_predict  # noqa: E402
 from src.model.run_compare import kind_of  # noqa: E402
@@ -92,19 +99,20 @@ def main():
     y = np.log(df.price_vnd.values.astype(float))
     X, keys, native, txt = base_table(df)
     texts = prepare(df) if cfg.get("text") else np.array([""] * len(df), dtype=object)
-    r2 = any(cfg.get(k) for k in ("ext", "geo"))
+    r2 = any(cfg.get(k) for k in ("ext", "geo", "poster"))
     if r2:
-        pack = Pack2(X, keys, native, y, df.house_group_id.values, txt, texts,
-                     ext=load_ext(df) if cfg.get("ext") else None, geo=load_geo(df) if cfg.get("geo") else None)
+        pack = Pack2(X, keys, native, y, df.split_group.values, txt, texts,
+                     ext=load_ext(df) if cfg.get("ext") else None, geo=geo_for_cfg(df, cfg), aux=load_aux(df))
         if cfg.get("geo"):
-            log(f"geo sources on all rows: {pack.geo.attrs.get('sources')}; levels {pack.geo.geo_level.value_counts().sort_index().to_dict()}")
+            for nm, g in pack.geo.items():
+                log(f"geo[{nm}] on all rows: {g.attrs.get('sources')}; levels {g.geo_level.value_counts().sort_index().to_dict()}")
 
         def bm(pk, c, tr, ap_, seed):
             Xtr_, Xap_, ci_, ytr_, off_, w_, info_ = build_mats2(pk, c, tr, ap_, seed)
             info_["sample_weight"] = w_
             return Xtr_, Xap_, ci_, ytr_, off_, info_
     else:
-        pack = Pack(X, keys, native, y, df.house_group_id.values, txt, texts)
+        pack = Pack(X, keys, native, y, df.split_group.values, txt, texts)
         bm = build_mats
     yte = y[test]
     dte = df.iloc[test].reset_index(drop=True)
@@ -118,12 +126,35 @@ def main():
             mats[k] = bm(pack, dict(cfg, native=(k == "native")), dev, test, 0)
     log("feature matrices built: " + ", ".join(f"{k}: {v[0].shape[1]} cols" for k, v in mats.items()))
 
+    # demo-condition coordinate variants for the test rows (only when the features use own coordinates)
+    variants = {}
+    src = geo_source_of(cfg)
+    if r2 and src is not None and src != "old":
+        old = load_geo_sources(df, ["old"])["old"]
+        ref = pack.geo["new_fb"] if "new_fb" in pack.geo else pack.geo[src]
+        la, lo_, lv = address_coords(df, dev, test, ref, old)
+        variants["address: dev street median, else old street centroid, else ward/district"] = (la, lo_, lv)
+        variants["address: round-2 street centroid (old method)"] = (old.lat.values[test], old.lon.values[test], old.geo_level.values[test])
+        variants["no coordinates"] = (np.full(len(test), np.nan), np.full(len(test), np.nan), np.full(len(test), 5))
+    var_te = {k: [] for k in mats}
+    for vname, (la, lo_, lv) in variants.items():
+        pk = Pack2(X, keys, native, y, pack.groups, txt, texts, ext=pack.ext, geo=with_coords(pack.geo, test, la, lo_, lv, "demo"), aux=pack.aux)
+        for k in mats:
+            Xte_v = bm(pk, dict(cfg, native=(k == "native")), dev, test, 0)[1]
+            assert list(Xte_v.columns) == list(mats[k][1].columns)
+            var_te[k].append(Xte_v)
+        log(f"demo variant '{vname}': coordinates on {np.isfinite(la).mean()*100:.1f}% of test rows; "
+            f"median shift vs stored {np.nanmedian(np.hypot(la - df.latitude.values[test], lo_ - df.longitude.values[test])) * 111:.2f} km")
+    nv = len(variants)
+
     tasks, meta = [], []
     for mdl in models:
         Xtr, Xte, ci, ytr, off, info = mats[kind_of(mdl)]
         sw0 = info.get("sample_weight")
+        Xte_all = pd.concat([Xte.reset_index(drop=True)] + [v.reset_index(drop=True) for v in var_te[kind_of(mdl)]], ignore_index=True) if nv else Xte
+        off_all = np.tile(off, nv + 1) if nv and np.ndim(off) else off
         for s in a.seeds:
-            tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off, sw0))
+            tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte_all, ci, s, thr, off_all, sw0))
             meta.append(("point", mdl, s))
             if alpha > 0:
                 tasks.append(delayed(_fit)(mdl, params[mdl], Xtr, ytr, Xte, ci, s, thr, off,
@@ -148,10 +179,16 @@ def main():
 
     preds, fitted = {}, {}
     cal = {0.1: np.zeros(len(dev)), 0.9: np.zeros(len(dev))}
+    var_preds = {}
     for (kind, mdl, s), (p, m) in zip(meta, out):
         if kind.startswith("cal"):
             cal[float(kind[3:])][fid == mdl] = p
         else:
+            if kind == "point" and nv:
+                blocks = np.split(np.asarray(p), nv + 1)
+                p = blocks[0]
+                for j, vname in enumerate(variants):
+                    var_preds[(vname, mdl, s)] = blocks[j + 1]
             preds[(kind, mdl, s)] = p
             fitted[(kind, mdl, s)] = m
     score = np.maximum(cal[0.1] - y[dev], y[dev] - cal[0.9])
@@ -177,6 +214,15 @@ def main():
     if alpha > 0:
         ensw = np.mean([preds[("weighted", m, s)] for m in models for s in a.seeds], 0)
         rows.append(dict(setting=f"SECONDARY tail-weighted alpha={alpha}", n_test=len(test), **metrics(yte, ensw)))
+    if nv:
+        vrows = [dict(condition="test coordinates as stored (the test condition)", **metrics(yte, ens))]
+        for vname, (la, _, _) in variants.items():
+            pv = np.mean([var_preds[(vname, m, s)] for m in models for s in a.seeds], 0)
+            vrows.append(dict(condition=vname, coords_share=float(np.isfinite(la).mean()), **metrics(yte, pv)))
+            rows.append(dict(setting=f"DEMO-CONDITION coordinates: {vname}", n_test=len(test), **metrics(yte, pv)))
+        vt = pd.DataFrame(vrows)
+        vt.to_csv(os.path.join(QC, f"model_holdout_demo_geo{tag}.csv"), index=False)
+        log("demo-condition coordinates:\n" + vt[["condition", "medAPE", "within20", "R2"]].round(4).to_string(index=False))
     lo = np.mean([preds[("q0.1", tuned_model, s)] for s in a.seeds], 0)
     hi = np.mean([preds[("q0.9", tuned_model, s)] for s in a.seeds], 0)
     cv_raw, cv_cqr = coverage(yte, lo, hi), coverage(yte, lo - qhat, hi + qhat)
@@ -213,9 +259,13 @@ def main():
     seg.to_csv(os.path.join(QC, f"model_holdout_segments{tag}.csv"), index=False)
     log(f"segments: accuracy {seg.accuracy[0]:.3f} macro-F1 {seg.macro_f1[0]:.3f}; confusion rows=true [low, mid, high]: {cm.tolist()}")
 
-    pd.DataFrame({"listing_uid": dte.listing_uid, "y_log": yte, "pred_log": ens, "lo_log": lo - qhat, "hi_log": hi + qhat,
-                  "price_vnd": np.exp(yte), "pred_vnd": np.exp(ens), "segment_true": true, "segment_pred": pred}).to_csv(
-        os.path.join(QC, f"model_holdout_predictions{tag}.csv"), index=False)
+    pt = pd.DataFrame({"listing_uid": dte.listing_uid, "y_log": yte, "pred_log": ens, "lo_log": lo - qhat, "hi_log": hi + qhat,
+                       "price_vnd": np.exp(yte), "pred_vnd": np.exp(ens), "segment_true": true, "segment_pred": pred})
+    # demo-condition predictions per row (pred_log_demo_address, _oldmethod, _nocoords), for breakdowns by group
+    for vname, short in zip(variants, ["address", "oldmethod", "nocoords"]):
+        pt[f"pred_log_demo_{short}"] = np.mean([var_preds[(vname, m, s)] for m in models for s in a.seeds], 0)
+        pt[f"demo_level_{short}"] = np.asarray(variants[vname][2])
+    pt.to_csv(os.path.join(QC, f"model_holdout_predictions{tag}.csv"), index=False)
 
     joblib.dump(dict(models=models, params=params, feature_cfg=cfg, seeds=a.seeds, alpha_secondary=alpha, qhat_cqr=qhat,
                      estimators={f"{k}_{m}_s{s}": est for (k, m, s), est in fitted.items()},

@@ -8,7 +8,13 @@ hyper       effect of two hyper-parameters of the final XGBoost: number of trees
             and maximum depth
 paired      paired comparison of the final models from their saved out-of-fold predictions: per-fold medAPE,
             paired t-test and Wilcoxon test against the best single model and the ensemble
-Outputs: qc/model_diag_train_val.csv, qc/model_diag_learning_curve.csv, qc/model_diag_hyper.csv, qc/model_diag_paired.csv
+geo_paired  each coordinate option of run_round2's combo step against the same features without coordinates,
+            paired over the 15 fold x seed scores (t-test, Wilcoxon)
+demo_geo    only when the final features use the listings' own coordinates: the final XGBoost scores the validation
+            rows again with coordinates derived from the address (dev street median rule, or the old street centroid)
+            and with none; the demo uses the better address rule
+Outputs: qc/model_diag_train_val.csv, qc/model_diag_learning_curve.csv, qc/model_diag_hyper.csv, qc/model_diag_paired.csv,
+         qc/model_diag_geo_paired.csv, qc/model_diag_demo_geo.csv
 """
 import argparse
 import json
@@ -24,7 +30,8 @@ from scipy import stats
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.model.data import QC, group_folds, holdout, load  # noqa: E402
 from src.model.evaluate import metrics  # noqa: E402
-from src.model.extra import Pack2, build_mats2, load_ext, load_geo  # noqa: E402
+from src.model.extra import (Pack2, address_coords, build_mats2, geo_for_cfg, geo_source_of, load_aux, load_ext,  # noqa: E402
+                              load_geo_sources, with_coords)
 from src.model.features import base_table  # noqa: E402
 from src.model.models import _as_category, fit_predict  # noqa: E402
 from src.model.text_model import prepare  # noqa: E402
@@ -67,7 +74,7 @@ def fit_prefix(params, Xtr, ytr, Xva, ci, seed, threads, off_va, steps):
 def main():
     global LOGF
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parts", default="train_val,learning,hyper,paired")
+    ap.add_argument("--parts", default="train_val,learning,hyper,paired,geo_paired,demo_geo")
     ap.add_argument("--n-jobs", type=int, default=5)
     ap.add_argument("--threads-per-fit", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
@@ -80,17 +87,19 @@ def main():
     final = json.load(open(os.path.join(QC, "model_round2_final.json")))
     cfg = dict(final["feature_cfg"])
     cfg["native"] = False
-    xgb_params = final["params"]["xgb"]
     bp = json.load(open(os.path.join(QC, "model_compare_best_params.json")))
+    # the diagnostics are XGBoost-specific (tree prefixes); its tuned params if it is in the final set
+    xgb_params = final["params"].get("xgb", bp["xgb"]["global_best"])
 
     df = load()
     dev, _ = holdout(df)
     d = df.iloc[dev].reset_index(drop=True)
     y = np.log(d.price_vnd.values.astype(float))
-    groups = d.house_group_id.values
+    groups = d.split_group.values
     n, K = len(d), 5
     X, keys, native, txt = base_table(d)
-    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=load_ext(d), geo=load_geo(d))
+    pack = Pack2(X, keys, native, y, groups, txt, prepare(d), ext=load_ext(d) if cfg.get("ext") else None,
+                 geo=geo_for_cfg(d, cfg), aux=load_aux(d))
     fid = group_folds(groups, K, a.seed)
     o_tr = {f: np.where(fid != f)[0] for f in range(K)}
     o_va = {f: np.where(fid == f)[0] for f in range(K)}
@@ -243,6 +252,63 @@ def main():
                              folds_worse_than_ref=int((dlt > 0).sum()), t_stat=t.statistic, t_p=t.pvalue, wilcoxon_p=w.pvalue))
         pd.DataFrame(rows).to_csv(os.path.join(QC, "model_diag_paired.csv"), index=False)
         per.to_csv(os.path.join(QC, "model_diag_paired_folds.csv"), index=False)
+    # ---- coordinate options: paired per-fold comparison against no coordinates (round-2/3 OOF predictions) ------
+    if "geo_paired" in parts:
+        log("[geo_paired] coordinate sources, per-fold medAPE (model_oof_round2.parquet)")
+        oof = pd.read_parquet(os.path.join(QC, "model_oof_round2.parquet"))
+        assert (oof.listing_uid.values == d.listing_uid.values).all()
+        seeds = sorted({int(c.split("_s")[-1]) for c in oof.columns if c.startswith("r2__combo_geo_none_s")})
+        settings = sorted({c[4:].rsplit("_s", 1)[0] for c in oof.columns if c.startswith("r2__combo_geo_")})
+        per = {}
+        for st in settings:
+            if not all(f"r2__{st}_s{s_}" in oof for s_ in seeds):
+                continue
+            per[st] = [metrics(y[group_folds(groups, K, s_) == f], oof[f"r2__{st}_s{s_}"].values[group_folds(groups, K, s_) == f])["medAPE"]
+                       for s_ in seeds for f in range(K)]
+        per = pd.DataFrame(per)
+        rows = []
+        ref = "combo_geo_none"  # every coordinate option against the same features without coordinates
+        for st in [c for c in per.columns if c.startswith("combo_geo_") and c != ref] if ref in per else []:
+            dlt = per[st] - per[ref]
+            t = stats.ttest_rel(per[st], per[ref])
+            w = stats.wilcoxon(per[st], per[ref]) if (dlt != 0).any() else None
+            rows.append(dict(setting=st, reference=ref, n_folds=len(per), medAPE_mean=per[st].mean(), ref_mean=per[ref].mean(),
+                             diff_mean_pts=dlt.mean() * 100, diff_sd_pts=dlt.std(ddof=1) * 100, folds_better=int((dlt < 0).sum()),
+                             t_p=t.pvalue, wilcoxon_p=w.pvalue if w is not None else np.nan))
+            log(f"  {st:24s} vs {ref:16s}: {dlt.mean()*100:+.2f} ± {dlt.std(ddof=1)*100:.2f} pts, better in {int((dlt < 0).sum())}/{len(per)} folds, t p={t.pvalue:.2g}")
+        pd.DataFrame(rows).to_csv(os.path.join(QC, "model_diag_geo_paired.csv"), index=False)
+        per.to_csv(os.path.join(QC, "model_diag_geo_paired_folds.csv"), index=False)
+
+    # ---- demo condition: coordinates from the address only, chosen on the dev set ------------------------------
+    src = geo_source_of(cfg)
+    if "demo_geo" in parts and src is not None and src != "old":
+        log("[demo_geo] final XGBoost, validation rows scored with their own coordinates and with address-derived ones")
+        old = load_geo_sources(d, ["old"])["old"]
+        ref_g = pack.geo["new_fb"] if "new_fb" in pack.geo else pack.geo[src]
+        tasks, meta = [], []
+        for f in range(K):
+            tr, va = o_tr[f], o_va[f]
+            la, lo_, lv = address_coords(d, tr, va, ref_g, old)
+            var = {"dev_median": (la, lo_, lv), "old": (old.lat.values[va], old.lon.values[va], old.geo_level.values[va]),
+                   "none": (np.full(len(va), np.nan), np.full(len(va), np.nan), np.full(len(va), 5))}
+            Xtr, Xva, ci, ytr, off, w, _ = mats[f]
+            blocks = [Xva.reset_index(drop=True)]
+            for nm, (a1, a2, a3) in var.items():
+                pk = Pack2(pack.X, pack.keys, pack.native, y, groups, pack.txt, pack.texts, ext=pack.ext,
+                           geo=with_coords(pack.geo, va, a1, a2, a3, "demo"), aux=pack.aux)
+                blocks.append(build_mats2(pk, cfg, tr, va, a.seed)[1].reset_index(drop=True))
+            tasks.append(delayed(fit_both)("xgb", xgb_params, Xtr, ytr, pd.concat(blocks, ignore_index=True), ci, a.seed, thr,
+                                           np.zeros(len(ytr)), np.tile(off, len(blocks))))
+            meta.append((f, ["stored"] + list(var)))
+        out = par(tasks)
+        rows = []
+        for (f, names), (_, p_all) in zip(meta, out):
+            va = o_va[f]
+            for nm, p_ in zip(names, np.split(np.asarray(p_all), len(names))):
+                rows.append(dict(rule=nm, fold=f, n=len(va), **metrics(y[va], p_)))
+        rt = pd.DataFrame(rows)
+        rt.to_csv(os.path.join(QC, "model_diag_demo_geo.csv"), index=False)
+        log("  mean over folds:\n" + rt.groupby("rule")[["medAPE", "within20", "R2"]].mean().round(4).to_string())
     log("run_diagnostics done")
 
 

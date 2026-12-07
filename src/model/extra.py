@@ -3,8 +3,13 @@ the target.
 
 ext   external street / district price priors and the transfer-model prediction (ext_prior.csv, ext_model.csv;
       built from external prices only, so they are a plain row-wise join)
-geo   street-centroid coordinates + distance to the city centre; `knn` adds the median log(price/m2) of the k
-      nearest TRAIN listings (out-of-fold inside the train part); `extknn` the same over external listings
+geo   coordinates + distance to the city centre; `knn` adds the median log(price/m2) of the k nearest TRAIN
+      listings (out-of-fold inside the train part); `extknn` the same over external listings. Coordinate sources
+      (cfg["geo"]): "old" = street centroids built from the address (Nominatim / OSM / external listings, round 2),
+      "new" = the listing's own coordinates (Nhà Tốt API, Alonhadat OSM geocode verified against Nhà Tốt, data
+      version 2), "new_strict" = own coordinates without the `district_plausible` level, "new_fb" = new_strict with
+      the old method filling the gaps, "both" = new_fb and old side by side (old columns suffixed _old)
+poster who posted the ad (is_company_ad, poster_is_business; data version 2)
 emb   sentence embeddings of title + description (tables/embed_text.py) -> ridge on the location residual (OOF
       inside train) + PCA components. Measured in round 2 and NOT kept in the final model (D81).
 """
@@ -27,10 +32,16 @@ EXT_COLS_ALL = None  # all ext_* columns
 EXT_COLS_SMALL = ["ext_d_med", "ext_s_shrunk", "ext_s_n", "ext_s_premium", "ext_sf_shrunk"]
 
 
+GEO_SOURCES = ["old", "new", "new_strict", "new_fb", "both"]
+GEO_COLS = ["lat", "lon", "geo_level", "geo_src"]
+POSTER_COLS = ["is_company_ad", "poster_is_business"]
+
+
 class Pack2(Pack):
-    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None, emb=None):
+    def __init__(self, X, keys, native, y, groups, txt, texts, ext=None, geo=None, emb=None, aux=None):
         super().__init__(X, keys, native, y, groups, txt, texts)
-        self.ext, self.geo, self.emb = ext, geo, emb or {}
+        # geo: one coordinate table (DataFrame) or {source name: table}
+        self.ext, self.geo, self.emb, self.aux = ext, geo, emb or {}, aux
 
 
 # ---- tables ---------------------------------------------------------------------------------------------
@@ -47,9 +58,8 @@ def _combo_key(df):
             + "|" + df.street.fillna("").astype(str))
 
 
-def load_geo(d, centres=None):
-    """Coordinates per listing from several sources, best available first (`centres`: province -> (lat, lon)
-    used for the distance feature; computed from the rows when not given):
+def old_coords(d):
+    """Round-2 method: coordinates from the ADDRESS, several sources, best available first:
     0 street (Nominatim or OSM extract within 4 km of the ward centroid), 1 street, less sure (OSM segment within
     12 km, or external-listing street centroid), 2 ward centroid, 3 district, 4 province, 5 none."""
     n = len(d)
@@ -111,6 +121,126 @@ def load_geo(d, centres=None):
             log["nominatim_" + lv] = fill(t, _combo_key(t).values, code, "nominatim_" + lv)
     out["geo_level"] = out.geo_level.astype(int)
     out.attrs["sources"] = log
+    return out
+
+
+def own_coords(d, strict=False):
+    """The listing's own coordinates (data version 2, src/clean/add_extra_fields.py). Levels: 0 = Nhà Tốt point
+    tied to an OpenStreetMap object or an Alonhadat geocode verified within 2 km of Nhà Tốt points on the same
+    street; 1 = Nhà Tốt point without an OSM object (often shared by many listings); 3 = Alonhadat geocode only
+    checked against the district (`district_plausible`, dropped when strict); 5 = none."""
+    n = len(d)
+    lat = pd.to_numeric(d["latitude"], errors="coerce").values if "latitude" in d else np.full(n, np.nan)
+    lon = pd.to_numeric(d["longitude"], errors="coerce").values if "longitude" in d else np.full(n, np.nan)
+    q = d["geo_quality"].fillna("").astype(str).values if "geo_quality" in d else np.array([""] * n)
+    has_osm = d["osm_id"].notna().values if "osm_id" in d else np.zeros(n, bool)
+    level = np.select([q == "api", q == "street_verified", q == "district_plausible"], [np.where(has_osm, 0, 1), 0, 3], 5)
+    keep = np.isfinite(lat) & np.isfinite(lon) & (level < 5)
+    if strict:
+        keep &= q != "district_plausible"
+    out = pd.DataFrame({"lat": np.where(keep, lat, np.nan), "lon": np.where(keep, lon, np.nan),
+                        "geo_level": np.where(keep, level, 5).astype(int),
+                        "geo_src": np.where(keep, np.char.add("own_", q.astype(str)), "none").astype(object)})
+    out.attrs["sources"] = {f"own_{k}": int(((q == k) & keep).sum()) for k in ("api", "street_verified", "district_plausible")}
+    return out
+
+
+def load_geo(d, centres=None, source="old", old=None):
+    """Coordinate table for one source (see the module docstring) plus the derived columns. `centres`: province ->
+    (lat, lon) used for the distance feature, computed from the rows when not given. `old`: a precomputed
+    old_coords(d), to avoid recomputing it for several sources."""
+    if source == "old":
+        out = (old if old is not None else old_coords(d)).copy()
+    elif source in ("new", "new_strict"):
+        out = own_coords(d, strict=(source == "new_strict"))
+    elif source == "new_fb":
+        out = own_coords(d, strict=True)
+        o = old if old is not None else old_coords(d)
+        miss = out.lat.isna().values & o.lat.notna().values
+        for c in GEO_COLS:
+            out.loc[miss, c] = o.loc[miss, c].values if c != "geo_src" else ("fb_" + o.loc[miss, c].astype(str)).values
+        out.attrs["sources"]["fallback_old"] = int(miss.sum())
+    else:
+        raise ValueError(f"unknown coordinate source {source}")
+    out["geo_level"] = out.geo_level.astype(int)
+    out = finish_geo(out, d, centres)
+    out.attrs["_d"] = d
+    return out
+
+
+def load_geo_sources(d, sources, centres=None):
+    """{source: coordinate table} for the requested sources ("both" needs new_fb and old)."""
+    need = [s for s in GEO_SOURCES if s in set(sources) | ({"new_fb", "old"} if "both" in sources else set()) and s != "both"]
+    old = old_coords(d) if {"old", "new_fb"} & set(need) else None
+    return {s: load_geo(d, centres, s, old=old) for s in need}
+
+
+def geo_source_of(cfg):
+    g = cfg.get("geo")
+    if not g:
+        return None
+    return "old" if g is True or g == "no_level" else g
+
+
+def geo_for_cfg(d, cfg, centres=None):
+    """The coordinate tables a feature configuration needs ({source: table}), or None without coordinates."""
+    src = geo_source_of(cfg)
+    return None if src is None else load_geo_sources(d, [src], centres)
+
+
+def with_coords(geo, rows, lat, lon, level, src_label):
+    """Copy of the coordinate tables with the OWN-coordinate sources replaced on `rows` (the old, address-based
+    table is left as it is, it already comes from the address). Used to score test rows the way the demo sees them."""
+    out = {}
+    for nm, g in geo.items():
+        if nm == "old":
+            out[nm] = g
+            continue
+        h = g[GEO_COLS].copy()
+        h.attrs = dict(g.attrs)
+        h.loc[rows, "lat"], h.loc[rows, "lon"] = lat, lon
+        h.loc[rows, "geo_level"] = np.asarray(level).astype(int)
+        h.loc[rows, "geo_src"] = src_label
+        out[nm] = finish_geo(h, g.attrs["_d"], g.attrs.get("centres"))
+        out[nm].attrs["_d"] = g.attrs["_d"]
+    return out
+
+
+def address_coords(d, fit_idx, app_idx, ref, old):
+    """Coordinates a NEW listing gets from its address alone (the demo has no coordinate input by default):
+    the median of the fit rows' coordinates (`ref`, e.g. own coordinates) on the same ward + street, then on the same
+    district + street; else the old-method point when it is street level (levels 0-1); else the median of the fit
+    rows in the same ward, then district. Returns (lat, lon, level) arrays for app_idx."""
+    key_ws = (d.province.astype(str) + "|" + d.district_old.astype(str) + "|" + d.ward.fillna("").astype(str) + "|" + d.street.fillna("").astype(str)).values
+    key_ds = (d.province.astype(str) + "|" + d.district_old.astype(str) + "|" + d.street.fillna("").astype(str)).values
+    key_w = (d.province.astype(str) + "|" + d.district_old.astype(str) + "|" + d.ward.fillna("").astype(str)).values
+    key_d = (d.province.astype(str) + "|" + d.district_old.astype(str)).values
+    has_street = d.street.notna().values
+    f = np.asarray(fit_idx)[np.isfinite(ref.lat.values[fit_idx])]
+    lat, lon, lev = np.full(len(app_idx), np.nan), np.full(len(app_idx), np.nan), np.full(len(app_idx), 5)
+    steps = [(key_ws, 0, has_street), (key_ds, 0, has_street), ("old", 1, None), (key_w, 2, None), (key_d, 3, None)]
+    for key, level, valid in steps:
+        todo = np.isnan(lat)
+        if not todo.any():
+            break
+        if isinstance(key, str):
+            ok = todo & (old.geo_level.values[app_idx] <= 1) & np.isfinite(old.lat.values[app_idx])
+            lat[ok], lon[ok], lev[ok] = old.lat.values[app_idx][ok], old.lon.values[app_idx][ok], level
+            continue
+        g = pd.DataFrame({"k": key[f], "lat": ref.lat.values[f], "lon": ref.lon.values[f]})
+        if valid is not None:
+            g = g[valid[f]]
+        med = g.groupby("k")[["lat", "lon"]].median()
+        hit = med.reindex(key[app_idx])
+        ok = todo & hit.lat.notna().values & (valid[app_idx] if valid is not None else True)
+        lat[ok], lon[ok], lev[ok] = hit.lat.values[ok], hit.lon.values[ok], level
+    return lat, lon, lev
+
+
+def finish_geo(out, d, centres=None):
+    """Derived columns from lat / lon: distance to the city centre, rotated axes, external-listing neighbour price."""
+    n = len(d)
+    log = out.attrs.get("sources", {})
     cen = pd.DataFrame({"lat": out.lat, "lon": out.lon, "p": d.province.values}).groupby("p")[["lat", "lon"]].median()
     if centres is None:
         centres = dict(CENTRES)
@@ -129,16 +259,24 @@ def load_geo(d, centres=None):
         ok = out.lat.notna().values
         q = np.radians(out.loc[ok, ["lat", "lon"]].values)
         for k in (10, 30):
-            dist, ind = tree.query(q, k=k)
             v, dk = np.full(n, np.nan), np.full(n, np.nan)
-            v[ok] = np.median(L.z.values[ind], 1)
-            dk[ok] = dist.mean(1) * EARTH_KM
+            if ok.any():
+                dist, ind = tree.query(q, k=k)
+                v[ok] = np.median(L.z.values[ind], 1)
+                dk[ok] = dist.mean(1) * EARTH_KM
             # only meaningful where the neighbours are close (the external set covers HCM only)
             far = dk > 3.0
             v[far], dk[far] = np.nan, np.nan
             out[f"extknn{k}_z"], out[f"extknn{k}_km"] = v, dk
         log["ext_knn_rows"] = int(np.isfinite(out["extknn10_z"]).sum())
+    out.attrs["sources"] = log
     return out
+
+
+def load_aux(d):
+    """Who posted the ad (data version 2): numeric, NaN = unknown."""
+    return pd.DataFrame({c: pd.to_numeric(d[c], errors="coerce").astype(float).values if c in d else np.full(len(d), np.nan)
+                         for c in POSTER_COLS})
 
 
 def load_emb(d, name):
@@ -165,6 +303,8 @@ def knn_feature(geo, z, groups, tr, ap, ks=(10, 30), seed=0):
         pts = np.radians(np.c_[geo.lat.values[fit_idx], geo.lon.values[fit_idx]])
         tree = BallTree(pts, metric="haversine")
         q_ok = app_idx[~np.isnan(geo.lat.values[app_idx])]
+        if len(q_ok) == 0:  # no row to look up (e.g. listings scored without coordinates)
+            return pd.DataFrame({f"knn{k}_{s}": np.full(len(app_idx), np.nan) for k in ks for s in ("z", "km")})
         q = np.radians(np.c_[geo.lat.values[q_ok], geo.lon.values[q_ok]])
         kmax = min(max(ks), len(fit_idx))
         dist, ind = tree.query(q, k=kmax)
@@ -224,17 +364,22 @@ def build_mats2(pack, cfg, tr, va, seed):
         add_tr.append(pack.ext.iloc[tr][cols].reset_index(drop=True))
         add_va.append(pack.ext.iloc[va][cols].reset_index(drop=True))
     if cfg.get("geo"):
-        cols = ["lat", "lon", "dist_centre_km", "geo_level", "rot45_a", "rot45_b"]
-        if cfg.get("geo") == "no_level":
-            cols = ["lat", "lon", "dist_centre_km", "rot45_a", "rot45_b"]
-        if cfg.get("extknn"):
-            cols = cols + [c for c in pack.geo.columns if c.startswith("extknn")]
-        add_tr.append(pack.geo.iloc[tr][cols].reset_index(drop=True))
-        add_va.append(pack.geo.iloc[va][cols].reset_index(drop=True))
-        if cfg.get("knn"):
-            ktr, kva = knn_feature(pack.geo, z, pack.groups, tr, va, ks=tuple(cfg["knn"]), seed=seed)
-            add_tr.append(ktr)
-            add_va.append(kva)
+        src = "old" if cfg["geo"] is True or cfg["geo"] == "no_level" else cfg["geo"]
+        parts = [("new_fb", ""), ("old", "_old")] if src == "both" else [(src, "")]
+        for s_, suf in parts:
+            G = pack.geo[s_] if isinstance(pack.geo, dict) else pack.geo
+            cols = ["lat", "lon", "dist_centre_km", "rot45_a", "rot45_b"] + ([] if cfg["geo"] == "no_level" else ["geo_level"])
+            if cfg.get("extknn"):
+                cols = cols + [c for c in G.columns if c.startswith("extknn")]
+            gtr, gva = G.iloc[tr][cols].reset_index(drop=True), G.iloc[va][cols].reset_index(drop=True)
+            if cfg.get("knn"):
+                ktr, kva = knn_feature(G, z, pack.groups, tr, va, ks=tuple(cfg["knn"]), seed=seed)
+                gtr, gva = pd.concat([gtr, ktr], axis=1), pd.concat([gva, kva], axis=1)
+            add_tr.append(gtr.add_suffix(suf))
+            add_va.append(gva.add_suffix(suf))
+    if cfg.get("poster"):
+        add_tr.append(pack.aux.iloc[tr][POSTER_COLS].reset_index(drop=True))
+        add_va.append(pack.aux.iloc[va][POSTER_COLS].reset_index(drop=True))
     if cfg.get("emb"):
         col = "te_ward" if "te_ward" in Xtr else "te_district"
         resid = z[tr] - Xtr[col].values  # what the text should explain: log(price/m2) minus the location encoding

@@ -2,7 +2,8 @@
 
 Limits from the supplied example: <=50 ads/request, >=3 seconds between calls;
 exclude seller/account/contact identifiers. No detail-page or unapproved endpoint calls.
-Coordinates, image/video, advertising and seller identity fields are excluded.
+The property's coordinates (latitude, longitude, location, location_id) are kept (added after the first
+crawl, which did not store them). Image/video, advertising and seller identity fields are excluded.
 The selected column order is fixed, including fields missing in this batch.
 Only selected useful property fields are retained, with original API values. No prefix, alias,
 unit conversion, date conversion, address construction, or text replacement.
@@ -30,7 +31,18 @@ USER_AGENT = 'HUST-IT4142E-student-project/0.2'
 PRIVATE_KEYS = {'shop', 'seller', 'user', 'contact', 'phone', 'mobile', 'email',
                 'avatar', 'account', 'account_id', 'account_oid', 'account_name',
                 'shop_alias', 'user_id', 'seller_id', 'contact_name', 'full_name'}
-COLUMNS = ['list_id', 'url', 'subject', 'body', 'price', 'price_string', 'original_price', 'price_diff', 'price_million_per_m2', 'size', 'size_unit_string', 'living_size', 'width', 'length', 'rooms', 'toilets', 'floors', 'house_type', 'property_legal_document', 'direction', 'furnishing_sell', 'pty_characteristics', 'is_main_street', 'feature_params', 'region_name', 'region_name_v3', 'area_name', 'ward_name', 'ward_name_v3', 'street_name', 'street_number', 'list_time', 'orig_list_time', 'category_name', 'type', 'status', 'is_price_not_valid']
+# The last four are the PROPERTY's location (not the seller's): latitude/longitude as numbers,
+# `location` = "lat,lon" with more decimals, `location_id` = OpenStreetMap object the ad was geocoded to.
+GEO_COLUMNS = ['latitude', 'longitude', 'location', 'location_id']
+# Other non-personal listing fields that may help a model, added after the first crawl:
+#   region_v2 / area_v2 / ward = Chợ Tốt's own province / district / ward CODES (exact keys, no name normalisation),
+#   unique_street_id = hashed street id, pty_project_name = housing project name, contain_videos = media code.
+EXTRA_COLUMNS = ['region_v2', 'area_v2', 'ward', 'unique_street_id', 'pty_project_name', 'contain_videos', 'company_ad']
+# (number_of_images is NOT kept: image_key() drops every key containing 'image', by design.)
+# contain_videos only takes the values 1 or 2 (meaning not documented by the site); treat it as a code.
+# company_ad: True when the ad is posted by a business account (broker/agency); the API omits the key otherwise
+# (in a sample of 100 ads: True 78, absent 22, never False). It is a flag about the ad, not an identifier.
+COLUMNS = ['list_id', 'url', 'subject', 'body', 'price', 'price_string', 'original_price', 'price_diff', 'price_million_per_m2', 'size', 'size_unit_string', 'living_size', 'width', 'length', 'rooms', 'toilets', 'floors', 'house_type', 'property_legal_document', 'direction', 'furnishing_sell', 'pty_characteristics', 'is_main_street', 'feature_params', 'region_name', 'region_name_v3', 'area_name', 'ward_name', 'ward_name_v3', 'street_name', 'street_number', 'list_time', 'orig_list_time', 'category_name', 'type', 'status', 'is_price_not_valid'] + GEO_COLUMNS + EXTRA_COLUMNS
 BASE_COLUMNS = ["list_id"]
 
 
@@ -112,6 +124,9 @@ def main():
     parser.add_argument('--delay', type=float, default=5)
     parser.add_argument('--category', type=int, default=1020)
     parser.add_argument('--region-v2', type=int, action='append', help='Province ID; repeat for multiple provinces')
+    parser.add_argument('--area-v2', type=int, action='append',
+                        help='District ID (e.g. 13108); repeat for several. Slices a big province into smaller queries, because the '
+                             'API only serves the first 20000 results of one query. Overrides --region-v2; --auto-regions is ignored.')
     parser.add_argument('--start-offset', type=int, default=0)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--auto-regions', action='store_true', help='Also query region IDs observed in API responses')
@@ -138,15 +153,16 @@ def main():
     last_export = time.monotonic()
     stop_file = out.with_suffix(".stop")
     try:
-        regions = list(args.region_v2 or [None])
+        key_name = 'area_v2' if args.area_v2 else 'region_v2'
+        regions = list(args.area_v2 or args.region_v2 or [None])
         store.db.execute('CREATE TABLE IF NOT EXISTS discovered_regions (code INTEGER PRIMARY KEY)')
-        if args.auto_regions:
+        if args.auto_regions and not args.area_v2:
             regions.extend(code for (code,) in store.db.execute('SELECT code FROM discovered_regions') if code not in regions)
         known_regions = set(regions)
         for region in regions:
             base = {'cg':args.category, 'st':'s'}
             if region is not None:
-                base['region_v2'] = region
+                base[key_name] = region
             query = json.dumps(base, sort_keys=True)
             checkpoint = store.db.execute('SELECT offset FROM checkpoints WHERE query=?', (query,)).fetchone()
             offset = checkpoint[0] if args.resume and checkpoint else args.start_offset
@@ -172,7 +188,7 @@ def main():
                 if not isinstance(data, dict) or not isinstance(data.get('ads'), list):
                     raise ValueError('Unexpected API schema; current offset retained')
                 ads = data['ads']
-                if args.auto_regions:
+                if args.auto_regions and not args.area_v2:
                     for ad in ads:
                         code = ad.get('region_v2') if isinstance(ad, dict) else None
                         if code is not None and str(code).isdigit():

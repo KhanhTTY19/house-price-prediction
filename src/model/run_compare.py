@@ -76,7 +76,7 @@ def main():
     log(f"holdout balance: max |dev-test| share difference = {worst:.1f} pts")
     d = df.iloc[dev].reset_index(drop=True)
     y = np.log(d.price_vnd.values.astype(float))
-    groups = d.house_group_id.values
+    groups = d.split_group.values
     X, keys, native, txt = base_table(d)
     fbs = {"te": FeatureBuilder(X, keys, native, y, groups, txt, native_cats=False),
            "native": FeatureBuilder(X, keys, native, y, groups, txt, native_cats=True)}
