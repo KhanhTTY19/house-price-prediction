@@ -1,73 +1,44 @@
 {
  "models": [
-  "xgb",
-  "cat_te",
-  "cat"
+  "cat_te"
  ],
  "params": {
-  "xgb": {
-   "subsample": 0.8,
-   "reg_lambda": 3.0,
-   "n_estimators": 2500,
-   "min_child_weight": 10,
-   "max_depth": 10,
-   "learning_rate": 0.02,
-   "gamma": 0.05,
-   "colsample_bytree": 0.5
-  },
   "cat_te": {
-   "learning_rate": 0.1,
+   "random_strength": 1.0,
+   "learning_rate": 0.03,
    "l2_leaf_reg": 1.0,
-   "iterations": 1000,
-   "depth": 8
-  },
-  "cat": {
-   "learning_rate": 0.1,
-   "l2_leaf_reg": 1.0,
-   "iterations": 1000,
-   "depth": 8
+   "iterations": 3000,
+   "depth": 10
   }
  },
  "feature_cfg": {
   "te_levels": [
    "province",
    "district",
-   "ward"
+   "ward",
+   "street",
+   "street_d"
   ],
-  "te_smooth": 10.0,
+  "te_smooth": {
+   "default": 10.0,
+   "street": 30.0,
+   "street_d": 30.0
+  },
   "text": "ridge_svd",
   "target": "price",
   "native": false,
   "ext": "all_model",
-  "geo": true,
+  "geo": "old",
   "knn": [
    10,
    30
   ],
   "extknn": true
  },
- "medAPE_oof_mean_over_seeds": 0.13590032916657308,
- "medAPE_oof_seedavg": 0.132789088571449,
- "reference_stage4_single": 0.14865005145639462,
- "reference_stage4_ensemble": 0.14684466817606615,
- "tuned_model": "xgb",
- "stacking": {
-  "order": [
-   "xgb",
-   "cat_te",
-   "cat",
-   "hgb",
-   "lgbm"
-  ],
-  "weights": [
-   0.4257498836762094,
-   0.2479072357922342,
-   0.26467523657362235,
-   0.0,
-   0.06166764395793398
-  ],
-  "medAPE_other_seeds": 0.13562474304480437,
-  "used": false
- },
+ "medAPE_oof_mean_over_seeds": 0.13634410474037137,
+ "medAPE_oof_seedavg": 0.1330048206780316,
+ "reference_stage4_single": 0.14967469947353898,
+ "reference_stage4_ensemble": 0.1455581252409718,
+ "tuned_model": "cat_te",
  "round": "r3"
 }

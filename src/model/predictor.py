@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-"""Score new listings with the final model (GBM ensemble x 5 seeds, external price priors, coordinates).
+"""Score new listings with the final model (the models of qc/model_round2_final.json x 5 seeds; in round 3 CatBoost
+with target encoding only), with the external price priors and the coordinates.
 
 Two steps:
     python src/model/predictor.py --build      # once: re-fit every transformation on the dev set exactly as
@@ -10,9 +11,14 @@ The estimators themselves come from data/processed/model_final_r3.joblib (writte
 only holds the fitted transformations: category lists, target-encoding tables, TF-IDF + ridge + SVD, the dev
 coordinates for the k-nearest-neighbour price, the external price tables and the transfer model's encodings.
 
-Coordinates of a new listing: `latitude` / `longitude` when the caller gives them; otherwise they are derived from
-the address with the rule chosen on the dev set (run_diagnostics.py, part demo_geo). `--demo-eval` scores the test
-rows under the demo's own conditions (only the form's fields, coordinates from the address).
+Coordinates of a new listing: with the round-3 choice (the coordinates built from the address, source "old") they
+always come from the address, exactly as for the training rows, and typed coordinates are not used. With a source
+that uses the listing's own coordinates, `latitude` / `longitude` are used when given, otherwise derived from the
+address with the rule chosen on the dev set (run_diagnostics.py, part demo_geo). `--demo-eval` scores the test rows
+under the demo's own conditions (only the form's fields).
+
+`--check N` must report a zero difference against run_holdout's predictions: the features are computed by the same
+rules (the k-nearest-neighbour query and the dimension rule of the cleaning notebooks are mirrored here).
 """
 import argparse
 import json
@@ -178,9 +184,18 @@ class Predictor:
             r[c] = flags[c].values
         if "rental_income_vnd_month" not in r:
             r["rental_income_vnd_month"] = text.map(extract_rent)
+        # same rule as the cleaning notebooks (01 / 02, section 8.2): both sides from the text when both are empty;
+        # one side only when the text's other side agrees with the known one within 0.3 m
         dims = [extract_dims(t, a) for t, a in zip(text, r.land_area_m2)]
-        r["width_m"] = r.width_m.where(r.width_m.notna(), [d[0] if d else np.nan for d in dims])
-        r["length_m"] = r.length_m.where(r.length_m.notna(), [d[1] if d else np.nan for d in dims])
+        tw = pd.Series([d[0] for d in dims], index=r.index, dtype=float)
+        tl = pd.Series([d[1] for d in dims], index=r.index, dtype=float)
+        w = pd.to_numeric(r.width_m, errors="coerce").astype(float)
+        ln = pd.to_numeric(r.length_m, errors="coerce").astype(float)
+        both = w.isna() & ln.isna() & tw.notna()
+        w_ok = w.notna() & ln.isna() & tl.notna() & ((tw - w).abs() <= 0.3)
+        l_ok = ln.notna() & w.isna() & tw.notna() & ((tl - ln).abs() <= 0.3)
+        r["width_m"] = w.where(~(both | l_ok), tw)
+        r["length_m"] = ln.where(~(both | w_ok), tl)
         r["num_bedrooms"] = r.num_bedrooms.where(r.num_bedrooms.notna(), text.map(extract_bedrooms))
         r["num_toilets"] = r.num_toilets.where(r.num_toilets.notna(), text.map(extract_toilets))
         r["road_width_m"] = r.road_width_m.where(r.road_width_m.notna(), text.map(extract_road_width))
@@ -296,12 +311,19 @@ class Predictor:
             if self.b["cfg"].get("knn"):
                 k = self.b["knn"][nm]
                 ok = g.lat.notna().values
-                for kk in self.b["cfg"]["knn"]:
+                # one query with the largest k, then the first k neighbours, exactly as extra.knn_feature does:
+                # street-centroid coordinates give many equidistant dev listings, and BallTree breaks such ties
+                # differently for different k, so separate queries would pick other neighbours than in training
+                ks = list(self.b["cfg"]["knn"])
+                kmax = min(max(ks), len(k["z"]))
+                if ok.any():
+                    dist, ind = self.trees[nm].query(np.radians(g.loc[ok, ["lat", "lon"]].values), k=kmax)
+                for kk in ks:
+                    kk_ = min(kk, kmax)
                     v, dk = np.full(len(rr), np.nan), np.full(len(rr), np.nan)
                     if ok.any():
-                        dist, ind = self.trees[nm].query(np.radians(g.loc[ok, ["lat", "lon"]].values), k=kk)
-                        v[ok] = np.median(k["z"][ind], 1)
-                        dk[ok] = dist.mean(1) * EARTH_KM
+                        v[ok] = np.median(k["z"][ind[:, :kk_]], 1)
+                        dk[ok] = dist[:, :kk_].mean(1) * EARTH_KM
                     out[f"knn{kk}_z"], out[f"knn{kk}_km"] = v, dk
             outs.append(out.add_suffix(suf))
         res = pd.concat(outs, axis=1)

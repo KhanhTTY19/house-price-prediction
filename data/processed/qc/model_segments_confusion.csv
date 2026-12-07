@@ -1,25 +1,25 @@
-setting,true,pred_thấp,pred_trung bình,pred_cao
-fixed_pred_s0,thấp,2857,798,12
-fixed_pred_s0,trung bình,468,10442,667
-fixed_pred_s0,cao,11,924,3494
-fixed_pred_s1,thấp,2878,778,11
-fixed_pred_s1,trung bình,479,10433,665
-fixed_pred_s1,cao,8,894,3527
-fixed_pred_s2,thấp,2885,769,13
-fixed_pred_s2,trung bình,489,10446,642
-fixed_pred_s2,cao,9,893,3527
-fixed_clf_s0,thấp,2888,762,17
-fixed_clf_s0,trung bình,476,10467,634
-fixed_clf_s0,cao,16,881,3532
-fixed_clf_s1,thấp,2918,732,17
-fixed_clf_s1,trung bình,497,10431,649
-fixed_clf_s1,cao,16,907,3506
-fixed_clf_s2,thấp,2910,732,25
-fixed_clf_s2,trung bình,510,10417,650
-fixed_clf_s2,cao,14,932,3483
-terciles_pred_s0,thấp,5546,928,69
-terciles_pred_s0,trung bình,866,4873,807
-terciles_pred_s0,cao,60,1011,5513
-relative_pred_s0,thấp,4405,1958,306
-relative_pred_s0,trung bình,1328,3778,1243
-relative_pred_s0,cao,292,2009,4354
+setting,true,pred_low,pred_mid,pred_high
+fixed_pred_s0,low,3168,818,17
+fixed_pred_s0,mid,535,12085,788
+fixed_pred_s0,high,6,1006,3904
+fixed_pred_s1,low,3138,850,15
+fixed_pred_s1,mid,522,12115,771
+fixed_pred_s1,high,6,1045,3865
+fixed_pred_s2,low,3156,832,15
+fixed_pred_s2,mid,537,12115,756
+fixed_pred_s2,high,5,1014,3897
+fixed_clf_s0,low,3129,851,23
+fixed_clf_s0,mid,530,12152,726
+fixed_clf_s0,high,11,1039,3866
+fixed_clf_s1,low,3146,838,19
+fixed_clf_s1,mid,527,12176,705
+fixed_clf_s1,high,10,1035,3871
+fixed_clf_s2,low,3157,823,23
+fixed_clf_s2,mid,528,12173,707
+fixed_clf_s2,high,15,1018,3883
+terciles_pred_s0,low,6290,1056,71
+terciles_pred_s0,mid,989,5489,967
+terciles_pred_s0,high,57,1192,6216
+relative_pred_s0,low,4941,2324,282
+relative_pred_s0,mid,1465,4472,1355
+relative_pred_s0,high,283,2332,4873

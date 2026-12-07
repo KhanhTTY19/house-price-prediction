@@ -1,0 +1,6 @@
+where,group,n,share,medAPE
+test (final model),test rows with a dev twin,420,0.10619469026548672,0.09682719680031249
+test (final model),other test rows,3535,0.8938053097345132,0.13094187495368215
+test (final model),all test rows,3955,1.0,0.12691538667146007
+dev cross-validation (final ensemble),dev rows with a twin in another fold,1863,0.08344157298338335,0.10836156679003306
+dev cross-validation (final ensemble),other dev rows,20464,0.9165584270166166,0.1395800695072107

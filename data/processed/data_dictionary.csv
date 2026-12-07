@@ -67,6 +67,7 @@ filled_from_text,object,Fields filled from the description,71.1,61.1,13
 outlier_price_per_m2,int32,Outlier flag on price per m² (per province),0.0,0.0,2
 outlier_land_area,int32,Outlier flag on land area,0.0,0.0,2
 house_group_id,int64,Listings that may be the same house (groups for GroupKFold),0.0,0.0,21276
+split_group,int64,"Nhóm nhà dùng để chia train/test: house_group_id cộng các tin đăng lại có số liệu lệch nhẹ (cùng đường + giá, diện tích lệch ≤ 5%, cùng số tầng; hoặc mô tả giống hệt; hoặc cùng tọa độ + giá + diện tích). Không dùng làm feature",0.0,0.0,20343
 latitude,float64,"Vĩ độ (WGS84). Nhà Tốt: từ API tin đăng; Alonhadat: geocode OpenStreetMap theo đường + quận, đã kiểm chứng với tọa độ Nhà Tốt; trống nếu không có",32.6,0.0,7028
 longitude,float64,"Kinh độ (WGS84), cùng nguồn với latitude",32.6,0.0,6707
 geo_source,object,Nguồn của tọa độ: 'Nhà Tốt (API)' hoặc 'OpenStreetMap (geocode đường + quận)'; trống nếu không có,32.6,0.0,2

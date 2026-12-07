@@ -1,0 +1,5 @@
+﻿rule,joins
+house_group_id (notebook 03),5006
+same description,38
+same point + price + area,328
+"same street + price, area within 5%, same floors",567

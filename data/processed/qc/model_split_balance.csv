@@ -1,14 +1,14 @@
 column,value,dev_pct,test_pct
-province,Hồ Chí Minh,72.5,71.7
-province,Hà Nội,9.0,8.9
-province,Đà Nẵng,6.7,7.2
-province,Đồng Nai,2.8,2.9
-province,Tây Ninh,2.4,2.5
-province,Cần Thơ,1.7,2.0
-province,Lâm Đồng,0.7,0.6
-province,Đắk Lắk,0.7,0.8
-property_type,"Nhà ngõ, hẻm",58.7,59.0
-property_type,"Nhà mặt phố, mặt tiền",34.0,33.3
-property_type,"Biệt thự, nhà liền kề",7.3,7.7
-source,nhatot,91.5,92.2
-source,alonhadat,8.5,7.8
+province,Hồ Chí Minh,74.5,72.9
+province,Hà Nội,8.9,9.1
+province,Đà Nẵng,6.0,7.2
+province,Đồng Nai,2.6,2.4
+province,Tây Ninh,2.3,1.9
+province,Cần Thơ,1.5,2.2
+province,Khánh Hòa,0.6,0.5
+province,Hải Phòng,0.6,0.7
+property_type,"Nhà ngõ, hẻm",59.2,58.9
+property_type,"Nhà mặt phố, mặt tiền",33.6,34.8
+property_type,"Biệt thự, nhà liền kề",7.2,6.3
+source,nhatot,92.3,91.9
+source,alonhadat,7.7,8.1

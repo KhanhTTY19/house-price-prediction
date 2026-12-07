@@ -4,45 +4,52 @@
 
 ---
 
-> **Scope of this branch (`retain-coordinates`).** It contains the work **from data collection to EDA**, plus all documents in `docs/`. The modelling code and its lookup tables (`src/model/`, `app.py`, notebooks 06-07, `data/processed/ext_*`, `data/processed/qc/model_*`, round-2 tables in `data/external/`) are **not in this folder**; they are in the branch `model-round2` (and in the history of this repository). The documents still describe the modelling stage because they are the project's record; the commands for it only work after those files are restored from that branch.
->
-> **Data version 2 (5 December 2026).** After the modelling reported in sections 3.3, 4.3 and 6, the data was extended: Nhà Tốt was re-crawled **with the property's coordinates** (24241 listings, 99.98% with coordinates), the crawl was sliced by district to pass the API's 20000-result cap, Alonhadat got 100 more house listings (2041 listings), and 8 columns were added (coordinates and who posted the listing). The merged table is now **26282 listings × 76 columns**. Sections 2, 3.1-3.2, 4.1-4.2 and 5 describe version 2. **The model numbers in sections 3.3, 4.3 and 6 (held-out test set of 3466 listings, rounds 1 and 2) were computed on version 1 (23139 × 68) and have to be recomputed:** delete `data/processed/qc/model_split.csv` (it is keyed to the old `listing_uid` values) and rerun `src/model/`. Figures in the detailed documents that are not listed in section 2.6 may still be version-1 values; `data/processed/qc/*.csv` and the executed notebooks are authoritative.
+> **Branch `model-round3`, data version 2 (December 2026).** Everything in this README describes **data version 2** (26282 listings × 76 columns, Nhà Tốt re-crawled with the property's coordinates) and **round 3** of the modelling, which redid every modelling step on that data (decision log D95-D108). Rounds 1 and 2 (29/11/2026) ran on data version 1 (23139 listings) with another test set; their numbers (test median APE 14.1% and 12.5%) are history and are **not comparable** with the numbers below. Their result files are in `data/processed/qc/v1/` and in commit `845c8af` (branch `model-round2`).
 
 ## Summary
 
-This project builds a data-science pipeline to **predict the asking price of residential houses in Vietnam** from the information in a listing. We collected data from two real-estate classified sites (Alonhadat, Nhà Tốt), cleaned and merged it into a table of **26282 listings × 76 columns**, explored it to answer the questions that decide how to model, then built the **official prediction model** (comparison of 5 gradient boosting families and Ridge, nested tuning inside GroupKFold, text features from the description, ensemble) and evaluated it **once on a held-out test set**. Main results:
+This project builds a data-science pipeline to **predict the asking price of residential houses in Vietnam** from the information in a listing. We collected listings from two classified sites (Alonhadat, Nhà Tốt), cleaned and merged them into one table, grouped re-posts of the same house, explored the data to decide how to model, built a baseline, analysed its weak points, improved it with two kinds of information it did not have (**coordinates** and **market prices from a large external data set**), and evaluated the final model **once on a held-out test set**. Main results:
 
-1. **Location is the dominant price factor:** it explains about 70% of the out-of-sample variance of log(price/m²); next come the size of the building (number of floors, area) and the legal status.
-2. **Official model** on the **held-out test set** (3466 listings, 15% of house groups, never used during model selection). Round 1 (average of 4 gradient boosting models × 5 seeds, location encoding province → old district → ward, text features from the description): **median percentage error 14.1%**, 65% of listings within ±20%, R² = 0.90 on log price; compared with 26.9% for the "median price/m² by district" baseline and 16.25% for the exploratory model. Round 2 adds two sources of information the model had not seen: **street-level price levels learned from 1.2 million external listings** (lookup table + transfer model, no row mixing) and **street-centre coordinates** (OpenStreetMap) with the prices of the nearest listings. This brings the test error down to **12.5%**, 68% within ±20%, R² = 0.91 (second test scoring, configuration fixed on dev; D85). The low / medium / high segment (below 3 billion, 3-10 billion, above 10 billion VND) derived from the predicted price is correct 88.7% of the time. The 80% prediction interval after conformal calibration covers 82.3%. The noise floor of asking prices (the same house posted several times at different prices) is measured at 6-11%, so 12.5% is already close to the limit of this kind of data. Label shuffling and random split versus group split show no leakage.
-3. **Time factor** (exploratory survey on about 1.6 million additional listings from 2023-2026): the area-controlled price rose clearly in Hà Nội (+14.1% in 9 months), less in Hồ Chí Minh City (+4.9%). Adding time only **removes the systematic bias** in the forward-in-time test; it does not make per-house predictions more accurate.
+1. **Location is the dominant price factor:** it explains about 70% of the out-of-sample variance of log(price/m²); next come the size of the building and the legal status.
+2. **Final model:** CatBoost with target encoding, averaged over 5 seeds (a homogeneous ensemble), on location encodings down to street level, flags and TF-IDF features of the description, **external street price levels** (1.22 million `tinixai` listings used as look-up tables and a transfer model, never as training rows) and **coordinates built from the address** with the prices of the nearest listings.
+3. **Held-out test set** (3955 listings, 15% of the house groups, scored once): **median absolute percentage error 12.69%**, 68.8% of the listings within ±20%, R² = 0.898 on log price. Without the 11.9% of test listings that match an external listing: 12.97%; without the listings that have a near-copy in the dev set: 13.09%. With only the fields of the demo form: 13.03%.
+4. **Limitations stated with the numbers:** cheap houses are over-predicted (+15% in the cheapest tenth) and expensive ones under-predicted (−11% in the most expensive tenth); the calibrated 80% interval covers 83.9% but is wide (median width 91% of the price) and covers only 66-70% at the price extremes; the output is an asking price, not a transaction price.
+5. **Time factor** (exploratory survey on about 1.6 million additional listings, 2023-2026): the area-controlled price rose clearly in Hà Nội (+14.1% in 9 months), less in Hồ Chí Minh City (+4.9%); a time adjustment removes the bias of a forward-in-time test but hardly improves per-house accuracy.
 
-Full report: [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx). Log of 94 technical decisions (D86-D94 belong to data version 2) with reasons: [`docs/decision_log.md`](docs/decision_log.md) (decision log).
+Full report: [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx). Decision log (108 decisions with reasons; D95-D108 = round 3 on data version 2): [`docs/decision_log.md`](docs/decision_log.md). All modelling tables: [`docs/model_results.md`](docs/model_results.md).
 
 ---
 
 ## 1. Problem statement
 
-**Statement.** Given a listing of a residential house for sale with its attributes (province, ward, street, house type, land area, dimensions, number of floors, number of rooms, road width, legal status, description…), predict the **asking price (VND)**.
+**Statement.** Given a listing of a residential house for sale with its attributes (province, old district, ward, street, house type, land area, dimensions, floors, rooms, road width, legal status, title and description), predict its **asking price in VND**. The target is the price written in the listing, which is what the seller asks, **not the price at which the house is sold**.
 
-| Aspect | Content |
+**Input / output.**
+
+| | Content |
 |---|---|
-| Problem type | Supervised learning, **regression**; the target is used as `log(price)` |
-| Unit of analysis | **One listing** (not a transaction, not a house); one house may have several listings |
-| Scope | Detached residential houses (alley houses, street-front houses, villas/townhouses); apartments, land plots and offices are excluded |
-| Metrics | Median absolute percentage error (median APE), share within ±20%, R² on log price |
+| Input (one listing) | address without house number (province, old district, new ward, street), property type, land area, floors, frontage, bedrooms, toilets, road width, legal status, title and description; optionally usable area, depth, direction, furnishing and the tick-boxes of the site |
+| Output | predicted asking price (VND), an 80% prediction interval, the segment (below 3, 3-10, above 10 billion VND) and similar listings of the data |
+| Unit of analysis | **one listing** (one house may have several listings; they are kept in one group for every split) |
+| Scope | detached residential houses (alley houses, street-front houses, villas / townhouses) in the listings of 10-12/2026; apartments, land, offices and rentals are excluded |
 
-House prices range from under 1 billion to hundreds of billions of VND, so percentage error reflects quality better than absolute error.
+**Mathematical formulation.** Listing *i* has features *x_i* and asking price *P_i*; the target is *y_i = log P_i*. A model *f* is learnt on the development set *D* to minimise the squared error on the log scale, Σ (y_i − f(x_i))², which approximates the relative error of the price. The prediction is *P̂ = exp(f(x))*; the five seeds of the final model are averaged on the log scale. The main metric is the **median absolute percentage error**, median_i |P̂_i / P_i − 1|, reported with the share within ±20% and ±10%, R² on log price, MAPE and money errors. Listings are grouped by house (`split_group`, *g_i*); every split keeps a group on one side.
 
-**Research questions and hypotheses.**
+**Evaluation protocol.**
+- **Held-out test set:** 15% of the house groups (`GroupShuffleSplit`, seed 2025), split off before any modelling decision and scored **once** after the configuration was frozen.
+- **Development set** (85%): every comparison, feature step, hyper-parameter, threshold and interval calibration uses `GroupKFold(5)` by `split_group`, repeated with 3 seeds (15 folds). A step is kept only if it lowers the mean median APE by **at least 0.1 point**; among options within 0.1 point of the best, the simplest is chosen.
+- **Leakage rules:** columns derived from the price and identifiers are never inputs; every target-based feature (target encodings, text ridge, nearest-neighbour prices) is fitted on the training part of each fold and computed out-of-fold for the training rows; the external tables read only external prices.
 
-| Question | Hypothesis | Result |
-|---|---|---|
-| RQ1. How much of the price is decided by location? | H1. Location explains most (> 50%) of the out-of-sample variance of log(price/m²) | ≈ 70%: supported |
-| RQ2. How do size and legal status affect price once location is fixed? | H2. Price rises with area but less than proportionally. H3. More floors, wider roads and clear legal status raise the price. H4. House orientation is negligible | Elasticity ≈ 0.52; floors 1 → 6+: −32% → +70%; orientation ≈ 0: all three supported |
-| RQ3. Which model predicts well? | H5. Gradient boosting + target encoding reaches median APE < 20% | 14.1% on the held-out test set (ensemble of 4 GBMs + text): supported; the four GBM libraries differ by < 0.6 points |
-| RQ4. Does time affect price? | H6. Within the 8 weeks of our own crawl, price does not change with posting date. H7. In a longer source there is a clear trend. H8. Time adjustment makes per-house predictions more accurate | H6, H7 supported (H7 clear in Hà Nội, weak in Hồ Chí Minh City). H8 **not supported** for accuracy, it only removes bias |
+**Research questions.**
 
-The checks use the same data as the exploration, so this is exploratory evidence, not an independent test.
+| Question | Answer (data version 2) |
+|---|---|
+| RQ1. How much of the price is decided by location? | about 70% of the out-of-sample variance of log(price/m²) (EDA) |
+| RQ2. How do size and legal status act once location is fixed? | price-area elasticity about 0.5; more floors and clear legal status raise the price; orientation ≈ 0 (EDA) |
+| RQ3. Which model predicts well, and what improves it? | gradient boosting with target encoding (15.7% on the comparison features); text +0.68 point; external prices +0.87; built coordinates +0.21 on top of the external prices; final 12.69% on the test set |
+| RQ4. Does time matter? | within our 8 weeks no; over 06/2025-03/2026 the price level moved (Hà Nội +1.5% per month), handled only for the external data (shift to 03/2026) |
+
+The EDA answers use the same data as the exploration, so they are exploratory evidence, not an independent test.
 
 ---
 
@@ -63,7 +70,7 @@ After cleaning, 2170 and 24241 listings remain; after merging and removing 129 d
 - **Empty is not zero:** an unticked "check" field is missing, not 0; unknown legal status is left empty.
 - **Houses only, filtered at crawl time:** the Alonhadat crawler reads the site's property-type field and never saves apartments, land, offices, hotels or boarding houses (Nhà Tốt is already restricted to the house category by the API query). Rental/transfer listings are removed in cleaning; hard thresholds (price ≥ 100 million, area 10-5000 m², price/m² 1 million - 2 billion). Outliers are **flagged, not deleted**.
 - Rule-based extraction from the description: 23 `txt_*` flags (near a market, car access, corner house…), rental income, filling missing values from text. Only flags with a real signal are kept (checked with residual analysis).
-- Listings of the same house get a `house_group_id` (21276 groups) so that data splits do not leak.
+- Listings of the same house get a `house_group_id` (21276 groups, notebook 03); the last cleaning step (`src/clean/house_groups.py`) also joins re-posts whose numbers differ slightly (same street and price with the area within 5% and the same floors, the same description, or the same point, price and area) into `split_group` (20343 groups), which every data split uses (D96).
 
 Data dictionary: [`data/processed/data_dictionary.csv`](data/processed/data_dictionary.csv).
 
@@ -81,7 +88,7 @@ Our own crawl spans only about 8 weeks (59 days), so to study the time factor we
 | `crawl_data.csv` (Hồ Chí Minh City) | 09/2022 - 12/2023 | 5850 |
 | `HousePricingHCM.csv` | daily series 2017 - 06/2022, Districts 1-9 | used only as a reference index |
 
-External data is **not mixed in as training rows** of the main model because it comes from different sources, is shifted in time, lacks half of the columns and is 53 times larger (year would be confounded with source and area; decision trees do not extrapolate in time). In round 2 of the modelling, the `tinixai` set is used differently: as a **lookup table of price levels per street** and as an auxiliary model trained separately on the external data, both serving as input features for our listings (section 3.3, D79). Two periods, **05/2024-05/2025** and **04-10/2026**, have no per-listing data in the public sources we found.
+External data is **not mixed in as training rows** of the main model because it comes from different sources, is shifted in time, lacks half of the columns and is 53 times larger (year would be confounded with source and area; decision trees do not extrapolate in time). In the modelling, the `tinixai` set is used differently: as a **look-up table of price levels per street** and as a transfer model trained separately on the external data, both serving as input features for our listings (section 3.3, D79, D100). Two periods, **05/2024-05/2025** and **04-10/2026**, have no per-listing data in the public sources we found.
 
 ### 2.5 Old and new addresses
 From 07/2025 Vietnam merged 63 provinces into 34 and abolished the district level (Resolution 202/2025/QH15). Our crawled data has the **new province and ward** but still keeps the **old district**; the external sources (including listings after 07/2025) all use **old** addresses. The common spatial key is **new province | normalised old district**, with a 63→34 mapping table and the merge of Quận 2, Quận 9 and Thủ Đức into "Thủ Đức" (merged since 2021). The key matches 98.7-100% across sources. **Wards are not used across periods** because there is no official old → new ward table in the project. (In the Nhà Tốt data itself every one of the 1383 old wards is assigned to exactly one new ward, so the relation is many-to-one there and a table could be built from the data; this was not done, D94.) Details: [`docs/external_data_and_time.md`](docs/external_data_and_time.md) (external data and time analysis note).
@@ -108,7 +115,7 @@ EDA of the new fields (24240 Nhà Tốt listings, ward fixed effects, controls: 
 | `chinh_chu` of Alonhadat (`is_owner_listing`) | 11 of 2041 listings | +45% but CI −18% to +156%: no conclusion (too few ticks) |
 | Coordinates as a smooth function | 99.98% (Nhà Tốt) | Out-of-sample R² of log(price/m²): province 0.389 → + old district 0.680 → + ward 0.705; province + cubic polynomial of (lat, lon) 0.433; old district + polynomial 0.681. **Raw coordinates add nothing to the old district**; they would need another use (prices of neighbouring listings, distances) |
 
-Caveats: `is_company_ad` = 0 means the API does not flag the listing (in a sample of 100 listings: 78 flagged, 22 without the key, never `false`), which we read as "not flagged"; it was not verified on a larger scale. Whether the model uses any of these fields is left to the modelling stage.
+Caveats: `is_company_ad` = 0 means the API does not flag the listing (in a sample of 100 listings: 78 flagged, 22 without the key, never `false`), which we read as "not flagged"; it was not verified on a larger scale. The modelling stage tests the coordinates as a candidate (section 3.3: the coordinates built from the address are kept) and does not use the poster type (D101).
 
 ---
 
@@ -122,17 +129,23 @@ This part checks whether the data is good enough to model; it is **not the offic
 - **Target:** `log(price)`.
 - **Location:** smoothed target encoding ward → old district → province, computed **inside each fold** (with out-of-fold residuals inside the training set); no one-hot, no street-level encoding (overfits).
 - **Models:** baseline "median price/m² by old district × area", Ridge, and gradient boosting (`HistGradientBoostingRegressor`) with missing values left as is.
-- **Evaluation:** `GroupKFold(5)` by `house_group_id` (the same house never appears in both train and test), repeated with 3 seeds; all preprocessing parameters are learned on the training set only.
+- **Evaluation:** `GroupKFold(5)` by `house_group_id`, repeated with 3 seeds; all preprocessing parameters are learned on the training set only.
 - **Columns banned from the features:** `price_per_m2_vnd`, `price_raw`, `outlier_price_per_m2`, raw `title`/`description`, identifiers.
 
-### 3.3 Official model
-Code: `src/model/` (plan and deviations from the plan: [`docs/experiment_plan.md`](docs/experiment_plan.md) (experiment plan); decisions D64-D77 (round 1) and D78-D85 (round 2) in the decision log; full results: [`docs/model_results.md`](docs/model_results.md)).
-- **Held-out test set:** 15% of house groups (`GroupShuffleSplit`, seed 2025) split off before any choice; every comparison, tuning step, feature selection, segment threshold and interval calibration uses only the remaining 85% (dev) with `GroupKFold(5)` by `house_group_id`, 3 seeds.
-- **Nested tuning:** random search (12 configurations, 3 inner folds) inside each outer fold; "nested" and "global best" results are reported side by side to show that parameter selection does not inflate the numbers.
-- **Models compared (11):** baseline median price/m² by old district × area; OLS linear regression, Ridge, LASSO; decision tree; Random Forest; HistGradientBoosting, LightGBM, XGBoost, CatBoost (native categoricals) and CatBoost + target encoding. Diagnostics following the lectures: train vs validation error, learning curves, effect of number of trees and depth, paired tests between the final models (`run_diagnostics.py`, notebook 06).
-- **Extra features in the improvement stage:** TF-IDF 1-2-grams on title + description **with every money phrase masked**, Ridge predicting the residual of log(price/m²) after ward encoding, learned out-of-fold inside the training set → one `txt_ridge` feature + 20 SVD components. Tried and dropped: street-level encoding, switching the target to price/m², sample weights on the two price tails, re-selecting the `txt_*` flags inside the fold (see D67-D73).
-- **Final model, round 1:** average log price of XGBoost (re-tuned on a wide grid), CatBoost + TE, HistGradientBoosting and CatBoost, each with 5 seeds. **80% prediction interval** from two quantile models q10/q90, conformal calibration (CQR) on dev. **Segments** low / medium / high with fixed thresholds of 3 and 10 billion VND, derived from the predicted price (reason for the thresholds: D71).
-- **Round 2: new sources of information** (D78-D85; code `src/model/tables/{external_prices,external_model,geocode,osm_streets,external_coords}.py`, `extra.py`, `run_round2.py`). The starting point was measuring the **noise floor of asking prices**: for a house posted several times, predicting each listing with the median of the other listings of the same house is still off by 5.9% (counting same-price copies) to 11.1% (excluding copies), so the 14.1% model is already close to the floor and the remaining headroom lies in new information, not in the algorithm. Two sources were added, **on the input side only**, with the test set unchanged: (i) **external price by street**: for each listing, look up in the 1.22 million house listings of `tinixai` (06/2025-03/2026, shifted to the same month with a price drift index) the median, quartiles and count of price/m² on the same street (key new province | old district | normalised street name) and in the same district, plus a LightGBM trained separately on the 1.22 million external listings to predict price/m² from area, floors, rooms, frontage and street; the lookup table and the auxiliary model only read prices of external listings, so there is no leakage; (ii) **street-centre coordinates**: Nominatim for the 655 new wards and the streets with the most listings, street-name matching in an offline OpenStreetMap Vietnam extract (4 km radius around the ward centre) for the rest, ward centre as fallback; from this we derive latitude, longitude, distance to the city centre, the median price/m² of the 10 and 30 nearest training listings (learned out-of-fold) and of the geocoded external listings in Hồ Chí Minh City. Tried and dropped: PhoBERT and multilingual-e5 embeddings of the description (no better than TF-IDF), weights against re-posted listings, NNLS stacking instead of averaging. **Final model, round 2:** average log price of XGBoost (re-tuned), CatBoost + TE and CatBoost, 5 seeds; prediction interval and segments as in round 1.
+### 3.3 Modelling (round 3, data version 2)
+Code: `src/model/`; decisions D95-D108 in the decision log; every table: [`docs/model_results.md`](docs/model_results.md); walkthrough: notebooks 06 (dev set) and 07 (test set). The steps, in the order they were done:
+
+1. **Model comparison** (`run_compare.py`): 11 predictors on the same features (baseline district median price/m² × area; OLS, Ridge, LASSO; decision tree; random forest; HistGradientBoosting, LightGBM, XGBoost, CatBoost with native categoricals, CatBoost + target encoding), nested random search (12 configurations, 3 inner folds inside each outer fold). Boosting wins by 3.5-4.5 points over the linear models; CatBoost + TE is the model tuned from here on.
+2. **Post-processing** (`run_post.py`): sample weights on the price tails (worse), quantile models q10/q90 with conformal calibration (CQR) for the 80% interval, price segments from the predicted price, a Hồ Chí Minh City-only model (no gain), permutation importance by feature group.
+3. **Baseline** (`run_improve.py`): street and street-within-district target encoding (+0.20 point), TF-IDF 1-2-grams of title + description with every money expression masked, a Ridge predicting the location residual out-of-fold and 20 SVD components (+0.68). Baseline = these features with CatBoost + TE, **14.97%** on dev.
+4. **Weak points of the baseline:** higher error outside Hồ Chí Minh City (14.5% there, 19.8% in Hà Nội, 22.9% in the small provinces); location only through administrative units; the median street has one dev listing. Two kinds of information were added, each as one feature group with the same model and parameters (`run_round2.py`):
+   - **Coordinates.** The source's own coordinates (data version 2) were audited: many Nhà Tốt points are area centroids shared by several streets. The comparison (on top of the external prices): no coordinates 14.10%, the source's coordinates 14.00% (p = 0.06), **coordinates built from the address** (street centroids from Nominatim and the OpenStreetMap Vietnam extract, ward centroid as fallback; built in round 2) **13.89%** (p = 0.002). The built coordinates are kept (simplest within 0.1 point of the best; both sets together 13.84%). Features: latitude, longitude, two 45° rotations, distance to the city centre, confidence level, median log(price/m²) and mean distance of the 10 and 30 nearest training listings (out-of-fold) and of 12.7 k external Hồ Chí Minh City listings with coordinates.
+   - **External market prices.** 1.22 million house listings of `tinixai/vietnam-real-estates` (06/2025-03/2026), cleaned with our thresholds, keyed by new province | old district | normalised street, shifted to 03/2026 with the city slopes of a hedonic monthly index; per street and district: median, quartiles and count of log(price/m²), by street-front / alley, the street's premium, typical area / floors / frontage / road width; plus a LightGBM **transfer model** trained on the external listings alone (`ext_model_z` = predicted log price/m², `ext_model_price_log` = plus log area). +0.87 point on the baseline. Not pooled as training rows (8-17 months older, no descriptions, old wards, 53 times our size).
+5. **Combination, tuning, final model:** both groups 13.88% (without the external prices 14.43%, without the coordinates 14.10%); random search for CatBoost + TE (depth 10, learning rate 0.03, 3000 iterations) → **13.63%** per seed. Ensembles across libraries are at most 0.08 point better (below the threshold), so the final model is **CatBoost + TE × 5 seeds**. Re-checks on the final features: tail weights and a Hồ Chí Minh City-only model still do not help.
+6. **Diagnostics** (`run_diagnostics.py`, XGBoost on the final features): training 3.4% vs validation 14.1%; the learning curve still falls (16.3% → 14.1% from 10% to 100% of the training houses); paired tests over the 15 folds.
+7. **Test set** (`run_holdout.py`), **checks of the split** (`src/model_check/leak_twins.py`, `ext_overlap.py`), **reference spread of asking prices** (`noise_floor.py`), **demo conditions** (`predictor.py --demo-eval`).
+
+Tried and not used (kept in the code and in the decision log): price-per-m² target (+0.02), poster type (column means different things in the two sources and is not available to a user; +0.05), PhoBERT / multilingual-e5 embeddings (−0.06 to +0.01), the variants of the source's coordinates, tail weights, a Hồ Chí Minh City-only model, ensembles across libraries.
 
 ### 3.4 Time analysis
 - **Monthly hedonic price index:** regress `log(price/m²)` on district effects, log area, street position, house type and month dummies; holding the listing mix fixed separates the price trend from changes in the type of listings.
@@ -141,6 +154,7 @@ Code: `src/model/` (plan and deviations from the plan: [`docs/experiment_plan.md
 ---
 
 ## 4. Results
+
 
 ### 4.1 Data exploration
 
@@ -155,7 +169,7 @@ Code: `src/model/` (plan and deviations from the plan: [`docs/experiment_plan.md
 | Gap between the two sources | Alonhadat price/m² is 1.36 times that of Nhà Tốt (pooled), 1.14 times when compared within the same ward × house type |
 
 ### 4.2 Data readiness check with the exploratory model
-`GroupKFold(5)` by "same house" group, 3 seeds, **no hyperparameter tuning**. The numbers below show that the data carries a real signal and does not leak; they are not the final results of the project, the official model is done separately (section 6):
+Exploration stage, data version 2, before the modelling: `GroupKFold(5)` by `house_group_id`, 3 seeds, **no hyperparameter tuning**. The numbers show that the data carries a real signal; they are not results of the project's model (section 4.3). The result file of this run was not saved in this branch (`qc/v1/model_check_results.csv` holds the version-1 run).
 
 | Model | median APE | Within ±20% | R² (log) |
 |---|---:|---:|---:|
@@ -165,68 +179,79 @@ Code: `src/model/` (plan and deviations from the plan: [`docs/experiment_plan.md
 | **GBM + location encoding** | **15.96%** | **59.4%** | **0.855** |
 | GBM + location, without flags extracted from the description | 16.4% | 58.2% | 0.847 |
 
-Sanity checks: label shuffling gives R² = −0.002; a random per-listing split gives almost the same result as the group split (15.78% vs 15.96%), so there is no sign of leakage. Using 25% of the data gives an error of 17.3%, 100% gives 16.1%: adding more listings of the same kind helps less and less. Source code: [`src/model_check/readiness_check.py`](src/model_check/readiness_check.py).
+Sanity checks: label shuffling gives R² = −0.002; a random per-listing split gives almost the same result as the group split (15.78% vs 15.96%); this gap alone does not show that re-posts cannot leak, so the modelling stage groups re-posts further (`split_group`) and checks the split directly (section 4.3). Using 25% of the data gives an error of 17.3%, 100% gives 16.1%: adding more listings of the same kind helps less and less. Source code: [`src/model_check/readiness_check.py`](src/model_check/readiness_check.py).
 
-**Error analysis.**
+**Error analysis of the exploratory model.**
 - Houses under 2 billion: error 23.6% and over-predicted; houses over 20 billion: error 25.2% and under-predicted (shrinkage towards the mean).
 - Hồ Chí Minh City error 14.7%, Hà Nội 20.0%, other provinces 20.7% (less data).
 - The 80% prediction interval (10th-90th percentile) covers only 72.9%, so it needs calibration before use.
 - The same house posted several times differs by a median of ≈ 8.8%, between the two sources ≈ 17.9%; this is the inherent noise of asking prices.
 
-### 4.3 Official model
+### 4.3 Modelling results (data version 2)
 
-**Comparison on dev** (`GroupKFold(5)` by house, 3 seeds, best parameters after nested random search; figure `docs/figures/model_compare.png`):
+**Model comparison on dev** (`GroupKFold(5)` by `split_group`, 3 seeds, best configuration of the nested random search; figure `docs/figures/model_compare.png`):
 
 | Model | median APE | Within ±20% | R² (log) |
 |---|---:|---:|---:|
-| Baseline: median price/m² by old district × area | 26.9% | 38.6% | 0.667 |
-| OLS linear regression / LASSO | 19.5% / 19.4% | 51.1% / 51.3% | - / 0.805 |
-| Ridge + location encoding | 19.5% | 51.1% | 0.808 |
-| Decision tree (pruned) | 20.7% | 48.7% | 0.767 |
-| Random Forest | 16.2% | 58.5% | 0.838 |
-| LightGBM | 16.2% | 58.8% | 0.854 |
-| HistGradientBoosting | 16.0% | 59.1% | 0.855 |
-| CatBoost (native categoricals) | 15.9% | 59.5% | 0.859 |
-| CatBoost + location encoding | 15.7% | 59.9% | 0.859 |
-| XGBoost | 15.7% | 59.8% | 0.854 |
-| XGBoost + text features, re-tuned | 14.9% | 62.3% | 0.876 |
-| **Ensemble of 4 GBMs + text** (per seed / seed average) | **14.7% / 14.5%** | 63.0% / 63.5% | 0.881 / 0.883 |
+| Baseline: median price/m² by old district × area | 26.4% | 39.1% | 0.663 |
+| OLS / Ridge / LASSO | 19.3% / 19.3% / 19.2% | 51.4% / 51.5% / 51.7% | - / 0.808 / 0.804 |
+| Decision tree (pruned) | 20.2% | 49.6% | 0.767 |
+| Random forest | 16.2% | 58.3% | 0.837 |
+| LightGBM / HistGradientBoosting | 15.9% / 15.9% | 59.6% / 59.7% | 0.854 / 0.854 |
+| XGBoost / CatBoost (native categoricals) | 15.8% / 15.8% | 59.8% / 60.1% | 0.853 / 0.860 |
+| **CatBoost + target encoding** | **15.75%** | 60.0% | 0.859 |
 
-Tuning helps by 0.4-0.6 points over hand-set parameters; the four GBM libraries differ by less than 0.6 points; text features are the most effective single step (+0.5 points); the ensemble adds 0.3-0.5 points. Street-level encoding, switching the target to price/m², sample weights on the two price tails and stronger smoothing for sparse areas did not help (D68, D69, D73, D75).
+Shuffled labels: 45.8%. OLS's R² is meaningless because a few rows get absurd predictions from rare one-hot columns.
 
-**Round 2 on dev** (same protocol; single tuned XGBoost, reference = final round 1 configuration with TF-IDF; figure `docs/figures/model_round2.png`):
+**From the baseline to the final model on dev** (CatBoost + TE, 3 seeds; figure `docs/figures/model_round2.png`):
 
-| Added to the 14.87% reference | median APE | Change |
+| Step | median APE | Change |
 |---|---:|---:|
-| Weights against re-posted listings 1/n, 1/√n | 15.04% / 14.95% | worse, dropped |
-| PhoBERT / multilingual-e5 embeddings (ridge + PCA) | 14.90% / 14.90% | no change, dropped |
-| External price by street, 5 columns / all columns | 14.43% / 14.27% | −0.43 / −0.59 |
-| External price, all columns + transfer model | 14.04% | −0.83 |
-| Coordinates + distance to centre | 14.32% | −0.55 |
-| Coordinates + price of 10/30 nearest listings (+ external Hồ Chí Minh City listings) | 14.27% / 14.24% | −0.60 / −0.63 |
-| **External price + coordinates combined** (without external price: 14.23%; without coordinates: 14.03%) | **13.87%** | −1.00 |
-| Combined + re-tuned (12 configurations, wide grid) | 13.76% | −1.11 |
-| **Ensemble XGBoost + CatBoost + TE + CatBoost** (per seed / seed average) | **13.59% / 13.28%** | vs 14.68% / 14.49% in round 1 |
+| Comparison features (location encodings province → old district → ward, flags) | 15.75% | |
+| + street encodings (+0.20) and TF-IDF text features (+0.68) = **baseline** | 14.97% | −0.78 |
+| Baseline + external prices with the transfer model | 14.10% | −0.87 |
+| Baseline + external prices + source's coordinates | 14.00% | −0.09 more (p = 0.06) |
+| **Baseline + external prices + built coordinates** | **13.88%** | −0.21 more (p = 0.002) |
+| Same, without the external prices (ablation) | 14.43% | |
+| + tuned CatBoost + TE (depth 10, learning rate 0.03, 3000 trees) | **13.63%** | |
+| Ensemble of the best 4 libraries (not used: 0.08 point, below the threshold) | 13.55% | |
+| Final model with 3 seeds averaged | 13.30% | |
 
-Each single model drops by ≈ 1 point when the two new sources are added (XGBoost 13.76%, CatBoost 13.92%, CatBoost + TE 14.05%, HGB 14.25%, LightGBM 14.29%); HGB and LightGBM no longer help the ensemble and are dropped; NNLS stacking (13.56%) is no better than a simple average (D83, D84).
+**Held-out test set** (3955 listings, models fitted on the whole dev set, 5 seeds, **scored once**; D105):
 
-**Held-out test set** (3466 listings, models fitted on the whole dev set, 5 seeds). Round 1 is the first scoring; round 2 is the **second scoring** on the same test set with a configuration fixed entirely on dev. We report both (D77, D85):
+| | Final model |
+|---|---:|
+| median APE | **12.69%** |
+| Within ±20% / ±10% | **68.8%** / 40.1% |
+| R² (log price) | **0.898** |
+| MAPE | 19.4% |
+| MAE / median absolute error | 1974 / 694 million VND |
+| Median bias | −0.7% |
+| median APE Hồ Chí Minh City / Đà Nẵng / Hà Nội / other provinces | 12.1 / 12.5 / 14.0 / 16.1% |
+| median APE alley house / street-front house / villa, townhouse | 12.0 / 13.7 / 14.1% |
+| Bias D1 (cheapest tenth) / D10 (most expensive tenth) | **+15% / −11%** |
+| Segments at 3 / 10 billion: accuracy, macro-F1 | 88.3%, 0.865 (no low ↔ high confusion) |
+| 80% prediction interval: raw → after CQR; median width | 58.5% → **83.9%**; 91% of the predicted price |
+| Coverage at D1 / D10 after CQR | 66% / 70% |
 
-| | Round 1 | **Round 2** |
+**Checks of the split and subgroups** (`qc/model_holdout_subgroups_r3.csv`, `qc/leak_twins.csv`, `qc/ext_overlap_summary.csv`):
+
+| Test subgroup | n | median APE |
 |---|---:|---:|
-| median APE | 14.1% | **12.5%** |
-| Within ±20% / ±10% | 65.1% / 38.1% | **68.0%** / 40.5% |
-| R² (log price) | 0.898 | **0.912** |
-| Median bias | +0.4% | −0.4% |
-| Best single model | 14.0% | 12.9% |
-| Segments at 3 / 10 billion: accuracy, macro-F1 | 87.9%, 0.863 | **88.7%**, 0.873 |
-| 80% prediction interval: raw coverage → after CQR | 70.2% → 81.7% | 60.5% → **82.3%** |
-| median APE Hồ Chí Minh City / Đà Nẵng / Hà Nội / other provinces | ≈ 12 / 14 / 19-24% | 11.9 / 12.6 / **16.6** / 17.5% |
-| Bias D1 (cheapest) / D10 (most expensive) | +11% / −11% | +12% / −10% |
+| All test listings | 3955 | 12.69% |
+| Not matched with an external listing (same street, same price, area within 2%) | 3486 | 12.97% |
+| No near-copy in dev (same street, floors, bedrooms, area within 5%; price not used) | 3535 | 13.09% |
+| Neither | 3161 | 13.30% |
 
-In round 1 the ensemble beats the best single model only within noise; in round 2 it is 0.3 points better. The two new sources help **most in Hà Nội and the small provinces**, where our own data is sparse and the external price table fills the gap, which is the expected mechanism.
+11.4% of all our listings match an external listing against 7.3-7.6% for placebo copies with the area moved by ±10%, so roughly 4% are likely the same house listed months earlier on the external site; a matched listing is not proven to be the same house, and the better error on matched listings is not attributed to re-listing. Listings with a near-copy in dev are predicted better in the test set (9.7%) and equally in the dev folds (10.8% vs 14.0%), so they do not distort the dev-to-test comparison; we do not claim that leakage is fully excluded.
 
-**Error analysis on test.** The bias by price decile (D1 +12%, D10 −10%) **is unchanged between the two rounds**: the new sources do not fix the shrinkage towards the mean, and neither do sample weights (D69). Interval coverage at the two price tails is still short (D1 74%, D10 73%) despite calibration. Importance by feature group (round 1, permutation, 5 folds): detailed location > area & dimensions > floors/rooms > house type > flags from the description > legal status (figure `docs/figures/model_group_importance.png`). **Noise floor**: predicting each listing with the median of the other listings of *the same house* is off by 5.9-11.1%, so the remaining gap between 12.5% and the floor is mostly asking-price noise (sellers set their own prices, the two sites differ, re-posts change the price), not the model.
+**Demo conditions** (`qc/model_demo_eval.csv`): with only the form's fields (no usable area, depth, direction, furnishing, tick-boxes; `source` set to Nhà Tốt) the test error is **13.03%** (within ±20% 68.1%, interval coverage 84.8%). The predictor reproduces the test predictions exactly when all fields are given (D107).
+
+**Importance by feature group** (final features, permutation, `qc/model_recheck_importance.csv`): external price priors 0.50 (RMSE increase on the log scale), description text 0.09, area 0.03, legal status 0.02, nearest-neighbour prices 0.02, coordinates 0.015. The transfer prediction `ext_model_price_log` already carries location and area, so those groups look small once it is present.
+
+**Reference spread of asking prices** (`qc/noise_floor.csv`): predicting each listing of a house group with ≥ 2 listings by the median price of its other listings gives 10.8% when identical prices are left out (66% within ±20%). This is a reference for how far the asking prices of one house differ, not a lower bound of the error.
+
+**Test vs dev.** The test (12.69%) is better than the dev mean per seed (13.63%) and the 3-seed average (13.30%); the final fit uses all dev rows (a dev fold trains on 80%) and 5 seeds, and the rest is the variation between splits.
 
 ### 4.4 Time factor (exploratory survey)
 The price index comes from the external data; the forward-in-time test uses a simple, untuned tree model on the `tinixai` source.
@@ -246,26 +271,29 @@ Remarks: the raw median for Hồ Chí Minh City hides the real increase because 
 
 ## 5. Discussion and limitations
 
-- **Asking prices, not transaction prices** (listed high, negotiated down).
-- **Short and skewed data:** about 8 weeks, 74% Hồ Chí Minh City; Hà Nội and the small provinces have few listings and are less reliable.
-- **The two sources do not share the same price level**; the number of floors matches in only 77% of same-house pairs. The model keeps the `source` column.
-- **Price levels cannot be compared across time windows from different sources:** the source gap of at least about ±10% (measured with two independent sources in the same month in Hồ Chí Minh City) is confounded with real price movements. The two gaps 05/2024-05/2025 and 04-10/2026 have no data.
-- **Macro variables** (interest rates, the pandemic, supply and demand) cannot yet be used as features because there are only a few disjoint windows; they are used only for qualitative explanation.
-- **Nhà Tốt's `posted_date` is the latest refresh**, not the first posting date (17.3% of the listings that have a first posting date were refreshed more than 7 days after it). Listing age and the "price reduced" flag are not used as features because they are post-posting information.
-- **Small remaining leakage:** the selection of the 23 description flags and the outlier thresholds used the whole data set, so the numbers in section 4.2 may be slightly better than reality.
-- Rule-based extraction from the description has errors; the external `s1` data keeps only ≈ 40% of its rows; the licence of each external data set has not been checked; no hyperparameter tuning and no confidence intervals for the price index.
+- **Asking prices, not transaction prices** (listed high, negotiated down); the model learns what sellers ask in 10-12/2026.
+- **Price extremes:** the cheapest tenth of the test listings is over-predicted by about 15% and the most expensive tenth under-predicted by about 11%; tail weights and the new information sources did not change this in any round.
+- **Prediction interval:** after conformal calibration the 80% interval covers 83.9% overall but is wide (median width 91% of the predicted price) and covers only 66% / 70% in the cheapest / most expensive tenth.
+- **Re-posts and overlaps:** `split_group` joins the re-posts we can recognise, but 10.6% of the test listings still have a similar listing in dev and about 4% of our listings may also be in the external data; results without both groups are reported (13.30%), and leakage is not claimed to be fully excluded.
+- **Short and skewed data:** about 8 weeks, 74% Hồ Chí Minh City; Hà Nội (14.0% on test) and the small provinces (16.1%) are less reliable.
+- **External data:** 8-17 months older than ours, shifted only with a city-level trend to 03/2026; a street whose price moved differently from its city keeps an outdated level.
+- **The two sources do not share the same price level**; the number of floors matches in only 77% of same-house pairs. The model keeps the `source` column (the demo sets it to Nhà Tốt).
+- **Price levels cannot be compared across time windows from different sources**, and the two gaps 05/2024-05/2025 and 04-10/2026 have no data; the demo does not extrapolate the price to other months.
+- **Nhà Tốt's `posted_date` is the latest refresh**, not the first posting date; listing age and the "price reduced" flag are not used because they are post-posting information.
+- **Small remaining data-stage leakage:** the selection of the 23 description flags and the outlier thresholds used the whole data set.
+- Rule-based extraction from the description has errors; the built coordinates are street centroids (no house numbers), so many listings share a point.
 
 ---
 
 ## 6. Future work
 
-1. **The two price tails** are still biased by ±10-12% on test in both rounds and the prediction interval there is under-covering; sample weights, quantile loss and the new sources could not fix it (D69, D70, D85). Remaining options: add data on very cheap / very expensive houses, or separate models by area range × house type (observable at prediction time, unlike price).
-2. **Hà Nội and the small provinces** have dropped from 19-24% to 16.6-17.5% thanks to the external price table, but are still 5 points above Hồ Chí Minh City: more crawling is needed in these provinces.
-3. **Per-prediction explanations** (SHAP) in the demo; currently the demo only returns the price, interval, segment and similar listings.
-4. **More precise coordinates:** currently the street centre (84% of listings) or the ward centre; 1418 street names are not in OpenStreetMap. House numbers would give the true location. The coordinates of the listing itself are now collected for Nhà Tốt (data version 2, D86; they had been left out in the first crawl, D01) but are not used by the models yet: as a smooth function they add nothing to the old district (section 2.6), so they need another use (prices of neighbouring listings, distances to landmarks).
-5. **Demo accepting entirely new addresses:** the form currently requires the old district; it could be inferred from the new ward (93.5% of the 645 wards map to a single old district).
-6. **Model explanation** (SHAP/PDP) and stability checks by source and by region.
-7. **Extension over time:** collect periodically to cover many months, add the first posting date from `orig_list_time`, keep the newest copy when removing duplicates.
+1. **The two price tails:** more data on very cheap / very expensive houses, or separate models by area range × house type (observable at prediction time, unlike price).
+2. **Hà Nội and the small provinces:** more crawling there; the external prices help, but our own data is thin.
+3. **Better coordinates:** house-level positions are not available (no house numbers, privacy); the source's own coordinates could be cleaned point by point (many are area centroids) before they are compared again.
+4. **External overlap:** remove the external listings that match our listings from the external tables, decided on dev, and re-measure.
+5. **Per-prediction explanations** (SHAP) in the demo; currently it returns the price, interval, segment and similar listings.
+6. **Demo accepting entirely new addresses:** the form requires the old district; it could be inferred from the new ward (93.5% of the 645 wards map to one old district).
+7. **Extension over time:** collect periodically, add the first posting date from `orig_list_time`, and only then model time (the drift function `src/model/drift.py` is kept but not used by the demo).
 
 ---
 
@@ -275,41 +303,31 @@ Remarks: the raw median for Hồ Chí Minh City hides the real increase because 
 .
 ├── data/
 │   ├── raw/                  original crawled data (not on Git: contains phone numbers)
-│   ├── processed/            cleaned data, merged table, data dictionary, evidence tables (qc/)
-│   └── external/             external data (hf/ not on Git, downloaded with download_hf.py)
+│   ├── processed/            cleaned data, merged table, data dictionary, external look-up tables,
+│   │   └── qc/               evidence and result tables (qc/v1/: results on data version 1)
+│   └── external/             external data (hf/ not on Git, downloaded with download_hf.py), geocode caches
 ├── app.py                    Streamlit demo (listing form → price, 80% interval, segment, similar listings)
 ├── README.txt                short installation and run instructions (course requirement)
-├── notebooks/                01 clean Alonhadat · 02 clean Nhà Tốt · 03 merge ·
-│                             04 quality checks · 05 EDA and exploratory model ·
-│                             06 modelling · 07 evaluation (reads finished results, outputs included)
+├── notebooks/                01 clean Alonhadat · 02 clean Nhà Tốt · 03 merge · 04 quality checks ·
+│                             05 EDA and exploratory model · 06 modelling · 07 evaluation (read finished results, outputs included)
 ├── src/
 │   ├── collect/              crawlers (Nhà Tốt API, Alonhadat Selenium and requests) and append_new_nhatot.py
-│   ├── clean/                shared parsing/normalisation/extraction functions; add_extra_fields.py (coordinates, poster type)
-│   ├── external/             old/new addresses, external data tables, price index, forward-in-time test
-│   ├── model_check/          data readiness check and EDA of the new fields (exploratory stage)
-│   └── model/                official model: data · features · text_model · models (dispatcher) · models_linear_tree (OLS, Ridge, LASSO,
-│                             decision tree, random forest) · models_boosting (HGB, LightGBM, XGBoost, CatBoost) · evaluate · extra (round 2) · drift
+│   ├── clean/                parsing / normalisation / extraction; add_extra_fields.py (coordinates, poster type);
+│   │                         house_groups.py (split_group, the last cleaning step)
+│   ├── external/             old/new addresses, external data tables, hedonic price index, forward-in-time test
+│   ├── model_check/          readiness check, EDA of the new fields, coordinate audit and signal, near-copies (leak_twins),
+│   │                         external overlap (ext_overlap), reference spread of asking prices (noise_floor)
+│   └── model/                data · features · text_model · models (dispatcher) · models_linear_tree · models_boosting ·
+│       │                     evaluate · extra (external prices, coordinates, k-NN) · drift (not used by the demo)
 │       ├── run_compare (comparison, nested tuning) · run_post (weights, intervals, segments, regions, importance) ·
-│       │   run_improve (text, ensemble, re-tuning) · run_round2 (external price, coordinates) ·
-│       │   run_diagnostics (train/validation, learning curves, hyperparameters, paired tests) · run_holdout (test) · report
+│       │   run_improve (street encodings, text, ensemble, re-tuning) · run_round2 (new information sources, combination,
+│       │   tuning, final models) · run_diagnostics (train/validation, learning curves, hyper-parameters, paired tests) ·
+│       │   run_recheck (re-checks on the final features) · run_holdout (test) · report (docs/model_results.md)
 │       ├── predictor.py      prediction for new listings (used by app.py)
-│       └── tables/           one-off construction of lookup tables: external_prices · external_model · geocode · osm_streets · external_coords · embed_text (embedding experiment, dropped)
-└── docs/                     final report (HousePricePrediction_Group3.docx), data-stage report, decision log,
-                              external data note, model plan and results, figures
+│       └── tables/           one-off look-up tables: external_prices · external_model · geocode · osm_streets ·
+│                             external_coords · embed_text (embedding experiment, not used)
+└── docs/                     final report, data-stage report, decision log, external data note, model plan and results, figures
 ```
-
-**Code ownership.** The folders and files map one-to-one onto the six work packages of the team, so that no file has two owners:
-
-| Work package | Files |
-|---|---|
-| Data collection | `src/collect/` |
-| Cleaning and integration | `src/clean/`, notebooks 01, 02, 03 |
-| Quality checks, EDA, pilot models, time analysis | notebooks 04, 05, `src/model_check/`, `src/external/` |
-| Linear and tree models, comparison, diagnostics | `src/model/models_linear_tree.py`, `run_compare.py`, `run_diagnostics.py`, `data.py` |
-| Boosting, features, ensemble, round 2 | `src/model/models_boosting.py`, `features.py`, `text_model.py`, `extra.py`, `run_improve.py`, `run_round2.py`, `src/model/tables/`, notebook 06 |
-| Evaluation, intervals, segments, demo | `src/model/evaluate.py`, `run_post.py`, `run_holdout.py`, `drift.py`, `report.py`, `predictor.py`, `app.py`, notebook 07 |
-
-`models.py` is only the dispatcher that the scripts call; the learners live in the two family files.
 
 **Installation** (Python 3.10):
 ```bash
@@ -322,30 +340,42 @@ pip install -r requirements.txt
 | Step | Command / file | Notes |
 |---|---|---|
 | Cleaning | `notebooks/01`, `02` | needs raw data (not on Git) |
-| Merge, checks, EDA | `notebooks/03` → `04` → `05` | runs from the cleaned data provided; notebook 05 takes 2-3 minutes |
-| Download external data | `python src/external/download_hf.py` | about 2 GB; skip if using the provided `external_listings.parquet` |
+| Merge, checks, EDA | `notebooks/03` → `python src/clean/add_extra_fields.py` → `python src/clean/house_groups.py` → notebooks `04`, `05` | `house_groups.py` writes `split_group` into `housing_merged.csv` (idempotent) |
+| Download external data | `python src/external/download_hf.py` | about 2 GB; skip if using the provided `external_listings.parquet` and look-up tables |
 | External data and time | `python src/external/build_external.py` → `time_index.py` → `time_forward_test.py` → `plot_time.py` | |
-| Readiness check (exploratory) | `python src/model_check/readiness_check.py` | about 10 minutes |
-| Official model, round 1 | `python src/model/run_compare.py` → `run_post.py` → `run_improve.py` → `run_improve.py --steps tune,final --space xgb_wide --round r2` → `run_holdout.py --seeds 0 1 2 3 4` → `report.py` | about 1.5 hours in total on a 40-core machine with `--n-jobs 5 --threads-per-fit 4`; on a 4-core machine use `--n-jobs 1` and expect several hours. Creates `model_final.joblib` (125 MB, not on Git) |
-| Official model, round 2 | `python src/model/tables/external_prices.py` → `tables/external_model.py` → `tables/geocode.py` (Nominatim, 1 request/second, can be stopped early) → download Geofabrik's `vietnam-latest.osm.pbf` into `data/external/osm/` → `tables/osm_streets.py` → `tables/external_coords.py` → `run_round2.py` → `run_holdout.py --final data/processed/qc/model_round2_final.json --tag _r3 --seeds 0 1 2 3 4` → `run_diagnostics.py` → `report.py` | needs `data/external/hf/` (download_hf.py); the pre-built lookup tables (`ext_prior*.csv`, `ext_model.csv`, `geocode_*.csv`, `osm_streets.csv`) are on Git, so `run_round2.py` can be run directly; about 6 hours on a shared 40-core machine |
-| Demo | `python src/model/predictor.py --build` (once, needs `model_final_r3.joblib` and `ext_model.txt` from the training machine) → `python src/model/predictor.py --demo` or `streamlit run app.py` | runs on a laptop, no GPU or network needed |
-| Re-crawl | `python src/collect/crawl_nhatot.py --out data/raw/nhatot_areas_raw.csv --area-v2 13108 --area-v2 13110 …` (one query per district) then `python src/collect/append_new_nhatot.py`; `python src/collect/crawl_alonhadat.py --resume --max-items N` (visible Chrome: if the site shows a limit or CAPTCHA the crawler waits for you; `--headless` stops instead) | Alonhadat rate-limits (HTTP 429 after about 26 detail pages at one request per 20 s); both Alonhadat crawlers share one parser and the house-type filter |
-| Coordinates and poster type | `python src/external/geocode_alonhadat.py` (Nominatim, 1 request/second, only new streets) → `python src/clean/add_extra_fields.py` (after notebook 03) → `python src/model_check/extra_fields_check.py` | adds the 8 columns of section 2.6 to the three cleaned tables; idempotent |
+| Look-up tables | `python src/model/tables/external_prices.py` → `tables/external_model.py` → `tables/geocode.py` (Nominatim, 1 request/second) → Geofabrik `vietnam-latest.osm.pbf` into `data/external/osm/` → `tables/osm_streets.py` → `tables/external_coords.py` | the built tables (`ext_prior*.csv`, `ext_model*.csv`, `geocode_*.csv`, `osm_streets.csv`) are on Git |
+| Model, stages 1-4 | `python src/model/run_compare.py` → `run_post.py` → `run_improve.py` | about 2 hours on a 40-core machine with `--n-jobs 8 --threads-per-fit 5` |
+| Model, new sources and final | `python src/model/run_round2.py --steps ref,ext,extm,geo,poster,emb,combo,tune,final --space cat_te_wide --tune-iter 12 --n-jobs 8 --threads-per-fit 5 --geo-sources old new new_strict new_fb both` (the final configuration was re-run with `--steps combo,final --geo-sources old both --params-json data/processed/qc/model_round2_final_both_ens3.json`) → `run_diagnostics.py` → `run_recheck.py` | about 6 hours on a shared 40-core machine |
+| Test set (once) | `python src/model/run_holdout.py --final data/processed/qc/model_round2_final.json --tag _r3 --seeds 0 1 2 3 4` | writes `model_final_r3.joblib` (230 MB, not on Git) |
+| Checks | `python src/model_check/leak_twins.py` → `ext_overlap.py` → `noise_floor.py` → `python src/model/report.py` | |
+| Demo | `python src/model/predictor.py --build` → `--check 3955` (must report 0 difference) → `--demo-eval` → `streamlit run app.py` | runs on a laptop, no GPU or network needed |
+| Re-crawl | `python src/collect/crawl_nhatot.py --out data/raw/nhatot_areas_raw.csv --area-v2 13108 …` then `append_new_nhatot.py`; `python src/collect/crawl_alonhadat.py --resume --max-items N` | Alonhadat rate-limits; the crawler waits for a person and never bypasses a limit |
 
 If you see English values or numbers with `.0` when re-running a notebook, restart the kernel and run from the top.
 
 ---
 
-## 8. Documents and references
+## 8. Documents, data sources and licences
 
 **Project documents**
-- [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx): **final report** (English): problem, data, method, results of both rounds, demo, source code, difficulties, conclusion.
-- [`docs/decision_log.md`](docs/decision_log.md): decision log, 94 decisions (chose A, not B, and why), anti-leakage rules, defence question set.
-- [`docs/external_data_and_time.md`](docs/external_data_and_time.md): external data and time analysis note: external data, old/new addresses, time analysis.
+- [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx): **final report** (English).
+- [`docs/decision_log.md`](docs/decision_log.md): decision log, 108 decisions (chose A, not B, and why), anti-leakage rules, defence questions.
+- [`docs/model_results.md`](docs/model_results.md): every modelling table and figure (generated by `src/model/report.py`).
 - [`docs/cleaning_integration_report.md`](docs/cleaning_integration_report.md): cleaning and integration report.
-- [`docs/experiment_plan.md`](docs/experiment_plan.md): experiment plan, rules for autonomous decisions and deviations from the plan.
-- [`docs/model_results.md`](docs/model_results.md): all tables and figures of the modelling stage (generated automatically from `data/processed/qc/model_*.csv`).
+- [`docs/external_data_and_time.md`](docs/external_data_and_time.md): external data, old/new addresses, time analysis.
+- [`docs/experiment_plan.md`](docs/experiment_plan.md): experiment plan of rounds 1-2 and deviations.
 
-**Data sources.** Alonhadat; Nhà Tốt/Chợ Tốt (public API); Hugging Face: `tinixai/vietnam-real-estates`, `MikeGreen2710/s1`, `QuangHoDev/removed_outliers_data`, `QuangHoDev/go-vap-data`; Kaggle: *Vietnam Housing Dataset 2024*, *House Pricing Ho Chi Minh City*. Licences of the individual sets have not been checked; the data is used for educational purposes only.
+**Data sources and licences** (checked on 08/12/2026 from the Hugging Face metadata; Kaggle pages could not be checked automatically):
 
-**Libraries.** pandas, numpy, scipy, scikit-learn, pyarrow, matplotlib, requests, BeautifulSoup4, Selenium, nbclient/nbformat/ipykernel (see `requirements.txt`). The cleaning, merging and analysis code was written by the team.
+| Source | Used for | Licence |
+|---|---|---|
+| Alonhadat, Nhà Tốt / Chợ Tốt (public API) | our own listings | terms of use not checked (`robots.txt` of Alonhadat not checked, D89); no seller data kept; raw data not published |
+| `tinixai/vietnam-real-estates` (Hugging Face) | external price tables and transfer model (final model), time analysis | **CC BY-NC 4.0**: non-commercial use with attribution (this README and the report give it) |
+| `QuangHoDev/removed_outliers_data`, `QuangHoDev/go-vap-data` (Hugging Face) | coordinates of 12.7 k external Hồ Chí Minh City listings for the external nearest-neighbour prices (final model) | **no licence declared** |
+| `MikeGreen2710/s1` (Hugging Face) | time analysis | **no licence declared** |
+| Kaggle *Vietnam Housing Dataset 2024*, *House Pricing Ho Chi Minh City*, `crawl_data.csv` | time analysis | not checked |
+| OpenStreetMap (Nominatim, Geofabrik extract) | built coordinates | © OpenStreetMap contributors, **ODbL** (the geocode tables in `data/external/` are derived databases under ODbL) |
+
+The data without a declared licence is used for study only and should not be redistributed outside the course; the repository should stay private.
+
+**Libraries.** pandas, numpy, scipy, scikit-learn, xgboost, lightgbm, catboost, pyarrow, matplotlib, requests, BeautifulSoup4, Selenium, streamlit, nbclient / nbformat / ipykernel (see `requirements.txt`). The cleaning, merging, analysis and modelling code was written by the team.

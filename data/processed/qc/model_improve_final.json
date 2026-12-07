@@ -1,26 +1,25 @@
 {
  "models": [
-  "xgb",
   "cat_te",
+  "xgb",
   "hgb",
   "cat"
  ],
  "params": {
-  "xgb": {
-   "subsample": 0.7,
-   "reg_lambda": 1.0,
-   "n_estimators": 1500,
-   "min_child_weight": 20,
-   "max_depth": 10,
-   "learning_rate": 0.01,
-   "gamma": 0.05,
-   "colsample_bytree": 0.7
-  },
   "cat_te": {
-   "learning_rate": 0.1,
+   "learning_rate": 0.05,
    "l2_leaf_reg": 1.0,
    "iterations": 1000,
    "depth": 8
+  },
+  "xgb": {
+   "subsample": 1.0,
+   "reg_lambda": 1.0,
+   "n_estimators": 600,
+   "min_child_weight": 1,
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "colsample_bytree": 0.9
   },
   "hgb": {
    "min_samples_leaf": 20,
@@ -31,7 +30,7 @@
   },
   "cat": {
    "learning_rate": 0.1,
-   "l2_leaf_reg": 1.0,
+   "l2_leaf_reg": 3.0,
    "iterations": 1000,
    "depth": 8
   }
@@ -40,16 +39,22 @@
   "te_levels": [
    "province",
    "district",
-   "ward"
+   "ward",
+   "street",
+   "street_d"
   ],
-  "te_smooth": 10.0,
+  "te_smooth": {
+   "default": 10.0,
+   "street": 30.0,
+   "street_d": 30.0
+  },
   "text": "ridge_svd",
   "target": "price",
   "native": false
  },
- "medAPE_oof_mean_over_seeds": 0.14684466817606615,
- "medAPE_oof_seedavg": 0.14492154483753078,
- "reference_single": 0.15697678244861346,
- "tuned_model": "xgb",
- "round": "r2"
+ "medAPE_oof_mean_over_seeds": 0.1455581252409718,
+ "medAPE_oof_seedavg": 0.14243590027998093,
+ "reference_single": 0.1574573514522222,
+ "tuned_model": "cat_te",
+ "round": ""
 }

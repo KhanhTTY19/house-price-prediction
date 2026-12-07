@@ -1,0 +1,5 @@
+groups,subset,n_groups,n_rows,share_identical,medAPE,within20
+house_group_id,all listings of groups with 2+ listings,2892,7898,0.21410483666751076,0.05890614672835426,0.7300582425930615
+house_group_id,price differs from the leave-one-out median,2296,6207,0.0,0.10829959514170051,0.6565168358305139
+split_group,all listings of groups with 2+ listings,3091,9030,0.30642303433001106,0.03747549019607843,0.7662236987818383
+split_group,price differs from the leave-one-out median,2171,6263,0.0,0.10821643286573146,0.6629410825482995

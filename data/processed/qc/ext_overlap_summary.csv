@@ -1,0 +1,14 @@
+item,value,n
+"matched (same street, same price, area within 2%)",11.399436876950004,2996
+placebo: area +10%,7.548892778327372,1984
+placebo: area -10%,7.2711361388022215,1911
+placebo: price +10% (rounded to 1 million),2.0508332699185754,539
+placebo: price -10% (rounded to 1 million),1.7121984628262688,450
+"matched, test rows (% of test)",11.858407079646017,469
+matched by source: nhatot,,2674
+matched by source: alonhadat,,322
+matched by our posting month: 2025-12,,1
+matched by our posting month: 2026-10,,11
+matched by our posting month: 2026-11,,2024
+matched by our posting month: 2026-12,,960
+external posting dates: 2025-06-01 to 2026-03-30,,1203680

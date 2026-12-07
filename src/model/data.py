@@ -1,6 +1,5 @@
 """Load the merged table, hold out a test set by house group, make group folds."""
 import os
-import re
 
 import numpy as np
 import pandas as pd
@@ -20,62 +19,9 @@ FORBIDDEN = ["price_vnd", "price_per_m2_vnd", "price_raw", "outlier_price_per_m2
 def load():
     df = pd.read_csv(os.path.join(PROC, "housing_merged.csv"), low_memory=False)
     df = df[df.price_vnd.notna() & df.land_area_m2.notna() & df.district_old.notna()].reset_index(drop=True)
-    df["split_group"] = split_groups(df)
+    if "split_group" not in df:
+        raise RuntimeError("housing_merged.csv has no split_group column: run src/clean/house_groups.py (last cleaning step)")
     return df
-
-
-def split_groups(df, area_tol=0.05):
-    """Grouping used for every split in the modelling (held-out test and all folds). It joins the cleaning step's
-    house_group_id (same province + ward + street + exact land area) with links that catch the same house typed a
-    little differently (round 3 audit: about 5% of test rows had such a copy in dev):
-      - same province + old district + street + price, land area within `area_tol`, same number of floors;
-      - identical description (normalised, at least 80 characters);
-      - same own coordinate point + price + land area rounded to 1 m2.
-    Connected components (union-find) of these links; returns one integer id per row."""
-    n = len(df)
-    parent = np.arange(n)
-
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
-    def union_by(keys):
-        first = {}
-        for i, k in enumerate(keys):
-            if k is None:
-                continue
-            j = first.setdefault(k, i)
-            if j != i:
-                a, b = find(i), find(j)
-                if a != b:
-                    parent[max(a, b)] = min(a, b)
-
-    union_by(list(df.house_group_id.values))
-    desc = df.description.fillna("").astype(str).map(lambda t: re.sub(r"\W+", " ", t.lower()).strip())
-    union_by([t if len(t) >= 80 else None for t in desc])
-    if "latitude" in df:
-        pt = df.latitude.round(5).astype(str) + "," + df.longitude.round(5).astype(str) + "|" + df.price_vnd.astype(str) + "|" + df.land_area_m2.round(0).astype(str)
-        union_by([k if not pd.isna(a) else None for k, a in zip(pt, df.latitude)])
-    floors = pd.to_numeric(df.num_floors, errors="coerce").fillna(-1).values
-    area = df.land_area_m2.values.astype(float)
-    key = (df.province.astype(str) + "|" + df.district_old.astype(str) + "|" + df.street.fillna("").astype(str) + "|" + df.price_vnd.astype(str)).values
-    has_street = df.street.notna().values
-    order = pd.DataFrame({"k": key, "f": floors, "a": area})[has_street]
-    for _, g in order.groupby(["k", "f"]):
-        if len(g) < 2:
-            continue
-        idx, a = g.index.values, g.a.values
-        srt = np.argsort(a)
-        idx, a = idx[srt], a[srt]
-        for i in range(1, len(a)):  # sorted areas: link neighbours within the tolerance (chains are intended)
-            if a[i] <= a[i - 1] * (1 + area_tol):
-                x, y = find(idx[i]), find(idx[i - 1])
-                if x != y:
-                    parent[max(x, y)] = min(x, y)
-    roots = np.array([find(i) for i in range(n)])
-    return pd.factorize(roots)[0]
 
 
 def holdout(df, test_size=0.15, seed=2025):

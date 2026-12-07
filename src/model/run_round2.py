@@ -12,10 +12,12 @@ steps: ref     reference run (same code path, so later steps are compared like w
        emb     PhoBERT / multilingual-e5 embeddings of the description (needs tables/embed_text.py first); measured
                against the TF-IDF reference and not kept (D81)
        combo   all non-coordinate steps that cleared the gain threshold, then the same set with each coordinate
-               source (and with none), so the sources are compared where they will be used; the best is kept only
-               if it beats "no coordinates" by the threshold; ablation of every kept piece
+               source (and with none), so the sources are compared where they will be used; the simplest source
+               within the threshold of the best one is kept, and only if it beats "no coordinates" by the threshold;
+               ablation of every kept piece
        tune    random search on the combo features (xgb_wide space)
-       final   every GBM on the combo features x seeds, greedy ensemble
+       final   every GBM on the combo features x seeds; top-k ensembles by single-model rank, keeping the fewest
+               models within the threshold of the best ensemble
 Sample weights against re-posted houses and an NNLS stacking layer were also measured once (rows w_* in
 qc/model_round2_results.csv, decision log D82, D84) and their code was not kept.
 Outputs: qc/model_round2_results.csv, qc/model_round2_final.json, qc/model_oof_round2.parquet, qc/model_run_round2.log
@@ -41,6 +43,8 @@ from src.model.text_model import prepare  # noqa: E402
 
 LOGF = None
 GBMS = ["xgb", "cat_te", "hgb", "cat", "lgbm"]
+# coordinate sources from the simplest to the most complex; "old" is derived from the address alone
+SIMPLICITY = ["old", "new_strict", "new", "new_fb", "both"]
 
 
 def log(*s):
@@ -67,7 +71,9 @@ def main():
     ap.add_argument("--min-gain", type=float, default=0.001)
     ap.add_argument("--emb-names", nargs="+", default=["phobert", "e5"])
     ap.add_argument("--geo-sources", nargs="+", default=GEO_SOURCES)
+    ap.add_argument("--params-json", default=None, help="take the tuned model's parameters from this final json (no tune step)")
     a = ap.parse_args()
+    RUN = time.strftime("%Y%m%d-%H%M")
     steps = set(a.steps.split(","))
     LOGF = open(os.path.join(QC, "model_run_round2.log"), "a")
     log("=" * 80)
@@ -115,7 +121,9 @@ def main():
 
     def record(step, setting, seed, pred, note="", cfg=None):
         m = metrics(y, pred)
-        m.update(step=step, setting=setting, seed=seed, note=note, cfg=json.dumps(cfg) if cfg is not None else "")
+        # `run` tells the runs apart when a later run repeats a setting (readers keep the last run per setting/seed);
+        # the two round-3 runs of 07/12/2026 are labelled r3a and r3c in the file
+        m.update(run=RUN, step=step, setting=setting, seed=seed, note=note, cfg=json.dumps(cfg) if cfg is not None else "")
         rows.append(m)
         oofp[f"r2__{setting}_s{seed}"] = pred
         pd.DataFrame(rows).to_csv(rpath, index=False)
@@ -209,7 +217,11 @@ def main():
             cand[src] = (sc2, c2)
             log(f"  combo + {best_v}: {sc2*100:.2f}% ({(sc_none - sc2)*100:+.2f} pts vs no coordinates)")
         if cand:
-            src = min(cand, key=lambda k: cand[k][0])
+            # the simplest source whose score is within the threshold of the best one (round 3 decision): the
+            # address-based coordinates first, they are built the same way for the demo as for training
+            best = min(v[0] for v in cand.values())
+            src = next(s for s in SIMPLICITY if s in cand and cand[s][0] <= best + a.min_gain)
+            log(f"  best source {min(cand, key=lambda k: cand[k][0])} {best*100:.2f}%; simplest within {a.min_gain*100:.1f} pts: {src}")
             if sc_none - cand[src][0] >= a.min_gain:
                 log(f"  coordinate source kept: {src}")
                 combo = cand[src][1]
@@ -238,6 +250,9 @@ def main():
 
     # ---- tune -----------------------------------------------------------------------------------------
     tuned = params
+    if a.params_json and "tune" not in steps:
+        tuned = json.load(open(a.params_json))["params"][model]
+        log(f"[tune] skipped; parameters of {model} taken from {a.params_json}: {tuned}")
     if "tune" in steps:
         log(f"[tune] random search {a.tune_iter} configs ({a.space}) on {model}, inner GroupKFold(3), outer seed {a.seeds[0]}")
         s0 = a.seeds[0]
@@ -279,12 +294,16 @@ def main():
             preds[mdl] = out
         single = {m: np.mean([metrics(y, preds[m][s])["medAPE"] for s in a.seeds]) for m in preds}
         order = sorted(single, key=single.get)
-        best_set, best_sc = None, 1.0
+        ens = {}
         for k in range(1, len(order) + 1):
             sub = order[:k]
             sc = [record("final", f"ens_top{k}", s, np.mean([preds[m][s] for m in sub], 0), note=",".join(sub)) for s in a.seeds]
-            if np.mean(sc) < best_sc:
-                best_set, best_sc = sub, float(np.mean(sc))
+            ens[k] = float(np.mean(sc))
+        # fewest models whose score is within the threshold of the best ensemble (round 3 decision)
+        best_k = min(ens, key=ens.get)
+        k_sel = min(k for k in ens if ens[k] <= ens[best_k] + a.min_gain)
+        best_set, best_sc = order[:k_sel], ens[k_sel]
+        log(f"  best ensemble top{best_k} {ens[best_k]*100:.2f}%; fewest models within {a.min_gain*100:.1f} pts: top{k_sel} {best_set}")
         p_all = np.mean([preds[m][s] for m in best_set for s in a.seeds], 0)
         sc_all = record("final", "ens_best_seedavg", 0, p_all, note=",".join(best_set) + " x seeds")
         final = dict(models=best_set, params={m: (tuned if m == model else bp[m]["global_best"]) for m in best_set},
