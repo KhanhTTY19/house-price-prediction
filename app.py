@@ -2,7 +2,8 @@
 
     streamlit run app.py
 
-Needs data/processed/predictor_bundle.joblib and data/processed/model_final_r3.joblib (see README, section 7).
+Needs data/processed/model_final_s2.joblib (src/model/run_holdout.py: the final models and their serving state) and
+the transfer booster data/processed/ext_model.txt.gz (in the repository); see README.
 """
 import os
 import sys
@@ -37,10 +38,10 @@ EX = dict(province="Hồ Chí Minh", district="Quận Gò Vấp", ward="Phườn
           desc="Nhà 1 trệt 2 lầu, hẻm 6m xe hơi vào tận nhà, gần chợ và trường học, nội thất đầy đủ.")
 
 st.title("House asking-price estimator from listing information")
-st.caption("Final model: CatBoost with target encoding, averaged over 5 seeds; inputs are the location encodings, text features, "
-           "external street prices and coordinates built from the address. Median error on the held-out test set 12.7% "
-           "(13.0% when only the fields of this form are known). The output is an **asking price** at the level of the "
-           "listings collected in 10-12/2026, not a transaction price.")
+st.caption("Final model (pipeline S2): CatBoost with target encoding, averaged over 5 seeds; inputs are the structured "
+           "fields, location target encodings, TF-IDF/SVD text features, coordinates built from the address and the external "
+           "price prior + transfer model. The output is an **asking price** at the level of the listings collected in "
+           "10-12/2026, not a transaction price.")
 
 left, right = st.columns([1, 1.25])
 with left:
@@ -68,7 +69,7 @@ with left:
     legal = st.selectbox("Legal status", ["(unknown)", "Sổ hồng/ Sổ đỏ", "Đang chờ sổ", "Giấy tờ hợp lệ", "Sổ chung / công chứng vi bằng", "Giấy tờ viết tay", "Không có sổ"], index=1 if DEMO else 0)
     title = st.text_input("Listing title (Vietnamese, as on the site)", EX["title"] if DEMO else "")
     desc = st.text_area("Description (the model reads it for car-accessible alley, corner plot, elevator, near a market, …)", EX["desc"] if DEMO else "", height=120)
-    go =st.button("Estimate", type="primary") or DEMO
+    go = st.button("Estimate", type="primary") or DEMO
 
 with right:
     st.subheader("Result")
@@ -79,16 +80,12 @@ with right:
         with st.spinner("Scoring…"):
             out = P.predict(pd.DataFrame([row]))
         o = out.iloc[0]
-        a, b, c = st.columns(3)
+        a, c = st.columns(2)
         a.metric("Predicted asking price", f"{o.pred_price_vnd/1e9:.2f} bn VND")
-        b.metric("80% interval", f"{o.lo80_vnd/1e9:.2f} – {o.hi80_vnd/1e9:.2f} bn")
         c.metric("Segment", o.segment)
         level = "street" if o.geo_level <= 1 else ("ward" if o.geo_level == 2 else "coarse")
         st.write(f"≈ **{o.pred_ppm2_vnd/1e6:.0f} M VND/m²** · coordinate at {level} level · "
                  f"{0 if pd.isna(o.ext_street_n) else int(o.ext_street_n)} external listings on the same street")
-        st.caption("The 80% interval is conformally calibrated on the development set; it is wide (about 90% of the predicted price "
-                   "on a typical listing) and covers less than 80% for very cheap and very expensive houses, where the model also "
-                   "shrinks towards the middle (cheapest tenth about +15%, most expensive tenth about −11% on the test set).")
         st.markdown("**Similar listings in the data (same district and property type, nearest by distance, then by area)**")
         sim = o.similar
         if len(sim):

@@ -13,9 +13,9 @@ rate is the share that is likely to be the same house. A matched listing is ther
 Outputs (qc/):
   ext_overlap_summary.csv           match rate, placebo rates, matched rows by source and month
   ext_overlap_rows.csv              one row per listing: matched yes/no
-  model_holdout_subgroups{tag}.csv  test error overall, without matched rows, without rows that have a dev twin
-                                    (src/model_check/leak_twins.py), and without both
-    python src/model_check/ext_overlap.py [--tag _r3]
+  s2/final_test/test_subgroups.csv  after the final test: test error overall, without matched rows, without rows
+                                    that have a dev twin (src/model_check/leak_twins.py), and without both
+    python src/model_check/ext_overlap.py
 """
 import argparse
 import os
@@ -46,7 +46,7 @@ def match(o, e, price_mult=1.0, area_mult=1.0, round_price=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="_r3")
+    ap.add_argument("--test-pred", default=os.path.join(QC, "s2", "final_test", "test_predictions.csv"))
     a = ap.parse_args()
     ext = load_external()
     df = load()
@@ -79,7 +79,7 @@ def main():
     pd.DataFrame({"listing_uid": o.uid, "ext_match": hit}).to_csv(os.path.join(QC, "ext_overlap_rows.csv"), index=False)
     print(summ.round(2).to_string(index=False))
 
-    p = os.path.join(QC, f"model_holdout_predictions{a.tag}.csv")
+    p = a.test_pred
     if not os.path.exists(p):
         return
     t = pd.read_csv(p)
@@ -92,7 +92,7 @@ def main():
                   ("with a twin in dev", tw), ("neither matched nor with a twin", ~mt & ~tw)]:
         res.append(dict(subgroup=nm, n=int(m.sum()), share=float(m.mean()), **metrics(t.y_log.values[m], t.pred_log.values[m])))
     res = pd.DataFrame(res)
-    res.to_csv(os.path.join(QC, f"model_holdout_subgroups{a.tag}.csv"), index=False)
+    res.to_csv(os.path.join(os.path.dirname(p), "test_subgroups.csv"), index=False)
     print(res[["subgroup", "n", "share", "medAPE", "within20", "R2"]].round(4).to_string(index=False))
 
 

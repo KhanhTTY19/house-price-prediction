@@ -4,7 +4,7 @@
 For every listing of ours, look up the median log(price/m2) of the external listings on the same street
 (province|district|street) and in the same district, with counts and spread. The tables are built from
 external prices only, never from our own prices, so they are leak-free and can be attached to dev and test rows alike.
-External rows are shifted to 03/2026 with the per-city drift slopes before aggregation.
+External prices are used as listed (no time shift).
 
 Output: data/processed/ext_prior.csv (listing_uid + ext_* columns), the key-level tables ext_prior_{district,street,
 district_front,street_front}.csv used by predictor.py, and a coverage summary on stdout.
@@ -19,12 +19,10 @@ import pandas as pd
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 from src.external.address import ascii_key, spatial_key  # noqa: E402
-from src.model.data import PROC, ROOT, load  # noqa: E402
-from src.model.drift import FALLBACK_SLOPE  # noqa: E402
+from src.model.data import PROC, ROOT, holdout, load  # noqa: E402
 
 HF = os.path.join(ROOT, "data", "external", "hf")
 OUT = os.path.join(PROC, "ext_prior.csv")
-REF = pd.Period("2026-03", "M")
 _STREET_PREFIX = re.compile(r"^(duong|pho|dai lo|quoc lo|ql|tinh lo|tl|hem|ngo|ngach|kiet)\s+")
 
 
@@ -66,9 +64,7 @@ def load_external():
     d["prov"] = d.key_d.str.split("|").str[0]
     d["key_s"] = np.where(d.street_name.notna(), d.key_d + "|" + d.street_name.map(street_key), None)
     d.loc[d.key_s.notna() & d.key_s.str.endswith("|"), "key_s"] = None
-    months = (REF - d.posted_date.dt.to_period("M")).map(lambda x: x.n)
-    slope = d.prov.map(FALLBACK_SLOPE).fillna(0.0)
-    d["z"] = np.log(d.ppm2) + slope * months          # log ppm2 shifted to 03/2026
+    d["z"] = np.log(d.ppm2)                           # log price per m2, as listed
     d["front"] = d.name.map(frontage)
     d["log_area"] = np.log(d.area)
     d["floors"] = pd.to_numeric(d.floor_count, errors="coerce")
@@ -126,10 +122,12 @@ def main():
     print(cov.sort_values("n", ascending=False).head(12).round(3).to_string())
     print(f"overall: district prior {o.ext_d_med.notna().mean()*100:.1f}%, street prior {o.ext_s_med.notna().mean()*100:.1f}% "
           f"(street n median {o.ext_s_n.median():.0f}); street+frontage {o.ext_sf_med.notna().mean()*100:.1f}%")
-    z_ours = np.log(ours.price_vnd / ours.land_area_m2)
+    dev, _ = holdout(ours)  # diagnostics on the development rows only (audit T05)
+    z_ours = np.log(ours.price_vnd.values[dev] / ours.land_area_m2.values[dev])
+    od = o.iloc[dev]
     for c in ["ext_d_med", "ext_s_med", "ext_s_shrunk", "ext_sf_shrunk"]:
-        ok = o[c].notna()
-        print(f"corr(log ppm2 ours, {c}) = {np.corrcoef(z_ours[ok], o.loc[ok, c])[0, 1]:.3f} on {ok.sum():,} rows")
+        ok = od[c].notna().values
+        print(f"dev rows: corr(log ppm2 ours, {c}) = {np.corrcoef(z_ours[ok], od[c].values[ok])[0, 1]:.3f} on {ok.sum():,} rows")
     print("written", OUT)
 
 

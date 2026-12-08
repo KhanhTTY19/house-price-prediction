@@ -1,0 +1,69 @@
+{
+ "chosen": "T0",
+ "params": {
+  "depth": 10,
+  "learning_rate": 0.03,
+  "l2_leaf_reg": 1.0,
+  "iterations": 3000,
+  "random_strength": 1.0
+ },
+ "tune_runs": [
+  "20261208-075558",
+  "20261208-122113"
+ ],
+ "inputs": {
+  "code_sha256": "bd0412e0e4e37994712aa677ea3773de28eab4323574f97d231ded1044b90582",
+  "housing_merged_md5": "de5dc70237f8bad4a09914b14705da66",
+  "split_md5": "d686a141c67837df37eb6f93b7eb35c8",
+  "ext": {
+   "dir": "data/processed/ext_noshift_20261208",
+   "ext_prior.csv": "867a7ba82a0c01d92a85a24040f4f9f4",
+   "ext_model.csv": "db8e89c26b1c97ef546dd6dc3cdc0156"
+  },
+  "geo": {
+   "geocode_streets.csv": "8df0a313d5244a096e14b271c0514ed6",
+   "geocode_wards.csv": "5aee071f4e13951ba2afa2d99c2b8585",
+   "osm_streets.csv": "b60f893e994a02c83f916eadabbcb431",
+   "street_coords_ext.csv": "7674dcb74dc345ae95a9d7cb9f9c976c",
+   "ext_listings_coords.csv": "fd6ca78f6450fc0488335922c7152bbf"
+  },
+  "cfg": {
+   "te_levels": [
+    "province",
+    "district",
+    "ward",
+    "street",
+    "street_d"
+   ],
+   "te_smooth": {
+    "default": 10.0,
+    "street": 30.0,
+    "street_d": 30.0
+   },
+   "text": "svd",
+   "target": "price",
+   "native": false,
+   "ext": "all_model",
+   "geo": "old",
+   "ridge_fix": true
+  },
+  "seeds": [
+   0
+  ],
+  "n_folds": 5,
+  "fixed": {
+   "random_strength": 1.0
+  }
+ },
+ "fractions": [
+  1.0
+ ],
+ "repeats": 3,
+ "status": "complete",
+ "outputs_md5": {
+  "refit_folds.csv": "8080b1e7dec6d5cb2d15b3726e7a601f",
+  "perm_importance_folds.csv": "ed0ffca82af5122e53bf8b9418159c04",
+  "perm_importance.csv": "6ad6fc5c16431eed621c2bd8b6b6edb5",
+  "oof_full_refit_seed0.csv.gz": "35be14d37484e42f08fb202535f13117"
+ }
+}

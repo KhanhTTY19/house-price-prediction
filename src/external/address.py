@@ -8,8 +8,8 @@ Background (Resolution 202/2025/QH15, effective 12/06/2025; 2-level government f
 What the data looks like:
     * our own crawl (Nhà Tốt, Alonhadat, 11/2026): NEW province + NEW ward, but we kept the OLD district
       (`district_old`) that the site still returns;
-    * tinixai (06/2025-03/2026), s1 (2023-2024), Kaggle 2024, crawl_data (2022-2023): OLD province/district/ward,
-      even for tinixai listings posted after 01/07/2025 (sites kept the old address structure).
+    * tinixai (06/2025-03/2026, external price prior and transfer model): OLD province/district/ward, even for
+      listings posted after 01/07/2025 (the site kept the old address structure).
 
 Decision: the common spatial key is  province_new | district_old(normalised).
     * province: old -> new is a deterministic function (every old province belongs to exactly one new one),
@@ -22,7 +22,6 @@ import re
 import unicodedata
 
 import numpy as np
-import pandas as pd
 
 # new province -> list of old provinces merged into it (Resolution 202/2025/QH15)
 NEW_TO_OLD = {
@@ -110,38 +109,3 @@ def spatial_key(prov, dist):
     if p == "Hồ Chí Minh" and d in _THU_DUC_OLD:
         d = "thu duc"
     return f"{p}|{d}"
-
-
-_DIST_PART = re.compile(r"^\s*(Quận|Q\.|Huyện|H\.|Thị xã|TX\.?|Thành phố|TP\.?|Tp\.?)\s*\S", re.I)
-_WARD_PART = re.compile(r"^\s*(Phường|P\.|Xã|X\.|Thị trấn|TT\.?)\s*\S", re.I)
-
-
-def split_address_prefixed(addr):
-    """'Đường X, Phường Y, Quận Z, Hồ Chí Minh' (also abbreviated, duplicated) -> (province, district, ward)."""
-    if addr is None or (isinstance(addr, float) and np.isnan(addr)):
-        return (np.nan, np.nan, np.nan)
-    parts = [p.strip().strip(".").strip() for p in str(addr).split(",") if p.strip().strip(".")]
-    if not parts:
-        return (np.nan, np.nan, np.nan)
-    prov = parts[-1]
-    rest = parts[:-1]
-    dist = next((p for p in reversed(rest) if _DIST_PART.match(p)), np.nan)
-    ward_idx = next((i for i in range(len(rest) - 1, -1, -1) if _WARD_PART.match(rest[i])), None)
-    ward = rest[ward_idx] if ward_idx is not None else np.nan
-    # fallback: district written WITHOUT prefix ('Phường Trung Hòa, Cầu Giấy, Hà Nội'):
-    # it is the part right after the ward, if that part is not a ward/street itself
-    if isinstance(dist, float) and ward_idx is not None and ward_idx + 1 < len(rest):
-        cand = rest[ward_idx + 1]
-        if not _WARD_PART.match(cand):
-            dist = cand
-    return (prov, dist, ward)
-
-
-def split_address_plain(addr):
-    """Kaggle 2024 style: '..., <ward>, <district>, <province>' with no prefixes on district."""
-    if addr is None or (isinstance(addr, float) and np.isnan(addr)):
-        return (np.nan, np.nan, np.nan)
-    parts = [p.strip().rstrip(".") for p in str(addr).split(",") if p.strip()]
-    if len(parts) < 3:
-        return (parts[-1] if parts else np.nan, np.nan, np.nan)
-    return (parts[-1], parts[-2], parts[-3])

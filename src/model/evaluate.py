@@ -52,9 +52,3 @@ def error_breakdown(d, y_log, p_log):
     ]
     return pd.concat(parts, ignore_index=True)
 
-
-def coverage(y_log, lo_log, hi_log):
-    y_log, lo_log, hi_log = (np.asarray(a, float) for a in (y_log, lo_log, hi_log))
-    inside = (y_log >= lo_log) & (y_log <= hi_log)
-    width = np.exp(hi_log - lo_log) - 1  # relative width on the price scale
-    return dict(coverage=float(inside.mean()), width_med_rel=float(np.median(width)))

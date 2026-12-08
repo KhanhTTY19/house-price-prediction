@@ -1,0 +1,23 @@
+{
+ "candidates": [
+  [
+   "T1",
+   4000
+  ],
+  [
+   "T5",
+   3000
+  ],
+  [
+   "T3",
+   3000
+  ],
+  [
+   "T0",
+   3000
+  ]
+ ],
+ "rule": "top-3 of the screening seed by medAPE + old control T0@3000",
+ "screening_run": "20261208-075558",
+ "screening_results_md5": "cd54c14a641312161c1932b72f35ea34"
+}

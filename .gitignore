@@ -18,7 +18,7 @@ __pycache__/
 # --- fitted model bundle (125 MB, rebuilt by src/model/run_holdout.py) ---
 /data/processed/model_final*.joblib
 
-# --- external files not used by the pipeline (derived/synthetic columns, no date; see docs D62) ---
+# --- external files not used by the pipeline (derived/synthetic columns, no date) ---
 /data/external/house_data_hcm.csv
 /data/external/House_data.xlsx
 
@@ -29,14 +29,19 @@ __pycache__/
 # --- raw stdout of the model runs (the .log files hold the same lines) ---
 /data/processed/qc/*.out
 
-# --- OSM extract and text embeddings (rebuilt by osm_streets.py / embed_text.py) ---
+# --- OSM extract (rebuilt from the Geofabrik download, see src/model/tables/osm_streets.py) ---
 /data/external/osm/
-/data/processed/text_emb_*
 
 # --- internal reading notes (Vietnamese), not part of the deliverable ---
 /docs/giai_thich_day_du.md
 
-# --- fitted model files for the demo (rebuilt by run_holdout.py, predictor.py --build, tables/external_model.py) ---
-/data/processed/predictor_bundle.joblib
+# --- big model files: the final models + serving state (run_holdout.py); the transfer booster's text file (70 MB; its
+#     gzip copy data/processed/ext_model.txt.gz IS tracked, checksums in ext_model_artifacts.sha256) ---
 /data/processed/ext_model.txt
 /data/processed/ext_model_refit.csv
+
+# --- inputs/outputs of the exploratory time survey, archived outside the repository (not used by S2);
+#     crawl_data.csv contains sellers' phone numbers -> never publish ---
+/data/external/crawl_data.csv
+/data/external/vietnam_housing_dataset.csv
+/data/processed/external_listings.parquet

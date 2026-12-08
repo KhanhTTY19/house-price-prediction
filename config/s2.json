@@ -1,0 +1,97 @@
+{
+ "_about": "Inputs of the final pipeline S2 (no results). Read by src/model/run_ablation.py, run_tune.py, run_diag_s2.py, run_holdout.py and predictor.py.",
+ "features": {
+  "te_levels": [
+   "province",
+   "district",
+   "ward",
+   "street",
+   "street_d"
+  ],
+  "te_smooth": {
+   "default": 10.0,
+   "street": 30.0,
+   "street_d": 30.0
+  },
+  "text": "svd",
+  "target": "price",
+  "native": false,
+  "ext": "all_model",
+  "geo": "old",
+  "ridge_fix": true
+ },
+ "_features_source": "te_levels / te_smooth / target from the stage-4 feature configuration (run_improve, round 3 stage 4 on data version 2, D98; qc/model_improve_final.json, archived); text = TF-IDF + SVD(20) only, built coordinates (geo old), external prior + transfer model without time shift (ext all_model), chosen in the decision round of 08/12/2026 (S2). native=false and ridge_fix=true are recorded as in the manifests of the accepted runs; they select nothing in the S2 code.",
+ "model": "cat_te",
+ "catboost_te": {
+  "depth": 10,
+  "learning_rate": 0.03,
+  "l2_leaf_reg": 1.0,
+  "iterations": 3000,
+  "random_strength": 1.0
+ },
+ "_catboost_te_source": "T0 = the parameters of the earlier random search on the wide CatBoost-TE space (round 3, D102); kept by the S2 local tuning (grid T0-T9, rule: keep T0 if within 0.1 point of the best 3-seed mean; runs 20261208-075558, 20261208-122113, data/processed/qc/s2/tune_chosen.json).",
+ "stage4_params": {
+  "learning_rate": 0.05,
+  "l2_leaf_reg": 1.0,
+  "iterations": 1000,
+  "depth": 8
+ },
+ "_stage4_params_source": "CatBoost-TE parameters of stage 4 (run_improve, round 3 on data version 2, D98; qc/model_improve_final.json, archived). Used for steps A-D, B_own and the control fit; they are not the final parameters.",
+ "baselines": {
+  "ols": {
+   "fit_intercept": true
+  },
+  "ridge": {
+   "alpha": 1.0
+  },
+  "dtree": {
+   "min_samples_leaf": 20,
+   "max_depth": 12
+  },
+  "rf": {
+   "n_estimators": 300,
+   "min_samples_leaf": 1,
+   "max_features": 0.5,
+   "max_depth": 20
+  },
+  "xgb": {
+   "subsample": 1.0,
+   "reg_lambda": 1.0,
+   "n_estimators": 600,
+   "min_child_weight": 1,
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "colsample_bytree": 0.9
+  },
+  "cat_te": {
+   "learning_rate": 0.1,
+   "l2_leaf_reg": 3.0,
+   "iterations": 1000,
+   "depth": 8
+  }
+ },
+ "_baselines_source": "global_best of the nested random search run_compare.py, 07/12/2026 12:00-12:35 (round 3, stage 1, D97), data v2, same dev rows / labels / grouped folds as S2, but on the round-1 feature set (64 columns). NOT re-tuned on the S2 features; used unchanged for the method comparison M_* on the step-A features.",
+ "cv": {
+  "k": 5,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "final": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_features": 111
+ },
+ "holdout": {
+  "test_size": 0.15,
+  "seed": 2025,
+  "split_file": "data/processed/qc/model_split.csv"
+ }
+}

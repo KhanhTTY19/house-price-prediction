@@ -1,43 +1,26 @@
-"""Model factory shared by every script: one `fit_predict` for all learners, the random-search spaces and the
-hand-set defaults. The learners themselves live in two files, one per family:
-    models_linear_tree.py   OLS, Ridge, LASSO, decision tree, random forest
-    models_boosting.py      HistGradientBoosting, LightGBM, XGBoost, CatBoost
-fit_predict(name, params, Xtr, ytr, Xap, cat_idx, ...) hides the library differences (categorical handling, thread
-count, sample weights, quantile loss) so that the comparison script treats every model the same way.
+"""One `fit_predict` for the seven methods compared in the project, so that every script treats them the same way.
+The learners live in two files, one per family:
+    models_linear_tree.py   OLS, Ridge, decision tree, random forest
+    models_boosting.py      XGBoost, CatBoost with our target encoding (cat_te)
+"base" (district encoding of log price per m2 + log area, no learning) is computed in run_ablation.run_fit.
 """
-import math
-
 import numpy as np
-from sklearn.model_selection import ParameterSampler
 from threadpoolctl import threadpool_limits
 
 from . import models_boosting as _boost
 from . import models_linear_tree as _lin
-from .models_boosting import _as_category, _cat_strings, _nan_negative  # noqa: F401  (re-exported for callers)
 
-SPACES = {**_lin.SPACES, **_boost.SPACES}
-DEFAULTS = {**_lin.DEFAULTS, **_boost.DEFAULTS}
+METHODS = ["base", "ols", "ridge", "dtree", "rf", "xgb", "cat_te"]
 
 
-def available():
-    return ["base"] + _lin.NAMES + _boost.available()
-
-
-def sample_configs(name, n_iter, seed=0):
-    space = SPACES[name]
-    total = math.prod(len(v) for v in space.values())
-    return [dict(p) for p in ParameterSampler(space, n_iter=min(n_iter, total), random_state=seed)]
-
-
-def fit_predict(name, params, Xtr, ytr, Xap, cat_idx, seed=0, threads=4, sample_weight=None, quantile=None,
-                return_model=False):
-    """Fit one model on (Xtr, ytr) and predict Xap. `quantile` switches the boosting models to the pinball loss."""
+def fit_predict(name, params, Xtr, ytr, Xap, cat_idx, seed=0, threads=4, return_model=False):
+    """Fit one model on (Xtr, ytr) and predict Xap (log price)."""
     lib = name.split("_")[0]
     params = dict(params or {})
     with threadpool_limits(limits=threads):
         if lib in _lin.NAMES:
-            m = _lin.fit(lib, params, Xtr, ytr, cat_idx, seed, threads, sample_weight)
+            m = _lin.fit(lib, params, Xtr, ytr, cat_idx, seed, threads)
         else:
-            m, Xap = _boost.fit(lib, params, Xtr, ytr, Xap, cat_idx, seed, threads, sample_weight, quantile)
+            m, Xap = _boost.fit(lib, params, Xtr, ytr, Xap, cat_idx, seed, threads)
         pred = np.asarray(m.predict(Xap), dtype=float)
     return (pred, m) if return_model else pred

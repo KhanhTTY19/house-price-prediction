@@ -1,0 +1,92 @@
+{
+ "setting": "T0",
+ "iterations": 3000,
+ "params": {
+  "depth": 10,
+  "learning_rate": 0.03,
+  "l2_leaf_reg": 1.0,
+  "iterations": 3000,
+  "random_strength": 1.0
+ },
+ "keep_old": true,
+ "rule": "lowest 3-seed mean medAPE; keep the old T0@3000 if within 0.1 pt",
+ "runs": [
+  "20261208-075558",
+  "20261208-122113"
+ ],
+ "candidates_file_md5": "0a5b6ff5da9c6304b9288a84ad63da7b",
+ "table": [
+  {
+   "depth": 8,
+   "learning_rate": 0.03,
+   "l2_leaf_reg": 1.0,
+   "iterations": 3000,
+   "random_strength": 1.0,
+   "setting": "T5",
+   "medAPE_mean": 0.1387057686050711,
+   "medAPE_sd": 0.000729413741861331,
+   "seeds": "13.92 13.79 13.90",
+   "within10": 0.37819680207820133,
+   "within20": 0.6512742419492095,
+   "R2": 0.8876352439207139,
+   "MAE_trieu": 2166.0480243093475,
+   "MAPE": 0.21248985133014253,
+   "train_medAPE": 0.0633426997742853,
+   "fit_sec_mean": 172.6954379558563
+  },
+  {
+   "depth": 10,
+   "learning_rate": 0.02,
+   "l2_leaf_reg": 1.0,
+   "iterations": 4000,
+   "random_strength": 1.0,
+   "setting": "T1",
+   "medAPE_mean": 0.13873669787483686,
+   "medAPE_sd": 0.00019223652437005552,
+   "seeds": "13.86 13.90 13.87",
+   "within10": 0.37909257849240835,
+   "within20": 0.6510502978456577,
+   "R2": 0.8860915836653769,
+   "MAE_trieu": 2200.5186793442012,
+   "MAPE": 0.21377435256046384,
+   "train_medAPE": 0.0292566714043826,
+   "fit_sec_mean": 674.5234505176544
+  },
+  {
+   "depth": 10,
+   "learning_rate": 0.03,
+   "l2_leaf_reg": 1.0,
+   "iterations": 3000,
+   "random_strength": 1.0,
+   "setting": "T0",
+   "medAPE_mean": 0.1391257076574521,
+   "medAPE_sd": 0.0011214474628185554,
+   "seeds": "14.04 13.83 13.87",
+   "within10": 0.37731595527089773,
+   "within20": 0.650826353742106,
+   "R2": 0.885629891485912,
+   "MAE_trieu": 2198.958292041067,
+   "MAPE": 0.21435520200058214,
+   "train_medAPE": 0.0245039821206836,
+   "fit_sec_mean": 499.9785361607869
+  },
+  {
+   "depth": 10,
+   "learning_rate": 0.03,
+   "l2_leaf_reg": 10.0,
+   "iterations": 3000,
+   "random_strength": 1.0,
+   "setting": "T3",
+   "medAPE_mean": 0.13949450749104939,
+   "medAPE_sd": 0.00025989685966149327,
+   "seeds": "13.96 13.92 13.96",
+   "within10": 0.3765844045326287,
+   "within20": 0.6492288858034369,
+   "R2": 0.885998747612054,
+   "MAE_trieu": 2192.295929230226,
+   "MAPE": 0.2141794867475092,
+   "train_medAPE": 0.060263110735969905,
+   "fit_sec_mean": 500.1297722816467
+  }
+ ]
+}

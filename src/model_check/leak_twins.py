@@ -4,14 +4,13 @@
 A test listing has a "twin" when dev holds a listing with the same province, district, street, number of floors and
 bedrooms and a land area within 5% (a likely re-post of the same house that the split groups did not merge). The
 error of test rows with a twin is compared with the other test rows; the same is done inside the dev
-cross-validation (twin in another fold, final round-3 ensemble). If near-copies still helped the score, rows with a
-twin would be predicted much better than the others.
-Run after run_round2.py and run_holdout.py --tag _r3.
-Output: qc/leak_twins.csv
-    python src/model_check/leak_twins.py [--tag _r3]
+cross-validation (twin in another fold; S2 final CV, chosen parameters, seed 0). If near-copies still helped the score,
+rows with a twin would be predicted much better than the others. No model is fitted.
+Inputs: qc/s2/tune_screen/oof/T0_it3000.csv.gz (dev) and, after the final test, qc/s2/final_test/test_predictions.csv.
+Output: qc/s2/leak_twins.csv
+    python src/model_check/leak_twins.py
 """
 import argparse
-import json
 import os
 import sys
 
@@ -47,12 +46,13 @@ def twins(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="_r3")
+    ap.add_argument("--dev-oof", default=os.path.join(QC, "s2", "tune_screen", "oof", "T0_it3000.csv.gz"))
+    ap.add_argument("--test-pred", default=os.path.join(QC, "s2", "final_test", "test_predictions.csv"))
     a = ap.parse_args()
     df = load()
     dev, _ = holdout(df)
     rows = []
-    p = os.path.join(QC, f"model_holdout_predictions{a.tag}.csv")
+    p = a.test_pred
     if os.path.exists(p):
         t = pd.read_csv(p)
         dte = df.set_index("listing_uid").loc[t.listing_uid].reset_index()
@@ -60,22 +60,22 @@ def main():
         e = ape(t.y_log.values, t.pred_log.values)
         for nm, m in [("test rows with a dev twin", tw), ("other test rows", ~tw), ("all test rows", np.ones(len(t), bool))]:
             rows.append(dict(where="test (final model)", group=nm, n=int(m.sum()), share=float(m.mean()), medAPE=float(np.median(e[m]))))
-    p = os.path.join(QC, "model_oof_round2.parquet")
-    if os.path.exists(p):
+    if os.path.exists(a.dev_oof):
         d = df.iloc[dev].reset_index(drop=True)
-        oof = pd.read_parquet(p)
-        assert (oof.listing_uid.values == d.listing_uid.values).all()
+        o = pd.read_csv(a.dev_oof)
+        o = o[o.seed == 0].set_index("listing_uid").reindex(d.listing_uid.values)
         fid = group_folds(d.split_group.values, K, 0)
+        if o.pred_log.isna().any() or not (o.fold.values == fid).all():
+            raise ValueError(f"{a.dev_oof}: seed-0 OOF does not cover the dev rows on the grouped folds of seed 0")
         tw = np.zeros(len(d), bool)
         for f in range(K):
             va = np.where(fid == f)[0]
             tw[va] = twins(d.iloc[va], d.iloc[np.where(fid != f)[0]])
-        k = len(json.load(open(os.path.join(QC, "model_round2_final.json")))["models"])
-        e = ape(oof.y_log.values, oof[f"r2__ens_top{k}_s0"].values)  # final ensemble, seed 0 (folds of seed 0)
+        e = ape(np.log(d.price_vnd.values.astype(float)), o.pred_log.values)
         for nm, m in [("dev rows with a twin in another fold", tw), ("other dev rows", ~tw)]:
-            rows.append(dict(where="dev cross-validation (final ensemble)", group=nm, n=int(m.sum()), share=float(m.mean()), medAPE=float(np.median(e[m]))))
+            rows.append(dict(where="dev cross-validation (S2, seed 0)", group=nm, n=int(m.sum()), share=float(m.mean()), medAPE=float(np.median(e[m]))))
     r = pd.DataFrame(rows)
-    r.to_csv(os.path.join(QC, "leak_twins.csv"), index=False)
+    r.to_csv(os.path.join(QC, "s2", "leak_twins.csv"), index=False)
     print(r.round(4).to_string(index=False))
 
 

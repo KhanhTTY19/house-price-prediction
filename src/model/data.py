@@ -42,7 +42,7 @@ def holdout(df, test_size=0.15, seed=2025):
 
 
 def group_folds(groups, k=5, seed=0):
-    """Fold id per row; whole house groups stay in one fold (same scheme as readiness_check.py)."""
+    """Fold id per row; whole house groups stay in one fold."""
     ug = pd.unique(np.asarray(groups))
     rng = np.random.RandomState(seed)
     rng.shuffle(ug)
