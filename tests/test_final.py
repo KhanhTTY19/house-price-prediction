@@ -156,6 +156,18 @@ class Serving(unittest.TestCase):
         self.assertEqual(list(out.segment), ["3-10 ty", "3-10 ty"])
         np.testing.assert_allclose(out.pred_ppm2_vnd, 4e7)
 
+    def test_external_counts_are_float_for_a_single_fully_matched_listing(self):
+        tabs = {"district": pd.DataFrame({"key_d": ["k"], "ext_d_med": [18.0], "ext_d_n": [3]}),
+                "street": pd.DataFrame({"key_s": ["k|s"], "ext_s_med": [18.5], "ext_s_n": [2]}),
+                "district_front": pd.DataFrame({"key_d": ["k"], "front": ["hem"], "ext_df_med": [18.1], "ext_df_n": [1]}),
+                "street_front": pd.DataFrame({"key_s": ["k|s"], "front": ["hem"], "ext_sf_med": [18.2], "ext_sf_n": [1]})}
+        P = pr.Predictor(dict(serving=dict(self.serving, ext_tabs=tabs), estimators=None), verify=False)
+        r = pd.DataFrame({"province": ["p"], "district_old": ["d"], "street": ["s"], "property_type": ["Nhà ngõ, hẻm"]})
+        with patch.object(pr, "spatial_key", lambda a, b: "k"), patch.object(pr, "street_key", lambda s: "s"):
+            o = P._ext(r, pd.DataFrame({"log_area": [4.0]}))
+        self.assertTrue(all(str(t) == "float64" for t in o.dtypes))  # counts were int64 before the fix
+        self.assertEqual(o.ext_d_n.iloc[0], 3.0)
+
     def test_parity_checks_names_order_and_missing_values(self):
         a = pd.DataFrame({"x": [1.0, np.nan], "y": [2.0, 3.0]})
         self.assertEqual(pr.parity(a, a.copy()), 0.0)

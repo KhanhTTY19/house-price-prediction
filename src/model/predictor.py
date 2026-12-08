@@ -155,6 +155,9 @@ class Predictor:
         o["ext_s_shrunk"] = (o.ext_s_med.fillna(0) * o.ext_s_n.fillna(0) + m * o.ext_d_med) / (o.ext_s_n.fillna(0) + m)
         o["ext_s_premium"] = o.ext_s_med - o.ext_d_med
         o["ext_sf_shrunk"] = (o.ext_sf_med.fillna(0) * o.ext_sf_n.fillna(0) + m * o.ext_df_med) / (o.ext_sf_n.fillna(0) + m)
+        # float64 as in training (ext_prior.csv has missing values there); a batch whose keys all match would otherwise
+        # keep the listing counts as int64 and be refused by the dtype check (same values)
+        o = o.astype("float64")
         if self.ext_booster is None:
             return o
         em = self.b["ext_model"]
