@@ -1,0 +1,26 @@
+2026-12-08 16:19:45 preflight
+== source = commit 5ac6aaa
+OK   all 213 tracked files match the commit
+OK   T0 parameters  [{'depth': 10, 'learning_rate': 0.03, 'l2_leaf_reg': 1.0, 'iterations': 3000, 'random_strength': 1.0}]
+OK   T0 = tune_chosen.json, learner cat_te  [T0]
+OK   seeds 0-4  [[0, 1, 2, 3, 4]]
+OK   n_features 111
+OK   housing_merged.csv = data of the accepted runs
+OK   model_split.csv = split of the accepted runs
+OK   ext_prior.csv / ext_model.csv = accepted runs
+OK   geo tables = accepted runs
+OK   data v2 26282 x 77  [(26282, 77)]
+OK   22327 dev / 3955 test  [(22327, 3955)]
+OK   no split_group on both sides
+OK   serving lookup files present  [12]
+OK   output dir and model file do not exist
+PREFLIGHT PASSED
+== transfer artifacts
+transfer-model artifacts = data/processed/ext_model_artifacts.sha256
+== dev feature parity
+transfer-model artifacts = data/processed/ext_model_artifacts.sha256
+dev feature parity on 1000 rows, 111 columns: max |diff| = 7.2e-15 <= 1e-09: OK
+== serving / final tests (synthetic)
+OK   test_final
+2026-12-08 16:20:19 preflight done
+PREFLIGHT_ALL_PASSED

@@ -62,9 +62,14 @@ still had both coordinate sets and the nearest-neighbour prices. **Check on S2:*
 fixed before the runs: the lowest 3-seed mean, but keep T0 if it is within 0.1 point. T5 (depth 8) had 13.871% vs T0
 13.913%: **T0 kept**. Final cross-validation of T0 on S2: 13.91% (14.04 / 13.83 / 13.87).
 
-### 3.5 Final model
+### 3.5 Final model and the one test evaluation
 CatBoost-TE T0 fitted on all dev rows with seeds 0-4; the test prediction is the mean of the 5 seeds on the log scale
-(`run_holdout.py`). No ensemble across libraries is used.
+(`run_holdout.py`). No ensemble across libraries is used. Run once on 08/12/2026 from commit `5ac6aaa` after a
+preflight (code = commit, data / split / lookup hashes = the accepted runs, 22,327 dev / 3,955 test, artifacts, dev
+feature parity, 111 features, T0, seeds 0-4; `data/processed/qc/s2/final_run_logs/`): test medAPE 13.49%, within ±20%
+67.2%, R² 0.895 (log); demo conditions 13.86% (`docs/model_results.md`, section 9). Nothing was changed after the test.
+The later commit `7c87b60` only casts the external count columns to float at inference (a single listing whose lookup
+keys all match was refused by the dtype check); the model and the test predictions are unchanged.
 
 ## 4. Simplification of 08/12/2026
 
@@ -124,4 +129,6 @@ tail weights, a Hồ Chí Minh City-only model, prediction intervals (CQR), ense
 5. The three branches removed on 08/12/2026 were removed for simplicity, not because each was shown to be useless on
    S2; the repository contains no comparison of S2 with them (section 4).
 6. The 15 folds share training rows: fold counts and differences are descriptive, not independent tests.
-7. The test result (`run_holdout.py`) and the demo evaluation are **[after the final test]**.
+7. The test set was scored once (section 3.5): one number per metric on 3,955 listings, without an interval; listings
+   with an external match or a near-copy in dev are predicted better, and the subset without a detected match is not
+   proven free of copies.

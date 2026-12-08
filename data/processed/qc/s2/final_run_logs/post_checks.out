@@ -1,0 +1,47 @@
+2026-12-08 16:27:00 parity on all test rows
+check on 3955 test rows: max |log diff| vs run_holdout = 3.55e-15 <= 1e-06: OK
+2026-12-08 16:27:10 demo evaluation
+all fields: medAPE 13.49% | within 20% 67.2% | R2 0.8952
+demo form fields only: medAPE 13.86% | within 20% 66.0% | R2 0.8904
+2026-12-08 16:27:24 external overlap
+tinixai rows 1,905,178 -> 1,223,319 after dedup / thresholds
+                                             item  value       n
+matched (same street, same price, area within 2%)  11.40    2996
+                               placebo: area +10%   7.55    1984
+                               placebo: area -10%   7.27    1911
+       placebo: price +10% (rounded to 1 million)   2.05     539
+       placebo: price -10% (rounded to 1 million)   1.71     450
+                   matched, test rows (% of test)  11.86     469
+                        matched by source: nhatot    NaN    2674
+                     matched by source: alonhadat    NaN     322
+            matched by our posting month: 2025-12    NaN       1
+            matched by our posting month: 2026-10    NaN      11
+            matched by our posting month: 2026-11    NaN    2024
+            matched by our posting month: 2026-12    NaN     960
+ external posting dates: 2025-06-01 to 2026-03-30    NaN 1203680
+                            subgroup    n  share  medAPE  within20     R2
+                       all test rows 3955 1.0000  0.1349    0.6718 0.8952
+not matched with an external listing 3486 0.8814  0.1381    0.6583 0.8914
+    matched with an external listing  469 0.1186  0.1098    0.7719 0.9156
+    no similar listing (twin) in dev 3535 0.8938  0.1374    0.6611 0.8955
+                  with a twin in dev  420 0.1062  0.1094    0.7619 0.8788
+     neither matched nor with a twin 3161 0.7992  0.1415    0.6501 0.8914
+2026-12-08 16:29:10 near-copies
+                            where                                group     n  share  medAPE
+               test (final model)            test rows with a dev twin   420 0.1062  0.1094
+               test (final model)                      other test rows  3535 0.8938  0.1374
+               test (final model)                        all test rows  3955 1.0000  0.1349
+dev cross-validation (S2, seed 0) dev rows with a twin in another fold  1863 0.0834  0.1089
+dev cross-validation (S2, seed 0)                       other dev rows 20464 0.9166  0.1436
+2026-12-08 16:29:15 noise floor
+        groups                                      subset  n_groups  n_rows  share_identical   medAPE  within20
+house_group_id     all listings of groups with 2+ listings      2892    7898         0.214105 0.058906  0.730058
+house_group_id price differs from the leave-one-out median      2296    6207         0.000000 0.108300  0.656517
+   split_group     all listings of groups with 2+ listings      3091    9030         0.306423 0.037475  0.766224
+   split_group price differs from the leave-one-out median      2171    6263         0.000000 0.108216  0.662941
+== QC tables rewritten by the checks vs the committed versions
+data/processed/qc/ext_overlap_summary.csv: OK
+data/processed/qc/ext_overlap_rows.csv: OK
+data/processed/qc/noise_floor.csv: OK
+2026-12-08 16:29:18 post checks done
+POST_DONE

@@ -4,7 +4,8 @@ IT4142E Introduction to Data Science - Group 3 - semester 20261
 Final pipeline S2, data version 2 (26282 listings, December 2026): CatBoost with target encoding x 5 seeds on 111
 features (structured fields, description flags, location target encoding, TF-IDF/SVD text, coordinates built from the
 address, external price prior and transfer model). Development set (22327 listings, grouped 5-fold x 3 seeds): median
-absolute percentage error 13.91%. Held-out test set (3955 listings, scored once): [after the final test].
+absolute percentage error 13.91%. Held-out test set (3955 listings, scored once on 08/12/2026): 13.49% (within 20%:
+67.2%, R2 0.895 on log price); with the demo form's fields only: 13.86%.
 
 Full documentation (English): README.md; decisions of the final pipeline: docs/final_pipeline.md;
 results: docs/model_results.md; stored dev runs: data/processed/qc/s2/README.md
@@ -28,6 +29,9 @@ results: docs/model_results.md; stored dev runs: data/processed/qc/s2/README.md
                                           check: python src/model/predictor.py --verify-artifacts
    Not on Git because of size:
        data/processed/model_final_s2.joblib     the 5 fitted models + their serving state (run_holdout.py) <- demo
+                                                in the repository as two parts; restore with
+                                                cat data/processed/model_final_s2.joblib.part0* > data/processed/model_final_s2.joblib
+                                                sha256sum -c data/processed/model_final_s2.sha256
        data/external/hf/, data/external/osm/    external data sets and the OpenStreetMap extract
    Notebooks 01, 02, 04 (cell 1) and 05 (cell 40) read data/raw/ (not included); their saved outputs and the tables
    in data/processed/qc/ are the record.

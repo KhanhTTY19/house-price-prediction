@@ -5,8 +5,8 @@
 ---
 
 > **Final pipeline S2, data version 2 (December 2026).** This README describes the final pipeline only. Every number
-> below comes from the **development set** (grouped cross-validation); the held-out test set has **not been scored
-> yet** and its numbers are marked **[after the final test]**. The history of the earlier rounds (decision log,
+> is labelled as **dev CV** (grouped cross-validation on the development set), **test** (the held-out test set, scored
+> once on 08/12/2026) or **demo** (the test set scored with the demo form's fields only). The history of the earlier rounds (decision log,
 > experiment plans, earlier results and their code) is archived outside the repository; the decisions that define the
 > final pipeline are in [`docs/final_pipeline.md`](docs/final_pipeline.md).
 
@@ -27,10 +27,13 @@ development set and keep a test set aside to be scored **once**.
 3. **Development set** (22,327 listings, grouped 5-fold × 3 seeds): median absolute percentage error (medAPE) **13.91%**
    (seeds 14.04 / 13.83 / 13.87), within ±20% 65.1%, R² 0.886 on log price. Each step from the first feature set to S2
    gains more than 0.1 point (15.20% → 14.74% → 14.57% → 14.17% with the stage-4 parameters).
-4. **Held-out test set** (3,955 listings, 15% of the house groups): **[after the final test]**.
-5. **Limitations:** the output is an asking price, not a transaction price; cheap houses are over-predicted (+16% in
-   the cheapest tenth on dev) and expensive ones under-predicted (−13% in the most expensive tenth); errors are larger
-   outside Hồ Chí Minh City.
+4. **Held-out test set** (3,955 listings, 15% of the house groups, scored once): medAPE **13.49%**, within ±20%
+   **67.2%**, R² **0.895** on log price (mean of the 5 seeds; single seeds 13.35-13.79%). Price segments (3 / 10 billion
+   VND): accuracy 0.880, macro-F1 0.861. **Demo conditions** (only the form's fields): medAPE **13.86%**.
+5. **Limitations:** the output is an asking price, not a transaction price; cheap houses are over-predicted (+15.6% in
+   the cheapest tenth on test) and expensive ones under-predicted (−12.0% in the most expensive tenth); errors are larger
+   outside Hồ Chí Minh City; listings with an external match or a near-copy in dev are predicted better (14.15% on the
+   listings with no detected match).
 
 ---
 
@@ -68,7 +71,7 @@ and money errors.
 |---|---|
 | RQ1. How much of the price is decided by location? | about 70% of the out-of-sample variance of log(price/m²) (EDA) |
 | RQ2. How do size and legal status act once location is fixed? | price-area elasticity about 0.5; more floors and clear legal status raise the price; orientation ≈ 0 (EDA) |
-| RQ3. Which model predicts well, and what improves it? | gradient boosting (XGBoost 15.34%, CatBoost-TE 15.28% on the step-A features, on a par) against 18.8% for the linear models; coordinates −0.46 point, external price prior −0.17, transfer model −0.40 (dev); test **[after the final test]** |
+| RQ3. Which model predicts well, and what improves it? | gradient boosting (XGBoost 15.34%, CatBoost-TE 15.28% on the step-A features, on a par) against 18.8% for the linear models; coordinates −0.46 point, external price prior −0.17, transfer model −0.40 (dev CV); final model on the test set 13.49% (demo conditions 13.86%) |
 | RQ4. Does time matter? | within our 7-8 weeks of listings: no trend of the price residual with the posting date (Spearman 0.005, EDA Q8); training on older listings and predicting the newest ones gives medAPE 15.4% against 14.7% for a random split, adding the posting date lowers it by only 0.08 point (15.31% vs 15.39%) in this one split, below the 0.1-point rule and not evidence of a stable benefit (EDA Q9b). S2 uses no posting-date feature. Limits: short span; Nhà Tốt's date may be the latest refresh of the ad; nothing is concluded about long-term effects of time on prices |
 
 The EDA answers use the same data as the exploration, so they are exploratory evidence, not an independent test.
@@ -231,17 +234,36 @@ estimate), while removing it costs only 0.40 point.
 
 ### 4.3 Held-out test set
 
-**[after the final test]**: `python src/model/run_holdout.py` writes `data/processed/qc/s2/final_test/`
-(metrics, breakdowns, segments, predictions); notebook 07 reads them. Subgroup checks (external overlap, near-copies in
-dev), the reference spread of asking prices and the demo evaluation follow the same run.
+Scored once on 08/12/2026 (`run_holdout.py`, commit `5ac6aaa`, 380 s on the compute server; outputs in
+`data/processed/qc/s2/final_test/`, walk-through in `notebooks/07_evaluation.ipynb`, all tables in
+[`docs/model_results.md`](docs/model_results.md), section 9). Nothing was tuned or changed after the test.
+
+| | medAPE | within ±20% | R² (log) |
+|---|---:|---:|---:|
+| Dev CV (T0, mean of 3 seeds) | 13.91% | 65.1% | 0.886 |
+| **Test, mean of 5 seeds** | **13.49%** | **67.2%** | **0.895** |
+| Test, single seeds 0-4 | 13.35-13.79% | 66.5-67.1% | 0.893-0.894 |
+| Demo conditions (test, form fields only) | 13.86% | 66.0% | 0.890 |
+
+The 5-seed average is not the best on every metric (two single seeds have a slightly lower medAPE); it is the most
+stable. Errors by group follow the dev pattern: price decile D1 22.4% (bias +15.6%), D10 19.4% (−12.0%); Hồ Chí Minh
+City 12.8%, Hà Nội 15.2%, other provinces 16.3%. Price segments: accuracy 0.880, macro-F1 0.861, no listing two segments
+away. Test listings matched with an external listing (11.9%) or with a near-copy in dev (10.6%) are predicted better
+(about 11%); on the listings with no detected match the error is 14.15%, which is not a guarantee of a leakage-free
+subset. The predictor reproduces the final model on every test listing (max |log difference| 3.55e-15). For reference,
+asking prices of one house differ by about 10.8% between listings; this is a description of the data, not a minimum
+error.
 
 ---
 
 ## 5. Limitations
 
 - **Asking prices, not transaction prices**; the model learns what sellers ask in 10-12/2026.
-- **Price extremes:** on dev the cheapest tenth is over-predicted by about 16% and the most expensive tenth
-  under-predicted by about 13% (regression towards the mean).
+- **Price extremes:** the cheapest tenth is over-predicted (dev +16%, test +15.6%) and the most expensive tenth
+  under-predicted (dev −13%, test −12.0%) (regression towards the mean).
+- **Demo conditions:** with only the form's fields the test error rises from 13.49% to 13.86%.
+- **Time:** the posting date is not a feature (7-8 weeks of data, no trend found, no stable gain in a time-forward
+  test); this does not show that time has no effect on house prices.
 - **Thin data outside Hồ Chí Minh City:** about 8 weeks of listings, 74% Hồ Chí Minh City; Hà Nội and the small
   provinces are less reliable.
 - **Method comparison at reference parameters:** the baselines were tuned on an earlier feature set and not re-tuned
@@ -314,6 +336,17 @@ ext_model_artifacts.sha256`). Do **not** run `src/model/tables/external_model.py
 overwrite the existing `ext_model.csv` (so that a new booster can never be mixed with the accepted join table), and a
 rebuild would be a different model.
 
+**Final model** (`data/processed/model_final_s2.joblib`, 74 MB: the 5 fitted models and the serving state of the same
+fit; trained once from commit `5ac6aaa`). It is in the repository as two parts below GitHub's 50 MB warning size. To
+use it after cloning (no retraining):
+```bash
+cat data/processed/model_final_s2.joblib.part00 data/processed/model_final_s2.joblib.part01 > data/processed/model_final_s2.joblib
+sha256sum -c data/processed/model_final_s2.sha256        # the joblib file and both parts
+python src/model/predictor.py --verify-artifacts         # transfer-model files
+streamlit run app.py                                     # demo
+```
+The md5 of the joblib file is also recorded in `data/processed/qc/s2/final_test/manifest.json` (`model_file_md5`).
+
 **Data needed by the notebooks.** Notebooks 01 and 02 (whole), 04 (cell 1) and 05 (cell 40, part 1 of Q9b) read the
 raw crawl in `data/raw/`, which is not on Git (sellers' phone numbers). On a clone they cannot be re-run from the top;
 their saved outputs and the tables they wrote (`data/processed/qc/A*`-`E*.csv`, `eda_*.csv`, `eda_summary.json`) are
@@ -333,7 +366,7 @@ a laptop):
 | **Final training + test (once)** | `python src/model/run_holdout.py --n-jobs 5 --threads-per-fit 8` (stops before any fit if a lookup file is missing) | `qc/s2/final_test/`, `model_final_s2.joblib` (not on Git): the 5 models **and** the serving state of the same fit (target-encoding tables, fitted TF-IDF + SVD, categories, schema, SHA-256 of the lookup files) |
 | Checks after the test | `python src/model_check/ext_overlap.py` → `leak_twins.py` → `noise_floor.py` | `final_test/test_subgroups.csv`, `qc/s2/leak_twins.csv` |
 | Demo | `python src/model/predictor.py --check 200` (fails above 1e-6 in log price) → `--demo-eval` → `streamlit run app.py` | `final_test/demo_eval.csv` |
-| Tests | `python -m unittest discover -s tests` | 65 tests, including 1 documented expected failure (rental-income parser, T09) |
+| Tests | `python -m unittest discover -s tests` | 66 tests, including 1 documented expected failure (rental-income parser, T09) |
 
 `python src/model/predictor.py --check-dev 1000` checks, without any model or test row, that the predictor applying the
 serving state made by `run_holdout`'s own code (fitted on dev rows only) reproduces the 111 columns of `build_mats` on
@@ -347,12 +380,12 @@ fits nothing: it loads `model_final_s2.joblib` and refuses to start if a lookup 
 **Project documents**
 - [`docs/final_pipeline.md`](docs/final_pipeline.md): decisions of the final pipeline, parameter provenance, how they
   were selected, limitations.
-- [`docs/model_results.md`](docs/model_results.md): the S2 dev result tables (test: after the final run).
+- [`docs/model_results.md`](docs/model_results.md): the S2 result tables (dev CV, held-out test, demo conditions).
 - [`docs/cleaning_integration_report.md`](docs/cleaning_integration_report.md): cleaning and integration report.
 - [`docs/external_data.md`](docs/external_data.md): external sources, old/new addresses, integration rules.
 - [`data/processed/qc/s2/README.md`](data/processed/qc/s2/README.md): the stored dev runs.
-- [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx): written report (to be updated to
-  S2 after the final test).
+- [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx): written report (round-3 content; to be
+  rewritten for S2).
 
 **Data sources and licences** (checked on 08/12/2026 from the Hugging Face metadata):
 

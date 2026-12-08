@@ -3,7 +3,8 @@
 Every number below is on the **development set** (22,327 listings; 5 folds grouped by `split_group` × seeds 0, 1, 2 =
 15 folds), with metrics recomputed from the out-of-fold (OOF) predictions of the stored runs in
 `data/processed/qc/s2/` (see its `README.md`); `notebooks/06_modeling.ipynb` recomputes the tables from those files.
-The held-out test set (3,955 listings) is marked **[after the final test]**. Decisions and parameter provenance:
+Sections 1-8 are on the development set (dev CV); section 9 is the held-out test set (3,955 listings), scored once,
+and the demo evaluation. Decisions and parameter provenance:
 [`final_pipeline.md`](final_pipeline.md). medAPE = median absolute percentage error; differences in points.
 
 ## 1. Method comparison (step-A features, 84 columns)
@@ -144,7 +145,81 @@ on all listings (−0.57).
 | Control: 10 random, same ward | 21,779 | 0.046 |
 | Control: 10 random, same street | 14,114 | 0.083 |
 
-## 9. Held-out test set
+## 9. Held-out test set (scored once)
 
-**[after the final test]** (`run_holdout.py` → `data/processed/qc/s2/final_test/`): metrics of the 5-seed model and of
-each seed, breakdowns, price segments, external-overlap and near-copy subgroups, demo conditions.
+`src/model/run_holdout.py`, run once on 08/12/2026 on the compute server (commit `5ac6aaa`; 380 s; 5 workers × 8
+CatBoost threads, BLAS / OpenMP 8 threads), after a preflight of code, data, split, lookup tables and parameters
+(`data/processed/qc/s2/final_run_logs/`). Outputs: `data/processed/qc/s2/final_test/`; walk-through with code and
+outputs: `notebooks/07_evaluation.ipynb`. Nothing was tuned or changed after the test was scored. The test set (3,955
+listings, 15% of the house groups) is another set of listings than the dev cross-validation, so dev CV and test numbers
+are not paired.
+
+### 9.1 Final model: 5-seed average and single seeds
+
+| Model | medAPE | within ±10% | within ±20% | R² (log) | RMSE (log) | MAE (million VND) | median bias |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **CatBoost-TE T0, mean of 5 seeds** | **13.49** | 39.2 | **67.2** | **0.895** | **0.2705** | 2,037 | −0.60% |
+| seed 0 | 13.46 | 38.7 | 66.5 | 0.894 | 0.2724 | 2,066 | −0.35% |
+| seed 1 | 13.79 | 38.7 | 66.9 | 0.894 | 0.2724 | 2,057 | −0.64% |
+| seed 2 | 13.46 | 39.2 | 66.6 | 0.894 | 0.2716 | 2,041 | −0.75% |
+| seed 3 | 13.35 | 38.6 | 67.1 | 0.893 | 0.2732 | 2,060 | −0.74% |
+| seed 4 | 13.38 | 38.7 | 66.6 | 0.894 | 0.2718 | 2,030 | −0.38% |
+
+The average is **not the best on every metric**: it has the best within ±20%, R² and log RMSE, but seeds 3 and 4 have
+a slightly lower medAPE and seed 4 a lower MAE; averaging mainly makes the result stable. In money: MAE 2,037 million,
+median absolute error 717 million, RMSE 10,474 million VND, R² on the price scale 0.709 (dominated by the most expensive
+houses). Dev reference: 13.91% (cross-validation, mean of 3 seeds); no significance is claimed for the difference.
+
+### 9.2 Error breakdown (5-seed average)
+
+| Group | n | medAPE | within ±20% | median bias |
+|---|---:|---:|---:|---:|
+| Price decile D1 (cheapest) / D10 (most expensive) | 406 / 377 | 22.40 / 19.40 | 46.6 / 52.8 | +15.6% / −12.0% |
+| Deciles D3-D8 | | 10.6-12.7 | | |
+| < 3 billion VND / 3-10 / > 10 (actual price) | 678 / 2,436 / 841 | 17.14 / 11.53 / 16.76 | 54.4 / 73.7 / 58.5 | +9.6% / −0.4% / −9.9% |
+| Hồ Chí Minh City / Đà Nẵng / Hà Nội / other provinces | 2,885 / 286 / 358 / 426 | 12.76 / 13.65 / 15.23 / 16.33 | 69.3 / 70.6 / 60.9 / 55.6 | |
+| Alley house / street-front / villa, townhouse | 2,328 / 1,377 / 250 | 12.40 / 15.02 / 14.65 | 71.2 / 61.4 / 61.6 | |
+| Nhà Tốt / Alonhadat | 3,635 / 320 | 13.47 / 13.92 | 67.1 / 68.4 | |
+| Coordinate at street level / ward centroid | 3,419 / 533 | 13.04 / 16.23 | 68.7 / 57.4 | |
+
+The pattern of the dev error analysis holds: cheap houses are over-predicted and expensive ones under-predicted
+(regression towards the mean), errors are larger outside Hồ Chí Minh City and when the coordinate is only a ward
+centroid. Provinces with a few test listings are listed in `final_test/test_breakdown.csv`; their numbers vary widely.
+
+### 9.3 Price segments from the predicted price (cuts 3 and 10 billion VND)
+
+Accuracy 0.880, macro-F1 0.861 (F1 low 0.843, middle 0.903, high 0.838), no listing two segments away (adjacent
+accuracy 1.0). Confusion matrix (rows = actual segment < 3 / 3-10 / > 10; columns = predicted):
+[[555, 123, 0], [83, 2228, 125], [0, 145, 696]].
+
+### 9.4 Subgroups: external overlap and near-copies in dev
+
+| Test listings | n | medAPE | within ±20% |
+|---|---:|---:|---:|
+| matched with an external listing (same street, same price, area within 2%) | 469 (11.9%) | 10.98 | 77.2 |
+| not matched | 3,486 | 13.81 | 65.8 |
+| with a near-copy in dev (same street, floors, bedrooms, area within 5%; price not used) | 420 (10.6%) | 10.94 | 76.2 |
+| without a near-copy | 3,535 | 13.74 | 66.1 |
+| **no external match and no near-copy detected** | 3,161 (79.9%) | **14.15** | 65.0 |
+
+Listings with a detected match are predicted better. The same gap exists inside the dev cross-validation, where a
+near-copy sits in another fold (10.89% against 14.36%), so it is not specific to the test split. A match does not prove
+that two listings are the same house, and the absence of a detected match does not prove that a listing has no copy:
+14.15% is the error on the listings **for which no match was detected**, not on a guaranteed leakage-free set
+(`src/model_check/ext_overlap.py`, `leak_twins.py`).
+
+### 9.5 Predictor and demo conditions
+
+- **Prediction parity:** `src/model/predictor.py` (the 5 models and the serving state saved with them, applied to the
+  raw fields of each listing) reproduces the run's predictions on all 3,955 test listings, max |log difference|
+  3.55e-15 (threshold 1e-6; `predictor.py --check 3955`, recomputed in notebook 07).
+- **Demo evaluation** (`predictor.py --demo-eval`, `final_test/demo_eval.csv`): with all fields medAPE 13.49%; with
+  **only the fields of the demo form** (no usable area, depth, direction, furnishing, tick-boxes; source set to Nhà Tốt)
+  **13.86%**, within ±20% 66.0%, R² 0.890. This is the test set scored under demo conditions, not a separate data set.
+
+### 9.6 Reference: spread of asking prices of one house
+
+Predicting each listing of a house group by the median price of the group's other listings gives 10.8% (when the
+prices differ; `src/model_check/noise_floor.py`, `qc/noise_floor.csv`). This only describes how much asking prices of
+one house vary in our data; it is **not** a lower bound of the model error (a group can join two houses, identical
+re-posts give zero).

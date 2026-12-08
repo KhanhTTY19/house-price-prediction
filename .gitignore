@@ -35,8 +35,9 @@ __pycache__/
 # --- internal reading notes (Vietnamese), not part of the deliverable ---
 /docs/giai_thich_day_du.md
 
-# --- big model files: the final models + serving state (run_holdout.py); the transfer booster's text file (70 MB; its
-#     gzip copy data/processed/ext_model.txt.gz IS tracked, checksums in ext_model_artifacts.sha256) ---
+# --- big model files: the transfer booster's text file (70 MB; its gzip copy data/processed/ext_model.txt.gz IS tracked,
+#     checksums in ext_model_artifacts.sha256). The final model model_final_s2.joblib is ignored as one file but tracked
+#     as two parts (model_final_s2.joblib.part00/01, checksums in model_final_s2.sha256; see README) ---
 /data/processed/ext_model.txt
 /data/processed/ext_model_refit.csv
 

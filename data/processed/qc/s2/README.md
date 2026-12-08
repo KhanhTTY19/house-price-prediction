@@ -41,5 +41,9 @@ Rows that are **not S2 results** and stay only because the run files are kept un
 The external tables were read on the server from `data/processed/ext_noshift_20261208/`; they are the files now in
 `data/processed/ext_*` (same md5, recorded in the manifests). The manifests also list `ext_listings_coords.csv` among
 the geo tables; S2 does not read it, but it stays in `data/external/` because the validators compare these hashes with
-the current files. Final training and the test evaluation will write
-`final_test/` here (`src/model/run_holdout.py`, once).
+the current files. `final_test/`: the one test evaluation (`src/model/run_holdout.py`, 08/12/2026, commit `5ac6aaa`): `manifest.json`
+(hashes of code, configuration, data, split, external tables, every serving lookup file, model file md5),
+`test_metrics.csv`, `test_breakdown.csv`, `test_segments.csv`, `test_predictions.csv`, then `test_subgroups.csv`
+(`ext_overlap.py`) and `demo_eval.csv` (`predictor.py --demo-eval`). `leak_twins.csv`: near-copies (`leak_twins.py`).
+`final_run_logs/`: preflight, launch scripts, environment (`run_env.json`), logs, SHA-256 of every output, browser
+screenshots of the demo. The model file is `data/processed/model_final_s2.joblib` (see README).

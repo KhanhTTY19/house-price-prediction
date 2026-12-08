@@ -1,0 +1,11 @@
+2026-12-08 16:20:30 final training start
+features: 111 columns, dev 22327 rows, test 3955 rows, 15s
+                    setting  medAPE  within10  within20     R2  MAE_trieu
+S2 final (cat_te x 5 seeds)  0.1349    0.3917    0.6718 0.8952  2036.9162
+              single seed 0  0.1346    0.3874    0.6650 0.8938  2065.6715
+              single seed 1  0.1379    0.3866    0.6693 0.8938  2056.7572
+              single seed 2  0.1346    0.3922    0.6665 0.8944  2041.3027
+              single seed 3  0.1335    0.3856    0.6710 0.8932  2060.4409
+              single seed 4  0.1338    0.3871    0.6665 0.8942  2029.9817
+2026-12-08 16:26:52 final training done
+FINAL_DONE
