@@ -1,17 +1,17 @@
-# External data and old / new addresses (final pipeline S2)
+# External data and old / new addresses
 
-S2 uses two external sources, both from Hugging Face (downloaded by `src/external/download_hf.py` into
+The final pipeline uses two external sources, both from Hugging Face (downloaded by `src/external/download_hf.py` into
 `data/external/hf/`, not on Git because of size):
 
-| Source | What S2 uses it for | Code → artifact in the repository | Licence |
+| Source | What the final pipeline uses it for | Code → artifact in the repository | Licence |
 |---|---|---|---|
 | **`tinixai/vietnam-real-estates`** (house listings, posted 01/06/2025 - 30/03/2026) | external price prior (19 columns) and the transfer model (2 columns) | `src/model/tables/external_prices.py` → `data/processed/ext_prior*.csv`; `src/model/tables/external_model.py` → `ext_model*.csv`, `ext_model_meta.json`, booster `ext_model.txt.gz` (SHA-256: `ext_model_artifacts.sha256`) | CC BY-NC 4.0 (non-commercial, attribution) |
-| **`QuangHoDev/removed_outliers_data`, `QuangHoDev/go-vap-data`** (Hồ Chí Minh City listings with coordinates) | external street centroids, one source of the coordinates built from the address | `src/model/tables/external_coords.py` → `data/external/street_coords_ext.csv` (622 street centroids from 16,380 listings, column `n`); the script also writes `ext_listings_coords.csv`, not read by S2 and kept only to validate the manifests of the stored dev runs | no licence declared |
+| **`QuangHoDev/removed_outliers_data`, `QuangHoDev/go-vap-data`** (Hồ Chí Minh City listings with coordinates) | external street centroids, one source of the coordinates built from the address | `src/model/tables/external_coords.py` → `data/external/street_coords_ext.csv` (622 street centroids from 16,380 listings, column `n`); the script also writes `ext_listings_coords.csv`, not read by the final pipeline and kept only to validate the manifests of the stored dev runs | no licence declared |
 
 External listings are **features of our listings, never training rows**: they come from another site, are older than
-ours, have no description and use old addresses. Their prices are **used as listed (no time shift)**.
+ours, have no description and use old addresses. Their prices are **used as listed**.
 
-## 1. The tinixai listings used by S2
+## 1. The tinixai listings
 
 `external_prices.load_external` reads the downloaded shards and keeps listings that have a posting date, drops
 re-posts (same province, district, ward, street, price, area and floors; the first posting is kept) and applies the
@@ -64,6 +64,3 @@ of the out-of-sample variance of log price/m² in our data, mostly below the pro
 
 **Demo.** The form asks for the province, the old district, the new ward and the street, so the same key is built from
 what the user types (`src/model/predictor.py`).
-
-Other external sources collected for an exploratory survey of price trends over time, the script that combined them and
-its outputs are not part of S2 and are archived outside the repository.

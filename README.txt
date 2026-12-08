@@ -1,7 +1,7 @@
 HOUSE PRICE PREDICTION FROM ONLINE REAL ESTATE LISTINGS
 IT4142E Introduction to Data Science - Group 3 - semester 20261
 
-Final pipeline S2, data version 2 (26282 listings, December 2026): CatBoost with target encoding x 5 seeds on 111
+Final pipeline (26282 listings, December 2026): CatBoost with target encoding x 5 seeds on 111
 features (structured fields, description flags, location target encoding, TF-IDF/SVD text, coordinates built from the
 address, external price prior and transfer model). Development set (22327 listings, grouped 5-fold x 3 seeds): median
 absolute percentage error 13.91%. Held-out test set (3955 listings, scored once on 08/12/2026): 13.49% (within 20%:
@@ -22,7 +22,7 @@ results: docs/model_results.md; stored dev runs: data/processed/qc/s2/README.md
    data/processed/qc/model_split.csv      the dev / test split (15% of the house groups, seed 2025)
    data/processed/ext_prior*.csv, ext_model*.csv, ext_model_meta.json, data/external/*.csv
                                           look-up tables (external price prior, transfer model, coordinates)
-   data/processed/qc/s2/                  stored dev runs of S2 (manifests, results, out-of-fold predictions)
+   data/processed/qc/s2/                  stored dev runs and the test evaluation (manifests, results, OOF)
    data/raw/                              NOT included: the raw crawl contains sellers' phone numbers.
    data/processed/ext_model.txt.gz        the accepted LightGBM transfer model (gzip; the predictor reads it directly);
                                           checksums: data/processed/ext_model_artifacts.sha256

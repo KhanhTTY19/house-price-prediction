@@ -2,8 +2,8 @@
 
 > Course: Introduction to Data Science (IT4142E) · Problem: **predicting the asking price of houses for sale**
 > Scope of this report: from **data collection → cleaning → integration → post-integration quality checks**. Formal EDA and modelling are the next steps.
-> **The decision log that explains "why A instead of B" (D01-D54 for this stage) is archived with the earlier rounds outside the repository; the decisions of the final pipeline are in `docs/final_pipeline.md`.**
-> **Data version 2 (5 December 2026).** The figures of this document were checked on 08/12/2026 against the version-2 cleaning logs (`data/processed/*_log.csv`), the QC tables (`data/processed/qc/*.csv`) and the saved outputs of notebooks 01-04: **26282 listings × 77 columns**, see also the appendix at the end and `README.md` section 2.6. Figures that could not be checked are marked *(version 1)*; the QC tables and the executed notebooks are authoritative.
+> The decisions of the final pipeline are in `docs/final_pipeline.md`.
+> **Data (crawled up to 5 December 2026).** The figures of this document were checked on 08/12/2026 against the cleaning logs (`data/processed/*_log.csv`), the QC tables (`data/processed/qc/*.csv`) and the saved outputs of notebooks 01-04: **26282 listings × 77 columns**, see also Appendix C and `README.md` section 2.6. The QC tables and the executed notebooks are authoritative. Notebooks 01-05 reproduce these tables from the raw crawl, which is kept outside the repository (`README.md`, section 7).
 > Source code: `src/collect/` (crawling), `src/clean/` (shared functions), `notebooks/01…04`. Numerical evidence: `data/processed/qc/*.csv`, figures: `docs/figures/*.png`.
 
 ---
@@ -43,9 +43,9 @@ The technical frame follows lecture L3: field extraction → normalisation → f
 |---|---|---|
 | Source type | Website of houses for sale, HTML | Public listing API (`gateway.chotot.com/v1/public/ad-listing`) |
 | Collection method | `crawl_alonhadat.py` (Selenium/Chrome), `crawl_alonhadat_requests.py` (requests + BeautifulSoup); list page → detail page; price, area and address sit in the summary block at the end of the description, so they are split out with `split_description` | `crawl_nhatot.py`: ≤ 50 listings per call, ≥ 3 seconds between calls, checkpoint (sqlite) to resume |
-| Privacy | - | All seller/account identifiers and photos dropped; the property's coordinates are kept since version 2 (D86) |
+| Privacy | - | All seller/account identifiers and photos dropped; the property's coordinates are kept |
 | Stored values | Strings as displayed (`"11,5 tỷ"`, `"125 m²"`, `---` = empty) | **Raw API values**: categories are **numeric codes** (`house_type = 1…4`…), nested lists/objects are JSON |
-| Size | 2211 listings × 22 columns | 24705 listings × 48 columns (37 original + 11 added in version 2) |
+| Size | 2211 listings × 22 columns | 24705 listings × 48 columns |
 | Posting period (`posted_date`) | 03/12/2025 - 05/12/2026 (99.5% in 11-12/2026) | 07/10/2026 - 05/12/2026 (99% between 02/11 and 05/12/2026) |
 
 ### 2.2 Consequences of the collection method for cleaning
@@ -105,9 +105,9 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | The two sources use different column names/languages | Rename to unified English names, **unit moved into the column name** (`land_area_m2`, `price_vnd`, `width_m`); cells contain numbers only | Renaming tables in notebook 01 section 2, notebook 02 section 4 |
 | Nhà Tốt has 4 constant columns (`category_name`="Nhà ở", `type`="s", `status`="active", `size_unit_string`="m²") | Drop | `nunique()=1` |
 | `price_million_per_m2`, `original_price`, `price_diff`, `orig_list_time` are derived values or price history | Drop; price/m² recomputed with **the same formula** for both sources | |
-| `is_main_street` (Nhà Tốt) is 49% missing **and contradicts** `house_type` (6933 *alley* houses have `True` *(version 1)*) | Drop | Cross-tab in notebook 02 section 3 |
+| `is_main_street` (Nhà Tốt) is 50% missing **and contradicts** `house_type` (7973 *alley* houses have `True`) | Drop | Cross-tab in notebook 02 section 3 |
 | `street_number` is 84% missing and contains **phone numbers** | Drop | |
-| `chinh_chu` (Alonhadat, "owner-direct"): 14 of 2149 rows have a value (0.7%) *(version 1)* | Drop; replaced by the flag `txt_owner_direct`, which was finally removed too because it carries no price signal. **Restored in version 2** as `is_owner_listing` (only 11 of 2041 merged listings carry the mark; D91) | `value_counts` |
+| `chinh_chu` (Alonhadat, "owner-direct"): 13 of 2211 rows have a value (0.6%) | Drop from the cleaning output; a description flag for "owner-direct" carries no price signal either (section 7). Attached afterwards as `is_owner_listing` by `add_extra_fields.py` (only 11 of 2041 merged listings carry the mark); not a model feature | `value_counts` |
 | `feature_params` (JSON) | Split into 8 columns, **cross-checked against the existing columns (97-100% match)** → it is just a repackaging; used as the **decoding table** code → label, then dropped | Notebook 02 section 2.2 |
 
 ### 5.2 Price (target variable)
@@ -139,7 +139,7 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 
 ### 5.4 Address
 
-* **Nhà Tốt's `_v3` fields = the new administrative address after the 2025 mergers** (evidence: Bình Dương → TP.HCM, Long An → Tây Ninh; 12.1% of listings change province between the old and the v3 version *(version 1)*). Only the new version is used: `province`, `ward`, `street`. Alonhadat: `dia_chi` is the new address, split by the pattern "[house number], Đường X, Phường Y, Tỉnh".
+* **Nhà Tốt's `_v3` fields = the new administrative address after the 2025 mergers** (evidence: Bình Dương → TP.HCM, Long An → Tây Ninh; 10.7% of listings change province between the old and the v3 version, notebook 02 section 2.1). Only the new version is used: `province`, `ward`, `street`. Alonhadat: `dia_chi` is the new address, split by the pattern "[house number], Đường X, Phường Y, Tỉnh".
 * We keep **`district_old`** (the old district, from `area_name` / `dia_chi_cu`): there are > 600 new wards/communes, which is quite fine-grained, while the old district is a useful intermediate level for EDA. It can be dropped if not needed.
 * **Text normalisation so that the two sources match** (based on errors actually encountered): the character `Ð` (U+00D0) ≠ `Đ` (U+0110); tone mark position (`Hoà` ↔ `Hòa`, `Thuý` ↔ `Thúy`, but keep `Hoàng`, `Huỳnh`, `Quý`); drop the prefixes `TP`, `Đường`, house numbers, alley prefixes; user-typed street names (`tô ngọc vân`, `Xa lộ hà nội `) → Title Case; phone-number strings that are not street names → empty.
 
@@ -211,7 +211,7 @@ Descriptions contain relative-location information and house condition that the 
 3. Create location flags `txt_near_*`, attribute flags `txt_*`, and the number `rental_income_vnd_month` (monthly rental income stated in the description; extracted for 388 Alonhadat and 2117 Nhà Tốt listings before the row filters; not a feature of the final pipeline).
 4. **Verified imputation** of fields that are often left blank (width × length, bedrooms, toilets, road width): only fill when the original column is empty; width × length must be ≈ land area (0.6-1.6 times); every filled cell is recorded in `filled_from_text`.
 
-**Flags chosen by measurement, not by intuition.** Initially there were 32 candidate flags. The selection was made on version 1: a linear model of log(price/m²) on *province + house type + log(area) + source* had R² = 0.448, 0.561 with the 32 candidate flags; for each flag the difference in *residuals* between listings with and without it (t-stat) was computed and **9 flags with |t| < 4 were removed** (near hospital, near airport/bus station/railway station, garage, new house, garden, title deed, owner-direct, old house, planning), leaving R² = 0.560 *(version 1)*. On version 2, notebook 03 (section 7.3) gives R² = **0.435** without flags and **0.544** with the 23 kept flags.
+**Flags chosen by measurement, not by intuition.** Initially there were 32 candidate flags. For each flag, the difference in the *residuals* of a linear model of log(price/m²) on *province + house type + log(area) + source* between listings with and without it (t-stat) was computed, and **9 flags with |t| < 4 were removed** (near hospital, near airport/bus station/railway station, garage, new house, garden, title deed, owner-direct, old house, planning). Notebook 03 (section 7.3) gives R² = **0.435** without flags and **0.544** with the 23 kept flags.
 
 | Group | Flags kept (23) |
 |---|---|
@@ -308,11 +308,11 @@ See sections 8.3-8.4.
 | Nhà Tốt characteristic boxes* | `alley_car_accessible`, `shape_wide_back`, `shape_narrow_back`, `planning_affected`, `no_completion_permit`, `dilapidated`, `land_not_converted`, `other_condition` (1 / empty) |
 | Flags from descriptions | 23 `txt_*` columns (0/1, both sources) |
 | Quality flags | `outlier_price_per_m2`, `outlier_land_area` |
-| Version 2 (`src/clean/add_extra_fields.py`) | `latitude`, `longitude`, `geo_source`, `geo_quality`, `osm_id` (the listing's own coordinates); `is_company_ad`, `is_owner_listing`, `poster_is_business` (poster type) |
+| Added after notebook 03 (`src/clean/add_extra_fields.py`) | `latitude`, `longitude`, `geo_source`, `geo_quality`, `osm_id` (the listing's own coordinates); `is_company_ad`, `is_owner_listing`, `poster_is_business` (poster type) |
 
 \* present in one source only → empty in the other.
 
-The table holds more columns than the model uses: the 111 features of the final pipeline S2 are built by `src/model/features.py` and `extra.py` (`config/s2.json`). Identifiers, `price_per_m2_vnd`, `price_raw`, the outlier flags, `rental_income_vnd_month`, the poster-type columns and the listing's own coordinates are **not** S2 inputs (`FORBIDDEN` in `src/model/data.py`; the coordinates of S2 are built from the address).
+The table holds more columns than the model uses: the 111 features of the final pipeline are built by `src/model/features.py` and `extra.py` (`config/s2.json`). Identifiers, `price_per_m2_vnd`, `price_raw`, the outlier flags, `rental_income_vnd_month`, the poster-type columns and the listing's own coordinates are **not** model inputs (`FORBIDDEN` in `src/model/data.py`; the coordinates used by the model are built from the address).
 
 **Data types.** Integer columns are written without `.0` (CSV: `price_vnd = 75000000000`, `num_floors = 6`); decimal columns use a compact format (`52.5`, not `100.0`). When read back with pandas, integer columns with empty cells become `float64`; use `pd.read_csv(..., dtype_backend="numpy_nullable")` or `df.convert_dtypes()` to keep `Int64`.
 
@@ -363,13 +363,13 @@ Each notebook reloads `src/clean/*` itself (`importlib.reload`) so the kernel do
 
 ## Appendix A. Log of decisions changed during the work
 
-| Decision | First version | Changed to | Reason (finding) |
+| Decision | Initial choice | Changed to | Reason (finding) |
 |---|---|---|---|
 | Categorical values | Translated to English | Kept in Vietnamese as in the source | Requirement to keep values unchanged; only column names change |
 | Unticked boxes | 0 | **Empty** | 7-18% of unticked listings still mention the amenity (section 5.6) |
 | Rental filter | Remove every title containing "cho thuê" without "bán" (wrongly removed 10 sale listings) | Only remove titles that **start with** "cho thuê" or contain "sang nhượng" | Sale listings saying "đang cho thuê 20tr/tháng" are useful information |
-| Flags from descriptions | 32 flags | **23 flags** | 9 flags have no price signal (|t| < 4); R² 0.561 → 0.560 |
-| Explanation of the price gap between sources | "Due to the mix of house types" | "Due to Alonhadat concentrating on more expensive wards" | Check (version 2): still 1.44× within the same province × house type; 1.14× within the same ward × house type |
+| Flags from descriptions | 32 flags | **23 flags** | 9 flags have no price signal (|t| < 4) |
+| Explanation of the price gap between sources | "Due to the mix of house types" | "Due to Alonhadat concentrating on more expensive wards" | Check: still 1.44× within the same province × house type; 1.14× within the same ward × house type |
 | Numeric types | `float` (`6.0`) | Integers (`Int64`, CSV without `.0`) for integer columns | Requirement; the data is integer by nature |
 | Keeping raw data | Drop `price_string` | Keep as `price_raw` | Trace the original price |
 
@@ -381,22 +381,20 @@ Each notebook reloads `src/clean/*` itself (`importlib.reload`) so the kernel do
 * **Can the two sources be merged?** Yes, after reconciling the representation of administrative units and deduplicating; the price gap is mostly due to location (section 9.2).
 * **Does the model leak?** There is a risk if `price_per_m2_vnd`/`price_raw` are used as features, or if train/test is split by listing instead of by `house_group_id` (sections 11-12).
 
-## Appendix C. Data version 2 (December 2026)
+## Appendix C. The data at a glance
 
-What changed after the first version of this report:
+| | |
+|---|---|
+| Alonhadat, raw | **2211** house listings × 22 columns (the crawler filters house types) |
+| Nhà Tốt, raw | **24705** listings × 48 columns, with the property's coordinates, sliced by district |
+| After cleaning | **2170** and **24241** (98.1% of the raw listings in both sources) |
+| Cross-source duplicates removed | **129** |
+| Merged table | **26282 × 77** (Nhà Tốt 24241, Alonhadat 2041) |
+| House groups | **21276** (2892 groups with at least 2 listings = 7898 listings; largest 21) |
+| Geography | 27 provinces, 646 wards, **74.3%** Hồ Chí Minh City, Hà Nội 9.0%, Đà Nẵng 6.1% |
+| Posting period (`posted_date`) | Nhà Tốt 07/10-05/12/2026 (99% between 02/11 and 05/12), Alonhadat 03/12/2025-05/12/2026 (99.5% in 11-12/2026) |
 
-| | Version 1 | Version 2 |
-|---|---|---|
-| Alonhadat, raw | 2149 listings (64 not houses) | **2211** house listings: the 64 non-house listings were removed from the raw file, the crawler now filters house types (D30), 100 listings were added |
-| Nhà Tốt, raw | 21673 listings × 37 columns, no coordinates | **24705** listings × 48 columns: fresh crawl with coordinates (D86, D87), sliced by district (D88) |
-| After cleaning | 2046 and 21194 | **2170** and **24241** (98.1% of the raw listings in both sources) |
-| Cross-source duplicates removed | 101 | **129** |
-| Merged table | 23139 × 68 | **26282 × 77** (Nhà Tốt 24241, Alonhadat 2041) |
-| House groups | 19016 | **21276** (2892 groups with at least 2 listings = 7898 listings; largest 21) |
-| Geography | 27 provinces, 655 wards, 72% Hồ Chí Minh City | 27 provinces, 646 wards, **74.3%** Hồ Chí Minh City, Hà Nội 9.0%, Đà Nẵng 6.1% |
-| Posting period (`posted_date`) | Nhà Tốt 22/09-20/11/2026 | Nhà Tốt 07/10-05/12/2026 (99% between 02/11 and 05/12), Alonhadat 03/12/2025-05/12/2026 (99.5% in 11-12/2026) |
-
-Rows removed in the cleaning of version 2 (`data/processed/*_cleaning_log.csv`):
+Rows removed by the cleaning (`data/processed/*_cleaning_log.csv`):
 
 | Step | Alonhadat | Nhà Tốt |
 |---|---:|---:|
@@ -413,6 +411,6 @@ Rows removed in the cleaning of version 2 (`data/processed/*_cleaning_log.csv`):
 
 Merge: 26411 listings before, 129 cross-source duplicates removed (same province + ward + street + price + land area, keep Nhà Tốt), 26282 after.
 
-**Eight new columns** (`src/clean/add_extra_fields.py`, run after notebook 03; details in `README.md` section 2.6 and `data_dictionary.csv`): `latitude`, `longitude`, `geo_source`, `geo_quality`, `osm_id` and `is_company_ad`, `is_owner_listing`, `poster_is_business`. The cleaning notebook 02 ignores the new raw columns (`NEW_RAW_COLS`); they are attached afterwards, so notebooks 01-03 can be rerun without touching them.
+**Eight columns attached after the merge** (`src/clean/add_extra_fields.py`, run after notebook 03; details in `README.md` section 2.6 and `data_dictionary.csv`): `latitude`, `longitude`, `geo_source`, `geo_quality`, `osm_id` and `is_company_ad`, `is_owner_listing`, `poster_is_business`. The cleaning notebook 02 ignores the new raw columns (`NEW_RAW_COLS`); they are attached afterwards, so notebooks 01-03 can be rerun without touching them.
 
-Figures in this report checked against version 2 on 08/12/2026: sections 0, 3, 5.2, 5.3, 5.6, 5.7, 5.8, 7 (flag R², rental income), 8.2-8.5, 9.1-9.2 (source gap: pooled **1.36×**, same province × house type **1.44×**, same ward × house type **1.14×**, median of 121 cells 1.11×), 10, 11. Figures marked *(version 1)* were not re-checked.
+Figures in this report checked against the data on 08/12/2026: sections 0, 3, 5.2, 5.3, 5.6, 5.7, 5.8, 7 (flag R², rental income), 8.2-8.5, 9.1-9.2 (source gap: pooled **1.36×**, same province × house type **1.44×**, same ward × house type **1.14×**, median of 121 cells 1.11×), 10, 11.

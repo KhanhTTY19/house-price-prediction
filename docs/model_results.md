@@ -1,4 +1,4 @@
-# Modelling results: final pipeline S2
+# Modelling results: the final pipeline
 
 Every number below is on the **development set** (22,327 listings; 5 folds grouped by `split_group` × seeds 0, 1, 2 =
 15 folds), with metrics recomputed from the out-of-fold (OOF) predictions of the stored runs in
@@ -7,10 +7,10 @@ Sections 1-8 are on the development set (dev CV); section 9 is the held-out test
 and the demo evaluation. Decisions and parameter provenance:
 [`final_pipeline.md`](final_pipeline.md). medAPE = median absolute percentage error; differences in points.
 
-## 1. Method comparison (step-A features, 84 columns)
+## 1. Model comparison (step-A features, 84 columns)
 
-Run `20261208-061144`. Baseline parameters: `global_best` of the round-3 random search (D97) on the round-1 feature set,
-**not re-tuned** on these features. "vs step A" = difference of the 3-seed means; folds counted over the 15 folds.
+Run `20261208-061144`. Each baseline uses parameters fixed before the comparison (`config/s2.json`, `baselines`),
+**not tuned** on these features. "vs step A" = difference of the 3-seed means; folds counted over the 15 folds.
 
 | Method | medAPE | sd seeds | within ±20% | R² (log) | vs step A | Folds worse / better |
 |---|---:|---:|---:|---:|---:|---|
@@ -21,14 +21,13 @@ Run `20261208-061144`. Baseline parameters: `global_best` of the round-3 random 
 | Random forest | 16.19 | 0.07 | 58.7 | 0.840 | +0.99 | 15 / 0 |
 | XGBoost | 15.34 | 0.04 | 61.0 | 0.861 | +0.14 | 11 / 4 |
 | CatBoost-TE (baseline parameters) | 15.28 | 0.15 | 61.4 | 0.867 | +0.09 | 7 / 8 |
-| *Step A: CatBoost-TE, stage-4 parameters* | *15.20* | *0.08* | *61.4* | *0.867* | | |
+| *Step A: CatBoost-TE, step-comparison configuration* | *15.20* | *0.08* | *61.4* | *0.867* | | |
 
 \*OLS: a few rows with absurd predictions (rare categories) make MAPE / MAE / RMSE infinite on the price scale and R²
-on log price hugely negative; medAPE is finite. The run also holds four variants that are not part of S2 (Lasso,
-HistGradientBoosting, LightGBM, CatBoost with native categoricals); their rows stay in `results.csv`, their OOF files are
-not kept.
+on log price hugely negative; medAPE is finite. The run directory also holds rows of configurations that are not part
+of the comparison (see `data/processed/qc/s2/README.md`).
 
-## 2. Feature steps A → D (CatBoost-TE, stage-4 parameters)
+## 2. Feature steps A → D (CatBoost-TE, one fixed configuration: depth 8, learning rate 0.05, l2 1, 1,000 trees)
 
 A, B: run `20261208-061144`; C, D: run `20261208-034917`; same fold map.
 
@@ -36,8 +35,8 @@ A, B: run `20261208-061144`; C, D: run `20261208-034917`; same fold map.
 |---|---:|---:|---:|---:|---:|---|
 | A: structured + regex flags + target encoding + TF-IDF/SVD | 84 | 15.20 (0.08) | 61.43 | 0.867 | | |
 | B: + coordinates built from the address | 90 | 14.74 (0.02) | 62.77 | 0.876 | −0.46 | 13 / 15 |
-| C: + external price prior (S4) | 109 | 14.57 (0.06) | 63.71 | 0.882 | −0.17 | 12 / 15 |
-| D: + transfer model (**S2**) | 111 | 14.17 (0.05) | 64.34 | 0.884 | −0.40 | 14 / 15 |
+| C: + external price prior (config `S4`) | 109 | 14.57 (0.06) | 63.71 | 0.882 | −0.17 | 12 / 15 |
+| D: + transfer model (config `S2`, **final pipeline**) | 111 | 14.17 (0.05) | 64.34 | 0.884 | −0.40 | 14 / 15 |
 
 A → D: −1.02 points, better on 15 / 15 folds.
 
@@ -58,7 +57,7 @@ B vs B_own: −0.06 point, better on 11 / 15 folds (below the 0.1-point threshol
 | Dev listings without a point | 31 (0.1%) | 563 (2.5%) |
 | `geo_level` | 0 street, sure: 18,734 · 1 street, less sure: 523 · 2 ward centroid: 3,039 · 5 none: 31 | 0 Nhà Tốt point on an OSM object or verified Alonhadat geocode: 10,930 · 1 Nhà Tốt point without OSM object: 10,245 · 3 Alonhadat, district check only: 589 · 5 none: 563 |
 
-## 4. Local tuning of CatBoost-TE on S2
+## 4. Hyper-parameter tuning of CatBoost-TE (local, around T0)
 
 Screening, seed 0 (run `20261208-075558`):
 
@@ -86,7 +85,7 @@ Verification of the 3 best + T0 on seeds 1, 2 (run `20261208-122113`):
 
 Rule fixed before the runs: lowest 3-seed mean, keep T0 if within 0.1 point → **T0 kept** (0.042 point from T5).
 
-## 5. Final cross-validation (T0 on S2)
+## 5. Final cross-validation (T0 on the 111 features)
 
 OOF of T0 from the tuning runs; nothing refitted.
 
@@ -132,7 +131,7 @@ Reliance, not marginal contribution: removing the transfer model (D → C) costs
 | Coordinate level: street / ward / district or worse | 19,257 / 3,039 / 31 | 13.18 / 17.41 / 16.11 | | |
 | External overlap: matched / not matched | 2,527 / 19,800 | 10.81 / 14.05 | | |
 
-External overlap along the steps (stage-4 parameters, seeds 0-2): all / matched / not matched — B 14.74 / 12.37 / 15.13;
+External overlap along the steps (step-comparison configuration, seeds 0-2): all / matched / not matched — B 14.74 / 12.37 / 15.13;
 C 14.57 / 11.85 / 14.95; D 14.17 / 11.34 / 14.60. The gain B → D on the not-matched listings (−0.53) is close to the gain
 on all listings (−0.57).
 
