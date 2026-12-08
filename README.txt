@@ -31,7 +31,7 @@ results: docs/model_results.md; stored dev runs: data/processed/qc/s2/README.md
        data/processed/model_final_s2.joblib     the 5 fitted models + their serving state (run_holdout.py) <- demo
                                                 in the repository as two parts; restore with
                                                 cat data/processed/model_final_s2.joblib.part0* > data/processed/model_final_s2.joblib
-                                                sha256sum -c data/processed/model_final_s2.sha256
+                                                (cd data/processed && sha256sum -c model_final_s2.sha256)
        data/external/hf/, data/external/osm/    external data sets and the OpenStreetMap extract
    Notebooks 01, 02, 04 (cell 1) and 05 (cell 40) read data/raw/ (not included); their saved outputs and the tables
    in data/processed/qc/ are the record.

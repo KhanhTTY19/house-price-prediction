@@ -341,7 +341,7 @@ fit; trained once from commit `5ac6aaa`). It is in the repository as two parts b
 use it after cloning (no retraining):
 ```bash
 cat data/processed/model_final_s2.joblib.part00 data/processed/model_final_s2.joblib.part01 > data/processed/model_final_s2.joblib
-sha256sum -c data/processed/model_final_s2.sha256        # the joblib file and both parts
+(cd data/processed && sha256sum -c model_final_s2.sha256)   # the joblib file and both parts
 python src/model/predictor.py --verify-artifacts         # transfer-model files
 streamlit run app.py                                     # demo
 ```
