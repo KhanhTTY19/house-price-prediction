@@ -13,7 +13,7 @@ configuration is [`config/s2.json`](../config/s2.json); the stored runs are desc
 |---|---|---|
 | Unit and target | one listing; target log(asking price) | prices span three orders of magnitude; squared error on the log scale ≈ relative error |
 | House groups | `split_group` (`src/clean/house_groups.py`): the `house_group_id` of notebook 03 joined with re-posts whose details differ slightly (same street + price + area within 5% + floors; the same description; the same own coordinate point + price + area) | listings of one house must stay on one side of every split |
-| Test set | 15% of the house groups (`GroupShuffleSplit`, seed 2025, `data/processed/qc/model_split.csv`), scored once after the pipeline was fixed | an unbiased final estimate; no decision reads it |
+| Test set | 15% of the house groups (`GroupShuffleSplit`, seed 2025, `data/processed/qc/model_split.csv`), official evaluation run once after the pipeline was fixed; error analysis and the demo check reuse it with the fixed model | a final estimate on listings not used to compare, tune or fit the final pipeline; not independent of the EDA, pilot models and some feature design decisions, which used the full table |
 | Dev protocol | 5 folds grouped by `split_group` (`data.group_folds`), seeds 0, 1, 2 = 15 folds; medAPE recomputed from the out-of-fold (OOF) predictions | the same folds for every comparison make paired differences meaningful |
 | Selection rule | a step is kept only if it lowers the mean medAPE by at least 0.1 point; within 0.1 point the simpler option is kept | seed-to-seed spread is about 0.05-0.1 point |
 
@@ -25,8 +25,8 @@ configuration is [`config/s2.json`](../config/s2.json); the stored runs are desc
 | Target encoding (5) | log(price per m²) by province, district, ward, street and street within district; each level shrunk towards its parent with smoothing 10 (30 for the two street levels); out-of-fold for the training rows. |
 | Text (20) | TF-IDF 1-2-grams (min_df 5, 30,000 terms, sublinear) + TruncatedSVD(20) of title + description after every money expression is masked; fitted on the training rows. |
 | Coordinates (6) | built from the address (`extra.old_coords`: Nominatim / OpenStreetMap street centroids, street centroids of the QuangHoDev listings, ward centroid as fallback) + distance to the city centre, two 45° rotations, `geo_level` (section 3.2). |
-| External price prior (19) | medians, quartiles and counts of log(price per m²) of the `tinixai` listings per street / district, by street-front / alley; external prices are used as listed. |
-| Transfer model (2) | LightGBM trained on the external listings alone (early stopping on a split of the external listings), applied to our listings: `ext_model_z`, `ext_model_price_log`. Artifacts: `ext_model.csv`, `ext_model_te_*.csv`, `ext_model_meta.json`, booster `ext_model.txt.gz`; SHA-256 in `data/processed/ext_model_artifacts.sha256`. |
+| External price prior (19) | statistics of log(price per m²) of all `tinixai` listings per district and street (median, count, Q25, Q75), typical attributes of the street's listings, median and count by street-front / alley, a shrunk street value and the street premium; external prices are used as listed. |
+| Transfer model (2) | LightGBM trained on the external listings alone (number of trees chosen by early stopping on 5% of the external listings set aside before encoding, then refitted on all external listings), applied to our listings: `ext_model_z`, `ext_model_price_log`. Artifacts: `ext_model.csv`, `ext_model_te_*.csv`, `ext_model_meta.json`, booster `ext_model.txt.gz`; SHA-256 in `data/processed/ext_model_artifacts.sha256`. |
 
 Shared spatial key between our listings and the external ones: new province | normalised old district, see
 [`external_data.md`](external_data.md).
@@ -89,9 +89,9 @@ are unchanged.
   111 columns of `build_mats` within 7.2e-15 and fails above 1e-9; on the test set the predictor reproduces the final
   model's predictions within 3.55e-15.
 - Exact reproduction of the stored dev numbers needs the thread settings of the runner: joblib workers with 5 BLAS /
-  OpenMP threads (`--n-jobs 8` on the 40-core server). A control fit (step D, seed 0, fold 0) with these settings
-  reproduces the stored out-of-fold predictions (max |difference| 4e-15) and the fold medAPE (14.584%); with BLAS forced
-  to one thread the 20 TF-IDF / SVD columns change by up to 8e-6 (summation order) and the fold medAPE becomes 14.762%.
+  OpenMP threads (`--n-jobs 8` on the 40-core server); these settings must be kept to reproduce the training results.
+  Other thread settings change the summation order inside the TF-IDF / SVD step, which can change individual fold
+  results slightly.
 - From the raw crawl (not in the repository, SHA-256 in `data/raw.sha256`), notebooks 01-03, `add_extra_fields.py` and
   `house_groups.py` rebuild the cleaned and merged tables with the same rows, order and values as the files in
   `data/processed/` (the only difference: line breaks written as `\r\n` instead of `\n` inside 21 descriptions), and
@@ -109,3 +109,6 @@ are unchanged.
 6. The test set was scored once: one number per metric on 3,955 listings, without an interval; listings with an
    external match or a near-copy in dev are predicted better, and the subset without a detected match is not proven
    free of copies.
+7. The EDA, the pilot models, some feature design decisions (description flags, target-encoding levels) and some
+   feature metadata (category lists, missing-indicator columns, fallback centres) used the full table, including the
+   listings later in the test set, so the test set is not independent of every design decision.

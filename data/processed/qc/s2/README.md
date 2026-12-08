@@ -5,9 +5,8 @@ Outputs of the development runs (08/12/2026, dev set only, no test row read) and
 `manifest.json` holds the run id, the configurations / settings, and the hashes of the code, data, split and look-up
 tables, written before the fits and checked after them. The runs were made on the compute server; each manifest
 records the hash of the code that ran it. The code in the repository builds identical feature matrices (checked for the
-configurations A, B, B_own, S4, S2 on seed 0 / fold 0), and one control fit (config `S2`, seed 0, fold 0, with the
-thread settings of the runs) reproduced the stored out-of-fold predictions of `ablation_decision`
-(`docs/final_pipeline.md`, section 4). The OOF files and manifests needed by the validators and by
+configurations A, B, B_own, S4, S2 on seed 0 / fold 0). Refits reproduce the stored out-of-fold predictions only with
+the thread settings of the runs (`docs/final_pipeline.md`, section 4). The OOF files and manifests needed by the validators and by
 `notebooks/06_modeling.ipynb` are kept.
 
 Validate (read-only): `python src/model/ablation_report.py --run data/processed/qc/s2/<run> --configs <names>`

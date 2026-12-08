@@ -118,7 +118,7 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | "2,3 tỷ / m²" for a 51 m² house | Treated as the **total price** (the title says "giá 2,3 tỷ"); land does not sell for billions per m² | 3 listings of this kind (`qc/A_import_check.csv`) |
 | Rental or business-transfer listings ("Sang nhượng quán BBQ… 700 triệu", "Cho thuê đất…") | Remove listings whose title **starts with** "cho thuê" (for rent) or contains "sang nhượng/sang quán" (business transfer) without "bán" (for sale); do **not** remove house-sale listings whose title says "đang cho thuê 20tr/tháng" (currently rented at 20 million/month), because that is useful information | 2 listings removed (the first version wrongly removed 10; fixed) |
 | Nhà Tốt: `is_price_not_valid = True` | Remove (the platform itself flags the price as wrong; not usable as a label) | 220 listings |
-| Price < 100 million (e.g. Nhà Tốt minimum 2.29 million; "50 triệu" for 140 m² is rent or an input error) | Remove | 1 Alonhadat listing, 4 Nhà Tốt listings |
+| Price < 100 million (e.g. the Nhà Tốt raw minimum is 1 million; after removing invalid prices and missing land area the minimum is 2.49 million; "50 triệu" for 140 m² is rent or an input error) | Remove | 1 Alonhadat listing, 4 Nhà Tốt listings |
 | Price/m² outside [1 million; 2 billion] | Remove. **Removed listings were checked**: "599,999 tỷ" (actually 59.9 billion), "830 tỷ" for a 19.5 m² house ("nhà nhỏ nhắn", a tiny house), "560 tỷ" for a single-storey house in Huế = input errors; the low end is garden land of 1000-3300 m² | 20 Nhà Tốt listings, 0 Alonhadat (`nhatot_cleaning_log.csv`; audit `qc/D3_threshold_audit.csv`) |
 | Price is extremely right-skewed: skewness ≈ **15.3**, after log ≈ **0.34** (notebook 04) | Keep the price as is; **recommend predicting log(price)** in the modelling step | Figure `fig_price_distribution.png` |
 
@@ -132,8 +132,8 @@ Goal: separate **import/parsing errors** from **data missing at the source**. (N
 | Nhà Tốt is missing the area for 136 listings | Remove (the most important feature is absent) | |
 | Mistyped dimensions (`10,m`, `4m5m`, `3,5/6m`, `17mm`) | Strict parsing with `parse_meters`; ambiguous strings → **empty** (better missing than wrong) | |
 | width × length deviates from land area outside [0.5; 1.8] times | The pair is treated as a wrong entry → both blanked | 46 Alonhadat listings, 360 Nhà Tốt (notebooks 01, 02) |
-| 612, 246… floors; 345… bedrooms; `floors = 0` | Floors ∉ [1; 20] → empty; bedrooms > 20 → empty; 11-20 collapsed to **11** (Nhà Tốt encodes "more than 10 bedrooms" as 11) | Alonhadat before the fix: 4 floor counts > 20, 44 bedroom counts > 20; Nhà Tốt: 43 floor counts outside [1; 20] |
-| Implausible `living_size` (min 0; up to 3636 times the land area) | < 10 m² or > 15 × land area → empty | 27 listings (notebook 02) |
+| 612 floors (Alonhadat, notebook 01), up to 450 floors (Nhà Tốt raw maximum, notebook 02); 345 bedrooms; `floors = 0` | Floors ∉ [1; 20] → empty; bedrooms > 20 → empty; 11-20 collapsed to **11** (Nhà Tốt encodes "more than 10 bedrooms" as 11) | Alonhadat before the fix: 4 floor counts > 20, 44 bedroom counts > 20; Nhà Tốt: 43 floor counts outside [1; 20] |
+| Implausible `living_size` (raw minimum 0; raw maximum 368 times the land area) | < 10 m² or > 15 × land area → empty | 27 listings meet either condition at this step (notebook 02) |
 | Road width 0 m or 230 m (Alonhadat) | Outside [1; 60] → empty | |
 | Land area outside [10; 5000] m² (agricultural plots, 1 m²) | Remove | 18 Alonhadat + 12 Nhà Tốt listings |
 

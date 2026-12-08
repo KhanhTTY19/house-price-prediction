@@ -19,16 +19,22 @@ thresholds of our own cleaning (price ≥ 100 million VND, area 10-5,000 m², pr
 **1,203,680** listings that remain are counted in `data/processed/ext_prior_district.csv` (sum of `ext_d_n`) and in
 `data/processed/qc/ext_overlap_summary.csv` (posting dates 2025-06-01 to 2026-03-30).
 
-- **External price prior:** median, quartiles and counts of log(price/m²) per street and per district, by street-front /
-  alley position (read from the listing title); the street value is shrunk towards the district value. 14,797 streets
-  and 554 districts (`ext_prior_street.csv`, `ext_prior_district.csv`).
+- **External price prior** (19 columns, `external_prices.py`): median, count, Q25 and Q75 of log(price/m²) over all
+  external listings of the district and of the street (8); median log area, floors, frontage and road width of the
+  street's external listings (4); median and count by street-front / alley position, read from the listing title, at
+  district and street level (4); the street median shrunk towards the district median (m = 5), the same for the
+  position, and the street's premium over its district (3). 14,797 streets and 554 districts (`ext_prior_street.csv`,
+  `ext_prior_district.csv`).
 - **Transfer model:** LightGBM trained on the external listings alone (log price/m² from area, floors, bedrooms,
   bathrooms, frontage, road width, street-front flag, province and out-of-fold district / street encodings of the
-  external data; feature list in `ext_model_meta.json`), with early stopping on a split of the
-  external listings; applied to our listings it gives `ext_model_z` and `ext_model_price_log`.
+  external data and the street count; feature list in `ext_model_meta.json`). A random 5% of the external listings is
+  set aside before any encoding to choose the number of trees by early stopping; the model is then refitted on all
+  external listings with that number of trees. Applied to our listings with encoding tables of all external listings,
+  it gives `ext_model_z` and `ext_model_price_log`. The booster is a fixed file.
 - **Overlap with our listings:** `src/model_check/ext_overlap.py` → `qc/ext_overlap_summary.csv`: 11.4% of our listings
-  have an external listing on the same street with the same price and an area within 2%, against 7.3-7.5% when the area
-  is shifted by ±10% (placebo), i.e. about 4% of our houses may have been listed on the external site earlier. Results
+  (2,996 / 26,282) have an external listing on the same street with the same price and an area within 2%, against
+  7.3-7.5% when the area is shifted by ±10% and 1.7-2.1% when the price is shifted by ±10% (placebos). The excess depends
+  on the shift, so it does not estimate the share of houses that really appear in both sources. Results
   are reported separately for the listings without a match (`docs/model_results.md`, section 7).
 
 ## 2. Old and new addresses

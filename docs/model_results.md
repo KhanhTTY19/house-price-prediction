@@ -218,7 +218,8 @@ that two listings are the same house, and the absence of a detected match does n
 
 ### 9.6 Reference: spread of asking prices of one house
 
-Predicting each listing of a house group by the median price of the group's other listings gives 10.8% (when the
-prices differ; `src/model_check/noise_floor.py`, `qc/noise_floor.csv`). This only describes how much asking prices of
-one house vary in our data; it is **not** a lower bound of the model error (a group can join two houses, identical
-re-posts give zero).
+Predicting each listing of a `house_group_id` group by the median price of the group's other listings gives 10.8% on
+the 6,207 listings whose price differs from that median, and 5.9% on all 7,898 listings of groups with 2+ listings
+(`src/model_check/noise_floor.py`, `qc/noise_floor.csv`). This only describes how much asking prices vary within groups
+of near-duplicate listings; it is **not** a lower bound of the model error (a group can join two houses) and does not
+decompose the model error.

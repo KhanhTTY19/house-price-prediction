@@ -6,7 +6,8 @@
 
 > **Final pipeline (December 2026).** This README describes the data and the final pipeline of the project. Every
 > number is labelled as **dev CV** (grouped cross-validation on the development set), **test** (the held-out test set,
-> scored once on 08/12/2026) or **demo** (the test set scored with the demo form's fields only). The method and how each
+> official evaluation run once on 08/12/2026 after the configuration was fixed) or **demo** (a post-hoc check of the
+> fixed model on the same test set with the demo form's fields only). The method and how each
 > part was chosen: [`docs/final_pipeline.md`](docs/final_pipeline.md).
 
 ## Summary
@@ -14,7 +15,7 @@
 This project builds a data-science pipeline to **predict the asking price of residential houses in Vietnam** from the
 information in a listing. We collected listings from two classified sites (Alonhadat, Nhà Tốt), cleaned and merged
 them into one table, grouped re-posts of the same house, explored the data, built a model step by step on a
-development set and keep a test set aside to be scored **once**.
+development set and kept a test set aside for one official evaluation after the configuration was fixed.
 
 1. **Location is the dominant price factor:** it explains about 70% of the out-of-sample variance of log(price/m²)
    (EDA); next come the size of the building and the legal status.
@@ -57,8 +58,13 @@ absolute percentage error**, median_i |P̂_i / P_i − 1|, reported with the sha
 and money errors.
 
 **Evaluation protocol.**
-- **Held-out test set:** 15% of the house groups (`split_group`, `GroupShuffleSplit`, seed 2025), split off before any
-  modelling decision and scored **once** after the configuration is frozen (`src/model/run_holdout.py`).
+- **Held-out test set:** 15% of the house groups (`split_group`, `GroupShuffleSplit`, seed 2025). The configurations
+  and hyper-parameters of the final pipeline were compared on dev only and the final ensemble was fitted on dev only;
+  the official evaluation ran **once** after the configuration was frozen (`src/model/run_holdout.py`). The error
+  analysis and the demo check reuse the same test set with the fixed model, and the model was not adjusted to them.
+  The EDA, the pilot models and some feature design decisions used the full table (including listings later in the
+  test set), and some feature metadata (category lists, missing-indicator columns, fallback centres) comes from the
+  covariates of the full table, so the test set is not independent of every design decision.
 - **Development set** (85%): every comparison, feature step and hyper-parameter uses 5 folds grouped by `split_group`,
   repeated with seeds 0, 1, 2 (15 folds), with metrics recomputed from the out-of-fold predictions. A step is kept only
   if it lowers the mean medAPE by **at least 0.1 point**; within 0.1 point the simpler option is kept.
@@ -107,7 +113,7 @@ numbers masked, but the descriptions are still text written by the posters, so t
 
 ### 2.4 External data
 - **`tinixai/vietnam-real-estates`** (Hugging Face, 06/2025-03/2026, 1.2 million house listings after our thresholds):
-  the **external price prior** (median, quartiles and counts of log(price/m²) per street and district, by street-front /
+  the **external price prior** (19 columns: log(price/m²) statistics and typical attributes per street and district, by street-front /
   alley; `src/model/tables/external_prices.py`) and the **transfer model** (LightGBM trained on the external listings
   alone; `src/model/tables/external_model.py`). Prices are used as listed. They enter the final pipeline only as
   features of our listings, never as training rows (other source, 8-17 months older, no descriptions, old wards).
@@ -149,7 +155,7 @@ pilot models, not the final pipeline).
 | Regex flags from the description (`txt_*`) | 23 | cleaning (`src/clean/text_features.py`) |
 | Target encoding of log(price/m²): province, district, ward, street, street within district, with shrinkage to the parent level; out-of-fold for training rows | 5 | `features.FeatureBuilder` |
 | TF-IDF (1-2-grams) + TruncatedSVD(20) of title + description with every money expression masked, fitted on the training rows | 20 | `text_model.TextFeature` |
-| External price prior (street / district medians, quartiles, counts, by street-front / alley) | 19 | `tables/external_prices.py` → `ext_prior.csv` |
+| External price prior (log price/m² statistics of all external listings per district and street, typical street attributes, statistics by street-front / alley, shrunk street value and street premium) | 19 | `tables/external_prices.py` → `ext_prior.csv` |
 | Transfer model (`ext_model_z`, `ext_model_price_log`) | 2 | `tables/external_model.py` → `ext_model.csv` |
 | Coordinates built from the address: lat, lon, distance to the city centre, two 45° rotations, `geo_level` | 6 | `extra.old_coords` (Nominatim, OSM extract, external street centroids, ward centroid) |
 | **Total** | **111** | `extra.build_mats` |
@@ -251,8 +257,8 @@ City 12.8%, Hà Nội 15.2%, other provinces 16.3%. Price segments: accuracy 0.8
 away. Test listings matched with an external listing (11.9%) or with a near-copy in dev (10.6%) are predicted better
 (about 11%); on the listings with no detected match the error is 14.15%, which is not a guarantee of a leakage-free
 subset. The predictor reproduces the final model on every test listing (max |log difference| 3.55e-15). For reference,
-asking prices of one house differ by about 10.8% between listings; this is a description of the data, not a minimum
-error.
+within near-duplicate groups the median-price reference gives 10.8% on the 6,207 listings whose price differs from the
+group median (5.9% on all 7,898); this describes the data, not a minimum error.
 
 ---
 
@@ -268,6 +274,8 @@ error.
   provinces are less reliable.
 - **Model comparison at reference parameters:** the baselines use parameters fixed beforehand and were not tuned on
   these features.
+- **Test set not independent of every decision:** EDA, pilot models, some feature design decisions and some feature
+  metadata used the full table (see the evaluation protocol above); the size of this effect was not measured.
 - **CV after tuning on the same dev folds** may be slightly optimistic; the tuning candidates differ by less than the
   seed-to-seed spread.
 - **External data:** 8-17 months older than ours and used as listed; a street whose price moved since keeps an outdated
@@ -390,8 +398,7 @@ fits nothing: it loads `model_final_s2.joblib` and refuses to start if a lookup 
 - [`docs/cleaning_integration_report.md`](docs/cleaning_integration_report.md): cleaning and integration report.
 - [`docs/external_data.md`](docs/external_data.md): external sources, old/new addresses, integration rules.
 - [`data/processed/qc/s2/README.md`](data/processed/qc/s2/README.md): the stored dev runs.
-- [`docs/HousePricePrediction_Group3.docx`](docs/HousePricePrediction_Group3.docx): written report (to be rewritten for the
-  final pipeline).
+- Written report: being finalised; it will be added to `docs/` when approved.
 
 **Data sources and licences** (checked on 08/12/2026 from the Hugging Face metadata):
 
